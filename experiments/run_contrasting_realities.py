@@ -358,7 +358,7 @@ def _run_c3_exogenous_neural_for_reality(
             for i in sel:
                 s, t = cand[i]
                 goal = forall_(apps(R, const(world.ctor_names[s]), const(world.ctor_names[t])), const(FALSE_NAME), name="h")
-                pf, _ = invent_or_reuse_invariant_proof(client, db, world, s, t, inv_lib, inv_c, allow_reuse=True)
+                pf, _ = search_invariant_proof(client, db, world, s, t, inv_lib, inv_c, allow_reuse=True)
                 ok = False
                 if pf is not None:
                     res = client.check_decl(prove_decl(f"MG.C3S.{sol_c:04d}", goal, pf), commit=True)
@@ -416,6 +416,8 @@ def _run_c3_exogenous_neural_for_reality(
 def run_contrasting_realities_experiment(
     *,
     seeds_per_reality: int = 12,
+    num_states: int = 8,
+    step_budget: int | None = None,
     train_worlds_c3: int = 20,
     eval_worlds_c3: int = 12,
     out_dir: Path,
@@ -424,7 +426,13 @@ def run_contrasting_realities_experiment(
     t0 = time.perf_counter()
     out_dir.mkdir(parents=True, exist_ok=True)
     realities = ["Reality-A", "Reality-B", "Reality-D"]
-    summary: dict[str, Any] = {"realities": {}, "c3_zero_shot_16st": {}}
+    summary: dict[str, Any] = {
+        "num_states": num_states,
+        "step_budget": max(2, num_states // 2) if step_budget is None else step_budget,
+        "invariant_mode": "search",
+        "realities": {},
+        "c3_zero_shot_16st": {},
+    }
     sample_genealogies: dict[str, list[dict[str, Any]]] = {}
 
     for r_idx, reality in enumerate(realities):
@@ -435,9 +443,11 @@ def run_contrasting_realities_experiment(
             runs = [
                 run_single_reality_world(
                     reality=reality, condition=cond, world_seed=s,
-                    num_states=8, num_actions=3,
+                    num_states=num_states, num_actions=3,
                     out_dir=out_dir / reality / cond / f"s{s}",
                     verify_cli=verify_cli,
+                    invariant_mode="search",
+                    step_budget=step_budget,
                 )
                 for s in seeds
             ]
@@ -455,6 +465,8 @@ def run_contrasting_realities_experiment(
                 "mean_invariants": round(sum(x["num_invariants_invented"] for x in runs) / len(runs), 2),
                 "mean_action_rewrites": round(sum(x["methods"].get("c2_action_rewrite", 0) for x in runs) / len(runs), 2),
                 "mean_inv_reuses": round(sum(x["methods"].get("s2_inv_reuse", 0) for x in runs) / len(runs), 2),
+                "mean_inv_complements": round(sum(x["methods"].get("s2_inv_complement", 0) for x in runs) / len(runs), 2),
+                "mean_inv_composes": round(sum(x["methods"].get("s2_inv_compose", 0) for x in runs) / len(runs), 2),
                 "mean_lean_ms": round(sum(x["solve_lean_ms"] for x in runs) / len(runs), 3),
                 "mean_mdl_ast": round(sum(x["mdl_ast_nodes"] for x in runs) / len(runs), 1),
                 "any_axioms": any(x["any_axioms"] for x in runs),
@@ -481,7 +493,7 @@ def run_contrasting_realities_experiment(
         "",
         f"- **Foundation**: `F1` (ZERO `Nat`, ZERO axioms, ZERO domain names) | **Elapsed**: `{summary['elapsed_sec']}s`",
         "",
-        "## 1. Ceiling Ladder & Emergence Profile (`C0` / `C1` / `C2`, 8-state worlds)",
+        f"## 1. Ceiling Ladder & Emergence Profile (`C0` / `C1` / `C2`, {num_states}-state worlds, budgeted CEGAR `step_budget={summary['step_budget']}`)",
         "",
         "| Reality | Cond | Lv1 Reach% | Lv2 ActionEq% | Lv3 ∞-Unreach% | Mean ActLaws | ActRewrites | Mean Invs | InvReuses | Mean MDL AST | Lean ms | CLI |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -524,12 +536,16 @@ def run_contrasting_realities_experiment(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Contrasting Grounded Realities comparison.")
     parser.add_argument("--seeds-per-reality", type=int, default=15)
+    parser.add_argument("--num-states", type=int, default=8)
+    parser.add_argument("--step-budget", type=int, default=None)
     parser.add_argument("--train-worlds-c3", type=int, default=24)
     parser.add_argument("--eval-worlds-c3", type=int, default=15)
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "runs" / "contrasting_realities_v1")
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "runs" / "contrasting_realities_v2_cegar")
     args = parser.parse_args()
     run_contrasting_realities_experiment(
         seeds_per_reality=args.seeds_per_reality,
+        num_states=args.num_states,
+        step_budget=args.step_budget,
         train_worlds_c3=args.train_worlds_c3,
         eval_worlds_c3=args.eval_worlds_c3,
         out_dir=args.out_dir,

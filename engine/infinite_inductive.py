@@ -624,6 +624,8 @@ def prove_equation_by_induction(
     lhs_sym: SymTerm,
     rhs_sym: SymTerm,
     proved_lemmas: list[ProvedEquation],
+    *,
+    allow_induction: bool = True,
 ) -> tuple[Term | None, str]:
     """Attempt to prove ``∀ v0..v_{k-1} : T, lhs = rhs`` via generic structural induction ``T.rec.{0}``."""
     T = const(schema.name)
@@ -639,6 +641,9 @@ def prove_equation_by_induction(
         for i in range(num_vars - 1, -1, -1):
             pf = lam(T, pf, name=f"v{i}")
         return pf, "direct_defeq_or_lemma"
+
+    if not allow_induction:
+        return None, "no_induction"
 
     # 1. Try structural induction on each variable v_idx
     for v_idx in range(num_vars):
@@ -717,6 +722,8 @@ def discover_infinite_theorems(
     *,
     max_rounds: int = 2,
     start_thm_id: int = 1,
+    allow_induction: bool = True,
+    allow_lemma_reuse: bool = True,
 ) -> tuple[list[ProvedEquation], int]:
     """Multi-round structural induction discovery: lemmas proved in round 1 aid round 2."""
     ops_map = {o.name: o for o in ops}
@@ -724,14 +731,18 @@ def discover_infinite_theorems(
     proved: list[ProvedEquation] = []
     proved_keys: set[tuple[int, SymTerm, SymTerm]] = set()
     next_id = start_thm_id
+    rounds = max_rounds if allow_lemma_reuse else 1
 
-    for _round in range(max_rounds):
+    for _round in range(rounds):
         new_in_round = 0
         for nv, lhs_sym, rhs_sym, goal_ast in proposals:
             key = (nv, lhs_sym, rhs_sym)
             if key in proved_keys:
                 continue
-            pf, method = prove_equation_by_induction(schema, ops_map, nv, lhs_sym, rhs_sym, proved)
+            lemma_pool = proved if allow_lemma_reuse else []
+            pf, method = prove_equation_by_induction(
+                schema, ops_map, nv, lhs_sym, rhs_sym, lemma_pool, allow_induction=allow_induction
+            )
             if pf is None:
                 continue
             thm_name = f"MG.VT.{next_id:04d}"

@@ -13,7 +13,25 @@ from engine.kernel_client import KernelClient
 from engine.knowledge_db import KnowledgeDB
 from engine.relation_engine import ensure_f1_eq_helpers
 from engine.search import EQ_NAME
-from experiments.run_reality_c_infinite import run_reality_c_infinite
+from experiments.run_reality_c_infinite import run_reality_c_ablation, run_reality_c_infinite
+
+
+def test_reality_c_ablation_r0_r1_r2_and_unseen_infinite_transfer(tmp_path: Path) -> None:
+    res = run_reality_c_ablation(out_dir=tmp_path / "reality_c_ablation", verify_cli=True)
+    r0 = res["R0_no_induction"]
+    r1 = res["R1_induction_only"]
+    r2 = res["R2_full_abstraction"]
+
+    for r in (r0, r1, r2):
+        assert r["any_axioms"] is False
+        assert r["cli_verified"] is True
+
+    assert r0["num_infinite_theorems"] == 0
+    assert r1["num_infinite_theorems"] > 0
+    assert r2["num_infinite_theorems"] > r1["num_infinite_theorems"]
+    assert r2["num_cross_type_bundles"] >= 1
+    assert r2["num_unseen_infinite_instances"] >= 1
+    assert r2["num_unseen_infinite_transfers"] >= 1
 
 
 def test_reality_c_infinite_discovery_and_cross_type_abstraction(tmp_path: Path) -> None:
