@@ -1,0 +1,32 @@
+{
+  "train_worlds": 30,
+  "eval_worlds": 30,
+  "fit_threshold": 0.35,
+  "train_stats": {
+    "samples": 1151.0,
+    "pos": 196.0,
+    "final_loss": 1.1894
+  },
+  "B2_all": {
+    "worlds": 30,
+    "mean_all_solve_rate": 0.9146,
+    "mean_unseen_ops_solve_rate": 0.7112,
+    "total_false_accepted": 0,
+    "mean_util_sec": 2.8497,
+    "mean_util_lean_calls": 195.13,
+    "mean_util_lean_ms": 37.749,
+    "mean_skipped_by_neural": 0.0,
+    "all_cli_verified": true
+  },
+  "B2_neural": {
+    "worlds": 30,
+    "mean_all_solve_rate": 0.9146,
+    "mean_unseen_ops_solve_rate": 0.7112,
+    "total_false_accepted": 0,
+    "mean_util_sec": 2.6097,
+    "mean_util_lean_calls": 167.97,
+    "mean_util_lean_ms": 33.456,
+    "mean_skipped_by_neural": 21.0,
+    "all_cli_verified": true
+  }
+}

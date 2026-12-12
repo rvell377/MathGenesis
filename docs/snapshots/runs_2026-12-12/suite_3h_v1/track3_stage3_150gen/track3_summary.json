@@ -1,0 +1,347 @@
+{
+  "generations_per_seed": 150,
+  "model_seeds_completed": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "aggregate_eval": {
+    "unseen_8st": {
+      "num_states": 8,
+      "seeds_completed": 5,
+      "N0_mean": 0.2722,
+      "N0_std": 0.0,
+      "N1_mean": 0.7033,
+      "N1_std": 0.0067,
+      "total_wins": 130,
+      "total_losses": 0,
+      "total_ties": 20,
+      "all_cli_ok": true
+    },
+    "unseen_12st": {
+      "num_states": 12,
+      "seeds_completed": 5,
+      "N0_mean": 0.2222,
+      "N0_std": 0.0,
+      "N1_mean": 0.6745,
+      "N1_std": 0.0097,
+      "total_wins": 140,
+      "total_losses": 0,
+      "total_ties": 10,
+      "all_cli_ok": true
+    },
+    "unseen_16st": {
+      "num_states": 16,
+      "seeds_completed": 5,
+      "N0_mean": 0.2389,
+      "N0_std": 0.0,
+      "N1_mean": 0.6944,
+      "N1_std": 0.0111,
+      "total_wins": 143,
+      "total_losses": 0,
+      "total_ties": 7,
+      "all_cli_ok": true
+    },
+    "oos_24st": {
+      "num_states": 24,
+      "seeds_completed": 5,
+      "N0_mean": 0.2778,
+      "N0_std": 0.0,
+      "N1_mean": 0.67,
+      "N1_std": 0.0103,
+      "total_wins": 137,
+      "total_losses": 0,
+      "total_ties": 13,
+      "all_cli_ok": true
+    }
+  },
+  "seed_reports": [
+    {
+      "model_seed": 42,
+      "total_generations": 150,
+      "total_exogenous_samples": 900,
+      "final_loss": 0.1166,
+      "train_stage_mean_hit": {
+        "8": 0.4833,
+        "12": 0.5633,
+        "16": 0.62
+      },
+      "eval": {
+        "unseen_8st": {
+          "num_states": 8,
+          "worlds": 30,
+          "N0_hit_rate": 0.2722,
+          "N1_hit_rate": 0.7111,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_12st": {
+          "num_states": 12,
+          "worlds": 30,
+          "N0_hit_rate": 0.2222,
+          "N1_hit_rate": 0.6778,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_16st": {
+          "num_states": 16,
+          "worlds": 30,
+          "N0_hit_rate": 0.2389,
+          "N1_hit_rate": 0.7111,
+          "wins": 29,
+          "losses": 0,
+          "ties": 1,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "oos_24st": {
+          "num_states": 24,
+          "worlds": 30,
+          "N0_hit_rate": 0.2778,
+          "N1_hit_rate": 0.6611,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        }
+      }
+    },
+    {
+      "model_seed": 101,
+      "total_generations": 150,
+      "total_exogenous_samples": 900,
+      "final_loss": 0.0739,
+      "train_stage_mean_hit": {
+        "8": 0.4667,
+        "12": 0.5633,
+        "16": 0.6333
+      },
+      "eval": {
+        "unseen_8st": {
+          "num_states": 8,
+          "worlds": 30,
+          "N0_hit_rate": 0.2722,
+          "N1_hit_rate": 0.7111,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_12st": {
+          "num_states": 12,
+          "worlds": 30,
+          "N0_hit_rate": 0.2222,
+          "N1_hit_rate": 0.6667,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_16st": {
+          "num_states": 16,
+          "worlds": 30,
+          "N0_hit_rate": 0.2389,
+          "N1_hit_rate": 0.7,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "oos_24st": {
+          "num_states": 24,
+          "worlds": 30,
+          "N0_hit_rate": 0.2778,
+          "N1_hit_rate": 0.6722,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        }
+      }
+    },
+    {
+      "model_seed": 202,
+      "total_generations": 150,
+      "total_exogenous_samples": 900,
+      "final_loss": 0.0766,
+      "train_stage_mean_hit": {
+        "8": 0.48,
+        "12": 0.5667,
+        "16": 0.6267
+      },
+      "eval": {
+        "unseen_8st": {
+          "num_states": 8,
+          "worlds": 30,
+          "N0_hit_rate": 0.2722,
+          "N1_hit_rate": 0.7,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_12st": {
+          "num_states": 12,
+          "worlds": 30,
+          "N0_hit_rate": 0.2222,
+          "N1_hit_rate": 0.6889,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_16st": {
+          "num_states": 16,
+          "worlds": 30,
+          "N0_hit_rate": 0.2389,
+          "N1_hit_rate": 0.6944,
+          "wins": 29,
+          "losses": 0,
+          "ties": 1,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "oos_24st": {
+          "num_states": 24,
+          "worlds": 30,
+          "N0_hit_rate": 0.2778,
+          "N1_hit_rate": 0.6833,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        }
+      }
+    },
+    {
+      "model_seed": 303,
+      "total_generations": 150,
+      "total_exogenous_samples": 900,
+      "final_loss": 0.0669,
+      "train_stage_mean_hit": {
+        "8": 0.4767,
+        "12": 0.5667,
+        "16": 0.6167
+      },
+      "eval": {
+        "unseen_8st": {
+          "num_states": 8,
+          "worlds": 30,
+          "N0_hit_rate": 0.2722,
+          "N1_hit_rate": 0.6944,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_12st": {
+          "num_states": 12,
+          "worlds": 30,
+          "N0_hit_rate": 0.2222,
+          "N1_hit_rate": 0.6611,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_16st": {
+          "num_states": 16,
+          "worlds": 30,
+          "N0_hit_rate": 0.2389,
+          "N1_hit_rate": 0.6889,
+          "wins": 29,
+          "losses": 0,
+          "ties": 1,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "oos_24st": {
+          "num_states": 24,
+          "worlds": 30,
+          "N0_hit_rate": 0.2778,
+          "N1_hit_rate": 0.6778,
+          "wins": 27,
+          "losses": 0,
+          "ties": 3,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        }
+      }
+    },
+    {
+      "model_seed": 404,
+      "total_generations": 150,
+      "total_exogenous_samples": 900,
+      "final_loss": 0.0782,
+      "train_stage_mean_hit": {
+        "8": 0.4733,
+        "12": 0.5533,
+        "16": 0.6133
+      },
+      "eval": {
+        "unseen_8st": {
+          "num_states": 8,
+          "worlds": 30,
+          "N0_hit_rate": 0.2722,
+          "N1_hit_rate": 0.7,
+          "wins": 26,
+          "losses": 0,
+          "ties": 4,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_12st": {
+          "num_states": 12,
+          "worlds": 30,
+          "N0_hit_rate": 0.2222,
+          "N1_hit_rate": 0.6778,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "unseen_16st": {
+          "num_states": 16,
+          "worlds": 30,
+          "N0_hit_rate": 0.2389,
+          "N1_hit_rate": 0.6778,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        },
+        "oos_24st": {
+          "num_states": 24,
+          "worlds": 30,
+          "N0_hit_rate": 0.2778,
+          "N1_hit_rate": 0.6556,
+          "wins": 28,
+          "losses": 0,
+          "ties": 2,
+          "any_axioms": false,
+          "cli_verified_sample": true
+        }
+      }
+    }
+  ]
+}

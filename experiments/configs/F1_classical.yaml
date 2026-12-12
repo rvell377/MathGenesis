@@ -1,0 +1,17 @@
+experiment_id: F1_classical
+description: "Foundation-1 classical propositional logic discovery (with MG.Axiom.em)"
+foundation: F1
+classical_axioms:
+  - MG.Axiom.em
+seed: 42
+enable_abstraction: false
+reward_preset: E06
+weights:
+  N: 0.105
+  C: 0.211
+  U: 0.158
+  G: 0.263
+  F: 0.263
+  K: 0.05
+search:
+  max_conjectures: 60

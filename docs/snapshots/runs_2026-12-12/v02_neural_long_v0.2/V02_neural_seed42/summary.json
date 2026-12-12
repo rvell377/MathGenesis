@@ -1,0 +1,884 @@
+{
+  "mode": "V02_neural",
+  "seed": 42,
+  "generations": 12,
+  "elapsed_sec": 102.846,
+  "total_attempts": 168,
+  "total_hits": 59,
+  "hit_rate": 0.3512,
+  "total_v02_reward": 14.9851,
+  "num_cross_abstractions": 8,
+  "cross_abstractions": [
+    {
+      "name": "MG.XAbs.0001",
+      "sig_key": "{\"kinds\":[\"b2\",\"c0\"],\"law\":{\"binderType\":{\"idx\":2,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"idx\":2,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":3,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "equational",
+      "field_kinds": [
+        "b2",
+        "c0"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0003",
+        "MG.Type.0006"
+      ],
+      "num_instances": 7,
+      "formula": "⟨A, f : A→A→A, e : A | ∀ x, f(x, e) = x⟩",
+      "R_v02": 1.2525,
+      "instances": [
+        {
+          "name": "MG.XInst.0001_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0005",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0002"
+        },
+        {
+          "name": "MG.XInst.0001_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0004"
+        },
+        {
+          "name": "MG.XInst.0001_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0013"
+        },
+        {
+          "name": "MG.XInst.0001_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0006",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0014"
+        },
+        {
+          "name": "MG.XInst.0001_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0017"
+        },
+        {
+          "name": "MG.XInst.0001_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020",
+            "MG.Type.0003.c0"
+          ],
+          "theorem": "MG.VT.0027"
+        },
+        {
+          "name": "MG.XInst.0001_7",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0045",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0033"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0002",
+      "sig_key": "{\"kinds\":[\"b2\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":2,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":3,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":4,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"x\",\"tag\":\"forall\"},\"name\":\"x\",\"tag\":\"forall\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003"
+      ],
+      "num_instances": 5,
+      "formula": "⟨A, f : A→A→A | ∀ x y z, f(f(x, y), z) = f(x, f(y, z))⟩",
+      "R_v02": 1.2233,
+      "instances": [
+        {
+          "name": "MG.XInst.0002_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004"
+          ],
+          "theorem": "MG.VT.0012"
+        },
+        {
+          "name": "MG.XInst.0002_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0019"
+        },
+        {
+          "name": "MG.XInst.0002_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0022"
+        },
+        {
+          "name": "MG.XInst.0002_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011"
+          ],
+          "theorem": "MG.VT.0026"
+        },
+        {
+          "name": "MG.XInst.0002_5",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020"
+          ],
+          "theorem": "MG.VT.0028"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0003",
+      "sig_key": "{\"kinds\":[\"rel2\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"idx\":1,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "relational_horn",
+      "field_kinds": [
+        "rel2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0003"
+      ],
+      "num_instances": 6,
+      "formula": "⟨A | (A) → (A) → Prop; ∀ x, _law1(x, x)⟩",
+      "R_v02": 0.97,
+      "instances": [
+        {
+          "name": "MG.XInst.0003_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0003"
+          ],
+          "theorem": "MG.VT.0008"
+        },
+        {
+          "name": "MG.XInst.0003_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0004"
+          ],
+          "theorem": "MG.VT.0009"
+        },
+        {
+          "name": "MG.XInst.0003_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0002"
+          ],
+          "theorem": "MG.VT.0015"
+        },
+        {
+          "name": "MG.XInst.0003_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0005"
+          ],
+          "theorem": "MG.VT.0016"
+        },
+        {
+          "name": "MG.XInst.0003_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0001"
+          ],
+          "theorem": "MG.VT.0023"
+        },
+        {
+          "name": "MG.XInst.0003_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Rel.0011"
+          ],
+          "theorem": "MG.VT.0031"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0004",
+      "sig_key": "{\"kinds\":[\"rel2\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":2,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":3,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"body\":{\"binderType\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":4,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"body\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":4,\"tag\":\"bvar\"},\"fn\":{\"idx\":5,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"forall\"},\"tag\":\"forall\"},\"name\":\"z\",\"tag\":\"forall\"},\"name\":\"y\",\"tag\":\"forall\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "relational_horn",
+      "field_kinds": [
+        "rel2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 4,
+      "formula": "⟨A | (A) → (A) → Prop; ∀ x y z, (_law1(x, y)) → (_law1(y, z)) → _law1(x, z)⟩",
+      "R_v02": 0.93,
+      "instances": [
+        {
+          "name": "MG.XInst.0004_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0003"
+          ],
+          "theorem": "MG.VT.0024"
+        },
+        {
+          "name": "MG.XInst.0004_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0002"
+          ],
+          "theorem": "MG.VT.0029"
+        },
+        {
+          "name": "MG.XInst.0004_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0001"
+          ],
+          "theorem": "MG.VT.0030"
+        },
+        {
+          "name": "MG.XInst.0004_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Rel.0006"
+          ],
+          "theorem": "MG.VT.0032"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0005",
+      "sig_key": "{\"kinds\":[\"u1\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"idx\":1,\"tag\":\"bvar\"},\"tag\":\"app\"},\"fn\":{\"idx\":1,\"tag\":\"bvar\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "equational",
+      "field_kinds": [
+        "u1"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 2,
+      "formula": "⟨A, u : A→A | ∀ x, u(u(x)) = x⟩",
+      "R_v02": 0.6207,
+      "instances": [
+        {
+          "name": "MG.XInst.0005_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0001"
+          ],
+          "theorem": "MG.VT.0021"
+        },
+        {
+          "name": "MG.XInst.0005_2",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0009"
+          ],
+          "theorem": "MG.VT.0025"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0006",
+      "sig_key": "{\"kinds\":[\"b2\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":2,\"tag\":\"bvar\"},\"body\":{\"binderType\":{\"idx\":3,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":4,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"z\",\"tag\":\"forall\"},\"name\":\"y\",\"tag\":\"forall\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0006"
+      ],
+      "num_instances": 8,
+      "formula": "⟨A, f : A→A→A | ∀ x y z, f(f(x, y), z) = f(x, f(y, z))⟩",
+      "R_v02": 1.5322,
+      "instances": [
+        {
+          "name": "MG.XInst.0006_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004"
+          ],
+          "theorem": "MG.VT.0012"
+        },
+        {
+          "name": "MG.XInst.0006_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0019"
+        },
+        {
+          "name": "MG.XInst.0006_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0022"
+        },
+        {
+          "name": "MG.XInst.0006_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011"
+          ],
+          "theorem": "MG.VT.0026"
+        },
+        {
+          "name": "MG.XInst.0006_5",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020"
+          ],
+          "theorem": "MG.VT.0028"
+        },
+        {
+          "name": "MG.XInst.0006_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020"
+          ],
+          "theorem": "MG.VT.0036"
+        },
+        {
+          "name": "MG.XInst.0006_7",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0045"
+          ],
+          "theorem": "MG.VT.0039"
+        },
+        {
+          "name": "MG.XInst.0006_8",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0049"
+          ],
+          "theorem": "MG.VT.0047"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0007",
+      "sig_key": "{\"kinds\":[\"u1\"],\"law\":{\"binderType\":{\"idx\":1,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"idx\":1,\"tag\":\"bvar\"},\"tag\":\"app\"},\"fn\":{\"idx\":1,\"tag\":\"bvar\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"t\",\"tag\":\"forall\"}}",
+      "niche": "equational",
+      "field_kinds": [
+        "u1"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0004",
+        "MG.Type.0006"
+      ],
+      "num_instances": 4,
+      "formula": "⟨A, u : A→A | ∀ x, u(u(x)) = x⟩",
+      "R_v02": 1.47,
+      "instances": [
+        {
+          "name": "MG.XInst.0007_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0001"
+          ],
+          "theorem": "MG.VT.0021"
+        },
+        {
+          "name": "MG.XInst.0007_2",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0009"
+          ],
+          "theorem": "MG.VT.0025"
+        },
+        {
+          "name": "MG.XInst.0007_3",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Op.0025"
+          ],
+          "theorem": "MG.VT.0038"
+        },
+        {
+          "name": "MG.XInst.0007_4",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0043"
+          ],
+          "theorem": "MG.VT.0051"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0008",
+      "sig_key": "{\"kinds\":[\"b2\",\"c0\"],\"law\":{\"binderType\":{\"idx\":2,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"binderType\":{\"idx\":3,\"tag\":\"bvar\"},\"body\":{\"arg\":{\"idx\":2,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"arg\":{\"idx\":0,\"tag\":\"bvar\"},\"fn\":{\"arg\":{\"idx\":1,\"tag\":\"bvar\"},\"fn\":{\"idx\":3,\"tag\":\"bvar\"},\"tag\":\"app\"},\"tag\":\"app\"},\"fn\":{\"arg\":{\"idx\":4,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Eq\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"y\",\"tag\":\"lam\"},\"fn\":{\"arg\":{\"idx\":3,\"tag\":\"bvar\"},\"fn\":{\"levels\":[1],\"name\":\"MG.F1.Exists\",\"tag\":\"const\"},\"tag\":\"app\"},\"tag\":\"app\"},\"name\":\"x\",\"tag\":\"forall\"}}",
+      "niche": "exists_solvability",
+      "field_kinds": [
+        "b2",
+        "c0"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0006"
+      ],
+      "num_instances": 15,
+      "formula": "⟨A, f : A→A→A, e : A | ∀ x, MG.F1.Exists(A, fun y => f(x, y) = e)⟩",
+      "R_v02": 1.0263,
+      "instances": [
+        {
+          "name": "MG.XInst.0008_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0001"
+        },
+        {
+          "name": "MG.XInst.0008_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0006",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0003"
+        },
+        {
+          "name": "MG.XInst.0008_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0006"
+        },
+        {
+          "name": "MG.XInst.0008_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0007"
+        },
+        {
+          "name": "MG.XInst.0008_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0005",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0010"
+        },
+        {
+          "name": "MG.XInst.0008_6",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0011"
+        },
+        {
+          "name": "MG.XInst.0008_7",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0045",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0041"
+        },
+        {
+          "name": "MG.XInst.0008_8",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0045",
+            "MG.Type.0006.c1"
+          ],
+          "theorem": "MG.VT.0042"
+        },
+        {
+          "name": "MG.XInst.0008_9",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0047",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0043"
+        },
+        {
+          "name": "MG.XInst.0008_10",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0046",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0044"
+        },
+        {
+          "name": "MG.XInst.0008_11",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0049",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0045"
+        },
+        {
+          "name": "MG.XInst.0008_12",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0047",
+            "MG.Type.0006.c1"
+          ],
+          "theorem": "MG.VT.0046"
+        },
+        {
+          "name": "MG.XInst.0008_13",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0046",
+            "MG.Type.0006.c1"
+          ],
+          "theorem": "MG.VT.0048"
+        },
+        {
+          "name": "MG.XInst.0008_14",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0048",
+            "MG.Type.0006.c0"
+          ],
+          "theorem": "MG.VT.0049"
+        },
+        {
+          "name": "MG.XInst.0008_15",
+          "carrier": "MG.Type.0006",
+          "fields": [
+            "MG.Op.0048",
+            "MG.Type.0006.c1"
+          ],
+          "theorem": "MG.VT.0050"
+        }
+      ],
+      "used_axioms": []
+    }
+  ],
+  "map_elites": {
+    "equational:cross_type": {
+      "count": 5,
+      "top_score": 1.2585,
+      "top_name": "MG.XAbs.0006"
+    },
+    "equational:single_type": {
+      "count": 8,
+      "top_score": 0.0,
+      "top_name": "MG.VT.0002"
+    },
+    "exists_solvability:cross_type": {
+      "count": 1,
+      "top_score": 0.9996,
+      "top_name": "MG.XAbs.0008"
+    },
+    "exists_solvability:single_type": {
+      "count": 8,
+      "top_score": 0.1135,
+      "top_name": "MG.VT.0001"
+    },
+    "relational_horn:cross_type": {
+      "count": 2,
+      "top_score": 0.9522,
+      "top_name": "MG.XAbs.0003"
+    },
+    "relational_horn:single_type": {
+      "count": 8,
+      "top_score": 0.3858,
+      "top_name": "MG.VT.0023"
+    }
+  },
+  "cli_verified": true,
+  "trajectory": [
+    {
+      "generation": 0,
+      "eligible_pool": 42,
+      "attempts": 14,
+      "hits": 7,
+      "hit_rate": 0.5,
+      "cum_hits": 7,
+      "new_xabs": 0,
+      "cum_xabs": 0,
+      "active_niches": 2,
+      "train_stats": {
+        "num_positives": 23,
+        "num_negatives": 7,
+        "epochs": 6,
+        "initial_loss": 6.15174,
+        "final_loss": 2.80472,
+        "lm_loss": 2.80431,
+        "value_loss": 0.00067,
+        "vocab_size": 73
+      }
+    },
+    {
+      "generation": 1,
+      "eligible_pool": 79,
+      "attempts": 14,
+      "hits": 7,
+      "hit_rate": 0.5,
+      "cum_hits": 14,
+      "new_xabs": 0,
+      "cum_xabs": 0,
+      "active_niches": 3,
+      "train_stats": {
+        "num_positives": 45,
+        "num_negatives": 14,
+        "epochs": 6,
+        "initial_loss": 2.5609,
+        "final_loss": 1.03906,
+        "lm_loss": 1.03646,
+        "value_loss": 0.00434,
+        "vocab_size": 91
+      }
+    },
+    {
+      "generation": 2,
+      "eligible_pool": 89,
+      "attempts": 14,
+      "hits": 8,
+      "hit_rate": 0.5714,
+      "cum_hits": 22,
+      "new_xabs": 0,
+      "cum_xabs": 0,
+      "active_niches": 3,
+      "train_stats": {
+        "num_positives": 68,
+        "num_negatives": 20,
+        "epochs": 6,
+        "initial_loss": 1.17825,
+        "final_loss": 0.57404,
+        "lm_loss": 0.57104,
+        "value_loss": 0.00501,
+        "vocab_size": 105
+      }
+    },
+    {
+      "generation": 3,
+      "eligible_pool": 92,
+      "attempts": 14,
+      "hits": 5,
+      "hit_rate": 0.3571,
+      "cum_hits": 27,
+      "new_xabs": 0,
+      "cum_xabs": 0,
+      "active_niches": 3,
+      "train_stats": {
+        "num_positives": 85,
+        "num_negatives": 29,
+        "epochs": 6,
+        "initial_loss": 0.78191,
+        "final_loss": 0.45391,
+        "lm_loss": 0.45072,
+        "value_loss": 0.00533,
+        "vocab_size": 117
+      }
+    },
+    {
+      "generation": 4,
+      "eligible_pool": 103,
+      "attempts": 14,
+      "hits": 3,
+      "hit_rate": 0.2143,
+      "cum_hits": 30,
+      "new_xabs": 0,
+      "cum_xabs": 0,
+      "active_niches": 3,
+      "train_stats": {
+        "num_positives": 103,
+        "num_negatives": 39,
+        "epochs": 6,
+        "initial_loss": 0.58147,
+        "final_loss": 0.36347,
+        "lm_loss": 0.35999,
+        "value_loss": 0.0058,
+        "vocab_size": 131
+      }
+    },
+    {
+      "generation": 5,
+      "eligible_pool": 148,
+      "attempts": 14,
+      "hits": 2,
+      "hit_rate": 0.1429,
+      "cum_hits": 32,
+      "new_xabs": 5,
+      "cum_xabs": 5,
+      "active_niches": 5,
+      "train_stats": {
+        "num_positives": 149,
+        "num_negatives": 43,
+        "epochs": 6,
+        "initial_loss": 0.8319,
+        "final_loss": 0.42032,
+        "lm_loss": 0.41591,
+        "value_loss": 0.00736,
+        "vocab_size": 172
+      }
+    },
+    {
+      "generation": 6,
+      "eligible_pool": 173,
+      "attempts": 14,
+      "hits": 4,
+      "hit_rate": 0.2857,
+      "cum_hits": 36,
+      "new_xabs": 0,
+      "cum_xabs": 5,
+      "active_niches": 5,
+      "train_stats": {
+        "num_positives": 167,
+        "num_negatives": 47,
+        "epochs": 6,
+        "initial_loss": 0.53882,
+        "final_loss": 0.36444,
+        "lm_loss": 0.35974,
+        "value_loss": 0.00783,
+        "vocab_size": 187
+      }
+    },
+    {
+      "generation": 7,
+      "eligible_pool": 178,
+      "attempts": 14,
+      "hits": 8,
+      "hit_rate": 0.5714,
+      "cum_hits": 44,
+      "new_xabs": 0,
+      "cum_xabs": 5,
+      "active_niches": 5,
+      "train_stats": {
+        "num_positives": 182,
+        "num_negatives": 50,
+        "epochs": 6,
+        "initial_loss": 0.44143,
+        "final_loss": 0.31684,
+        "lm_loss": 0.3207,
+        "value_loss": 0.00384,
+        "vocab_size": 194
+      }
+    },
+    {
+      "generation": 8,
+      "eligible_pool": 167,
+      "attempts": 14,
+      "hits": 5,
+      "hit_rate": 0.3571,
+      "cum_hits": 49,
+      "new_xabs": 3,
+      "cum_xabs": 8,
+      "active_niches": 6,
+      "train_stats": {
+        "num_positives": 217,
+        "num_negatives": 56,
+        "epochs": 6,
+        "initial_loss": 0.46003,
+        "final_loss": 0.29225,
+        "lm_loss": 0.28954,
+        "value_loss": 0.00451,
+        "vocab_size": 218
+      }
+    },
+    {
+      "generation": 9,
+      "eligible_pool": 156,
+      "attempts": 14,
+      "hits": 2,
+      "hit_rate": 0.1429,
+      "cum_hits": 51,
+      "new_xabs": 0,
+      "cum_xabs": 8,
+      "active_niches": 6,
+      "train_stats": {
+        "num_positives": 219,
+        "num_negatives": 65,
+        "epochs": 6,
+        "initial_loss": 0.31582,
+        "final_loss": 0.2758,
+        "lm_loss": 0.27772,
+        "value_loss": 0.00415,
+        "vocab_size": 219
+      }
+    },
+    {
+      "generation": 10,
+      "eligible_pool": 145,
+      "attempts": 14,
+      "hits": 4,
+      "hit_rate": 0.2857,
+      "cum_hits": 55,
+      "new_xabs": 0,
+      "cum_xabs": 8,
+      "active_niches": 6,
+      "train_stats": {
+        "num_positives": 223,
+        "num_negatives": 72,
+        "epochs": 6,
+        "initial_loss": 0.31974,
+        "final_loss": 0.27498,
+        "lm_loss": 0.27247,
+        "value_loss": 0.00418,
+        "vocab_size": 221
+      }
+    },
+    {
+      "generation": 11,
+      "eligible_pool": 134,
+      "attempts": 14,
+      "hits": 4,
+      "hit_rate": 0.2857,
+      "cum_hits": 59,
+      "new_xabs": 0,
+      "cum_xabs": 8,
+      "active_niches": 6,
+      "train_stats": {
+        "num_positives": 228,
+        "num_negatives": 79,
+        "epochs": 6,
+        "initial_loss": 0.28698,
+        "final_loss": 0.24116,
+        "lm_loss": 0.24602,
+        "value_loss": 0.00414,
+        "vocab_size": 225
+      }
+    }
+  ],
+  "db_path": "runs\\v02_neural_long_v0.2\\V02_neural_seed42\\knowledge.db",
+  "exported_lean_path": "runs\\v02_neural_long_v0.2\\V02_neural_seed42\\exported_theory.lean"
+}

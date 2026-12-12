@@ -1,0 +1,17 @@
+experiment_id: E06
+description: "Balanced full reward function (N, C, U, G, F - K)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E06
+weights:
+  N: 0.105
+  C: 0.211
+  U: 0.158
+  G: 0.263
+  F: 0.263
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80

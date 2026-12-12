@@ -1,0 +1,17 @@
+experiment_id: E00
+description: "Baseline random / uniform exploration without reward weighting"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: false
+reward_preset: E00
+weights:
+  N: 0.0
+  C: 0.0
+  U: 0.0
+  G: 0.0
+  F: 0.0
+  K: 0.0
+search:
+  max_defs: 12
+  max_conjectures: 80

@@ -1,0 +1,9 @@
+experiment_id: H1_exploratory_10worlds
+description: "Pre-registered 10-world exploratory H1 comparison (B0 vs B1 vs B2) per docs/RESEARCH_PROTOCOL.md Section 7"
+foundation: F1
+# Pre-registered unseen world seeds (strictly disjoint from dev seeds 0, 1, 2)
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+max_exhaustive_cases: 16
+per_task_timeout_sec: 2.0
+rewrite_max_nodes: 80
+rewrite_max_depth: 3

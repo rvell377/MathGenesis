@@ -1,0 +1,27 @@
+experiment_id: E07
+description: "E06 balanced reward + Phase 4 randomly-initialized AST Transformer self-supervised training"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+enable_neural_training: true
+reward_preset: E06
+weights:
+  N: 0.105
+  C: 0.211
+  U: 0.158
+  G: 0.263
+  F: 0.263
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80
+neural:
+  n_layers: 6
+  d_model: 256
+  n_heads: 8
+  d_ff: 1024
+  max_seq_len: 512
+  epochs: 8
+  batch_size: 8
+  lr: 0.0003

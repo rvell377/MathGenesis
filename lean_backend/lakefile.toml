@@ -1,0 +1,14 @@
+name = "mathgenesis_backend"
+version = "0.1.0"
+defaultTargets = ["Foundations", "mathgenesis-kernel"]
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "MathGenesisKernel"
+
+[[lean_exe]]
+name = "mathgenesis-kernel"
+root = "MathGenesisKernel.Main"
+supportInterpreter = true

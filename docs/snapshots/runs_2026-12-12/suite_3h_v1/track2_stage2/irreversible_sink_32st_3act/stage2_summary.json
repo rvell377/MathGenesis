@@ -1,0 +1,2463 @@
+{
+  "seeds": [
+    2280,
+    2281,
+    2282,
+    2283,
+    2284,
+    2285,
+    2286,
+    2287,
+    2288,
+    2289,
+    2290,
+    2291,
+    2292,
+    2293,
+    2294,
+    2295,
+    2296,
+    2297,
+    2298,
+    2299
+  ],
+  "num_states": 32,
+  "num_actions": 3,
+  "aggregate": {
+    "G0": {
+      "mean_all_solve_rate": 0.3333,
+      "mean_unreach_solve_rate": 0.0,
+      "total_false_accepted": 0,
+      "mean_invariants_invented": 0.0,
+      "mean_solve_lean_calls": 4.0,
+      "mean_solve_lean_ms": 0.548,
+      "mean_library_ast_nodes": 437.3,
+      "all_cli_verified": true,
+      "any_axioms": false
+    },
+    "G1": {
+      "mean_all_solve_rate": 1.0,
+      "mean_unreach_solve_rate": 1.0,
+      "total_false_accepted": 0,
+      "mean_invariants_invented": 8.0,
+      "mean_solve_lean_calls": 44.0,
+      "mean_solve_lean_ms": 16.765,
+      "mean_library_ast_nodes": 11647.3,
+      "all_cli_verified": true,
+      "any_axioms": false
+    },
+    "G2": {
+      "mean_all_solve_rate": 1.0,
+      "mean_unreach_solve_rate": 1.0,
+      "total_false_accepted": 0,
+      "mean_invariants_invented": 2.65,
+      "mean_solve_lean_calls": 22.6,
+      "mean_solve_lean_ms": 7.363,
+      "mean_library_ast_nodes": 4774.2,
+      "all_cli_verified": true,
+      "any_axioms": false
+    }
+  },
+  "worlds": [
+    {
+      "seed": 2280,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2280,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0304,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.569,
+        "total_library_ast_nodes": 452,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2280,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4927,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.527,
+        "total_library_ast_nodes": 11830,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2280,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2223,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 7.663,
+        "total_library_ast_nodes": 5120,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2281,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2281,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.031,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.525,
+        "total_library_ast_nodes": 446,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2281,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4505,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.246,
+        "total_library_ast_nodes": 12364,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2281,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.2208,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 6.331,
+        "total_library_ast_nodes": 4168,
+        "method_counts": {
+          "s2_inv_invent": 2,
+          "s2_inv_reuse": 6,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2282,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2282,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0326,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.704,
+        "total_library_ast_nodes": 458,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2282,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4428,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.251,
+        "total_library_ast_nodes": 11746,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2282,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2182,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 7.586,
+        "total_library_ast_nodes": 5246,
+        "method_counts": {
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2283,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2283,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0326,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.54,
+        "total_library_ast_nodes": 458,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2283,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4766,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.036,
+        "total_library_ast_nodes": 10456,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2283,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2358,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 7.777,
+        "total_library_ast_nodes": 4856,
+        "method_counts": {
+          "s2_inv_invent": 3,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2284,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2284,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0295,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.56,
+        "total_library_ast_nodes": 464,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2284,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.5032,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.97,
+        "total_library_ast_nodes": 11602,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2284,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2294,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 8.011,
+        "total_library_ast_nodes": 4922,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2285,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2285,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.03,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.543,
+        "total_library_ast_nodes": 428,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2285,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.447,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.383,
+        "total_library_ast_nodes": 12526,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2285,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2208,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 8.098,
+        "total_library_ast_nodes": 5096,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2286,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2286,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0304,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.498,
+        "total_library_ast_nodes": 434,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2286,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.453,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.625,
+        "total_library_ast_nodes": 11362,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2286,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.1844,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 6.868,
+        "total_library_ast_nodes": 3946,
+        "method_counts": {
+          "s2_inv_invent": 2,
+          "s2_inv_reuse": 6,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2287,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2287,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0292,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.483,
+        "total_library_ast_nodes": 440,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2287,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4694,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.062,
+        "total_library_ast_nodes": 12508,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2287,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 4,
+        "solve_wall_sec": 0.6137,
+        "solve_lean_calls": 28,
+        "solve_lean_ms": 9.569,
+        "total_library_ast_nodes": 6804,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 4,
+          "s2_inv_reuse": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2288,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2288,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.03,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.432,
+        "total_library_ast_nodes": 410,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2288,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4447,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.617,
+        "total_library_ast_nodes": 11128,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2288,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 5,
+        "solve_wall_sec": 0.3159,
+        "solve_lean_calls": 32,
+        "solve_lean_ms": 11.324,
+        "total_library_ast_nodes": 7750,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 5,
+          "s2_inv_reuse": 3
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2289,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2289,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0293,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.475,
+        "total_library_ast_nodes": 428,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2289,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4438,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.319,
+        "total_library_ast_nodes": 11656,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2289,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.1818,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 6.06,
+        "total_library_ast_nodes": 4120,
+        "method_counts": {
+          "s2_inv_invent": 2,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 6
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2290,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2290,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0328,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.481,
+        "total_library_ast_nodes": 404,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2290,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4763,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.271,
+        "total_library_ast_nodes": 12022,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2290,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2289,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 7.873,
+        "total_library_ast_nodes": 5192,
+        "method_counts": {
+          "s2_inv_invent": 3,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2291,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2291,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0339,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.692,
+        "total_library_ast_nodes": 434,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2291,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4566,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.614,
+        "total_library_ast_nodes": 11632,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2291,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.1841,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 5.969,
+        "total_library_ast_nodes": 3976,
+        "method_counts": {
+          "s2_inv_invent": 2,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 6
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2292,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2292,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0318,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.557,
+        "total_library_ast_nodes": 434,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2292,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4558,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 15.793,
+        "total_library_ast_nodes": 12802,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2292,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 1,
+        "solve_wall_sec": 0.1414,
+        "solve_lean_calls": 16,
+        "solve_lean_ms": 4.587,
+        "total_library_ast_nodes": 3030,
+        "method_counts": {
+          "s2_inv_invent": 1,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 7
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2293,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2293,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0568,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.734,
+        "total_library_ast_nodes": 452,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2293,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4434,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.008,
+        "total_library_ast_nodes": 11380,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2293,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2237,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 8.0,
+        "total_library_ast_nodes": 5060,
+        "method_counts": {
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2294,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2294,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.029,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.492,
+        "total_library_ast_nodes": 440,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2294,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4354,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.256,
+        "total_library_ast_nodes": 10708,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2294,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 1,
+        "solve_wall_sec": 0.1651,
+        "solve_lean_calls": 16,
+        "solve_lean_ms": 4.496,
+        "total_library_ast_nodes": 2706,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 1,
+          "s2_inv_reuse": 7
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2295,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2295,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.034,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.549,
+        "total_library_ast_nodes": 434,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2295,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4976,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.528,
+        "total_library_ast_nodes": 11452,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2295,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2437,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 8.276,
+        "total_library_ast_nodes": 5012,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2296,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2296,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0355,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.558,
+        "total_library_ast_nodes": 410,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2296,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4453,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 15.922,
+        "total_library_ast_nodes": 12658,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2296,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2343,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 8.123,
+        "total_library_ast_nodes": 5618,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 3,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2297,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2297,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0298,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.595,
+        "total_library_ast_nodes": 458,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2297,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4792,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 16.847,
+        "total_library_ast_nodes": 11926,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2297,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.1783,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 6.641,
+        "total_library_ast_nodes": 4060,
+        "method_counts": {
+          "s2_inv_invent": 2,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 6
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2298,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2298,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0287,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.48,
+        "total_library_ast_nodes": 428,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2298,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4273,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.529,
+        "total_library_ast_nodes": 10576,
+        "method_counts": {
+          "s2_inv_invent": 8,
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2298,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 3,
+        "solve_wall_sec": 0.2324,
+        "solve_lean_calls": 24,
+        "solve_lean_ms": 7.933,
+        "total_library_ast_nodes": 4826,
+        "method_counts": {
+          "s2_inv_invent": 3,
+          "g0_unroll": 4,
+          "s2_inv_reuse": 5
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 2299,
+      "G0": {
+        "condition": "G0",
+        "world_seed": 2299,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 0,
+        "solve_wall_sec": 0.0291,
+        "solve_lean_calls": 4,
+        "solve_lean_ms": 0.498,
+        "total_library_ast_nodes": 434,
+        "method_counts": {
+          "g0_unroll": 4
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 4,
+          "true_solve_rate": 0.3333,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 0,
+          "true_solve_rate": 0.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G1": {
+        "condition": "G1",
+        "world_seed": 2299,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 8,
+        "solve_wall_sec": 0.4475,
+        "solve_lean_calls": 44,
+        "solve_lean_ms": 17.487,
+        "total_library_ast_nodes": 10612,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 8
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "G2": {
+        "condition": "G2",
+        "world_seed": 2299,
+        "num_states": 32,
+        "num_actions": 3,
+        "num_invented_invariants": 2,
+        "solve_wall_sec": 0.1839,
+        "solve_lean_calls": 20,
+        "solve_lean_ms": 6.076,
+        "total_library_ast_nodes": 3976,
+        "method_counts": {
+          "g0_unroll": 4,
+          "s2_inv_invent": 2,
+          "s2_inv_reuse": 6
+        },
+        "all": {
+          "num_true": 12,
+          "true_solved": 12,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "reachable": {
+          "num_true": 4,
+          "true_solved": 4,
+          "true_solve_rate": 1.0,
+          "num_false": 0,
+          "false_accepted": 0
+        },
+        "unreachable": {
+          "num_true": 8,
+          "true_solved": 8,
+          "true_solve_rate": 1.0,
+          "num_false": 2,
+          "false_accepted": 0
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    }
+  ]
+}

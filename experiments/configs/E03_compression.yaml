@@ -1,0 +1,17 @@
+experiment_id: E03
+description: "Prioritize MDL library compression (C)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E03
+weights:
+  N: 0.10
+  C: 0.60
+  U: 0.10
+  G: 0.10
+  F: 0.10
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80

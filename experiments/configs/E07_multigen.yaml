@@ -1,0 +1,35 @@
+experiment_id: E07_multigen
+description: "Multi-generation Expert Iteration loop: neural-guided budgeted search + RWR/Value self-learning"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E06
+weights:
+  N: 0.105
+  C: 0.211
+  U: 0.158
+  G: 0.263
+  F: 0.263
+  K: 0.05
+multigen:
+  generations: 5
+  max_total_defs: 10
+  new_defs_per_gen: 3
+  max_new_conjectures_per_gen: 35
+  max_proof_attempts_per_gen: 12
+  epsilon_start: 0.20
+  epsilon_end: 0.05
+  alpha_reward: 0.75
+  max_abstractions_per_gen: 2
+neural:
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_ff: 256
+  max_seq_len: 256
+  epochs_per_gen: 6
+  batch_size: 8
+  lr: 0.0005
+  rwr_temp: 2.0
+  value_weight: 0.5

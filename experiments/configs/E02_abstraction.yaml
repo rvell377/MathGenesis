@@ -1,0 +1,17 @@
+experiment_id: E02
+description: "Prioritize abstraction / generality (G)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E02
+weights:
+  N: 0.10
+  C: 0.10
+  U: 0.10
+  G: 0.60
+  F: 0.10
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80

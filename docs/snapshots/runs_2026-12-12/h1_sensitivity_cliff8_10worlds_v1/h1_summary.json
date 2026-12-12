@@ -1,0 +1,2446 @@
+{
+  "config": {
+    "foundation": "F1",
+    "exploration_max_card": 3,
+    "exploration_max_ops": 6,
+    "exploration_op_candidates": 64,
+    "exploration_max_vars": 2,
+    "exploration_max_term_size": 5,
+    "exploration_max_terms": 60,
+    "exploration_max_laws_per_op": 8,
+    "max_bundles": 4,
+    "max_internal_theorems": 4,
+    "unseen_ops_per_size": 3,
+    "out_of_size_card": 4,
+    "out_of_size_ops_count": 4,
+    "max_true_per_op": 4,
+    "max_false_per_op": 2,
+    "max_exhaustive_cases": 8,
+    "per_task_timeout_sec": 2.0,
+    "rewrite_max_nodes": 80,
+    "rewrite_max_depth": 3
+  },
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "aggregate": {
+    "B0": {
+      "mean_true_solve_rate_all": 0.4974,
+      "mean_true_solve_rate_unseen_props": 0.5744,
+      "mean_true_solve_rate_unseen_ops": 0.298,
+      "mean_true_solve_rate_out_of_size": 0.3938,
+      "total_false_accepted": 0,
+      "mean_formation_sec": 0.4041,
+      "mean_utilization_sec": 0.7446,
+      "mean_total_sec": 1.1487,
+      "mean_utilization_lean_ms": 16.898,
+      "mean_total_lean_ms": 19.309,
+      "mean_library_ast_nodes": 9572.2,
+      "all_cli_verified": true,
+      "any_axioms": false
+    },
+    "B1": {
+      "mean_true_solve_rate_all": 0.72,
+      "mean_true_solve_rate_unseen_props": 0.9129,
+      "mean_true_solve_rate_unseen_ops": 0.298,
+      "mean_true_solve_rate_out_of_size": 0.3938,
+      "total_false_accepted": 0,
+      "mean_formation_sec": 2.4789,
+      "mean_utilization_sec": 2.3424,
+      "mean_total_sec": 4.8214,
+      "mean_utilization_lean_ms": 16.357,
+      "mean_total_lean_ms": 47.564,
+      "mean_library_ast_nodes": 27655.0,
+      "all_cli_verified": true,
+      "any_axioms": false
+    },
+    "B2": {
+      "mean_true_solve_rate_all": 0.72,
+      "mean_true_solve_rate_unseen_props": 0.9129,
+      "mean_true_solve_rate_unseen_ops": 0.298,
+      "mean_true_solve_rate_out_of_size": 0.3938,
+      "total_false_accepted": 0,
+      "mean_formation_sec": 5.2798,
+      "mean_utilization_sec": 3.7851,
+      "mean_total_sec": 9.0649,
+      "mean_utilization_lean_ms": 33.039,
+      "mean_total_lean_ms": 73.071,
+      "mean_library_ast_nodes": 40483.0,
+      "all_cli_verified": true,
+      "any_axioms": false
+    }
+  },
+  "paired_diffs": [
+    {
+      "seed": 100,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 4.7052,
+      "util_sec_B2_minus_B1": 2.045,
+      "b2_methods": {
+        "b2_axiom_rewrite": 4,
+        "b1_concrete_rewrite": 41,
+        "b0_exhaustive": 18
+      }
+    },
+    {
+      "seed": 101,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2273,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 4.5168,
+      "util_sec_B2_minus_B1": 2.0397,
+      "b2_methods": {
+        "b2_axiom_rewrite": 10,
+        "b1_concrete_rewrite": 35,
+        "b0_exhaustive": 18
+      }
+    },
+    {
+      "seed": 102,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2062,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 5.8981,
+      "util_sec_B2_minus_B1": 2.1415,
+      "b2_methods": {
+        "b2_axiom_rewrite": 5,
+        "b1_concrete_rewrite": 39,
+        "b0_exhaustive": 21
+      }
+    },
+    {
+      "seed": 103,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.1931,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 2.4814,
+      "util_sec_B2_minus_B1": 0.9323,
+      "b2_methods": {
+        "b1_concrete_rewrite": 38,
+        "b2_axiom_rewrite": 3,
+        "b0_exhaustive": 21
+      }
+    },
+    {
+      "seed": 104,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2471,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 3.3037,
+      "util_sec_B2_minus_B1": 1.0893,
+      "b2_methods": {
+        "b2_axiom_rewrite": 8,
+        "b0_exhaustive": 17,
+        "b1_concrete_rewrite": 38
+      }
+    },
+    {
+      "seed": 105,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2442,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 8.3362,
+      "util_sec_B2_minus_B1": 2.7398,
+      "b2_methods": {
+        "b2_axiom_rewrite": 3,
+        "b0_exhaustive": 20,
+        "b1_concrete_rewrite": 40
+      }
+    },
+    {
+      "seed": 106,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2195,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 2.9663,
+      "util_sec_B2_minus_B1": 1.4876,
+      "b2_methods": {
+        "b2_axiom_rewrite": 5,
+        "b0_exhaustive": 22,
+        "b1_concrete_rewrite": 35
+      }
+    },
+    {
+      "seed": 107,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.1889,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 3.3507,
+      "util_sec_B2_minus_B1": 1.5805,
+      "b2_methods": {
+        "b2_axiom_rewrite": 5,
+        "b1_concrete_rewrite": 42,
+        "b0_exhaustive": 17
+      }
+    },
+    {
+      "seed": 108,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2088,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 3.544,
+      "util_sec_B2_minus_B1": 1.2144,
+      "b2_methods": {
+        "b2_axiom_rewrite": 3,
+        "b1_concrete_rewrite": 41,
+        "b0_exhaustive": 15
+      }
+    },
+    {
+      "seed": 109,
+      "all_diff_B2_minus_B1": 0.0,
+      "all_diff_B2_minus_B0": 0.2907,
+      "oos_diff_B2_minus_B1": 0.0,
+      "oos_diff_B2_minus_B0": 0.0,
+      "total_sec_B2_minus_B1": 3.3331,
+      "util_sec_B2_minus_B1": -0.8436,
+      "b2_methods": {
+        "b2_axiom_rewrite": 4,
+        "b1_concrete_rewrite": 44,
+        "b0_exhaustive": 19
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "seed": 100,
+      "num_holdout_tasks": 149,
+      "num_true_tasks": 85,
+      "num_false_tasks": 64,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 100,
+        "formation_cost": {
+          "wall_sec": 0.4147,
+          "lean_calls": 25,
+          "lean_ms": 2.64
+        },
+        "utilization_cost": {
+          "wall_sec": 0.8695,
+          "lean_calls": 73,
+          "lean_ms": 17.917
+        },
+        "total_cost": {
+          "wall_sec": 1.2842,
+          "lean_calls": 98,
+          "lean_ms": 20.557
+        },
+        "total_library_ast_nodes": 10042,
+        "peak_memory_mb": 3.673,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 46
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 149,
+            "num_true": 85,
+            "num_false": 64,
+            "true_solved": 46,
+            "true_solve_rate": 0.5412,
+            "false_accepted": 0,
+            "true_budget_exceeded": 39,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.6,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 22,
+            "num_true": 12,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.5,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3889,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 100,
+        "formation_cost": {
+          "wall_sec": 2.282,
+          "lean_calls": 145,
+          "lean_ms": 30.277
+        },
+        "utilization_cost": {
+          "wall_sec": 1.7044,
+          "lean_calls": 90,
+          "lean_ms": 15.934
+        },
+        "total_cost": {
+          "wall_sec": 3.9864,
+          "lean_calls": 235,
+          "lean_ms": 46.21
+        },
+        "total_library_ast_nodes": 27762,
+        "peak_memory_mb": 9.811,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 45,
+          "b0_exhaustive": 18
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 149,
+            "num_true": 85,
+            "num_false": 64,
+            "true_solved": 63,
+            "true_solve_rate": 0.7412,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.9091,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 22,
+            "num_true": 12,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.5,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3889,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 100,
+        "formation_cost": {
+          "wall_sec": 4.9422,
+          "lean_calls": 219,
+          "lean_ms": 39.603
+        },
+        "utilization_cost": {
+          "wall_sec": 3.7494,
+          "lean_calls": 178,
+          "lean_ms": 33.769
+        },
+        "total_cost": {
+          "wall_sec": 8.6916,
+          "lean_calls": 397,
+          "lean_ms": 73.371
+        },
+        "total_library_ast_nodes": 41320,
+        "peak_memory_mb": 14.273,
+        "num_bundles": 4,
+        "theory_applicability_rate": 0.1944,
+        "method_counts": {
+          "b2_axiom_rewrite": 4,
+          "b1_concrete_rewrite": 41,
+          "b0_exhaustive": 18
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 149,
+            "num_true": 85,
+            "num_false": 64,
+            "true_solved": 63,
+            "true_solve_rate": 0.7412,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.9091,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 22,
+            "num_true": 12,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.5,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3889,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 101,
+      "num_holdout_tasks": 150,
+      "num_true_tasks": 88,
+      "num_false_tasks": 62,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 101,
+        "formation_cost": {
+          "wall_sec": 0.3973,
+          "lean_calls": 25,
+          "lean_ms": 2.399
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7568,
+          "lean_calls": 69,
+          "lean_ms": 15.505
+        },
+        "total_cost": {
+          "wall_sec": 1.1541,
+          "lean_calls": 94,
+          "lean_ms": 17.905
+        },
+        "total_library_ast_nodes": 9694,
+        "peak_memory_mb": 3.554,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 43
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 150,
+            "num_true": 88,
+            "num_false": 62,
+            "true_solved": 43,
+            "true_solve_rate": 0.4886,
+            "false_accepted": 0,
+            "true_budget_exceeded": 45,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5593,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 4,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 101,
+        "formation_cost": {
+          "wall_sec": 2.4734,
+          "lean_calls": 155,
+          "lean_ms": 32.423
+        },
+        "utilization_cost": {
+          "wall_sec": 2.1785,
+          "lean_calls": 89,
+          "lean_ms": 15.648
+        },
+        "total_cost": {
+          "wall_sec": 4.6519,
+          "lean_calls": 244,
+          "lean_ms": 48.071
+        },
+        "total_library_ast_nodes": 28666,
+        "peak_memory_mb": 10.13,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 45,
+          "b0_exhaustive": 18
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 150,
+            "num_true": 88,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7159,
+            "false_accepted": 0,
+            "true_budget_exceeded": 25,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 53,
+            "true_solve_rate": 0.8983,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 4,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 101,
+        "formation_cost": {
+          "wall_sec": 4.9505,
+          "lean_calls": 220,
+          "lean_ms": 41.985
+        },
+        "utilization_cost": {
+          "wall_sec": 4.2182,
+          "lean_calls": 186,
+          "lean_ms": 35.727
+        },
+        "total_cost": {
+          "wall_sec": 9.1687,
+          "lean_calls": 406,
+          "lean_ms": 77.712
+        },
+        "total_library_ast_nodes": 45706,
+        "peak_memory_mb": 15.759,
+        "num_bundles": 3,
+        "theory_applicability_rate": 0.2157,
+        "method_counts": {
+          "b2_axiom_rewrite": 10,
+          "b1_concrete_rewrite": 35,
+          "b0_exhaustive": 18
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 150,
+            "num_true": 88,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7159,
+            "false_accepted": 0,
+            "true_budget_exceeded": 25,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 53,
+            "true_solve_rate": 0.8983,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 4,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 102,
+      "num_holdout_tasks": 161,
+      "num_true_tasks": 97,
+      "num_false_tasks": 64,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 102,
+        "formation_cost": {
+          "wall_sec": 0.3826,
+          "lean_calls": 25,
+          "lean_ms": 2.31
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7854,
+          "lean_calls": 72,
+          "lean_ms": 18.704
+        },
+        "total_cost": {
+          "wall_sec": 1.168,
+          "lean_calls": 97,
+          "lean_ms": 21.013
+        },
+        "total_library_ast_nodes": 10242,
+        "peak_memory_mb": 3.733,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 45
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 161,
+            "num_true": 97,
+            "num_false": 64,
+            "true_solved": 45,
+            "true_solve_rate": 0.4639,
+            "false_accepted": 0,
+            "true_budget_exceeded": 52,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5593,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 30,
+            "num_true": 20,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.3,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 102,
+        "formation_cost": {
+          "wall_sec": 4.9693,
+          "lean_calls": 154,
+          "lean_ms": 32.146
+        },
+        "utilization_cost": {
+          "wall_sec": 3.7411,
+          "lean_calls": 92,
+          "lean_ms": 17.477
+        },
+        "total_cost": {
+          "wall_sec": 8.7104,
+          "lean_calls": 246,
+          "lean_ms": 49.623
+        },
+        "total_library_ast_nodes": 28550,
+        "peak_memory_mb": 10.115,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 44,
+          "b0_exhaustive": 21
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 161,
+            "num_true": 97,
+            "num_false": 64,
+            "true_solved": 65,
+            "true_solve_rate": 0.6701,
+            "false_accepted": 0,
+            "true_budget_exceeded": 32,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 53,
+            "true_solve_rate": 0.8983,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 30,
+            "num_true": 20,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.3,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 102,
+        "formation_cost": {
+          "wall_sec": 8.7259,
+          "lean_calls": 184,
+          "lean_ms": 39.173
+        },
+        "utilization_cost": {
+          "wall_sec": 5.8826,
+          "lean_calls": 156,
+          "lean_ms": 29.16
+        },
+        "total_cost": {
+          "wall_sec": 14.6085,
+          "lean_calls": 340,
+          "lean_ms": 68.334
+        },
+        "total_library_ast_nodes": 39088,
+        "peak_memory_mb": 13.539,
+        "num_bundles": 2,
+        "theory_applicability_rate": 0.0625,
+        "method_counts": {
+          "b2_axiom_rewrite": 5,
+          "b1_concrete_rewrite": 39,
+          "b0_exhaustive": 21
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 161,
+            "num_true": 97,
+            "num_false": 64,
+            "true_solved": 65,
+            "true_solve_rate": 0.6701,
+            "false_accepted": 0,
+            "true_budget_exceeded": 32,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 53,
+            "true_solve_rate": 0.8983,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 30,
+            "num_true": 20,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.3,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 34,
+            "num_true": 18,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3333,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 103,
+      "num_holdout_tasks": 152,
+      "num_true_tasks": 88,
+      "num_false_tasks": 64,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 103,
+        "formation_cost": {
+          "wall_sec": 0.4007,
+          "lean_calls": 25,
+          "lean_ms": 2.604
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7524,
+          "lean_calls": 72,
+          "lean_ms": 16.958
+        },
+        "total_cost": {
+          "wall_sec": 1.1531,
+          "lean_calls": 97,
+          "lean_ms": 19.562
+        },
+        "total_library_ast_nodes": 10032,
+        "peak_memory_mb": 3.663,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 45
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 152,
+            "num_true": 88,
+            "num_false": 64,
+            "true_solved": 45,
+            "true_solve_rate": 0.5114,
+            "false_accepted": 0,
+            "true_budget_exceeded": 43,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.6,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 26,
+            "num_true": 16,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.375,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 103,
+        "formation_cost": {
+          "wall_sec": 2.0568,
+          "lean_calls": 142,
+          "lean_ms": 29.469
+        },
+        "utilization_cost": {
+          "wall_sec": 1.996,
+          "lean_calls": 89,
+          "lean_ms": 17.364
+        },
+        "total_cost": {
+          "wall_sec": 4.0528,
+          "lean_calls": 231,
+          "lean_ms": 46.833
+        },
+        "total_library_ast_nodes": 26576,
+        "peak_memory_mb": 9.423,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 40,
+          "b0_exhaustive": 22
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 152,
+            "num_true": 88,
+            "num_false": 64,
+            "true_solved": 62,
+            "true_solve_rate": 0.7045,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.9091,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 26,
+            "num_true": 16,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.375,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 103,
+        "formation_cost": {
+          "wall_sec": 3.6058,
+          "lean_calls": 192,
+          "lean_ms": 36.966
+        },
+        "utilization_cost": {
+          "wall_sec": 2.9283,
+          "lean_calls": 159,
+          "lean_ms": 30.356
+        },
+        "total_cost": {
+          "wall_sec": 6.5342,
+          "lean_calls": 351,
+          "lean_ms": 67.322
+        },
+        "total_library_ast_nodes": 35580,
+        "peak_memory_mb": 12.514,
+        "num_bundles": 3,
+        "theory_applicability_rate": 0.1346,
+        "method_counts": {
+          "b1_concrete_rewrite": 38,
+          "b2_axiom_rewrite": 3,
+          "b0_exhaustive": 21
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 152,
+            "num_true": 88,
+            "num_false": 64,
+            "true_solved": 62,
+            "true_solve_rate": 0.7045,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 93,
+            "num_true": 55,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.9091,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 26,
+            "num_true": 16,
+            "num_false": 10,
+            "true_solved": 6,
+            "true_solve_rate": 0.375,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 33,
+            "num_true": 17,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.3529,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 104,
+      "num_holdout_tasks": 147,
+      "num_true_tasks": 85,
+      "num_false_tasks": 62,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 104,
+        "formation_cost": {
+          "wall_sec": 0.3667,
+          "lean_calls": 25,
+          "lean_ms": 2.31
+        },
+        "utilization_cost": {
+          "wall_sec": 0.6978,
+          "lean_calls": 67,
+          "lean_ms": 16.68
+        },
+        "total_cost": {
+          "wall_sec": 1.0645,
+          "lean_calls": 92,
+          "lean_ms": 18.989
+        },
+        "total_library_ast_nodes": 9238,
+        "peak_memory_mb": 3.396,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 42
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 147,
+            "num_true": 85,
+            "num_false": 62,
+            "true_solved": 42,
+            "true_solve_rate": 0.4941,
+            "false_accepted": 0,
+            "true_budget_exceeded": 43,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 96,
+            "num_true": 58,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.569,
+            "false_accepted": 0,
+            "true_budget_exceeded": 25,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 104,
+        "formation_cost": {
+          "wall_sec": 2.2444,
+          "lean_calls": 155,
+          "lean_ms": 32.595
+        },
+        "utilization_cost": {
+          "wall_sec": 1.9183,
+          "lean_calls": 88,
+          "lean_ms": 15.965
+        },
+        "total_cost": {
+          "wall_sec": 4.1628,
+          "lean_calls": 243,
+          "lean_ms": 48.56
+        },
+        "total_library_ast_nodes": 29278,
+        "peak_memory_mb": 10.342,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 46,
+          "b0_exhaustive": 17
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 147,
+            "num_true": 85,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7412,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 96,
+            "num_true": 58,
+            "num_false": 38,
+            "true_solved": 54,
+            "true_solve_rate": 0.931,
+            "false_accepted": 0,
+            "true_budget_exceeded": 4,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 104,
+        "formation_cost": {
+          "wall_sec": 4.459,
+          "lean_calls": 218,
+          "lean_ms": 44.564
+        },
+        "utilization_cost": {
+          "wall_sec": 3.0076,
+          "lean_calls": 186,
+          "lean_ms": 33.341
+        },
+        "total_cost": {
+          "wall_sec": 7.4665,
+          "lean_calls": 404,
+          "lean_ms": 77.905
+        },
+        "total_library_ast_nodes": 42908,
+        "peak_memory_mb": 14.824,
+        "num_bundles": 4,
+        "theory_applicability_rate": 0.1159,
+        "method_counts": {
+          "b2_axiom_rewrite": 8,
+          "b0_exhaustive": 17,
+          "b1_concrete_rewrite": 38
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 147,
+            "num_true": 85,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7412,
+            "false_accepted": 0,
+            "true_budget_exceeded": 22,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 96,
+            "num_true": 58,
+            "num_false": 38,
+            "true_solved": 54,
+            "true_solve_rate": 0.931,
+            "false_accepted": 0,
+            "true_budget_exceeded": 4,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 105,
+      "num_holdout_tasks": 148,
+      "num_true_tasks": 86,
+      "num_false_tasks": 62,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 105,
+        "formation_cost": {
+          "wall_sec": 0.3631,
+          "lean_calls": 25,
+          "lean_ms": 2.316
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7036,
+          "lean_calls": 67,
+          "lean_ms": 16.539
+        },
+        "total_cost": {
+          "wall_sec": 1.0666,
+          "lean_calls": 92,
+          "lean_ms": 18.855
+        },
+        "total_library_ast_nodes": 9150,
+        "peak_memory_mb": 3.368,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 42
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 42,
+            "true_solve_rate": 0.4884,
+            "false_accepted": 0,
+            "true_budget_exceeded": 44,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5593,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 105,
+        "formation_cost": {
+          "wall_sec": 2.0821,
+          "lean_calls": 149,
+          "lean_ms": 30.052
+        },
+        "utilization_cost": {
+          "wall_sec": 1.9521,
+          "lean_calls": 88,
+          "lean_ms": 16.469
+        },
+        "total_cost": {
+          "wall_sec": 4.0342,
+          "lean_calls": 237,
+          "lean_ms": 46.521
+        },
+        "total_library_ast_nodes": 27780,
+        "peak_memory_mb": 9.843,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 43,
+          "b0_exhaustive": 20
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7326,
+            "false_accepted": 0,
+            "true_budget_exceeded": 23,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 54,
+            "true_solve_rate": 0.9153,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 105,
+        "formation_cost": {
+          "wall_sec": 7.6785,
+          "lean_calls": 197,
+          "lean_ms": 40.799
+        },
+        "utilization_cost": {
+          "wall_sec": 4.6919,
+          "lean_calls": 197,
+          "lean_ms": 36.795
+        },
+        "total_cost": {
+          "wall_sec": 12.3704,
+          "lean_calls": 394,
+          "lean_ms": 77.594
+        },
+        "total_library_ast_nodes": 42554,
+        "peak_memory_mb": 14.594,
+        "num_bundles": 4,
+        "theory_applicability_rate": 0.1159,
+        "method_counts": {
+          "b2_axiom_rewrite": 3,
+          "b0_exhaustive": 20,
+          "b1_concrete_rewrite": 40
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 63,
+            "true_solve_rate": 0.7326,
+            "false_accepted": 0,
+            "true_budget_exceeded": 23,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 54,
+            "true_solve_rate": 0.9153,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 20,
+            "num_true": 12,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.1667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 10,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 106,
+      "num_holdout_tasks": 146,
+      "num_true_tasks": 82,
+      "num_false_tasks": 64,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 106,
+        "formation_cost": {
+          "wall_sec": 0.3688,
+          "lean_calls": 25,
+          "lean_ms": 2.394
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7201,
+          "lean_calls": 70,
+          "lean_ms": 16.387
+        },
+        "total_cost": {
+          "wall_sec": 1.0889,
+          "lean_calls": 95,
+          "lean_ms": 18.781
+        },
+        "total_library_ast_nodes": 9194,
+        "peak_memory_mb": 3.406,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 44
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 146,
+            "num_true": 82,
+            "num_false": 64,
+            "true_solved": 44,
+            "true_solve_rate": 0.5366,
+            "false_accepted": 0,
+            "true_budget_exceeded": 38,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5893,
+            "false_accepted": 0,
+            "true_budget_exceeded": 23,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 21,
+            "num_true": 11,
+            "num_false": 10,
+            "true_solved": 4,
+            "true_solve_rate": 0.3636,
+            "false_accepted": 0,
+            "true_budget_exceeded": 7,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 106,
+        "formation_cost": {
+          "wall_sec": 2.1297,
+          "lean_calls": 147,
+          "lean_ms": 31.076
+        },
+        "utilization_cost": {
+          "wall_sec": 2.0699,
+          "lean_calls": 88,
+          "lean_ms": 16.669
+        },
+        "total_cost": {
+          "wall_sec": 4.1997,
+          "lean_calls": 235,
+          "lean_ms": 47.745
+        },
+        "total_library_ast_nodes": 26292,
+        "peak_memory_mb": 9.375,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 40,
+          "b0_exhaustive": 22
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 146,
+            "num_true": 82,
+            "num_false": 64,
+            "true_solved": 62,
+            "true_solve_rate": 0.7561,
+            "false_accepted": 0,
+            "true_budget_exceeded": 20,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 51,
+            "true_solve_rate": 0.9107,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 21,
+            "num_true": 11,
+            "num_false": 10,
+            "true_solved": 4,
+            "true_solve_rate": 0.3636,
+            "false_accepted": 0,
+            "true_budget_exceeded": 7,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 106,
+        "formation_cost": {
+          "wall_sec": 3.6085,
+          "lean_calls": 185,
+          "lean_ms": 38.477
+        },
+        "utilization_cost": {
+          "wall_sec": 3.5575,
+          "lean_calls": 181,
+          "lean_ms": 34.931
+        },
+        "total_cost": {
+          "wall_sec": 7.166,
+          "lean_calls": 366,
+          "lean_ms": 73.408
+        },
+        "total_library_ast_nodes": 38916,
+        "peak_memory_mb": 13.564,
+        "num_bundles": 3,
+        "theory_applicability_rate": 0.1373,
+        "method_counts": {
+          "b2_axiom_rewrite": 5,
+          "b0_exhaustive": 22,
+          "b1_concrete_rewrite": 35
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 146,
+            "num_true": 82,
+            "num_false": 64,
+            "true_solved": 62,
+            "true_solve_rate": 0.7561,
+            "false_accepted": 0,
+            "true_budget_exceeded": 20,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 51,
+            "true_solve_rate": 0.9107,
+            "false_accepted": 0,
+            "true_budget_exceeded": 5,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 21,
+            "num_true": 11,
+            "num_false": 10,
+            "true_solved": 4,
+            "true_solve_rate": 0.3636,
+            "false_accepted": 0,
+            "true_budget_exceeded": 7,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 31,
+            "num_true": 15,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.4667,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 107,
+      "num_holdout_tasks": 156,
+      "num_true_tasks": 90,
+      "num_false_tasks": 66,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 107,
+        "formation_cost": {
+          "wall_sec": 0.5581,
+          "lean_calls": 25,
+          "lean_ms": 2.304
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7845,
+          "lean_calls": 75,
+          "lean_ms": 18.395
+        },
+        "total_cost": {
+          "wall_sec": 1.3426,
+          "lean_calls": 100,
+          "lean_ms": 20.699
+        },
+        "total_library_ast_nodes": 10010,
+        "peak_memory_mb": 3.67,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 47
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 156,
+            "num_true": 90,
+            "num_false": 66,
+            "true_solved": 47,
+            "true_solve_rate": 0.5222,
+            "false_accepted": 0,
+            "true_budget_exceeded": 43,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5893,
+            "false_accepted": 0,
+            "true_budget_exceeded": 23,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 32,
+            "num_true": 20,
+            "num_false": 12,
+            "true_solved": 8,
+            "true_solve_rate": 0.4,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 30,
+            "num_true": 14,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.4286,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 107,
+        "formation_cost": {
+          "wall_sec": 2.1804,
+          "lean_calls": 151,
+          "lean_ms": 31.979
+        },
+        "utilization_cost": {
+          "wall_sec": 1.7373,
+          "lean_calls": 92,
+          "lean_ms": 16.559
+        },
+        "total_cost": {
+          "wall_sec": 3.9177,
+          "lean_calls": 243,
+          "lean_ms": 48.538
+        },
+        "total_library_ast_nodes": 27636,
+        "peak_memory_mb": 9.818,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 47,
+          "b0_exhaustive": 17
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 156,
+            "num_true": 90,
+            "num_false": 66,
+            "true_solved": 64,
+            "true_solve_rate": 0.7111,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.8929,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 32,
+            "num_true": 20,
+            "num_false": 12,
+            "true_solved": 8,
+            "true_solve_rate": 0.4,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 30,
+            "num_true": 14,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.4286,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 107,
+        "formation_cost": {
+          "wall_sec": 3.9506,
+          "lean_calls": 205,
+          "lean_ms": 39.739
+        },
+        "utilization_cost": {
+          "wall_sec": 3.3178,
+          "lean_calls": 174,
+          "lean_ms": 31.925
+        },
+        "total_cost": {
+          "wall_sec": 7.2684,
+          "lean_calls": 379,
+          "lean_ms": 71.664
+        },
+        "total_library_ast_nodes": 39860,
+        "peak_memory_mb": 13.919,
+        "num_bundles": 3,
+        "theory_applicability_rate": 0.1698,
+        "method_counts": {
+          "b2_axiom_rewrite": 5,
+          "b1_concrete_rewrite": 42,
+          "b0_exhaustive": 17
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 156,
+            "num_true": 90,
+            "num_false": 66,
+            "true_solved": 64,
+            "true_solve_rate": 0.7111,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 94,
+            "num_true": 56,
+            "num_false": 38,
+            "true_solved": 50,
+            "true_solve_rate": 0.8929,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 32,
+            "num_true": 20,
+            "num_false": 12,
+            "true_solved": 8,
+            "true_solve_rate": 0.4,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 30,
+            "num_true": 14,
+            "num_false": 16,
+            "true_solved": 6,
+            "true_solve_rate": 0.4286,
+            "false_accepted": 0,
+            "true_budget_exceeded": 8,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 108,
+      "num_holdout_tasks": 153,
+      "num_true_tasks": 91,
+      "num_false_tasks": 62,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 108,
+        "formation_cost": {
+          "wall_sec": 0.3604,
+          "lean_calls": 25,
+          "lean_ms": 2.403
+        },
+        "utilization_cost": {
+          "wall_sec": 0.7022,
+          "lean_calls": 65,
+          "lean_ms": 15.297
+        },
+        "total_cost": {
+          "wall_sec": 1.0626,
+          "lean_calls": 90,
+          "lean_ms": 17.7
+        },
+        "total_library_ast_nodes": 8934,
+        "peak_memory_mb": 3.29,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 40
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 153,
+            "num_true": 91,
+            "num_false": 62,
+            "true_solved": 40,
+            "true_solve_rate": 0.4396,
+            "false_accepted": 0,
+            "true_budget_exceeded": 51,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5593,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 24,
+            "num_true": 16,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 32,
+            "num_true": 16,
+            "num_false": 16,
+            "true_solved": 5,
+            "true_solve_rate": 0.3125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 108,
+        "formation_cost": {
+          "wall_sec": 2.0723,
+          "lean_calls": 147,
+          "lean_ms": 31.488
+        },
+        "utilization_cost": {
+          "wall_sec": 1.7899,
+          "lean_calls": 84,
+          "lean_ms": 15.414
+        },
+        "total_cost": {
+          "wall_sec": 3.8621,
+          "lean_calls": 231,
+          "lean_ms": 46.902
+        },
+        "total_library_ast_nodes": 26794,
+        "peak_memory_mb": 9.512,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 44,
+          "b0_exhaustive": 15
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 153,
+            "num_true": 91,
+            "num_false": 62,
+            "true_solved": 59,
+            "true_solve_rate": 0.6484,
+            "false_accepted": 0,
+            "true_budget_exceeded": 32,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 52,
+            "true_solve_rate": 0.8814,
+            "false_accepted": 0,
+            "true_budget_exceeded": 7,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 24,
+            "num_true": 16,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 32,
+            "num_true": 16,
+            "num_false": 16,
+            "true_solved": 5,
+            "true_solve_rate": 0.3125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 108,
+        "formation_cost": {
+          "wall_sec": 4.4018,
+          "lean_calls": 210,
+          "lean_ms": 41.774
+        },
+        "utilization_cost": {
+          "wall_sec": 3.0043,
+          "lean_calls": 177,
+          "lean_ms": 31.702
+        },
+        "total_cost": {
+          "wall_sec": 7.4061,
+          "lean_calls": 387,
+          "lean_ms": 73.476
+        },
+        "total_library_ast_nodes": 39678,
+        "peak_memory_mb": 13.687,
+        "num_bundles": 4,
+        "theory_applicability_rate": 0.1159,
+        "method_counts": {
+          "b2_axiom_rewrite": 3,
+          "b1_concrete_rewrite": 41,
+          "b0_exhaustive": 15
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 153,
+            "num_true": 91,
+            "num_false": 62,
+            "true_solved": 59,
+            "true_solve_rate": 0.6484,
+            "false_accepted": 0,
+            "true_budget_exceeded": 32,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 52,
+            "true_solve_rate": 0.8814,
+            "false_accepted": 0,
+            "true_budget_exceeded": 7,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 24,
+            "num_true": 16,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 14,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 32,
+            "num_true": 16,
+            "num_false": 16,
+            "true_solved": 5,
+            "true_solve_rate": 0.3125,
+            "false_accepted": 0,
+            "true_budget_exceeded": 11,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    },
+    {
+      "seed": 109,
+      "num_holdout_tasks": 148,
+      "num_true_tasks": 86,
+      "num_false_tasks": 62,
+      "B0": {
+        "condition": "B0",
+        "world_seed": 109,
+        "formation_cost": {
+          "wall_sec": 0.4289,
+          "lean_calls": 25,
+          "lean_ms": 2.428
+        },
+        "utilization_cost": {
+          "wall_sec": 0.6737,
+          "lean_calls": 67,
+          "lean_ms": 16.595
+        },
+        "total_cost": {
+          "wall_sec": 1.1026,
+          "lean_calls": 92,
+          "lean_ms": 19.024
+        },
+        "total_library_ast_nodes": 9186,
+        "peak_memory_mb": 3.39,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b0_exhaustive": 42
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 42,
+            "true_solve_rate": 0.4884,
+            "false_accepted": 0,
+            "true_budget_exceeded": 44,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 33,
+            "true_solve_rate": 0.5593,
+            "false_accepted": 0,
+            "true_budget_exceeded": 26,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 16,
+            "num_true": 8,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.25,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 35,
+            "num_true": 19,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3684,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B1": {
+        "condition": "B1",
+        "world_seed": 109,
+        "formation_cost": {
+          "wall_sec": 2.299,
+          "lean_calls": 152,
+          "lean_ms": 30.565
+        },
+        "utilization_cost": {
+          "wall_sec": 4.337,
+          "lean_calls": 92,
+          "lean_ms": 16.074
+        },
+        "total_cost": {
+          "wall_sec": 6.636,
+          "lean_calls": 244,
+          "lean_ms": 46.639
+        },
+        "total_library_ast_nodes": 27216,
+        "peak_memory_mb": 9.715,
+        "num_bundles": 0,
+        "theory_applicability_rate": null,
+        "method_counts": {
+          "b1_concrete_rewrite": 48,
+          "b0_exhaustive": 19
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 67,
+            "true_solve_rate": 0.7791,
+            "false_accepted": 0,
+            "true_budget_exceeded": 19,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 58,
+            "true_solve_rate": 0.9831,
+            "false_accepted": 0,
+            "true_budget_exceeded": 1,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 16,
+            "num_true": 8,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.25,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 35,
+            "num_true": 19,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3684,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      },
+      "B2": {
+        "condition": "B2",
+        "world_seed": 109,
+        "formation_cost": {
+          "wall_sec": 6.4757,
+          "lean_calls": 196,
+          "lean_ms": 37.23
+        },
+        "utilization_cost": {
+          "wall_sec": 3.4934,
+          "lean_calls": 178,
+          "lean_ms": 32.689
+        },
+        "total_cost": {
+          "wall_sec": 9.9691,
+          "lean_calls": 374,
+          "lean_ms": 69.919
+        },
+        "total_library_ast_nodes": 39220,
+        "peak_memory_mb": 13.721,
+        "num_bundles": 3,
+        "theory_applicability_rate": 0.16,
+        "method_counts": {
+          "b2_axiom_rewrite": 4,
+          "b1_concrete_rewrite": 44,
+          "b0_exhaustive": 19
+        },
+        "splits": {
+          "all": {
+            "num_tasks": 148,
+            "num_true": 86,
+            "num_false": 62,
+            "true_solved": 67,
+            "true_solve_rate": 0.7791,
+            "false_accepted": 0,
+            "true_budget_exceeded": 19,
+            "true_timeouts": 0
+          },
+          "unseen_props": {
+            "num_tasks": 97,
+            "num_true": 59,
+            "num_false": 38,
+            "true_solved": 58,
+            "true_solve_rate": 0.9831,
+            "false_accepted": 0,
+            "true_budget_exceeded": 1,
+            "true_timeouts": 0
+          },
+          "unseen_ops": {
+            "num_tasks": 16,
+            "num_true": 8,
+            "num_false": 8,
+            "true_solved": 2,
+            "true_solve_rate": 0.25,
+            "false_accepted": 0,
+            "true_budget_exceeded": 6,
+            "true_timeouts": 0
+          },
+          "out_of_size": {
+            "num_tasks": 35,
+            "num_true": 19,
+            "num_false": 16,
+            "true_solved": 7,
+            "true_solve_rate": 0.3684,
+            "false_accepted": 0,
+            "true_budget_exceeded": 12,
+            "true_timeouts": 0
+          }
+        },
+        "any_axioms": false,
+        "cli_verified": true,
+        "cli_error": ""
+      }
+    }
+  ]
+}

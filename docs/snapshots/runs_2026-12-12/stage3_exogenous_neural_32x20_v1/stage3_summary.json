@@ -1,0 +1,1416 @@
+{
+  "foundation": "F1",
+  "elapsed_sec": 43.615,
+  "budget_per_world": 6,
+  "train_worlds": 32,
+  "train_trajectory": [
+    {
+      "gen": 0,
+      "world_seed": 400,
+      "attempted": 6,
+      "proved": 0,
+      "hit_rate": 0.0,
+      "replay_size": 6,
+      "train_stats": {
+        "initial_loss": 0.6841,
+        "final_loss": 0.1633,
+        "samples": 6.0
+      }
+    },
+    {
+      "gen": 1,
+      "world_seed": 401,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 12,
+      "train_stats": {
+        "initial_loss": 0.5652,
+        "final_loss": 0.4372,
+        "samples": 12.0
+      }
+    },
+    {
+      "gen": 2,
+      "world_seed": 402,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 18,
+      "train_stats": {
+        "initial_loss": 1.0344,
+        "final_loss": 0.3545,
+        "samples": 18.0
+      }
+    },
+    {
+      "gen": 3,
+      "world_seed": 403,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 24,
+      "train_stats": {
+        "initial_loss": 0.4539,
+        "final_loss": 0.2867,
+        "samples": 24.0
+      }
+    },
+    {
+      "gen": 4,
+      "world_seed": 404,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 30,
+      "train_stats": {
+        "initial_loss": 0.3967,
+        "final_loss": 0.2758,
+        "samples": 30.0
+      }
+    },
+    {
+      "gen": 5,
+      "world_seed": 405,
+      "attempted": 6,
+      "proved": 0,
+      "hit_rate": 0.0,
+      "replay_size": 36,
+      "train_stats": {
+        "initial_loss": 0.3968,
+        "final_loss": 0.2044,
+        "samples": 36.0
+      }
+    },
+    {
+      "gen": 6,
+      "world_seed": 406,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 42,
+      "train_stats": {
+        "initial_loss": 0.2202,
+        "final_loss": 0.1606,
+        "samples": 42.0
+      }
+    },
+    {
+      "gen": 7,
+      "world_seed": 407,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 48,
+      "train_stats": {
+        "initial_loss": 0.1809,
+        "final_loss": 0.1356,
+        "samples": 48.0
+      }
+    },
+    {
+      "gen": 8,
+      "world_seed": 408,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 54,
+      "train_stats": {
+        "initial_loss": 0.1442,
+        "final_loss": 0.1195,
+        "samples": 54.0
+      }
+    },
+    {
+      "gen": 9,
+      "world_seed": 409,
+      "attempted": 6,
+      "proved": 2,
+      "hit_rate": 0.3333,
+      "replay_size": 60,
+      "train_stats": {
+        "initial_loss": 0.1093,
+        "final_loss": 0.0864,
+        "samples": 60.0
+      }
+    },
+    {
+      "gen": 10,
+      "world_seed": 410,
+      "attempted": 6,
+      "proved": 0,
+      "hit_rate": 0.0,
+      "replay_size": 66,
+      "train_stats": {
+        "initial_loss": 0.1308,
+        "final_loss": 0.1082,
+        "samples": 66.0
+      }
+    },
+    {
+      "gen": 11,
+      "world_seed": 411,
+      "attempted": 6,
+      "proved": 5,
+      "hit_rate": 0.8333,
+      "replay_size": 72,
+      "train_stats": {
+        "initial_loss": 0.1523,
+        "final_loss": 0.0751,
+        "samples": 72.0
+      }
+    },
+    {
+      "gen": 12,
+      "world_seed": 412,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 78,
+      "train_stats": {
+        "initial_loss": 0.1125,
+        "final_loss": 0.0778,
+        "samples": 78.0
+      }
+    },
+    {
+      "gen": 13,
+      "world_seed": 413,
+      "attempted": 6,
+      "proved": 6,
+      "hit_rate": 1.0,
+      "replay_size": 84,
+      "train_stats": {
+        "initial_loss": 0.0628,
+        "final_loss": 0.0779,
+        "samples": 84.0
+      }
+    },
+    {
+      "gen": 14,
+      "world_seed": 414,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 90,
+      "train_stats": {
+        "initial_loss": 0.1933,
+        "final_loss": 0.0946,
+        "samples": 90.0
+      }
+    },
+    {
+      "gen": 15,
+      "world_seed": 415,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 96,
+      "train_stats": {
+        "initial_loss": 0.4776,
+        "final_loss": 0.2153,
+        "samples": 96.0
+      }
+    },
+    {
+      "gen": 16,
+      "world_seed": 416,
+      "attempted": 6,
+      "proved": 2,
+      "hit_rate": 0.3333,
+      "replay_size": 102,
+      "train_stats": {
+        "initial_loss": 0.3301,
+        "final_loss": 0.1695,
+        "samples": 102.0
+      }
+    },
+    {
+      "gen": 17,
+      "world_seed": 417,
+      "attempted": 6,
+      "proved": 6,
+      "hit_rate": 1.0,
+      "replay_size": 108,
+      "train_stats": {
+        "initial_loss": 0.1611,
+        "final_loss": 0.1437,
+        "samples": 108.0
+      }
+    },
+    {
+      "gen": 18,
+      "world_seed": 418,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 114,
+      "train_stats": {
+        "initial_loss": 0.1445,
+        "final_loss": 0.1002,
+        "samples": 114.0
+      }
+    },
+    {
+      "gen": 19,
+      "world_seed": 419,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 120,
+      "train_stats": {
+        "initial_loss": 0.1199,
+        "final_loss": 0.0928,
+        "samples": 120.0
+      }
+    },
+    {
+      "gen": 20,
+      "world_seed": 420,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 126,
+      "train_stats": {
+        "initial_loss": 0.141,
+        "final_loss": 0.0889,
+        "samples": 126.0
+      }
+    },
+    {
+      "gen": 21,
+      "world_seed": 421,
+      "attempted": 6,
+      "proved": 1,
+      "hit_rate": 0.1667,
+      "replay_size": 132,
+      "train_stats": {
+        "initial_loss": 0.2103,
+        "final_loss": 0.1307,
+        "samples": 132.0
+      }
+    },
+    {
+      "gen": 22,
+      "world_seed": 422,
+      "attempted": 6,
+      "proved": 6,
+      "hit_rate": 1.0,
+      "replay_size": 138,
+      "train_stats": {
+        "initial_loss": 0.1396,
+        "final_loss": 0.1171,
+        "samples": 138.0
+      }
+    },
+    {
+      "gen": 23,
+      "world_seed": 423,
+      "attempted": 6,
+      "proved": 1,
+      "hit_rate": 0.1667,
+      "replay_size": 144,
+      "train_stats": {
+        "initial_loss": 0.154,
+        "final_loss": 0.107,
+        "samples": 144.0
+      }
+    },
+    {
+      "gen": 24,
+      "world_seed": 424,
+      "attempted": 6,
+      "proved": 5,
+      "hit_rate": 0.8333,
+      "replay_size": 150,
+      "train_stats": {
+        "initial_loss": 0.1444,
+        "final_loss": 0.0835,
+        "samples": 150.0
+      }
+    },
+    {
+      "gen": 25,
+      "world_seed": 425,
+      "attempted": 6,
+      "proved": 4,
+      "hit_rate": 0.6667,
+      "replay_size": 156,
+      "train_stats": {
+        "initial_loss": 0.1377,
+        "final_loss": 0.092,
+        "samples": 156.0
+      }
+    },
+    {
+      "gen": 26,
+      "world_seed": 426,
+      "attempted": 6,
+      "proved": 0,
+      "hit_rate": 0.0,
+      "replay_size": 162,
+      "train_stats": {
+        "initial_loss": 0.1086,
+        "final_loss": 0.1057,
+        "samples": 162.0
+      }
+    },
+    {
+      "gen": 27,
+      "world_seed": 427,
+      "attempted": 6,
+      "proved": 3,
+      "hit_rate": 0.5,
+      "replay_size": 168,
+      "train_stats": {
+        "initial_loss": 0.1031,
+        "final_loss": 0.0873,
+        "samples": 168.0
+      }
+    },
+    {
+      "gen": 28,
+      "world_seed": 428,
+      "attempted": 6,
+      "proved": 5,
+      "hit_rate": 0.8333,
+      "replay_size": 174,
+      "train_stats": {
+        "initial_loss": 0.098,
+        "final_loss": 0.0797,
+        "samples": 174.0
+      }
+    },
+    {
+      "gen": 29,
+      "world_seed": 429,
+      "attempted": 6,
+      "proved": 6,
+      "hit_rate": 1.0,
+      "replay_size": 180,
+      "train_stats": {
+        "initial_loss": 0.1639,
+        "final_loss": 0.1323,
+        "samples": 180.0
+      }
+    },
+    {
+      "gen": 30,
+      "world_seed": 430,
+      "attempted": 6,
+      "proved": 0,
+      "hit_rate": 0.0,
+      "replay_size": 186,
+      "train_stats": {
+        "initial_loss": 0.1361,
+        "final_loss": 0.0988,
+        "samples": 186.0
+      }
+    },
+    {
+      "gen": 31,
+      "world_seed": 431,
+      "attempted": 6,
+      "proved": 6,
+      "hit_rate": 1.0,
+      "replay_size": 192,
+      "train_stats": {
+        "initial_loss": 0.1514,
+        "final_loss": 0.1031,
+        "samples": 192.0
+      }
+    }
+  ],
+  "eval_unseen_8st": {
+    "num_states": 8,
+    "seeds": [
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519
+    ],
+    "aggregate": {
+      "N0_random": {
+        "worlds": 20,
+        "total_attempted": 120,
+        "total_proved": 27,
+        "hit_rate": 0.225,
+        "mean_world_hit_rate": 0.225,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "N1_neural": {
+        "worlds": 20,
+        "total_attempted": 120,
+        "total_proved": 95,
+        "hit_rate": 0.7917,
+        "mean_world_hit_rate": 0.7917,
+        "any_axioms": false,
+        "all_cli_verified": true
+      }
+    },
+    "paired_N1_vs_N0": {
+      "wins": 20,
+      "losses": 0,
+      "ties": 0
+    },
+    "worlds": {
+      "N0_random": [
+        {
+          "world_seed": 500,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 501,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 502,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 503,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 504,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 505,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 506,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 507,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 508,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 509,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 510,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 511,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 512,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 513,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 514,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 515,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 516,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 517,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 518,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 519,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        }
+      ],
+      "N1_neural": [
+        {
+          "world_seed": 500,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 501,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 502,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 503,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 504,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 505,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 506,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 507,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 508,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 509,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 510,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 5,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 511,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 512,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 513,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 514,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 515,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 516,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 5,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 517,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 518,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 519,
+          "num_states": 8,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        }
+      ]
+    }
+  },
+  "eval_out_of_size_12st": {
+    "num_states": 12,
+    "seeds": [
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569
+    ],
+    "aggregate": {
+      "N0_random": {
+        "worlds": 20,
+        "total_attempted": 120,
+        "total_proved": 30,
+        "hit_rate": 0.25,
+        "mean_world_hit_rate": 0.25,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "N1_neural": {
+        "worlds": 20,
+        "total_attempted": 120,
+        "total_proved": 80,
+        "hit_rate": 0.6667,
+        "mean_world_hit_rate": 0.6667,
+        "any_axioms": false,
+        "all_cli_verified": true
+      }
+    },
+    "paired_N1_vs_N0": {
+      "wins": 18,
+      "losses": 0,
+      "ties": 2
+    },
+    "worlds": {
+      "N0_random": [
+        {
+          "world_seed": 550,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 551,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 552,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 553,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 554,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 555,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 556,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 557,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 558,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 559,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 560,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 561,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 562,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 563,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 564,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 565,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 566,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 567,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 568,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 569,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        }
+      ],
+      "N1_neural": [
+        {
+          "world_seed": 550,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 551,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 0,
+          "hit_rate": 0.0,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 552,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 553,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 554,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 555,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 556,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 557,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 558,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 559,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 560,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 561,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 562,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 563,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 2,
+          "hit_rate": 0.3333,
+          "reused": 1,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 564,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 1,
+          "hit_rate": 0.1667,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 565,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 5,
+          "hit_rate": 0.8333,
+          "reused": 0,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 566,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 4,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 567,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 3,
+          "hit_rate": 0.5,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 568,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 4,
+          "hit_rate": 0.6667,
+          "reused": 2,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        },
+        {
+          "world_seed": 569,
+          "num_states": 12,
+          "attempted": 6,
+          "proved": 6,
+          "hit_rate": 1.0,
+          "reused": 3,
+          "any_axioms": false,
+          "cli_verified": true,
+          "cli_error": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "mode": "V02_random",
+  "seed": 42,
+  "generations": 5,
+  "elapsed_sec": 2.391,
+  "total_attempts": 60,
+  "total_hits": 22,
+  "hit_rate": 0.3667,
+  "total_v02_reward": 4.2013,
+  "num_cross_abstractions": 3,
+  "cross_abstractions": [
+    {
+      "name": "MG.XAbs.0001",
+      "niche": "exists_solvability",
+      "field_kinds": [
+        "b2",
+        "c0"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 9,
+      "formula": "⟨A, f : A→A→A, e : A | ∀ x, MG.F1.Exists(A, fun y => f(x, y) = e)⟩",
+      "R_v02": 1.0,
+      "instances": [
+        {
+          "name": "MG.XInst.0001_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0001"
+        },
+        {
+          "name": "MG.XInst.0001_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0006",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0003"
+        },
+        {
+          "name": "MG.XInst.0001_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0006"
+        },
+        {
+          "name": "MG.XInst.0001_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0010"
+        },
+        {
+          "name": "MG.XInst.0001_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0011"
+        },
+        {
+          "name": "MG.XInst.0001_6",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0013",
+            "MG.Type.0002.c1"
+          ],
+          "theorem": "MG.VT.0015"
+        },
+        {
+          "name": "MG.XInst.0001_7",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0012",
+            "MG.Type.0002.c1"
+          ],
+          "theorem": "MG.VT.0018"
+        },
+        {
+          "name": "MG.XInst.0001_8",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011",
+            "MG.Type.0002.c1"
+          ],
+          "theorem": "MG.VT.0019"
+        },
+        {
+          "name": "MG.XInst.0001_9",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0014",
+            "MG.Type.0002.c1"
+          ],
+          "theorem": "MG.VT.0020"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0002",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 3,
+      "formula": "⟨A, f : A→A→A | ∀ x y z, f(f(x, y), z) = f(x, f(y, z))⟩",
+      "R_v02": 0.787,
+      "instances": [
+        {
+          "name": "MG.XInst.0002_1",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0015"
+          ],
+          "theorem": "MG.VT.0009"
+        },
+        {
+          "name": "MG.XInst.0002_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0012"
+        },
+        {
+          "name": "MG.XInst.0002_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0016"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0003",
+      "niche": "equational",
+      "field_kinds": [
+        "u1"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 3,
+      "formula": "⟨A, u : A→A | ∀ x, u(u(x)) = x⟩",
+      "R_v02": 0.787,
+      "instances": [
+        {
+          "name": "MG.XInst.0003_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0001"
+          ],
+          "theorem": "MG.VT.0007"
+        },
+        {
+          "name": "MG.XInst.0003_2",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0008"
+          ],
+          "theorem": "MG.VT.0014"
+        },
+        {
+          "name": "MG.XInst.0003_3",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0009"
+          ],
+          "theorem": "MG.VT.0021"
+        }
+      ],
+      "used_axioms": []
+    }
+  ],
+  "map_elites": {
+    "equational:cross_type": {
+      "count": 2,
+      "top_score": 0.695,
+      "top_name": "MG.XAbs.0003"
+    },
+    "equational:single_type": {
+      "count": 8,
+      "top_score": 0.0,
+      "top_name": "MG.VT.0002"
+    },
+    "exists_solvability:cross_type": {
+      "count": 1,
+      "top_score": 0.9809,
+      "top_name": "MG.XAbs.0001"
+    },
+    "exists_solvability:single_type": {
+      "count": 8,
+      "top_score": 0.1135,
+      "top_name": "MG.VT.0001"
+    },
+    "relational_horn:single_type": {
+      "count": 3,
+      "top_score": 0.3384,
+      "top_name": "MG.VT.0017"
+    }
+  },
+  "cli_verified": true,
+  "trajectory": [
+    {
+      "generation": 0,
+      "eligible_pool": 42,
+      "attempts": 12,
+      "hits": 6,
+      "hit_rate": 0.5,
+      "cum_hits": 6,
+      "train_stats": null
+    },
+    {
+      "generation": 1,
+      "eligible_pool": 81,
+      "attempts": 12,
+      "hits": 6,
+      "hit_rate": 0.5,
+      "cum_hits": 12,
+      "train_stats": null
+    },
+    {
+      "generation": 2,
+      "eligible_pool": 95,
+      "attempts": 12,
+      "hits": 3,
+      "hit_rate": 0.25,
+      "cum_hits": 15,
+      "train_stats": null
+    },
+    {
+      "generation": 3,
+      "eligible_pool": 101,
+      "attempts": 12,
+      "hits": 4,
+      "hit_rate": 0.3333,
+      "cum_hits": 19,
+      "train_stats": null
+    },
+    {
+      "generation": 4,
+      "eligible_pool": 119,
+      "attempts": 12,
+      "hits": 3,
+      "hit_rate": 0.25,
+      "cum_hits": 22,
+      "train_stats": null
+    }
+  ],
+  "db_path": "runs\\v02_neural_v0.1\\V02_random_seed42\\knowledge.db",
+  "exported_lean_path": "runs\\v02_neural_v0.1\\V02_random_seed42\\exported_theory.lean"
+}

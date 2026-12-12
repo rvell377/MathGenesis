@@ -1,0 +1,23 @@
+{
+  "run_id": "E06_seed42_noabs",
+  "experiment_id": "E06",
+  "foundation": "F2",
+  "seed": 42,
+  "enable_abstraction": false,
+  "reward_preset": "E06",
+  "elapsed_sec": 2.434,
+  "total_declarations": 39,
+  "discovered_defs": 12,
+  "proved_theorems": 23,
+  "refuted_conjectures": 53,
+  "abstractions": [],
+  "instances": [],
+  "derived_theorems": [],
+  "compression_ratios": {},
+  "dependency_edges": 46,
+  "total_reward": 6.1969,
+  "mean_reward": 0.1589,
+  "cli_verified": true,
+  "exported_lean_path": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\E06_seed42_noabs\\exported_theory.lean",
+  "db_path": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\E06_seed42_noabs\\knowledge.db"
+}

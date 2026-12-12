@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Lean / Lake
+lean_backend/.lake/
+*.olean
+*.ilean
+*.c
+*.o
+
+# Experiment runs & temporary artifacts
+runs/
+*.db
+*.db-journal
+*.jsonl
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

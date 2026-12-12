@@ -1,0 +1,765 @@
+{
+  "started_at_unix": 1797065867.697167,
+  "max_wall_minutes": 175.0,
+  "tracks": {
+    "track1a_cliff16_40w": {
+      "B0": {
+        "mean_true_solve_rate_all": 0.8322,
+        "mean_true_solve_rate_unseen_props": 0.8302,
+        "mean_true_solve_rate_unseen_ops": 0.7226,
+        "mean_true_solve_rate_out_of_size": 0.9441,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 0.4911,
+        "mean_utilization_sec": 1.5824,
+        "mean_total_sec": 2.0734,
+        "mean_utilization_lean_ms": 32.224,
+        "mean_total_lean_ms": 34.687,
+        "mean_library_ast_nodes": 19024.3,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B1": {
+        "mean_true_solve_rate_all": 0.9131,
+        "mean_true_solve_rate_unseen_props": 0.9572,
+        "mean_true_solve_rate_unseen_ops": 0.7226,
+        "mean_true_solve_rate_out_of_size": 0.9441,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 2.3212,
+        "mean_utilization_sec": 2.6372,
+        "mean_total_sec": 4.9585,
+        "mean_utilization_lean_ms": 28.752,
+        "mean_total_lean_ms": 60.823,
+        "mean_library_ast_nodes": 33784.2,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B2": {
+        "mean_true_solve_rate_all": 0.9144,
+        "mean_true_solve_rate_unseen_props": 0.9572,
+        "mean_true_solve_rate_unseen_ops": 0.7263,
+        "mean_true_solve_rate_out_of_size": 0.9468,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 4.8536,
+        "mean_utilization_sec": 4.5894,
+        "mean_total_sec": 9.4431,
+        "mean_utilization_lean_ms": 41.647,
+        "mean_total_lean_ms": 79.863,
+        "mean_library_ast_nodes": 42999.7,
+        "all_cli_verified": true,
+        "any_axioms": false
+      }
+    },
+    "track1b_cliff27_40w": {
+      "B0": {
+        "mean_true_solve_rate_all": 0.9879,
+        "mean_true_solve_rate_unseen_props": 1.0,
+        "mean_true_solve_rate_unseen_ops": 1.0,
+        "mean_true_solve_rate_out_of_size": 0.9441,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 0.4764,
+        "mean_utilization_sec": 2.1235,
+        "mean_total_sec": 2.5999,
+        "mean_utilization_lean_ms": 40.561,
+        "mean_total_lean_ms": 43.0,
+        "mean_library_ast_nodes": 30301.3,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B1": {
+        "mean_true_solve_rate_all": 0.9879,
+        "mean_true_solve_rate_unseen_props": 1.0,
+        "mean_true_solve_rate_unseen_ops": 1.0,
+        "mean_true_solve_rate_out_of_size": 0.9441,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 2.4056,
+        "mean_utilization_sec": 3.0527,
+        "mean_total_sec": 5.4583,
+        "mean_utilization_lean_ms": 34.079,
+        "mean_total_lean_ms": 65.785,
+        "mean_library_ast_nodes": 39275.8,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B2": {
+        "mean_true_solve_rate_all": 0.9884,
+        "mean_true_solve_rate_unseen_props": 1.0,
+        "mean_true_solve_rate_unseen_ops": 1.0,
+        "mean_true_solve_rate_out_of_size": 0.9468,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 4.8101,
+        "mean_utilization_sec": 4.8571,
+        "mean_total_sec": 9.6672,
+        "mean_utilization_lean_ms": 47.067,
+        "mean_total_lean_ms": 85.537,
+        "mean_library_ast_nodes": 48431.7,
+        "all_cli_verified": true,
+        "any_axioms": false
+      }
+    },
+    "track1c_oos5_20w": {
+      "B0": {
+        "mean_true_solve_rate_all": 0.8391,
+        "mean_true_solve_rate_unseen_props": 0.8422,
+        "mean_true_solve_rate_unseen_ops": 0.728,
+        "mean_true_solve_rate_out_of_size": 0.9896,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 0.3841,
+        "mean_utilization_sec": 1.5103,
+        "mean_total_sec": 1.8944,
+        "mean_utilization_lean_ms": 32.62,
+        "mean_total_lean_ms": 35.031,
+        "mean_library_ast_nodes": 19871.3,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B1": {
+        "mean_true_solve_rate_all": 0.9186,
+        "mean_true_solve_rate_unseen_props": 0.9655,
+        "mean_true_solve_rate_unseen_ops": 0.728,
+        "mean_true_solve_rate_out_of_size": 0.9896,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 2.478,
+        "mean_utilization_sec": 2.6946,
+        "mean_total_sec": 5.1726,
+        "mean_utilization_lean_ms": 29.317,
+        "mean_total_lean_ms": 61.233,
+        "mean_library_ast_nodes": 34876.0,
+        "all_cli_verified": true,
+        "any_axioms": false
+      },
+      "B2": {
+        "mean_true_solve_rate_all": 0.9198,
+        "mean_true_solve_rate_unseen_props": 0.9655,
+        "mean_true_solve_rate_unseen_ops": 0.7363,
+        "mean_true_solve_rate_out_of_size": 0.9896,
+        "total_false_accepted": 0,
+        "mean_formation_sec": 3.9806,
+        "mean_utilization_sec": 4.4862,
+        "mean_total_sec": 8.4668,
+        "mean_utilization_lean_ms": 40.728,
+        "mean_total_lean_ms": 77.993,
+        "mean_library_ast_nodes": 42892.1,
+        "all_cli_verified": true,
+        "any_axioms": false
+      }
+    },
+    "track2_stage2_scaling": {
+      "uniform_8st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.5379,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.411,
+          "mean_library_ast_nodes": 189.8,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 5.45,
+          "mean_solve_lean_calls": 25.8,
+          "mean_solve_lean_ms": 4.687,
+          "mean_library_ast_nodes": 2106.0,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 1.6,
+          "mean_solve_lean_calls": 14.25,
+          "mean_solve_lean_ms": 2.527,
+          "mean_library_ast_nodes": 1199.0,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "uniform_12st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3666,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.441,
+          "mean_library_ast_nodes": 224.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 7.6,
+          "mean_solve_lean_calls": 34.4,
+          "mean_solve_lean_ms": 7.316,
+          "mean_library_ast_nodes": 3537.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.4,
+          "mean_solve_lean_calls": 18.8,
+          "mean_solve_lean_ms": 3.724,
+          "mean_library_ast_nodes": 1885.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "uniform_16st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.5,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.452,
+          "mean_library_ast_nodes": 306.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 6.0,
+          "mean_solve_lean_calls": 34.0,
+          "mean_solve_lean_ms": 8.625,
+          "mean_library_ast_nodes": 4017.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 1.05,
+          "mean_solve_lean_calls": 14.2,
+          "mean_solve_lean_ms": 3.09,
+          "mean_library_ast_nodes": 1695.7,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "uniform_24st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.5,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.484,
+          "mean_library_ast_nodes": 368.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 6.0,
+          "mean_solve_lean_calls": 34.0,
+          "mean_solve_lean_ms": 10.787,
+          "mean_library_ast_nodes": 5045.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.85,
+          "mean_solve_lean_calls": 13.4,
+          "mean_solve_lean_ms": 3.307,
+          "mean_library_ast_nodes": 1807.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "uniform_32st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.4,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.555,
+          "mean_library_ast_nodes": 427.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 7.2,
+          "mean_solve_lean_calls": 40.0,
+          "mean_solve_lean_ms": 15.548,
+          "mean_library_ast_nodes": 7413.8,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 1.05,
+          "mean_solve_lean_calls": 15.4,
+          "mean_solve_lean_ms": 4.474,
+          "mean_library_ast_nodes": 2368.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "local_ring_8st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3348,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.381,
+          "mean_library_ast_nodes": 183.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 7.95,
+          "mean_solve_lean_calls": 35.8,
+          "mean_solve_lean_ms": 6.647,
+          "mean_library_ast_nodes": 3384.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 3.35,
+          "mean_solve_lean_calls": 22.0,
+          "mean_solve_lean_ms": 4.1,
+          "mean_library_ast_nodes": 2065.4,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "local_ring_12st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.415,
+          "mean_library_ast_nodes": 214.3,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 36.0,
+          "mean_solve_lean_ms": 7.645,
+          "mean_library_ast_nodes": 4422.3,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 4.25,
+          "mean_solve_lean_calls": 24.75,
+          "mean_solve_lean_ms": 5.068,
+          "mean_library_ast_nodes": 2886.3,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "local_ring_16st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.5,
+          "mean_library_ast_nodes": 311.5,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 11.612,
+          "mean_library_ast_nodes": 7263.5,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 3.6,
+          "mean_solve_lean_calls": 26.4,
+          "mean_solve_lean_ms": 6.515,
+          "mean_library_ast_nodes": 4153.6,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "local_ring_24st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.518,
+          "mean_library_ast_nodes": 379.5,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 14.035,
+          "mean_library_ast_nodes": 10653.0,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 4.65,
+          "mean_solve_lean_calls": 30.6,
+          "mean_solve_lean_ms": 9.36,
+          "mean_library_ast_nodes": 6852.9,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "local_ring_32st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.54,
+          "mean_library_ast_nodes": 425.0,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 16.621,
+          "mean_library_ast_nodes": 13805.5,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 5.35,
+          "mean_solve_lean_calls": 33.4,
+          "mean_solve_lean_ms": 12.107,
+          "mean_library_ast_nodes": 9809.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "irreversible_sink_8st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.397,
+          "mean_library_ast_nodes": 188.6,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 36.0,
+          "mean_solve_lean_ms": 6.59,
+          "mean_library_ast_nodes": 3287.6,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.95,
+          "mean_solve_lean_calls": 20.85,
+          "mean_solve_lean_ms": 3.665,
+          "mean_library_ast_nodes": 1900.6,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "irreversible_sink_12st_2act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.429,
+          "mean_library_ast_nodes": 219.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 36.0,
+          "mean_solve_lean_ms": 7.537,
+          "mean_library_ast_nodes": 4050.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.8,
+          "mean_solve_lean_calls": 20.4,
+          "mean_solve_lean_ms": 4.019,
+          "mean_library_ast_nodes": 2139.9,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "irreversible_sink_16st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.437,
+          "mean_library_ast_nodes": 305.8,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 11.413,
+          "mean_library_ast_nodes": 6960.8,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.9,
+          "mean_solve_lean_calls": 23.6,
+          "mean_solve_lean_ms": 5.661,
+          "mean_library_ast_nodes": 3418.7,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "irreversible_sink_24st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.523,
+          "mean_library_ast_nodes": 365.7,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 14.237,
+          "mean_library_ast_nodes": 9397.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.65,
+          "mean_solve_lean_calls": 22.6,
+          "mean_solve_lean_ms": 6.562,
+          "mean_library_ast_nodes": 4091.1,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      },
+      "irreversible_sink_32st_3act": {
+        "G0": {
+          "mean_all_solve_rate": 0.3333,
+          "mean_unreach_solve_rate": 0.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 0.0,
+          "mean_solve_lean_calls": 4.0,
+          "mean_solve_lean_ms": 0.548,
+          "mean_library_ast_nodes": 437.3,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G1": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 8.0,
+          "mean_solve_lean_calls": 44.0,
+          "mean_solve_lean_ms": 16.765,
+          "mean_library_ast_nodes": 11647.3,
+          "all_cli_verified": true,
+          "any_axioms": false
+        },
+        "G2": {
+          "mean_all_solve_rate": 1.0,
+          "mean_unreach_solve_rate": 1.0,
+          "total_false_accepted": 0,
+          "mean_invariants_invented": 2.65,
+          "mean_solve_lean_calls": 22.6,
+          "mean_solve_lean_ms": 7.363,
+          "mean_library_ast_nodes": 4774.2,
+          "all_cli_verified": true,
+          "any_axioms": false
+        }
+      }
+    },
+    "track3_stage3_150gen": {
+      "unseen_8st": {
+        "num_states": 8,
+        "seeds_completed": 5,
+        "N0_mean": 0.2722,
+        "N0_std": 0.0,
+        "N1_mean": 0.7033,
+        "N1_std": 0.0067,
+        "total_wins": 130,
+        "total_losses": 0,
+        "total_ties": 20,
+        "all_cli_ok": true
+      },
+      "unseen_12st": {
+        "num_states": 12,
+        "seeds_completed": 5,
+        "N0_mean": 0.2222,
+        "N0_std": 0.0,
+        "N1_mean": 0.6745,
+        "N1_std": 0.0097,
+        "total_wins": 140,
+        "total_losses": 0,
+        "total_ties": 10,
+        "all_cli_ok": true
+      },
+      "unseen_16st": {
+        "num_states": 16,
+        "seeds_completed": 5,
+        "N0_mean": 0.2389,
+        "N0_std": 0.0,
+        "N1_mean": 0.6944,
+        "N1_std": 0.0111,
+        "total_wins": 143,
+        "total_losses": 0,
+        "total_ties": 7,
+        "all_cli_ok": true
+      },
+      "oos_24st": {
+        "num_states": 24,
+        "seeds_completed": 5,
+        "N0_mean": 0.2778,
+        "N0_std": 0.0,
+        "N1_mean": 0.67,
+        "N1_std": 0.0103,
+        "total_wins": 137,
+        "total_losses": 0,
+        "total_ties": 13,
+        "all_cli_ok": true
+      }
+    },
+    "track4_b2_neural": {
+      "train_worlds": 30,
+      "eval_worlds": 30,
+      "fit_threshold": 0.35,
+      "train_stats": {
+        "samples": 1151.0,
+        "pos": 196.0,
+        "final_loss": 1.1894
+      },
+      "B2_all": {
+        "worlds": 30,
+        "mean_all_solve_rate": 0.9146,
+        "mean_unseen_ops_solve_rate": 0.7112,
+        "total_false_accepted": 0,
+        "mean_util_sec": 2.8497,
+        "mean_util_lean_calls": 195.13,
+        "mean_util_lean_ms": 37.749,
+        "mean_skipped_by_neural": 0.0,
+        "all_cli_verified": true
+      },
+      "B2_neural": {
+        "worlds": 30,
+        "mean_all_solve_rate": 0.9146,
+        "mean_unseen_ops_solve_rate": 0.7112,
+        "total_false_accepted": 0,
+        "mean_util_sec": 2.6097,
+        "mean_util_lean_calls": 167.97,
+        "mean_util_lean_ms": 33.456,
+        "mean_skipped_by_neural": 21.0,
+        "all_cli_verified": true
+      }
+    },
+    "track5_pareto": {
+      "cliff16_40worlds": {
+        "total_theories": 95,
+        "theories_with_nonstandard_laws": 95,
+        "useful_and_nonstandard_count": 95
+      }
+    }
+  },
+  "elapsed_minutes": 43.37,
+  "status": "completed"
+}

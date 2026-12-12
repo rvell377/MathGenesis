@@ -1,0 +1,119 @@
+{
+  "run_id": "E06_seed42_abs",
+  "experiment_id": "E06",
+  "foundation": "F2",
+  "seed": 42,
+  "enable_abstraction": true,
+  "reward_preset": "E06",
+  "elapsed_sec": 2.309,
+  "total_declarations": 45,
+  "discovered_defs": 12,
+  "proved_theorems": 23,
+  "refuted_conjectures": 53,
+  "abstractions": [
+    {
+      "name": "MG.Abs.0001",
+      "ctor": "MG.Abs.0001.mk",
+      "carrier": "MG.F2.Nat",
+      "source_theorems": [
+        "MG.T.0021",
+        "MG.T.0023"
+      ],
+      "ops": [
+        "MG.D.0001",
+        "MG.D.0002"
+      ],
+      "similarity": 0.8620689655172413,
+      "used_axioms": [],
+      "instances": [
+        {
+          "name": "MG.Inst.0001_1",
+          "op": "MG.D.0001",
+          "theorem": "MG.T.0021",
+          "used_axioms": []
+        },
+        {
+          "name": "MG.Inst.0001_2",
+          "op": "MG.D.0002",
+          "theorem": "MG.T.0023",
+          "used_axioms": []
+        }
+      ],
+      "derived_theorems": [
+        {
+          "name": "MG.AbsT.0001_assoc4",
+          "kind": "generic",
+          "used_axioms": []
+        },
+        {
+          "name": "MG.InstT.0001_1",
+          "kind": "instantiated",
+          "instance": "MG.Inst.0001_1",
+          "used_axioms": []
+        },
+        {
+          "name": "MG.InstT.0001_2",
+          "kind": "instantiated",
+          "instance": "MG.Inst.0001_2",
+          "used_axioms": []
+        }
+      ],
+      "compression": {
+        "standalone_total_size": 154,
+        "generic_theorem_size": 209,
+        "instantiation_total_size": 6,
+        "abstract_total_size": 215,
+        "compression_ratio": 0.7162790697674418
+      }
+    }
+  ],
+  "instances": [
+    {
+      "name": "MG.Inst.0001_1",
+      "op": "MG.D.0001",
+      "theorem": "MG.T.0021",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.Inst.0001_2",
+      "op": "MG.D.0002",
+      "theorem": "MG.T.0023",
+      "used_axioms": []
+    }
+  ],
+  "derived_theorems": [
+    {
+      "name": "MG.AbsT.0001_assoc4",
+      "kind": "generic",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.InstT.0001_1",
+      "kind": "instantiated",
+      "instance": "MG.Inst.0001_1",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.InstT.0001_2",
+      "kind": "instantiated",
+      "instance": "MG.Inst.0001_2",
+      "used_axioms": []
+    }
+  ],
+  "compression_ratios": {
+    "MG.Abs.0001": {
+      "standalone_total_size": 154,
+      "generic_theorem_size": 209,
+      "instantiation_total_size": 6,
+      "abstract_total_size": 215,
+      "compression_ratio": 0.7162790697674418
+    }
+  },
+  "dependency_edges": 60,
+  "total_reward": 7.244,
+  "mean_reward": 0.1685,
+  "neural_training": null,
+  "cli_verified": true,
+  "exported_lean_path": "runs\\benchmark_v0.1\\E06_seed42\\exported_theory.lean",
+  "db_path": "runs\\benchmark_v0.1\\E06_seed42\\knowledge.db"
+}

@@ -1,0 +1,17 @@
+experiment_id: E05
+description: "Prioritize cross-theory unification (C + G + U)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E05
+weights:
+  N: 0.0
+  C: 0.35
+  U: 0.30
+  G: 0.35
+  F: 0.0
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80

@@ -1,0 +1,626 @@
+{
+  "foundation": "F1",
+  "elapsed_sec": 2.748,
+  "cli_verified": true,
+  "type_summaries": [
+    {
+      "type_name": "MG.Type.0001",
+      "signature": [
+        0,
+        0
+      ],
+      "is_finite": true,
+      "num_ops": 6,
+      "equational_theorems": 12,
+      "exists_theorems": 3,
+      "relations": 5,
+      "relation_theorems": 8,
+      "hindsight_theorems": 3
+    },
+    {
+      "type_name": "MG.Type.0002",
+      "signature": [
+        0,
+        0,
+        0
+      ],
+      "is_finite": true,
+      "num_ops": 9,
+      "equational_theorems": 6,
+      "exists_theorems": 1,
+      "relations": 2,
+      "relation_theorems": 3,
+      "hindsight_theorems": 0
+    },
+    {
+      "type_name": "MG.Type.0003",
+      "signature": [
+        0,
+        1
+      ],
+      "is_finite": false,
+      "num_ops": 9,
+      "equational_theorems": 2,
+      "exists_theorems": 0,
+      "relations": 1,
+      "relation_theorems": 2,
+      "hindsight_theorems": 0
+    },
+    {
+      "type_name": "MG.Type.0004",
+      "signature": [
+        0,
+        2
+      ],
+      "is_finite": false,
+      "num_ops": 7,
+      "equational_theorems": 3,
+      "exists_theorems": 0,
+      "relations": 1,
+      "relation_theorems": 2,
+      "hindsight_theorems": 0
+    }
+  ],
+  "cross_type_abstractions": [
+    {
+      "name": "MG.XAbs.0001",
+      "niche": "relational_horn",
+      "field_kinds": [
+        "rel2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0004"
+      ],
+      "num_instances": 8,
+      "formula": "⟨A | (A) → (A) → Prop; ∀ x, _law1(x, x)⟩",
+      "R_v02": 1.5322,
+      "instances": [
+        {
+          "name": "MG.XInst.0001_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0001"
+          ],
+          "theorem": "MG.VT.0007"
+        },
+        {
+          "name": "MG.XInst.0001_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0002"
+          ],
+          "theorem": "MG.VT.0012"
+        },
+        {
+          "name": "MG.XInst.0001_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0003"
+          ],
+          "theorem": "MG.VT.0017"
+        },
+        {
+          "name": "MG.XInst.0001_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0004"
+          ],
+          "theorem": "MG.VT.0022"
+        },
+        {
+          "name": "MG.XInst.0001_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0005"
+          ],
+          "theorem": "MG.VT.0026"
+        },
+        {
+          "name": "MG.XInst.0001_6",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Rel.0006"
+          ],
+          "theorem": "MG.VT.0033"
+        },
+        {
+          "name": "MG.XInst.0001_7",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Rel.0008"
+          ],
+          "theorem": "MG.VT.0039"
+        },
+        {
+          "name": "MG.XInst.0001_8",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Rel.0009"
+          ],
+          "theorem": "MG.VT.0044"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0002",
+      "niche": "equational",
+      "field_kinds": [
+        "b2",
+        "c0"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0004"
+      ],
+      "num_instances": 8,
+      "formula": "⟨A, f : A→A→A, e : A | ∀ x, f(x, e) = x⟩",
+      "R_v02": 1.5322,
+      "instances": [
+        {
+          "name": "MG.XInst.0002_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0002"
+        },
+        {
+          "name": "MG.XInst.0002_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0009"
+        },
+        {
+          "name": "MG.XInst.0002_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0014"
+        },
+        {
+          "name": "MG.XInst.0002_4",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0005",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0019"
+        },
+        {
+          "name": "MG.XInst.0002_5",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0006",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0023"
+        },
+        {
+          "name": "MG.XInst.0002_6",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011",
+            "MG.Type.0002.c0"
+          ],
+          "theorem": "MG.VT.0029"
+        },
+        {
+          "name": "MG.XInst.0002_7",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020",
+            "MG.Type.0003.c0"
+          ],
+          "theorem": "MG.VT.0037"
+        },
+        {
+          "name": "MG.XInst.0002_8",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Op.0029",
+            "MG.Type.0004.c0"
+          ],
+          "theorem": "MG.VT.0042"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0003",
+      "niche": "relational_horn",
+      "field_kinds": [
+        "rel2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0004"
+      ],
+      "num_instances": 7,
+      "formula": "⟨A | (A) → (A) → Prop; ∀ x y z, (_law1(x, y)) → (_law1(y, z)) → _law1(x, z)⟩",
+      "R_v02": 1.5225,
+      "instances": [
+        {
+          "name": "MG.XInst.0003_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0001"
+          ],
+          "theorem": "MG.VT.0008"
+        },
+        {
+          "name": "MG.XInst.0003_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0002"
+          ],
+          "theorem": "MG.VT.0013"
+        },
+        {
+          "name": "MG.XInst.0003_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Rel.0003"
+          ],
+          "theorem": "MG.VT.0018"
+        },
+        {
+          "name": "MG.XInst.0003_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Rel.0006"
+          ],
+          "theorem": "MG.VT.0034"
+        },
+        {
+          "name": "MG.XInst.0003_5",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Rel.0007"
+          ],
+          "theorem": "MG.VT.0036"
+        },
+        {
+          "name": "MG.XInst.0003_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Rel.0008"
+          ],
+          "theorem": "MG.VT.0040"
+        },
+        {
+          "name": "MG.XInst.0003_7",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Rel.0009"
+          ],
+          "theorem": "MG.VT.0045"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0004",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0004"
+      ],
+      "num_instances": 7,
+      "formula": "⟨A, f : A→A→A | ∀ x y z, f(f(x, y), z) = f(x, f(y, z))⟩",
+      "R_v02": 1.5225,
+      "instances": [
+        {
+          "name": "MG.XInst.0004_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0005"
+        },
+        {
+          "name": "MG.XInst.0004_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0011"
+        },
+        {
+          "name": "MG.XInst.0004_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004"
+          ],
+          "theorem": "MG.VT.0016"
+        },
+        {
+          "name": "MG.XInst.0004_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011"
+          ],
+          "theorem": "MG.VT.0031"
+        },
+        {
+          "name": "MG.XInst.0004_5",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0015"
+          ],
+          "theorem": "MG.VT.0035"
+        },
+        {
+          "name": "MG.XInst.0004_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020"
+          ],
+          "theorem": "MG.VT.0038"
+        },
+        {
+          "name": "MG.XInst.0004_7",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Op.0029"
+          ],
+          "theorem": "MG.VT.0043"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0005",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0003",
+        "MG.Type.0004"
+      ],
+      "num_instances": 7,
+      "formula": "⟨A, f : A→A→A | ∀ x y z, f(f(x, y), z) = f(x, f(y, z))⟩",
+      "R_v02": 1.5225,
+      "instances": [
+        {
+          "name": "MG.XInst.0005_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0005"
+        },
+        {
+          "name": "MG.XInst.0005_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0011"
+        },
+        {
+          "name": "MG.XInst.0005_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004"
+          ],
+          "theorem": "MG.VT.0016"
+        },
+        {
+          "name": "MG.XInst.0005_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011"
+          ],
+          "theorem": "MG.VT.0031"
+        },
+        {
+          "name": "MG.XInst.0005_5",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0015"
+          ],
+          "theorem": "MG.VT.0035"
+        },
+        {
+          "name": "MG.XInst.0005_6",
+          "carrier": "MG.Type.0003",
+          "fields": [
+            "MG.Op.0020"
+          ],
+          "theorem": "MG.VT.0038"
+        },
+        {
+          "name": "MG.XInst.0005_7",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Op.0029"
+          ],
+          "theorem": "MG.VT.0043"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0006",
+      "niche": "equational",
+      "field_kinds": [
+        "u1"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002",
+        "MG.Type.0004"
+      ],
+      "num_instances": 4,
+      "formula": "⟨A, u : A→A | ∀ x, u(u(x)) = x⟩",
+      "R_v02": 1.2,
+      "instances": [
+        {
+          "name": "MG.XInst.0006_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0001"
+          ],
+          "theorem": "MG.VT.0001"
+        },
+        {
+          "name": "MG.XInst.0006_2",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0008"
+          ],
+          "theorem": "MG.VT.0027"
+        },
+        {
+          "name": "MG.XInst.0006_3",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0009"
+          ],
+          "theorem": "MG.VT.0028"
+        },
+        {
+          "name": "MG.XInst.0006_4",
+          "carrier": "MG.Type.0004",
+          "fields": [
+            "MG.Op.0025"
+          ],
+          "theorem": "MG.VT.0041"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0007",
+      "niche": "equational",
+      "field_kinds": [
+        "b2"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 4,
+      "formula": "⟨A, f : A→A→A | ∀ x y, f(x, y) = f(y, x)⟩",
+      "R_v02": 0.93,
+      "instances": [
+        {
+          "name": "MG.XInst.0007_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002"
+          ],
+          "theorem": "MG.VT.0004"
+        },
+        {
+          "name": "MG.XInst.0007_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0003"
+          ],
+          "theorem": "MG.VT.0010"
+        },
+        {
+          "name": "MG.XInst.0007_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0004"
+          ],
+          "theorem": "MG.VT.0015"
+        },
+        {
+          "name": "MG.XInst.0007_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011"
+          ],
+          "theorem": "MG.VT.0030"
+        }
+      ],
+      "used_axioms": []
+    },
+    {
+      "name": "MG.XAbs.0008",
+      "niche": "exists_solvability",
+      "field_kinds": [
+        "b2",
+        "c0"
+      ],
+      "distinct_types": [
+        "MG.Type.0001",
+        "MG.Type.0002"
+      ],
+      "num_instances": 4,
+      "formula": "⟨A, f : A→A→A, e : A | ∀ x, MG.F1.Exists(A, fun y => f(x, y) = e)⟩",
+      "R_v02": 0.93,
+      "instances": [
+        {
+          "name": "MG.XInst.0008_1",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0002",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0006"
+        },
+        {
+          "name": "MG.XInst.0008_2",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0005",
+            "MG.Type.0001.c0"
+          ],
+          "theorem": "MG.VT.0021"
+        },
+        {
+          "name": "MG.XInst.0008_3",
+          "carrier": "MG.Type.0001",
+          "fields": [
+            "MG.Op.0006",
+            "MG.Type.0001.c1"
+          ],
+          "theorem": "MG.VT.0025"
+        },
+        {
+          "name": "MG.XInst.0008_4",
+          "carrier": "MG.Type.0002",
+          "fields": [
+            "MG.Op.0011",
+            "MG.Type.0002.c0"
+          ],
+          "theorem": "MG.VT.0032"
+        }
+      ],
+      "used_axioms": []
+    }
+  ],
+  "map_elites_niches": {
+    "relational_horn": 2,
+    "equational": 5,
+    "exists_solvability": 1
+  },
+  "exported_lean_path": "runs\\v02_open_v0.1\\exported_theory.lean",
+  "db_path": "runs\\v02_open_v0.1\\knowledge.db"
+}

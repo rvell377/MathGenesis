@@ -1,0 +1,45 @@
+experiment_id: V02_neural_long
+description: "v0.2 Long-Horizon (12-gen, 8 inductive types) Neural-Guided Open-Ended Discovery with MAP-Elites Niche Quota and Mid-Run Cross-Type Abstraction"
+foundation: F1
+classical_axioms: []
+seed: 42
+# 8 progressive inductive type signatures introduced across Gen 0..7 (0 pre-given data types!)
+inductive_signatures:
+  - [0, 0]          # Gen 0: 2-element finite type (Bool / Z2 carrier)
+  - [0, 0, 0]       # Gen 1: 3-element finite type (Z3 carrier)
+  - [0, 1]          # Gen 2: Unary chain (Nat-isomorphic)
+  - [0, 2]          # Gen 3: Free binary tree
+  - [0, 1, 1]       # Gen 4: 2-symbol chain (binary strings)
+  - [0, 0, 0, 0]    # Gen 5: 4-element finite type (C4 / V4 group carrier)
+  - [0, 0, 1]       # Gen 6: 2-base unary chain
+  - [0, 0, 2]       # Gen 7: 2-leaf binary tree
+multigen:
+  generations: 12
+  max_unary_per_type: 4
+  max_binary_per_type: 5
+  max_proof_attempts_per_gen: 14
+  epsilon_start: 0.25
+  epsilon_end: 0.05
+  alpha_reward: 0.75
+  max_cross_abstractions: 16
+  niche_quota_per_gen: 2
+  xabs_interval: 3
+v02_reward_weights:
+  G: 0.30
+  C: 0.25
+  L: 0.15
+  B: 0.15
+  U: 0.15
+  iso: 0.25
+  K: 0.05
+neural:
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_ff: 256
+  max_seq_len: 256
+  epochs_per_gen: 6
+  batch_size: 8
+  lr: 0.0005
+  rwr_temp: 2.0
+  value_weight: 0.6

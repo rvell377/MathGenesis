@@ -1,0 +1,33 @@
+experiment_id: E08_alien_abs_wide
+description: "Wider 12-generation grammar-driven space (260 cand/gen, 10 proof attempts/gen) + abstraction-only & isolation-penalty reward"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_weights:
+  G: 0.45
+  C: 0.35
+  U_conn: 0.20
+  isolation_penalty: 0.30
+  K: 0.05
+multigen:
+  generations: 12
+  max_total_defs: 12
+  new_defs_per_gen: 2
+  max_new_conjectures_per_gen: 260
+  max_proof_attempts_per_gen: 10
+  epsilon_start: 0.25
+  epsilon_end: 0.08
+  alpha_reward: 0.80
+  max_generic_abstractions_per_gen: 6
+neural:
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_ff: 256
+  max_seq_len: 256
+  epochs_per_gen: 6
+  batch_size: 8
+  lr: 0.0005
+  rwr_temp: 2.5
+  value_weight: 0.6

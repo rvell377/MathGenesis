@@ -1,0 +1,13 @@
+experiment_id: V02_f0_open
+description: "v0.2-Step 1: Data-free Foundation-1 (0 pre-given data types) -> open-ended inductive type generation, generic ops, R_f relations, forall-exists inverses, and cross-type abstraction"
+foundation: F1
+classical_axioms: []
+seed: 42
+inductive_signatures:
+  - [0, 0]       # 2-element finite type (Bool / Z_2 carrier)
+  - [0, 0, 0]    # 3-element finite type (Z_3 carrier)
+  - [0, 1]       # Unary chain type (Nat-isomorphic)
+  - [0, 2]       # Free binary tree / magma type
+max_unary_per_type: 4
+max_binary_per_type: 5
+max_cross_abstractions: 12

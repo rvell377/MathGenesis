@@ -1,0 +1,17 @@
+experiment_id: E04
+description: "Prioritize fertility / future research generation (F)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: true
+reward_preset: E04
+weights:
+  N: 0.10
+  C: 0.10
+  U: 0.10
+  G: 0.10
+  F: 0.60
+  K: 0.05
+search:
+  max_defs: 12
+  max_conjectures: 80

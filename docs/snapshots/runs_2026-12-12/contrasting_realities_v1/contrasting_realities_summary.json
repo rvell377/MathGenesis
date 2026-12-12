@@ -1,0 +1,480 @@
+{
+  "realities": {
+    "Reality-A": {
+      "C0": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 0.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 6.0,
+        "mean_invariants": 0.0,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 2.607,
+        "mean_mdl_ast": 1014.0,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C1": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 6.0,
+        "mean_invariants": 8.0,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 11.406,
+        "mean_mdl_ast": 5222.0,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C2": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 0.9444,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 5.67,
+        "mean_invariants": 2.0,
+        "mean_action_rewrites": 0.6,
+        "mean_inv_reuses": 6.0,
+        "mean_lean_ms": 5.998,
+        "mean_mdl_ast": 2864.1,
+        "any_axioms": false,
+        "all_cli_verified": true
+      }
+    },
+    "Reality-B": {
+      "C0": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 0.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 5.2,
+        "mean_invariants": 0.0,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 2.509,
+        "mean_mdl_ast": 949.7,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C1": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 5.2,
+        "mean_invariants": 8.0,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 11.264,
+        "mean_mdl_ast": 5397.7,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C2": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 0.9889,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 5.13,
+        "mean_invariants": 3.27,
+        "mean_action_rewrites": 0.6,
+        "mean_inv_reuses": 4.73,
+        "mean_lean_ms": 7.234,
+        "mean_mdl_ast": 3386.1,
+        "any_axioms": false,
+        "all_cli_verified": true
+      }
+    },
+    "Reality-D": {
+      "C0": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 0.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 0.33,
+        "mean_invariants": 0.0,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 0.928,
+        "mean_mdl_ast": 280.0,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C1": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 0.33,
+        "mean_invariants": 0.47,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.0,
+        "mean_lean_ms": 1.381,
+        "mean_mdl_ast": 483.5,
+        "any_axioms": false,
+        "all_cli_verified": true
+      },
+      "C2": {
+        "worlds": 15,
+        "levels": {
+          "Lv1_reach": 1.0,
+          "Lv2_action_eq": 1.0,
+          "Lv3_unreach": 1.0
+        },
+        "false_accepted": 0,
+        "mean_action_laws": 0.33,
+        "mean_invariants": 0.07,
+        "mean_action_rewrites": 0.0,
+        "mean_inv_reuses": 0.4,
+        "mean_lean_ms": 1.085,
+        "mean_mdl_ast": 369.1,
+        "any_axioms": false,
+        "all_cli_verified": true
+      }
+    }
+  },
+  "c3_zero_shot_16st": {
+    "Reality-A": {
+      "reality": "Reality-A",
+      "train_worlds_8st": 24,
+      "eval_worlds_16st": 15,
+      "random_16st_hit_rate": 0.5667,
+      "C3_neural_16st_hit_rate": 1.0,
+      "wins": 14,
+      "losses": 0,
+      "ties": 1,
+      "cli_verified_sample": true
+    },
+    "Reality-B": {
+      "reality": "Reality-B",
+      "train_worlds_8st": 24,
+      "eval_worlds_16st": 15,
+      "random_16st_hit_rate": 0.4111,
+      "C3_neural_16st_hit_rate": 0.8,
+      "wins": 15,
+      "losses": 0,
+      "ties": 0,
+      "cli_verified_sample": true
+    },
+    "Reality-D": {
+      "reality": "Reality-D",
+      "train_worlds_8st": 24,
+      "eval_worlds_16st": 15,
+      "random_16st_hit_rate": 0.0222,
+      "C3_neural_16st_hit_rate": 0.0556,
+      "wins": 2,
+      "losses": 0,
+      "ties": 13,
+      "cli_verified_sample": true
+    }
+  },
+  "elapsed_sec": 169.71,
+  "sample_genealogies": {
+    "Reality-A": [
+      {
+        "step": 5,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0005",
+        "lhs_seq": [
+          1,
+          2,
+          0
+        ],
+        "rhs_seq": [
+          1
+        ]
+      },
+      {
+        "step": 6,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0006",
+        "lhs_seq": [
+          0,
+          0,
+          0
+        ],
+        "rhs_seq": [
+          2
+        ]
+      },
+      {
+        "step": 7,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0007",
+        "lhs_seq": [
+          2,
+          0,
+          1
+        ],
+        "rhs_seq": [
+          1
+        ]
+      },
+      {
+        "step": 8,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0008",
+        "lhs_seq": [
+          0,
+          1,
+          0
+        ],
+        "rhs_seq": [
+          1
+        ]
+      },
+      {
+        "step": 9,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0009",
+        "lhs_seq": [
+          1,
+          2
+        ],
+        "rhs_seq": [
+          0,
+          1
+        ]
+      },
+      {
+        "step": 10,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0010",
+        "lhs_seq": [
+          1,
+          1,
+          0
+        ],
+        "rhs_seq": [
+          0
+        ]
+      },
+      {
+        "step": 13,
+        "level": "Lv3_unreach",
+        "event": "invariant_invented",
+        "concept": "MG.Inv.0001",
+        "task_id": "MG.World.0001:L3_005"
+      },
+      {
+        "step": 14,
+        "level": "Lv3_unreach",
+        "event": "invariant_invented",
+        "concept": "MG.Inv.0002",
+        "task_id": "MG.World.0001:L3_006"
+      },
+      {
+        "step": 15,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_007"
+      },
+      {
+        "step": 16,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_008"
+      },
+      {
+        "step": 17,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_009"
+      },
+      {
+        "step": 18,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_010"
+      },
+      {
+        "step": 19,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_011"
+      },
+      {
+        "step": 20,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_012"
+      }
+    ],
+    "Reality-B": [
+      {
+        "step": 5,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0005",
+        "lhs_seq": [
+          2,
+          2,
+          0
+        ],
+        "rhs_seq": [
+          0
+        ]
+      },
+      {
+        "step": 6,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0006",
+        "lhs_seq": [
+          1,
+          2,
+          0
+        ],
+        "rhs_seq": [
+          1,
+          0
+        ]
+      },
+      {
+        "step": 7,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0007",
+        "lhs_seq": [
+          0,
+          1,
+          0
+        ],
+        "rhs_seq": [
+          1,
+          0
+        ]
+      },
+      {
+        "step": 8,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0008",
+        "lhs_seq": [
+          0,
+          2,
+          0
+        ],
+        "rhs_seq": [
+          0
+        ]
+      },
+      {
+        "step": 9,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0009",
+        "lhs_seq": [
+          2,
+          2,
+          1
+        ],
+        "rhs_seq": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "step": 10,
+        "level": "Lv2_action_eq",
+        "event": "action_law_proved",
+        "concept": "MG.RSol.0010",
+        "lhs_seq": [
+          0,
+          2,
+          2
+        ],
+        "rhs_seq": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "step": 13,
+        "level": "Lv3_unreach",
+        "event": "invariant_invented",
+        "concept": "MG.Inv.0001",
+        "task_id": "MG.World.0001:L3_005"
+      },
+      {
+        "step": 14,
+        "level": "Lv3_unreach",
+        "event": "invariant_invented",
+        "concept": "MG.Inv.0002",
+        "task_id": "MG.World.0001:L3_006"
+      },
+      {
+        "step": 15,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_007"
+      },
+      {
+        "step": 16,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_008"
+      },
+      {
+        "step": 17,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_009"
+      },
+      {
+        "step": 18,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_010"
+      },
+      {
+        "step": 19,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_011"
+      },
+      {
+        "step": 20,
+        "level": "Lv3_unreach",
+        "event": "invariant_reused",
+        "task_id": "MG.World.0001:L3_012"
+      }
+    ],
+    "Reality-D": []
+  }
+}

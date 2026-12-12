@@ -1,0 +1,343 @@
+{
+  "run_id": "E08_neural_abs_seed42",
+  "mode": "E08_neural_abs",
+  "seed": 42,
+  "generations": 8,
+  "elapsed_sec": 54.867,
+  "total_attempts": 48,
+  "total_hits": 23,
+  "hit_rate": 0.4792,
+  "final_analysis": {
+    "num_concrete_theorems": 23,
+    "num_clustered_theorems": 8,
+    "num_isolated_theorems": 7,
+    "isolated_rate": 0.3043,
+    "cluster_coverage": 0.3478,
+    "num_abstract_structures": 3,
+    "num_abstract_instances": 8,
+    "largest_connected_component": 22,
+    "num_connected_components": 9,
+    "catalog": [
+      {
+        "name": "MG.GAbs.0001",
+        "formula": "⟨A, f : A→A→A, e : A, u : A→A | ∀ x, f(e, x) = u(x)⟩",
+        "num_instances": 2,
+        "instances": [
+          {
+            "instance": "MG.GInst.0001_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0002"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0001_2",
+            "ops": [
+              "MG.D.0009"
+            ],
+            "theorems": [
+              "MG.T.0010"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0002",
+        "formula": "⟨A, f : A→A→A, e : A | ∀ x, f(e, x) = f(x, e)⟩",
+        "num_instances": 4,
+        "instances": [
+          {
+            "instance": "MG.GInst.0002_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0003"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0002_2",
+            "ops": [
+              "MG.D.0001"
+            ],
+            "theorems": [
+              "MG.T.0009"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0002_3",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0012"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0002_4",
+            "ops": [
+              "MG.D.0007"
+            ],
+            "theorems": [
+              "MG.T.0013"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0003",
+        "formula": "⟨A, u : A→A, f : A→A→A, e : A, v : A→A | ∀ x, f(f(e, x), e) = f(u(x), v(e))⟩",
+        "num_instances": 2,
+        "instances": [
+          {
+            "instance": "MG.GInst.0003_1",
+            "ops": [
+              "MG.D.0004",
+              "MG.D.0009"
+            ],
+            "theorems": [
+              "MG.T.0017"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0003_2",
+            "ops": [
+              "MG.D.0004",
+              "MG.D.0009"
+            ],
+            "theorems": [
+              "MG.T.0022"
+            ]
+          }
+        ]
+      }
+    ],
+    "isolated_theorem_names": [
+      "MG.T.0001",
+      "MG.T.0006",
+      "MG.T.0007",
+      "MG.T.0011",
+      "MG.T.0018",
+      "MG.T.0020",
+      "MG.T.0023"
+    ],
+    "clustered_theorem_names": [
+      "MG.T.0002",
+      "MG.T.0003",
+      "MG.T.0009",
+      "MG.T.0010",
+      "MG.T.0012",
+      "MG.T.0013",
+      "MG.T.0017",
+      "MG.T.0022"
+    ]
+  },
+  "final_R_abs": 7.7253,
+  "cli_verified": true,
+  "trajectory": [
+    {
+      "generation": 0,
+      "candidate_pool": 180,
+      "surviving_pool": 8,
+      "open_remaining": 7,
+      "attempts": 6,
+      "hits": 1,
+      "cum_theorems": 1,
+      "cum_abstractions": 0,
+      "cum_instances": 0,
+      "cluster_coverage": 0.0,
+      "isolated_rate": 1.0,
+      "largest_cc": 1,
+      "total_R_abs": -0.2587,
+      "train_stats": {
+        "num_positives": 7,
+        "num_negatives": 177,
+        "epochs": 6,
+        "initial_loss": 4.99631,
+        "final_loss": 4.38186,
+        "lm_loss": 4.38172,
+        "value_loss": 0.00022,
+        "vocab_size": 66
+      }
+    },
+    {
+      "generation": 1,
+      "candidate_pool": 180,
+      "surviving_pool": 13,
+      "open_remaining": 18,
+      "attempts": 6,
+      "hits": 2,
+      "cum_theorems": 3,
+      "cum_abstractions": 0,
+      "cum_instances": 0,
+      "cluster_coverage": 0.0,
+      "isolated_rate": 0.3333,
+      "largest_cc": 2,
+      "total_R_abs": -0.1278,
+      "train_stats": {
+        "num_positives": 11,
+        "num_negatives": 347,
+        "epochs": 6,
+        "initial_loss": 2.80019,
+        "final_loss": 1.93874,
+        "lm_loss": 2.32609,
+        "value_loss": 0.00056,
+        "vocab_size": 67
+      }
+    },
+    {
+      "generation": 2,
+      "candidate_pool": 180,
+      "surviving_pool": 17,
+      "open_remaining": 34,
+      "attempts": 6,
+      "hits": 1,
+      "cum_theorems": 4,
+      "cum_abstractions": 0,
+      "cum_instances": 0,
+      "cluster_coverage": 0.0,
+      "isolated_rate": 0.25,
+      "largest_cc": 3,
+      "total_R_abs": 0.0133,
+      "train_stats": {
+        "num_positives": 14,
+        "num_negatives": 512,
+        "epochs": 6,
+        "initial_loss": 1.77032,
+        "final_loss": 1.13439,
+        "lm_loss": 1.134,
+        "value_loss": 0.00066,
+        "vocab_size": 69
+      }
+    },
+    {
+      "generation": 3,
+      "candidate_pool": 180,
+      "surviving_pool": 11,
+      "open_remaining": 43,
+      "attempts": 6,
+      "hits": 2,
+      "cum_theorems": 6,
+      "cum_abstractions": 0,
+      "cum_instances": 0,
+      "cluster_coverage": 0.0,
+      "isolated_rate": 0.3333,
+      "largest_cc": 4,
+      "total_R_abs": -0.1705,
+      "train_stats": {
+        "num_positives": 18,
+        "num_negatives": 682,
+        "epochs": 6,
+        "initial_loss": 1.02292,
+        "final_loss": 0.7714,
+        "lm_loss": 0.77087,
+        "value_loss": 0.00089,
+        "vocab_size": 69
+      }
+    },
+    {
+      "generation": 4,
+      "candidate_pool": 180,
+      "surviving_pool": 21,
+      "open_remaining": 60,
+      "attempts": 6,
+      "hits": 4,
+      "cum_theorems": 10,
+      "cum_abstractions": 2,
+      "cum_instances": 4,
+      "cluster_coverage": 0.4,
+      "isolated_rate": 0.3,
+      "largest_cc": 13,
+      "total_R_abs": 4.2189,
+      "train_stats": {
+        "num_positives": 30,
+        "num_negatives": 841,
+        "epochs": 6,
+        "initial_loss": 1.39197,
+        "final_loss": 0.56406,
+        "lm_loss": 0.75332,
+        "value_loss": 0.01938,
+        "vocab_size": 79
+      }
+    },
+    {
+      "generation": 5,
+      "candidate_pool": 180,
+      "surviving_pool": 9,
+      "open_remaining": 66,
+      "attempts": 6,
+      "hits": 3,
+      "cum_theorems": 13,
+      "cum_abstractions": 2,
+      "cum_instances": 6,
+      "cluster_coverage": 0.4615,
+      "isolated_rate": 0.3077,
+      "largest_cc": 17,
+      "total_R_abs": 5.8991,
+      "train_stats": {
+        "num_positives": 35,
+        "num_negatives": 1015,
+        "epochs": 6,
+        "initial_loss": 0.66404,
+        "final_loss": 0.4746,
+        "lm_loss": 0.55496,
+        "value_loss": 0.02022,
+        "vocab_size": 83
+      }
+    },
+    {
+      "generation": 6,
+      "candidate_pool": 180,
+      "surviving_pool": 22,
+      "open_remaining": 83,
+      "attempts": 6,
+      "hits": 5,
+      "cum_theorems": 18,
+      "cum_abstractions": 2,
+      "cum_instances": 6,
+      "cluster_coverage": 0.3333,
+      "isolated_rate": 0.3333,
+      "largest_cc": 20,
+      "total_R_abs": 5.5733,
+      "train_stats": {
+        "num_positives": 40,
+        "num_negatives": 1173,
+        "epochs": 6,
+        "initial_loss": 0.67724,
+        "final_loss": 0.40733,
+        "lm_loss": 0.49639,
+        "value_loss": 0.01702,
+        "vocab_size": 85
+      }
+    },
+    {
+      "generation": 7,
+      "candidate_pool": 180,
+      "surviving_pool": 24,
+      "open_remaining": 102,
+      "attempts": 6,
+      "hits": 5,
+      "cum_theorems": 23,
+      "cum_abstractions": 3,
+      "cum_instances": 8,
+      "cluster_coverage": 0.3478,
+      "isolated_rate": 0.3043,
+      "largest_cc": 22,
+      "total_R_abs": 7.7253,
+      "train_stats": {
+        "num_positives": 48,
+        "num_negatives": 1329,
+        "epochs": 6,
+        "initial_loss": 0.67112,
+        "final_loss": 0.44028,
+        "lm_loss": 0.4691,
+        "value_loss": 0.01711,
+        "vocab_size": 89
+      }
+    }
+  ],
+  "db_path": "runs\\e08_alien_v0.3\\E08_neural_abs_seed42\\knowledge.db",
+  "exported_lean_path": "runs\\e08_alien_v0.3\\E08_neural_abs_seed42\\exported_theory.lean"
+}

@@ -1,0 +1,542 @@
+{
+  "run_id": "E08_neural_abs_seed101",
+  "mode": "E08_neural_abs",
+  "seed": 101,
+  "generations": 8,
+  "elapsed_sec": 96.078,
+  "total_attempts": 48,
+  "total_hits": 28,
+  "hit_rate": 0.5833,
+  "final_analysis": {
+    "num_concrete_theorems": 28,
+    "num_clustered_theorems": 21,
+    "num_isolated_theorems": 6,
+    "isolated_rate": 0.2143,
+    "cluster_coverage": 0.75,
+    "num_abstract_structures": 8,
+    "num_abstract_instances": 24,
+    "largest_connected_component": 15,
+    "num_connected_components": 12,
+    "catalog": [
+      {
+        "name": "MG.GAbs.0001",
+        "formula": "⟨A, f : A→A→A, g : A→A→A, e : A, u : A→A | ∀ x, g(f(e, e), x) = f(e, u(x))⟩",
+        "num_instances": 4,
+        "instances": [
+          {
+            "instance": "MG.GInst.0001_1",
+            "ops": [
+              "MG.D.0001",
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0001"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0001_2",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0006"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0001_3",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0020"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0001_4",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0025"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0002",
+        "formula": "⟨A, f : A→A→A, u : A→A, e : A | ∀ x, u(f(x, e)) = f(u(e), x)⟩",
+        "num_instances": 2,
+        "instances": [
+          {
+            "instance": "MG.GInst.0002_1",
+            "ops": [
+              "MG.D.0001"
+            ],
+            "theorems": [
+              "MG.T.0005"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0002_2",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0007"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0003",
+        "formula": "⟨A, f : A→A→A, e : A, u : A→A | ∀ x, f(f(x, e), f(e, e)) = f(f(e, e), u(x))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0003_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0002"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0003_2",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0010"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0003_3",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0014"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0004",
+        "formula": "⟨A, f : A→A→A, e : A, u : A→A | ∀ x, f(f(x, e), e) = f(e, u(x))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0004_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0004"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0004_2",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0015"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0004_3",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0021"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0005",
+        "formula": "⟨A, f : A→A→A, g : A→A→A, e : A | ∀ x, g(f(e, x), e) = f(g(e, e), g(x, e))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0005_1",
+            "ops": [
+              "MG.D.0001",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0013"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0005_2",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0016"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0005_3",
+            "ops": [
+              "MG.D.0001",
+              "MG.D.0008"
+            ],
+            "theorems": [
+              "MG.T.0018"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0006",
+        "formula": "⟨A, f : A→A→A, u : A→A, e : A | ∀ x, f(u(e), f(e, x)) = f(f(e, e), u(x))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0006_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0012"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0006_2",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0017"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0006_3",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0023"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0007",
+        "formula": "⟨A, f : A→A→A, e : A, u : A→A | ∀ x, f(f(e, e), x) = f(e, u(x))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0007_1",
+            "ops": [
+              "MG.D.0002"
+            ],
+            "theorems": [
+              "MG.T.0006"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0007_2",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0020"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0007_3",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0025"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MG.GAbs.0008",
+        "formula": "⟨A, u : A→A, f : A→A→A, e : A | ∀ x, f(f(e, e), x) = f(u(e), f(x, e))⟩",
+        "num_instances": 3,
+        "instances": [
+          {
+            "instance": "MG.GInst.0008_1",
+            "ops": [
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0019"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0008_2",
+            "ops": [
+              "MG.D.0005",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0024"
+            ]
+          },
+          {
+            "instance": "MG.GInst.0008_3",
+            "ops": [
+              "MG.D.0004",
+              "MG.D.0006"
+            ],
+            "theorems": [
+              "MG.T.0028"
+            ]
+          }
+        ]
+      }
+    ],
+    "isolated_theorem_names": [
+      "MG.T.0008",
+      "MG.T.0009",
+      "MG.T.0011",
+      "MG.T.0022",
+      "MG.T.0026",
+      "MG.T.0027"
+    ],
+    "clustered_theorem_names": [
+      "MG.T.0001",
+      "MG.T.0002",
+      "MG.T.0004",
+      "MG.T.0005",
+      "MG.T.0006",
+      "MG.T.0007",
+      "MG.T.0010",
+      "MG.T.0012",
+      "MG.T.0013",
+      "MG.T.0014",
+      "MG.T.0015",
+      "MG.T.0016",
+      "MG.T.0017",
+      "MG.T.0018",
+      "MG.T.0019",
+      "MG.T.0020",
+      "MG.T.0021",
+      "MG.T.0023",
+      "MG.T.0024",
+      "MG.T.0025",
+      "MG.T.0028"
+    ]
+  },
+  "final_R_abs": 23.1939,
+  "cli_verified": true,
+  "trajectory": [
+    {
+      "generation": 0,
+      "candidate_pool": 180,
+      "surviving_pool": 17,
+      "open_remaining": 15,
+      "attempts": 6,
+      "hits": 2,
+      "cum_theorems": 2,
+      "cum_abstractions": 0,
+      "cum_instances": 0,
+      "cluster_coverage": 0.0,
+      "isolated_rate": 1.0,
+      "largest_cc": 1,
+      "total_R_abs": -0.5264,
+      "train_stats": {
+        "num_positives": 8,
+        "num_negatives": 167,
+        "epochs": 6,
+        "initial_loss": 6.47238,
+        "final_loss": 4.19394,
+        "lm_loss": 4.19358,
+        "value_loss": 0.00061,
+        "vocab_size": 67
+      }
+    },
+    {
+      "generation": 1,
+      "candidate_pool": 180,
+      "surviving_pool": 9,
+      "open_remaining": 20,
+      "attempts": 6,
+      "hits": 4,
+      "cum_theorems": 6,
+      "cum_abstractions": 1,
+      "cum_instances": 2,
+      "cluster_coverage": 0.3333,
+      "isolated_rate": 0.3333,
+      "largest_cc": 5,
+      "total_R_abs": 1.867,
+      "train_stats": {
+        "num_positives": 17,
+        "num_negatives": 340,
+        "epochs": 6,
+        "initial_loss": 3.93767,
+        "final_loss": 1.29565,
+        "lm_loss": 1.92479,
+        "value_loss": 0.02076,
+        "vocab_size": 73
+      }
+    },
+    {
+      "generation": 2,
+      "candidate_pool": 180,
+      "surviving_pool": 19,
+      "open_remaining": 35,
+      "attempts": 6,
+      "hits": 4,
+      "cum_theorems": 10,
+      "cum_abstractions": 3,
+      "cum_instances": 6,
+      "cluster_coverage": 0.6,
+      "isolated_rate": 0.2,
+      "largest_cc": 5,
+      "total_R_abs": 6.4666,
+      "train_stats": {
+        "num_positives": 29,
+        "num_negatives": 503,
+        "epochs": 6,
+        "initial_loss": 1.86096,
+        "final_loss": 0.92109,
+        "lm_loss": 0.97307,
+        "value_loss": 0.02148,
+        "vocab_size": 82
+      }
+    },
+    {
+      "generation": 3,
+      "candidate_pool": 180,
+      "surviving_pool": 20,
+      "open_remaining": 50,
+      "attempts": 6,
+      "hits": 5,
+      "cum_theorems": 15,
+      "cum_abstractions": 4,
+      "cum_instances": 9,
+      "cluster_coverage": 0.6,
+      "isolated_rate": 0.2667,
+      "largest_cc": 7,
+      "total_R_abs": 9.2346,
+      "train_stats": {
+        "num_positives": 40,
+        "num_negatives": 664,
+        "epochs": 6,
+        "initial_loss": 0.97147,
+        "final_loss": 0.62242,
+        "lm_loss": 0.64247,
+        "value_loss": 0.02011,
+        "vocab_size": 88
+      }
+    },
+    {
+      "generation": 4,
+      "candidate_pool": 180,
+      "surviving_pool": 33,
+      "open_remaining": 80,
+      "attempts": 6,
+      "hits": 3,
+      "cum_theorems": 18,
+      "cum_abstractions": 6,
+      "cum_instances": 14,
+      "cluster_coverage": 0.7778,
+      "isolated_rate": 0.1667,
+      "largest_cc": 11,
+      "total_R_abs": 15.209,
+      "train_stats": {
+        "num_positives": 52,
+        "num_negatives": 813,
+        "epochs": 6,
+        "initial_loss": 0.64426,
+        "final_loss": 0.43161,
+        "lm_loss": 0.49735,
+        "value_loss": 0.01797,
+        "vocab_size": 99
+      }
+    },
+    {
+      "generation": 5,
+      "candidate_pool": 180,
+      "surviving_pool": 27,
+      "open_remaining": 104,
+      "attempts": 6,
+      "hits": 3,
+      "cum_theorems": 21,
+      "cum_abstractions": 7,
+      "cum_instances": 18,
+      "cluster_coverage": 0.7619,
+      "isolated_rate": 0.1905,
+      "largest_cc": 13,
+      "total_R_abs": 18.169,
+      "train_stats": {
+        "num_positives": 60,
+        "num_negatives": 967,
+        "epochs": 6,
+        "initial_loss": 0.53772,
+        "final_loss": 0.381,
+        "lm_loss": 0.41069,
+        "value_loss": 0.01897,
+        "vocab_size": 103
+      }
+    },
+    {
+      "generation": 6,
+      "candidate_pool": 180,
+      "surviving_pool": 11,
+      "open_remaining": 111,
+      "attempts": 6,
+      "hits": 4,
+      "cum_theorems": 25,
+      "cum_abstractions": 8,
+      "cum_instances": 23,
+      "cluster_coverage": 0.8,
+      "isolated_rate": 0.16,
+      "largest_cc": 15,
+      "total_R_abs": 22.8031,
+      "train_stats": {
+        "num_positives": 70,
+        "num_negatives": 1136,
+        "epochs": 6,
+        "initial_loss": 0.39121,
+        "final_loss": 0.38132,
+        "lm_loss": 0.39503,
+        "value_loss": 0.01478,
+        "vocab_size": 109
+      }
+    },
+    {
+      "generation": 7,
+      "candidate_pool": 180,
+      "surviving_pool": 22,
+      "open_remaining": 130,
+      "attempts": 6,
+      "hits": 3,
+      "cum_theorems": 28,
+      "cum_abstractions": 8,
+      "cum_instances": 24,
+      "cluster_coverage": 0.75,
+      "isolated_rate": 0.2143,
+      "largest_cc": 15,
+      "total_R_abs": 23.1939,
+      "train_stats": {
+        "num_positives": 74,
+        "num_negatives": 1294,
+        "epochs": 6,
+        "initial_loss": 0.41355,
+        "final_loss": 0.28692,
+        "lm_loss": 0.33159,
+        "value_loss": 0.01516,
+        "vocab_size": 111
+      }
+    }
+  ],
+  "db_path": "runs\\individuals_v0.1\\Ind_01_seed101\\knowledge.db",
+  "exported_lean_path": "runs\\individuals_v0.1\\Ind_01_seed101\\exported_theory.lean"
+}

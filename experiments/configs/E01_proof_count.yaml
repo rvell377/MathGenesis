@@ -1,0 +1,17 @@
+experiment_id: E01
+description: "Prioritize raw proof count (constant reward per theorem)"
+foundation: F2
+classical_axioms: []
+seed: 42
+enable_abstraction: false
+reward_preset: E01
+weights:
+  N: 0.2
+  C: 0.0
+  U: 0.0
+  G: 0.0
+  F: 0.0
+  K: 0.01
+search:
+  max_defs: 12
+  max_conjectures: 80
