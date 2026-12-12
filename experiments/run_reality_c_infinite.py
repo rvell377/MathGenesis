@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 from engine.abstract_prover import AbstractTheoryProver, _instantiate_target_prop
 from engine.ast_types import app, apps, const, define_decl, prove_decl
 from engine.infinite_inductive import (
+    InductionVarGuide,
     InfiniteSchema,
     ProvedEquation,
     RecursiveOp,
@@ -173,6 +174,8 @@ def run_reality_c_infinite(
     allow_lemma_reuse: bool = True,
     allow_auto_lemmas: bool = True,
     do_abstraction: bool = True,
+    use_var_guide: bool = False,
+    guide_seed: int = 42,
     out_dir: Path = ROOT / "runs" / "reality_c_infinite_v1",
     verify_cli: bool = True,
     lean_backend_dir: Path = DEFAULT_LEAN_BACKEND_DIR,
@@ -209,6 +212,8 @@ def run_reality_c_infinite(
         next_thm_id = 1
         next_mop_id = 1
         next_ex_id = 1
+        var_guide = InductionVarGuide(seed=guide_seed) if use_var_guide else None
+        effort_counter = [0]
         for idx, sig in enumerate(sigs, start=1):
             t_name = f"MG.Type.{idx:04d}"
             schema = declare_infinite_schema(client, db, name=t_name, arity_sig=sig)
@@ -236,7 +241,12 @@ def run_reality_c_infinite(
                 allow_induction=allow_induction,
                 allow_lemma_reuse=allow_lemma_reuse,
                 allow_auto_lemmas=allow_auto_lemmas,
+                var_guide=var_guide,
+                train_guide=(var_guide is not None and idx <= max(2, len(sigs) // 2)),
+                effort_counter=effort_counter,
             )
+            if var_guide is not None and idx <= max(2, len(sigs) // 2):
+                var_guide.train_step()
             next_thm_id += len(thms)
             all_theorems.extend(thms)
             thms_by_schema.append(thms)
@@ -356,6 +366,7 @@ def run_reality_c_infinite(
         "num_existential_theorems": len(all_existentials),
         "num_homomorphisms": len(all_homomorphisms),
         "num_structural_induction_theorems": num_ind_thms,
+        "induction_var_attempts": effort_counter[0],
         "num_cross_type_bundles": len(theory_reports),
         "num_abstract_theorems": sum(len(r["abstract_theorems"]) for r in theory_reports),
         "num_transferred_theorems": sum(len(r["transferred_theorems"]) for r in theory_reports),

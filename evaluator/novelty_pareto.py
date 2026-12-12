@@ -194,6 +194,170 @@ def analyze_h1_run_novelty(run_dir: Path) -> dict[str, Any]:
     return report
 
 
+# ---------------------------------------------------------------------------
+# Item 4: Model-Theoretic Non-Reducibility Auditor (Offline Only)
+# ---------------------------------------------------------------------------
+
+
+def _eval_lifted_law_on_table(law: Term, arity: int, n: int, table: tuple[int, ...]) -> bool:
+    """Evaluate a lifted 1-op equational law ``∀ x0..x_{nv-1}, lhs = rhs`` on a finite table."""
+    from itertools import product as _prod
+
+    nv = 0
+    cur = law
+    while cur.get("tag") == "forall":
+        nv += 1
+        cur = cur["body"]
+    if nv == 0 or cur.get("tag") != "app":
+        return False
+    rhs = cur["arg"]
+    cur = cur["fn"]
+    if cur.get("tag") != "app":
+        return False
+    lhs = cur["arg"]
+
+    def _ev(node: Term, env: tuple[int, ...]) -> int:
+        tag = node["tag"]
+        if tag == "bvar":
+            return env[nv - 1 - node["idx"]]
+        if tag == "app":
+            args: list[Term] = []
+            c = node
+            while c["tag"] == "app":
+                args.append(c["arg"])
+                c = c["fn"]
+            args.reverse()
+            if len(args) != arity:
+                raise ValueError("Arity mismatch")
+            vals = [_ev(a, env) for a in args]
+            idx = 0
+            for v in vals:
+                idx = idx * n + v
+            return table[idx]
+        raise ValueError(f"Unsupported AST in lifted law: {tag}")
+
+    try:
+        for assign in _prod(range(n), repeat=nv):
+            if _ev(lhs, assign) != _ev(rhs, assign):
+                return False
+        return True
+    except Exception:
+        return False
+
+
+def _standard_algebra_models() -> dict[str, tuple[int, int, list[tuple[int, ...]]]]:
+    """Small representative finite models of standard human algebraic varieties:
+    name -> (arity, carrier_size, list_of_tables).
+    """
+    from itertools import product as _prod
+
+    # Unary models on n=3 (all 27 tables)
+    u3_all = list(_prod(range(3), repeat=3))
+    u_idem = [t for t in u3_all if all(t[t[x]] == t[x] for x in range(3))]
+    u_invol = [t for t in u3_all if all(t[t[x]] == x for x in range(3))]
+
+    # Binary models on n=2 (all 16 tables) + select n=3 standard models
+    b2_all = list(_prod(range(2), repeat=4))
+
+    def _is_assoc(t: tuple[int, ...], n: int) -> bool:
+        return all(
+            t[t[x * n + y] * n + z] == t[x * n + t[y * n + z]]
+            for x in range(n) for y in range(n) for z in range(n)
+        )
+
+    def _is_comm(t: tuple[int, ...], n: int) -> bool:
+        return all(t[x * n + y] == t[y * n + x] for x in range(n) for y in range(n))
+
+    def _is_idem(t: tuple[int, ...], n: int) -> bool:
+        return all(t[x * n + x] == x for x in range(n))
+
+    b_sg = [t for t in b2_all if _is_assoc(t, 2)]
+    b_csg = [t for t in b_sg if _is_comm(t, 2)]
+    b_band = [t for t in b_sg if _is_idem(t, 2)]
+    b_slat = [t for t in b_csg if _is_idem(t, 2)]
+    return {
+        "UnaryIdempotent": (1, 3, u_idem),
+        "UnaryInvolution": (1, 3, u_invol),
+        "Semigroup": (2, 2, b_sg),
+        "CommSemigroup": (2, 2, b_csg),
+        "Band": (2, 2, b_band),
+        "Semilattice": (2, 2, b_slat),
+    }
+
+
+def audit_db_non_reducibility(db_path: Path) -> list[dict[str, Any]]:
+    """Audit every ``MG.Theory.*`` in a single SQLite DB for model-theoretic non-reducibility."""
+    catalog = _build_standard_law_catalog()
+    std_models = _standard_algebra_models()
+    out: list[dict[str, Any]] = []
+    if not db_path.exists():
+        return out
+
+    conn = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        theories = conn.execute(
+            "SELECT name, value_ast_json FROM declarations WHERE kind = 'inductive' AND name LIKE 'MG.Theory.%'"
+        ).fetchall()
+        for row in theories:
+            tname = row["name"]
+            val = json.loads(row["value_ast_json"])
+            ctor_ty = val["ctors"][0]["type"]
+            # Infer op arity from 2nd binder of ctor_ty (∀ A (op : A -> A | A -> A -> A) ...)
+            op_ty = ctor_ty["body"]["binderType"]
+            arity = 0
+            c = op_ty
+            while c.get("tag") == "forall":
+                arity += 1
+                c = c["body"]
+            laws = _extract_theory_laws_from_ctor(ctor_ty)
+            matched_std = [catalog[canonical_equation_key(lw)] for lw in laws if canonical_equation_key(lw) in catalog]
+            novel_laws = len(laws) - len(matched_std)
+
+            reducible_to: list[str] = []
+            for sname, (s_ar, n_st, tables) in std_models.items():
+                if s_ar != arity or not tables:
+                    continue
+                # If EVERY standard model of sname satisfies ALL laws of this theory,
+                # then this theory is entailed by (reducible to) sname on small models!
+                if all(all(_eval_lifted_law_on_table(lw, arity, n_st, tbl) for lw in laws) for tbl in tables):
+                    reducible_to.append(sname)
+
+            out.append({
+                "db": str(db_path),
+                "theory": tname,
+                "arity": arity,
+                "num_laws": len(laws),
+                "matched_standard_laws": matched_std,
+                "novel_laws": novel_laws,
+                "reducible_to_standard_variety": reducible_to,
+                "non_reducible": (len(reducible_to) == 0 and novel_laws > 0),
+                "formula": format_abstract_law(ctor_ty),
+            })
+    finally:
+        conn.close()
+    return out
+
+
+def audit_directory_non_reducibility(root_dir: Path) -> dict[str, Any]:
+    """Recursively audit all ``knowledge.db`` files under ``root_dir`` for non-reducibility."""
+    all_recs: list[dict[str, Any]] = []
+    for dbp in sorted(root_dir.rglob("knowledge.db")):
+        all_recs.extend(audit_db_non_reducibility(dbp))
+    total = len(all_recs)
+    non_red = [r for r in all_recs if r["non_reducible"]]
+    reducible = [r for r in all_recs if r["reducible_to_standard_variety"]]
+    return {
+        "root_dir": str(root_dir),
+        "total_theories": total,
+        "reducible_to_standard_count": len(reducible),
+        "genuinely_non_reducible_count": len(non_red),
+        "non_reducible_ratio": round(len(non_red) / max(1, total), 4),
+        "sample_non_reducible": non_red[:15],
+        "sample_reducible": reducible[:15],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Offline Utility x Novelty Pareto audit on H1 runs.")
     parser.add_argument("--run-dir", type=Path, default=ROOT / "runs" / "h1_exploratory_10worlds_v1")

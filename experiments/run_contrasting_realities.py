@@ -482,9 +482,14 @@ def run_c3_search_guide_benchmark(
         model.train(rx, ry, epochs=18, lr=0.05, seed=42 + g * 17)
 
     # 2. Frozen evaluation on EXACT SAME full Lv3 task sets in unseen worlds
+    def _step_scorer(w: TransitionWorld, cand_v: int, _src: int, dst: int) -> float:
+        # Score how likely cand_v stays separated from dst (same frozen exogenous model!)
+        return model.score_features([extract_pair_structural_features(w, cand_v, dst)])[0]
+
     def _solve_full_set(
-        ws: int, use_guide: bool, w_dir: Path, do_cli: bool
+        ws: int, mode: str, w_dir: Path, do_cli: bool
     ) -> dict[str, Any]:
+        # mode: "random_order" | "task_order_guide" | "full_step_guide"
         w_dir.mkdir(parents=True, exist_ok=True)
         dbp = w_dir / "knowledge.db"
         if dbp.exists():
@@ -500,7 +505,7 @@ def run_c3_search_guide_benchmark(
                 max_lv3_unreach_true=12, max_lv3_unreach_false=2,
             )
             # Order the EXACT SAME full task list
-            if use_guide:
+            if mode in ("task_order_guide", "full_step_guide"):
                 feats = [extract_pair_structural_features(world, t.src or 0, t.dst or 0) for t in tasks]
                 scores = model.score_features(feats)
                 order = sorted(range(len(tasks)), key=lambda i: scores[i], reverse=True)
@@ -517,6 +522,7 @@ def run_c3_search_guide_benchmark(
             true_solved = 0
             false_acc = 0
             composes = 0
+            cegar_steps = [0]
             for task in ordered_tasks:
                 assert task.src is not None and task.dst is not None
                 is_true = truth[task.task_id]
@@ -524,7 +530,10 @@ def run_c3_search_guide_benchmark(
                     true_total += 1
                 pf, method = search_invariant_proof(
                     client, db, world, task.src, task.dst, inv_lib, inv_c,
-                    allow_reuse=True, step_budget=eval_step_budget,
+                    allow_reuse=True,
+                    step_budget=eval_step_budget,
+                    step_scorer=_step_scorer if mode == "full_step_guide" else None,
+                    step_counter=cegar_steps,
                 )
                 if pf is not None:
                     res = client.check_decl(prove_decl(f"MG.GEv.{sol_c:04d}", task.goal, pf), commit=True)
@@ -548,31 +557,46 @@ def run_c3_search_guide_benchmark(
                 "solve_rate": round(true_solved / max(1, true_total), 4),
                 "false_accepted": false_acc,
                 "composes": composes,
+                "cegar_steps": cegar_steps[0],
                 "invariants": len(inv_lib),
                 "cli_ok": cli_ok,
             }
 
-    rand_rates, guide_rates = [], []
-    rand_comp, guide_comp = 0, 0
+    rand_rates, guide_rates, full_rates = [], [], []
+    rand_comp = guide_comp = full_comp = 0
+    rand_steps = guide_steps = full_steps = 0
     wins = losses = ties = 0
+    full_wins = full_losses = full_ties = 0
     false_total = 0
     cli_all = True
     for idx, ws in enumerate(ev_seeds):
         do_cli = idx < verify_cli_sample
-        r0 = _solve_full_set(ws, False, out_dir / "eval" / f"s{ws}" / "random_order", do_cli)
-        r1 = _solve_full_set(ws, True, out_dir / "eval" / f"s{ws}" / "neural_guide", do_cli)
+        r0 = _solve_full_set(ws, "random_order", out_dir / "eval" / f"s{ws}" / "random_order", do_cli)
+        r1 = _solve_full_set(ws, "task_order_guide", out_dir / "eval" / f"s{ws}" / "task_order_guide", do_cli)
+        r2 = _solve_full_set(ws, "full_step_guide", out_dir / "eval" / f"s{ws}" / "full_step_guide", do_cli)
         rand_rates.append(r0["solve_rate"])
         guide_rates.append(r1["solve_rate"])
+        full_rates.append(r2["solve_rate"])
         rand_comp += r0["composes"]
         guide_comp += r1["composes"]
-        false_total += r0["false_accepted"] + r1["false_accepted"]
+        full_comp += r2["composes"]
+        rand_steps += r0["cegar_steps"]
+        guide_steps += r1["cegar_steps"]
+        full_steps += r2["cegar_steps"]
+        false_total += r0["false_accepted"] + r1["false_accepted"] + r2["false_accepted"]
         if r1["true_solved"] > r0["true_solved"]:
             wins += 1
         elif r1["true_solved"] < r0["true_solved"]:
             losses += 1
         else:
             ties += 1
-        if do_cli and (r0["cli_ok"] is not True or r1["cli_ok"] is not True):
+        if r2["true_solved"] > r0["true_solved"]:
+            full_wins += 1
+        elif r2["true_solved"] < r0["true_solved"]:
+            full_losses += 1
+        else:
+            full_ties += 1
+        if do_cli and (r0["cli_ok"] is not True or r1["cli_ok"] is not True or r2["cli_ok"] is not True):
             cli_all = False
 
     res = {
@@ -583,12 +607,21 @@ def run_c3_search_guide_benchmark(
         "eval_step_budget": eval_step_budget,
         "random_order_solve_rate": round(sum(rand_rates) / len(rand_rates), 4),
         "neural_guide_solve_rate": round(sum(guide_rates) / len(guide_rates), 4),
+        "full_step_guide_solve_rate": round(sum(full_rates) / len(full_rates), 4),
         "delta_pt": round((sum(guide_rates) - sum(rand_rates)) / len(rand_rates) * 100.0, 2),
+        "full_step_delta_pt": round((sum(full_rates) - sum(rand_rates)) / len(rand_rates) * 100.0, 2),
         "random_composes": rand_comp,
         "neural_composes": guide_comp,
+        "full_step_composes": full_comp,
+        "random_cegar_steps": rand_steps,
+        "neural_cegar_steps": guide_steps,
+        "full_step_cegar_steps": full_steps,
         "wins": wins,
         "losses": losses,
         "ties": ties,
+        "full_step_wins": full_wins,
+        "full_step_losses": full_losses,
+        "full_step_ties": full_ties,
         "false_accepted": false_total,
         "cli_verified_sample": cli_all,
     }

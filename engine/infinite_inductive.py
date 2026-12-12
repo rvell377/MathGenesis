@@ -779,6 +779,70 @@ def _prove_branch_eq(
     return None
 
 
+def extract_ind_var_features(lhs: SymTerm, rhs: SymTerm, v_name: str, num_vars: int) -> list[float]:
+    """Domain-free syntactic features of induction candidate variable ``v_name`` in ``lhs = rhs``."""
+    def _stats(t: SymTerm, depth: int = 0) -> tuple[int, int, int, int]:
+        # returns (total_occ, arg0_occ, deep_occ, op_root_arg0)
+        if t[0] == "var":
+            return (1, 0, 1 if depth >= 2 else 0, 0) if t[1] == v_name else (0, 0, 0, 0)
+        tot = a0 = deep = root0 = 0
+        for idx, a in enumerate(t[2]):
+            ct, ca, cd, cr = _stats(a, depth + 1)
+            tot += ct
+            a0 += ca
+            deep += cd
+            root0 += cr
+            if idx == 0 and a == ("var", v_name):
+                a0 += 1
+                if depth == 0 and t[0] == "op":
+                    root0 += 1
+        return tot, a0, deep, root0
+
+    lt, la0, ld, lr0 = _stats(lhs)
+    rt, ra0, rd, rr0 = _stats(rhs)
+    sz = float(max(1, _sym_size(lhs) + _sym_size(rhs)))
+    nv = float(max(1, num_vars))
+    return [
+        lt / sz,
+        rt / sz,
+        la0 / max(1.0, float(lt)),
+        ra0 / max(1.0, float(rt)),
+        float(lr0),
+        float(rr0),
+        (ld + rd) / sz,
+        1.0 / nv,
+    ]
+
+
+class InductionVarGuide:
+    """Exogenous-signal-only neural guide for choosing structural induction variables (R3)."""
+
+    def __init__(self, seed: int = 42) -> None:
+        from models.pure_mlp import PurePythonPolicyMLP
+
+        self.model = PurePythonPolicyMLP(in_dim=8, hidden_dim=24, seed=seed)
+        self.rx: list[list[float]] = []
+        self.ry: list[float] = []
+        self._trained = False
+        self._seed = seed
+
+    def order_vars(self, lhs: SymTerm, rhs: SymTerm, num_vars: int) -> list[int]:
+        if not self._trained or num_vars <= 1:
+            return list(range(num_vars))
+        feats = [extract_ind_var_features(lhs, rhs, f"v{i}", num_vars) for i in range(num_vars)]
+        scores = self.model.score_features(feats)
+        return sorted(range(num_vars), key=lambda i: scores[i], reverse=True)
+
+    def record_outcome(self, lhs: SymTerm, rhs: SymTerm, v_idx: int, num_vars: int, success: bool) -> None:
+        self.rx.append(extract_ind_var_features(lhs, rhs, f"v{v_idx}", num_vars))
+        self.ry.append(1.0 if success else 0.0)
+
+    def train_step(self, *, epochs: int = 12, lr: float = 0.05) -> None:
+        if len(self.rx) >= 4 and len(set(self.ry)) >= 2:
+            self.model.train(self.rx, self.ry, epochs=epochs, lr=lr, seed=self._seed + len(self.rx))
+            self._trained = True
+
+
 def prove_equation_by_induction(
     schema: InfiniteSchema,
     ops: dict[str, RecursiveOp],
@@ -789,6 +853,9 @@ def prove_equation_by_induction(
     *,
     allow_induction: bool = True,
     failed_subgoals: list[tuple[SymTerm, SymTerm]] | None = None,
+    var_guide: InductionVarGuide | None = None,
+    train_guide: bool = False,
+    effort_counter: list[int] | None = None,
 ) -> tuple[Term | None, str]:
     """Attempt to prove ``∀ v0..v_{k-1} : T, lhs = rhs`` via generic structural induction ``T.rec.{0}``."""
     T = const(schema.name)
@@ -808,8 +875,11 @@ def prove_equation_by_induction(
     if not allow_induction:
         return None, "no_induction"
 
-    # 1. Try structural induction on each variable v_idx
-    for v_idx in range(num_vars):
+    # 1. Try structural induction on each variable v_idx (guided by var_guide if provided)
+    var_order = var_guide.order_vars(lhs_sym, rhs_sym, num_vars) if var_guide is not None else list(range(num_vars))
+    for v_idx in var_order:
+        if effort_counter is not None:
+            effort_counter[0] += 1
         v_name = f"v{v_idx}"
         motive_vmap = {f"v{i}": (num_vars - 1 - i) + 1 for i in range(num_vars)}
         motive_vmap[v_name] = 0
@@ -876,11 +946,15 @@ def prove_equation_by_induction(
             minors.append(minor)
 
         if ok_all:
+            if var_guide is not None and train_guide:
+                var_guide.record_outcome(lhs_sym, rhs_sym, v_idx, num_vars, True)
             rec_app = apps(const(schema.rec_name, [0]), motive, *minors, bvar(num_vars - 1 - v_idx))
             pf = rec_app
             for i in range(num_vars - 1, -1, -1):
                 pf = lam(T, pf, name=f"v{i}")
             return pf, f"structural_induction_v{v_idx}"
+        elif var_guide is not None and train_guide:
+            var_guide.record_outcome(lhs_sym, rhs_sym, v_idx, num_vars, False)
 
     return None, "unsolved"
 
@@ -897,6 +971,9 @@ def discover_infinite_theorems(
     allow_lemma_reuse: bool = True,
     allow_auto_lemmas: bool = True,
     max_auto_lemmas: int = 12,
+    var_guide: InductionVarGuide | None = None,
+    train_guide: bool = False,
+    effort_counter: list[int] | None = None,
 ) -> tuple[list[ProvedEquation], int]:
     """Multi-round structural induction discovery with impasse-driven auto-lemma invention."""
     ops_map = {o.name: o for o in ops}
@@ -926,6 +1003,9 @@ def discover_infinite_theorems(
                 lemma_pool,
                 allow_induction=allow_induction,
                 failed_subgoals=failed_subgoals if (allow_induction and allow_lemma_reuse and allow_auto_lemmas) else None,
+                var_guide=var_guide,
+                train_guide=train_guide,
+                effort_counter=effort_counter,
             )
             if pf is None:
                 continue

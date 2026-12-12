@@ -414,6 +414,8 @@ def search_invariant_proof(
     *,
     allow_reuse: bool = True,
     step_budget: int | None = None,
+    step_scorer: Any | None = None,
+    step_counter: list[int] | None = None,
 ) -> tuple[Term | None, str]:
     """Budgeted counterexample-guided grammar search for invariant ``Inv : S -> Prop``.
 
@@ -424,8 +426,8 @@ def search_invariant_proof(
       3. Zero-step atomic grammar predicates (action fixed-point sets and action images).
       4. Counterexample-guided refinement (CEGAR) from ``{src}``, where each step either
          composes with a library invariant ``P ∪ Q`` (when ``allow_reuse``) or absorbs a
-         single counterexample transition, failing cleanly with ``budget_exceeded`` if
-         the budget is exhausted.
+         single counterexample transition (optionally guided by ``step_scorer``), failing
+         cleanly with ``budget_exceeded`` if the budget is exhausted.
     """
     n = world.num_states
     budget = max(2, n // 2) if step_budget is None else step_budget
@@ -458,37 +460,54 @@ def search_invariant_proof(
             inv_obj = _commit_invariant_predicate(client, db, world, mask, inv_library, inv_counter)
             return _build_invariant_induction_proof(world, inv_obj, src, dst), "s2_inv_atomic"
 
-    # 4) Budgeted CEGAR refinement with optional library composition (P ∪ Q)
+    # 4) Budgeted CEGAR refinement with optional library composition (P ∪ Q) & neural frontier guide
     cur_set: set[int] = {src}
     steps = 0
     used_composition = False
 
     while True:
-        # Find a preservation counterexample: u ∈ cur_set with act_a(u) ∉ cur_set
-        counterexample: int | None = None
+        # Collect preservation counterexamples: v = act_a(u) ∉ cur_set for u ∈ cur_set
+        frontier: list[int] = []
+        seen_f: set[int] = set()
         for u in sorted(cur_set):
             for tbl in world.action_tables:
                 v = tbl[u]
-                if v not in cur_set:
-                    counterexample = v
-                    break
-            if counterexample is not None:
-                break
+                if v not in cur_set and v not in seen_f:
+                    seen_f.add(v)
+                    frontier.append(v)
 
-        if counterexample is None:
-            # Preserved invariant found within budget!
+        if not frontier:
             mask = tuple(i in cur_set for i in range(n))
             inv_obj = _commit_invariant_predicate(client, db, world, mask, inv_library, inv_counter)
             tag = "s2_inv_compose" if used_composition else "s2_inv_cegar"
             return _build_invariant_induction_proof(world, inv_obj, src, dst), tag
 
-        if counterexample == dst:
+        if dst in frontier:
             return None, "refuted_reachable"
 
         if steps >= budget:
             return None, "budget_exceeded"
 
         steps += 1
+        if step_counter is not None:
+            step_counter[0] += 1
+
+        # Pick which frontier counterexample to resolve next
+        if step_scorer is not None and len(frontier) > 1:
+            # Prefer counterexamples that can immediately compose with a library invariant,
+            # breaking ties (or ranking all candidates) with the neural step_scorer!
+            scored: list[tuple[int, float, int]] = []
+            for v in frontier:
+                can_comp = 1 if (
+                    allow_reuse and any(inv.mask[v] and not inv.mask[dst] for inv in same_world_invs)
+                ) else 0
+                sc = float(step_scorer(world, v, src, dst))
+                scored.append((can_comp, sc, v))
+            scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            counterexample = scored[0][2]
+        else:
+            counterexample = frontier[0]
+
         # If reuse is allowed, try composing with a verified library invariant Q containing counterexample
         composed = False
         if allow_reuse:
