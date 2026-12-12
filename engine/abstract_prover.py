@@ -716,6 +716,7 @@ class AbstractTheoryProver:
                     "theory": theory.name,
                     "num_transfers": len(xfers_for_thm),
                     "used_axioms": res.get("used_axioms", []),
+                    "target_prop": target_prop,
                 }
             )
 
