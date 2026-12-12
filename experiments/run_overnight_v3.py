@@ -282,7 +282,7 @@ def run_overnight_v3(
     h1_suites = [
         ("cliff16_80worlds", list(range(2000, 2080)), H1Config(max_exhaustive_cases=16, drop_unused_var_laws=True)),
         ("cliff27_60worlds", list(range(2100, 2160)), H1Config(max_exhaustive_cases=27, drop_unused_var_laws=True)),
-        ("oos5_cliff25_60worlds", list(range(2200, 2260)), H1Config(max_exhaustive_cases=25, oos_size=5, drop_unused_var_laws=True)),
+        ("oos5_cliff25_60worlds", list(range(2200, 2260)), H1Config(out_of_size_card=5, max_exhaustive_cases=25, drop_unused_var_laws=True)),
     ]
     t4_h1_res: dict[str, Any] = checkpoint["tracks"].get("track4a_h1_200w", {})
     t4a_t0 = time.perf_counter()
@@ -429,8 +429,8 @@ def run_overnight_v3(
         ])
         for sp, r in t3b.items():
             lines.append(
-                f"| `{sp}` | {r['random_mean']*100:.1f}% ± {r['random_std']*100:.1f}% | "
-                f"**{r['neural_mean']*100:.1f}% ± {r['neural_std']*100:.1f}%** | "
+                f"| `{sp}` ({r.get('num_states', '?')}st) | {r['N0_mean']*100:.1f}% ± {r['N0_std']*100:.1f}% | "
+                f"**{r['N1_mean']*100:.1f}% ± {r['N1_std']*100:.1f}%** | "
                 f"{r['total_wins']}W-{r['total_losses']}L-{r['total_ties']}T | {'PASS' if r['all_cli_ok'] else 'FAIL'} |"
             )
         lines.append("")
@@ -448,15 +448,15 @@ def run_overnight_v3(
             for cond in ("B0", "B1", "B2"):
                 a = agg[cond]
                 lines.append(
-                    f"| `{sname}` | `{cond}` | {_fmt_pct(a['mean_all_true_solve_rate'])} | "
-                    f"{_fmt_pct(a['mean_unseen_props_solve_rate'])} | {_fmt_pct(a['mean_unseen_ops_solve_rate'])} | "
-                    f"{_fmt_pct(a['mean_out_of_size_solve_rate'])} | {a['total_false_accepted']} | "
+                    f"| `{sname}` | `{cond}` | {_fmt_pct(a['mean_true_solve_rate_all'])} | "
+                    f"{_fmt_pct(a['mean_true_solve_rate_unseen_props'])} | {_fmt_pct(a['mean_true_solve_rate_unseen_ops'])} | "
+                    f"{_fmt_pct(a['mean_true_solve_rate_out_of_size'])} | {a['total_false_accepted']} | "
                     f"{a['mean_total_sec']:.2f} | {a['mean_library_ast_nodes']:.0f} | {'PASS' if a['all_cli_verified'] else 'FAIL'} |"
                 )
         lines.append("")
 
     t4b = checkpoint["tracks"].get("track4b_b2_neural_60x60", {})
-    if t4b and "aggregate" in t4b:
+    if t4b and "B2_all" in t4b:
         lines.extend([
             "## Track 4B: B2_neural Exogenous Theory-Fit Filter (60 Train -> 60 Unseen Eval Worlds)",
             "",
@@ -464,11 +464,11 @@ def run_overnight_v3(
             "|---|---:|---:|---:|---:|---:|---:|---:|---|",
         ])
         for mode in ("B2_all", "B2_neural"):
-            a = t4b["aggregate"][mode]
+            a = t4b[mode]
             lines.append(
-                f"| `{mode}` | {_fmt_pct(a['mean_all_solve'])} | {_fmt_pct(a['mean_unseen_ops_solve'])} | "
-                f"{a['total_false_accepted']} | {a['mean_util_sec']:.3f} | {a['mean_lean_calls']:.1f} | "
-                f"{a['mean_lean_ms']:.2f} | {a['mean_skipped_fits']:.2f} | {'PASS' if a['all_cli_verified'] else 'FAIL'} |"
+                f"| `{mode}` | {_fmt_pct(a['mean_all_solve_rate'])} | {_fmt_pct(a['mean_unseen_ops_solve_rate'])} | "
+                f"{a['total_false_accepted']} | {a['mean_util_sec']:.3f} | {a['mean_util_lean_calls']:.1f} | "
+                f"{a['mean_util_lean_ms']:.2f} | {a['mean_skipped_by_neural']:.2f} | {'PASS' if a['all_cli_verified'] else 'FAIL'} |"
             )
         lines.append("")
 
