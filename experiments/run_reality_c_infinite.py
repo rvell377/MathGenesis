@@ -28,8 +28,10 @@ from engine.infinite_inductive import (
     ProvedEquation,
     RecursiveOp,
     declare_infinite_schema,
+    discover_cross_type_homomorphisms,
     discover_existential_theorems,
     discover_infinite_theorems,
+    discover_multi_op_theorems,
     synthesize_grammar_ops,
 )
 from engine.kernel_client import DEFAULT_LEAN_BACKEND_DIR, KernelClient, verify_lean_file_cli
@@ -187,7 +189,11 @@ def run_reality_c_infinite(
     schemas: list[InfiniteSchema] = []
     all_ops: list[RecursiveOp] = []
     all_theorems: list[ProvedEquation] = []
+    all_multi_op_theorems: list[ProvedEquation] = []
     all_existentials: list[dict[str, Any]] = []
+    all_homomorphisms: list[dict[str, Any]] = []
+    ops_by_schema: list[list[RecursiveOp]] = []
+    thms_by_schema: list[list[ProvedEquation]] = []
     per_schema_stats: list[dict[str, Any]] = []
     theory_reports: list[dict[str, Any]] = []
     unseen_transfer_summary: dict[str, Any] = {"unseen_instances": [], "unseen_transfers": []}
@@ -201,6 +207,7 @@ def run_reality_c_infinite(
 
         next_op_id = 1
         next_thm_id = 1
+        next_mop_id = 1
         next_ex_id = 1
         for idx, sig in enumerate(sigs, start=1):
             t_name = f"MG.Type.{idx:04d}"
@@ -217,6 +224,7 @@ def run_reality_c_infinite(
             )
             next_op_id += len(ops)
             all_ops.extend(ops)
+            ops_by_schema.append(ops)
 
             thms, num_props = discover_infinite_theorems(
                 client,
@@ -231,6 +239,15 @@ def run_reality_c_infinite(
             )
             next_thm_id += len(thms)
             all_theorems.extend(thms)
+            thms_by_schema.append(thms)
+
+            mop_thms: list[ProvedEquation] = []
+            if allow_induction and do_abstraction:
+                mop_thms, _ = discover_multi_op_theorems(
+                    client, db, schema, ops, thms, start_thm_id=next_mop_id
+                )
+                next_mop_id += len(mop_thms)
+                all_multi_op_theorems.extend(mop_thms)
 
             ex_thms: list[dict[str, Any]] = []
             if do_abstraction:
@@ -247,12 +264,27 @@ def run_reality_c_infinite(
                 "num_proposals": num_props,
                 "num_proved_theorems": len(thms),
                 "num_auto_lemmas": sum(1 for t in thms if t.method == "auto_subgoal_lemma"),
+                "num_multi_op_theorems": len(mop_thms),
                 "num_existential_theorems": len(ex_thms),
                 "methods": {
                     m: sum(1 for t in thms if t.method == m)
                     for m in sorted({t.method for t in thms})
                 },
             })
+
+        # Cross-type structure-preserving maps / homomorphisms (e.g. Tree/BitStr -> Chain)
+        if allow_induction and do_abstraction and len(schemas) >= 2:
+            map_id = 1
+            hom_id = 1
+            dst_sc, dst_ops, dst_thms = schemas[0], ops_by_schema[0], thms_by_schema[0]
+            for src_sc, src_ops in zip(schemas[1:], ops_by_schema[1:]):
+                cmaps, homs = discover_cross_type_homomorphisms(
+                    client, db, src_sc, src_ops, dst_sc, dst_ops, dst_thms,
+                    max_maps=4, start_map_id=map_id, start_hom_id=hom_id,
+                )
+                map_id += len(cmaps)
+                hom_id += len(homs)
+                all_homomorphisms.extend(homs)
 
         # Cross-structure abstraction across distinct exploration infinite types
         bundles: list[BundledTheory] = []
@@ -320,7 +352,9 @@ def run_reality_c_infinite(
         "num_proposals": total_proposals,
         "num_infinite_theorems": len(all_theorems),
         "num_auto_lemmas": sum(1 for t in all_theorems if t.method == "auto_subgoal_lemma"),
+        "num_multi_op_theorems": len(all_multi_op_theorems),
         "num_existential_theorems": len(all_existentials),
+        "num_homomorphisms": len(all_homomorphisms),
         "num_structural_induction_theorems": num_ind_thms,
         "num_cross_type_bundles": len(theory_reports),
         "num_abstract_theorems": sum(len(r["abstract_theorems"]) for r in theory_reports),

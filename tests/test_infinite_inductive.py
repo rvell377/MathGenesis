@@ -30,8 +30,13 @@ def test_reality_c_ablation_r0_r1_r2_and_unseen_infinite_transfer(tmp_path: Path
     assert r1["num_infinite_theorems"] > 0
     assert r2["num_infinite_theorems"] > r1["num_infinite_theorems"]
     assert r2["num_auto_lemmas"] >= 1
+    assert r2["num_multi_op_theorems"] >= 1
     assert r2["num_existential_theorems"] >= 1
+    assert r2["num_homomorphisms"] >= 1
     assert r2["num_cross_type_bundles"] >= 1
+    # Item 1 verification: binary-op abstract theory (MG.Theory.0001) must now yield internal theorems!
+    b2_theories = [t for t in r2["theories"] if t["theory_name"] == "MG.Theory.0001"]
+    assert b2_theories and b2_theories[0]["num_abstract_theorems"] >= 1
     assert r2["num_unseen_infinite_instances"] >= 1
     assert r2["num_unseen_infinite_transfers"] >= 1
 

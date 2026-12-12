@@ -295,10 +295,15 @@ class BoundedRewriteEngine:
             b2_terms = [bvar(m + k - 1 - s + n_vars) for s, kd in enumerate(theory.field_kinds) if kd == "b2"]
 
             # Uniform application grammar, with no named-law seed recipes.
+            # Binary operators need at least 3 applications (size 7) for multi-step rewrites.
             from engine.structural_search import terms
+            seed_max_size = 7 if has_b2 else 5
             seeds = terms(var_terms + c0_terms,
                           [(u, 1) for u in u1_terms] + [(f, 2) for f in b2_terms],
-                          max_size=5, max_terms=max_terms)
+                          max_size=seed_max_size, max_terms=max(max_terms, 140) if has_b2 else max_terms)
+            if has_b2:
+                # Prioritize deeper binary terms (size >= 5) first so 3-application seeds are explored
+                seeds.sort(key=_term_size, reverse=True)
 
             def _one_step_rewrites(t: Term) -> list[tuple[Term, Term]]:
                 out: list[tuple[Term, Term]] = []
@@ -312,7 +317,7 @@ class BoundedRewriteEngine:
                         if _match_rule_term(pat, t, r.num_vars, k, m, n_vars, binds) and all(b is not None for b in binds):
                             resolved = [b for b in binds if b is not None]
                             t_new = _subst_rule_term(rep, r.num_vars, k, m, n_vars, resolved)
-                            if _term_size(t_new) <= 13:
+                            if _term_size(t_new) <= 19:
                                 pf = apps(h_ref, *resolved)
                                 if not forward:
                                     pf = _symm_a(A, t_new, t, pf)

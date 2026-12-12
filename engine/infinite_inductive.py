@@ -498,6 +498,44 @@ def _sym_size(term: SymTerm) -> int:
     return 1 + sum(_sym_size(a) for a in term[2])
 
 
+def _generalize_common_subterms(lhs: SymTerm, rhs: SymTerm) -> list[tuple[SymTerm, SymTerm]]:
+    """Boyer-Moore / IsaPlanner-style common non-variable subterm generalization.
+
+    For any non-variable subterm ``sub`` (size >= 2) appearing on BOTH sides of
+    ``(lhs, rhs)``, produces a generalized candidate ``(lhs[sub := g], rhs[sub := g])``.
+    """
+    def _collect_nonvar(t: SymTerm, out: set[SymTerm]) -> None:
+        if t[0] == "var":
+            return
+        if _sym_size(t) >= 2:
+            out.add(t)
+        for a in t[2]:
+            _collect_nonvar(a, out)
+
+    def _replace(t: SymTerm, target: SymTerm, rep: SymTerm) -> SymTerm:
+        if t == target:
+            return rep
+        if t[0] == "var":
+            return t
+        return (t[0], t[1], tuple(_replace(a, target, rep) for a in t[2]))
+
+    ls: set[SymTerm] = set()
+    rs: set[SymTerm] = set()
+    _collect_nonvar(lhs, ls)
+    _collect_nonvar(rhs, rs)
+    common = sorted(ls & rs, key=_sym_size, reverse=True)
+    out: list[tuple[SymTerm, SymTerm]] = []
+    for sub in common[:3]:
+        if sub == lhs or sub == rhs:
+            continue
+        rep: SymTerm = ("var", "_gen0")
+        gl = _replace(lhs, sub, rep)
+        gr = _replace(rhs, sub, rep)
+        if gl != gr:
+            out.append((gl, gr))
+    return out
+
+
 def _normalize_subgoal(lhs: SymTerm, rhs: SymTerm) -> tuple[int, SymTerm, SymTerm]:
     """Rename variables appearing in (lhs, rhs) deterministically to v0, v1, ..."""
     order: list[str] = []
@@ -900,10 +938,15 @@ def discover_infinite_theorems(
                 next_id += 1
                 new_in_round += 1
 
-        # Impasse-driven automatic lemma invention from failed induction subgoals!
+        # Impasse-driven automatic lemma invention (+ common-subterm generalization!)
         auto_added = 0
         if allow_induction and allow_lemma_reuse and allow_auto_lemmas and failed_subgoals:
+            expanded_subgoals: list[tuple[SymTerm, SymTerm]] = []
             for raw_l, raw_r in failed_subgoals:
+                expanded_subgoals.append((raw_l, raw_r))
+                expanded_subgoals.extend(_generalize_common_subterms(raw_l, raw_r))
+
+            for raw_l, raw_r in expanded_subgoals:
                 if auto_lemma_id > max_auto_lemmas:
                     break
                 lnv, nl, nr = _normalize_subgoal(raw_l, raw_r)
@@ -1024,3 +1067,531 @@ def discover_existential_theorems(
                 next_id += 1
 
     return results
+
+
+# ---------------------------------------------------------------------------
+# Multi-Op Interaction Discovery (Item 2b-1: Distributivity / Self-Homomorphism)
+# ---------------------------------------------------------------------------
+
+
+def _ops_in_sym(term: SymTerm) -> set[str]:
+    if term[0] == "var":
+        return set()
+    out: set[str] = {term[1]} if term[0] == "op" else set()
+    for a in term[2]:
+        out.update(_ops_in_sym(a))
+    return out
+
+
+def discover_multi_op_theorems(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema: InfiniteSchema,
+    ops: list[RecursiveOp],
+    existing_proved: list[ProvedEquation],
+    *,
+    max_pairs: int = 8,
+    max_candidates_per_pair: int = 10,
+    start_thm_id: int = 1,
+) -> tuple[list[ProvedEquation], int]:
+    """Discover equations involving TWO distinct recursive ops simultaneously
+    (e.g. distributivity, absorption, unary-over-binary homomorphisms) with zero templates."""
+    if len(ops) < 2:
+        return [], 0
+
+    ops_map = {o.name: o for o in ops}
+    samples = enumerate_closed_samples(schema, max_depth=2, max_samples=4)
+    proved_pool = list(existing_proved)
+    proved_keys = {(t.num_vars, t.lhs_sym, t.rhs_sym) for t in existing_proved}
+    new_proved: list[ProvedEquation] = []
+    total_proposals = 0
+    next_id = start_thm_id
+
+    pairs: list[tuple[RecursiveOp, RecursiveOp]] = []
+    for i in range(len(ops)):
+        for j in range(i + 1, len(ops)):
+            pairs.append((ops[i], ops[j]))
+    pairs = pairs[:max_pairs]
+
+    for op1, op2 in pairs:
+        proposals: list[tuple[int, SymTerm, SymTerm, Term]] = []
+        seen_pair_keys: set[tuple[int, SymTerm, SymTerm]] = set()
+        for nv in (1, 2):
+            v_terms = [bvar(i) for i in range(nv)]
+            bvar_names = [f"v{i}" for i in range(nv)]
+            sym_list = [(const(op1.name), op1.arity), (const(op2.name), op2.arity)]
+            cand_asts = terms(v_terms, sym_list, max_size=5, max_terms=80)
+            assigns = list(product(samples, repeat=nv))
+            buckets: dict[tuple[SymTerm, ...], list[SymTerm]] = {}
+            for ast_t in cand_asts:
+                sym_t = _ast_to_sym(ast_t, schema, bvar_names, {op1.name, op2.name})
+                if len(_sym_vars(sym_t)) < nv and nv > 1:
+                    continue
+                sig = tuple(
+                    _sym_reduce(_sym_subst(sym_t, {f"v{i}": xs[i] for i in range(nv)}), ops_map)
+                    for xs in assigns
+                )
+                prev_list = buckets.setdefault(sig, [])
+                for rep in prev_list:
+                    if sym_t == rep:
+                        continue
+                    used_ops = _ops_in_sym(sym_t) | _ops_in_sym(rep)
+                    if op1.name not in used_ops or op2.name not in used_ops:
+                        continue
+                    key = (nv, sym_t, rep)
+                    if key in proved_keys or key in seen_pair_keys:
+                        continue
+                    seen_pair_keys.add(key)
+                    proposals.append((nv, sym_t, rep, _build_eq_goal_ast(schema, nv, sym_t, rep)))
+                    if len(proposals) >= max_candidates_per_pair:
+                        break
+                if len(proposals) >= max_candidates_per_pair:
+                    break
+                prev_list.append(sym_t)
+            if len(proposals) >= max_candidates_per_pair:
+                break
+
+        total_proposals += len(proposals)
+        for nv, lhs_sym, rhs_sym, goal_ast in proposals:
+            pf, method = prove_equation_by_induction(
+                schema, ops_map, nv, lhs_sym, rhs_sym, proved_pool, allow_induction=True
+            )
+            if pf is None:
+                continue
+            thm_name = f"MG.VMOp.{next_id:04d}"
+            res = client.check_decl(prove_decl(thm_name, goal_ast, pf), commit=True)
+            if res.get("ok") and not res.get("used_axioms"):
+                db.record_declaration("theorem", thm_name, goal_ast, value_ast=pf, used_axioms=[], origin="search")
+                eq = ProvedEquation(thm_name, schema.name, nv, lhs_sym, rhs_sym, goal_ast, f"multi_op:{method}")
+                proved_pool.append(eq)
+                new_proved.append(eq)
+                proved_keys.add((nv, lhs_sym, rhs_sym))
+                next_id += 1
+
+    return new_proved, total_proposals
+
+
+# ---------------------------------------------------------------------------
+# Cross-Type Structure-Preserving Maps / Homomorphisms (Item 2b-2)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CrossTypeMap:
+    """A grammar-synthesized recursive map ``h : T1 -> T2`` via ``T1.rec.{1}``."""
+
+    name: str
+    src_schema: str
+    dst_schema: str
+    branch_templates: tuple[SymTerm, ...]  # Terms over T2 ctors/ops using ih0..ih{a-1}
+
+
+def _eval_cross_map(
+    val_src: SymTerm,
+    cmap: CrossTypeMap,
+    ops_dst: dict[str, RecursiveOp],
+) -> SymTerm:
+    """Evaluate ``h(val_src)`` on a closed ground term ``val_src : T1``."""
+    assert val_src[0] == "ctor"
+    c_idx = val_src[1]
+    c_args = val_src[2]
+    env: dict[str, SymTerm] = {}
+    for i, ca in enumerate(c_args):
+        env[f"ih{i}"] = _eval_cross_map(ca, cmap, ops_dst)
+    return _sym_reduce(_sym_subst(cmap.branch_templates[c_idx], env), ops_dst)
+
+
+def _sym_to_ast_with_custom(
+    term: SymTerm,
+    schema_dst: InfiniteSchema,
+    var_to_ast: dict[str, Term],
+) -> Term:
+    tag = term[0]
+    if tag == "var":
+        return var_to_ast[term[1]]
+    if tag == "ctor":
+        c = const(schema_dst.ctor_names[term[1]])
+        if not term[2]:
+            return c
+        return apps(c, *(_sym_to_ast_with_custom(a, schema_dst, var_to_ast) for a in term[2]))
+    if tag == "op":
+        return apps(const(term[1]), *(_sym_to_ast_with_custom(a, schema_dst, var_to_ast) for a in term[2]))
+    raise ValueError(f"Unknown SymTerm tag: {tag}")
+
+
+def _reduce_hom_expr(
+    expr: SymTerm,
+    cmap: CrossTypeMap,
+    op_src: RecursiveOp,
+    ops_dst: dict[str, RecursiveOp],
+) -> SymTerm:
+    """Reduce ``h(t_src)`` symbolically where ``t_src`` is built from ctors of T1 and vars x0.., y."""
+    # Symbolic evaluation of h applied to a T1 term
+    tag = expr[0]
+    if tag == "var":
+        return ("var", f"h_{expr[1]}")
+    if tag == "ctor":
+        c_idx = expr[1]
+        c_args = expr[2]
+        env = {f"ih{i}": _reduce_hom_expr(a, cmap, op_src, ops_dst) for i, a in enumerate(c_args)}
+        return _sym_reduce(_sym_subst(cmap.branch_templates[c_idx], env), ops_dst)
+    if tag == "op" and expr[1] == op_src.name:
+        # Unreduced op_src(x_i, ...) under h: represent as symbolic variable "hop_x_i"
+        arg0 = expr[2][0]
+        if arg0[0] == "var":
+            return ("var", f"hop_{arg0[1]}")
+        # Otherwise reduce op_src first!
+        red_src = _sym_reduce(expr, {op_src.name: op_src})
+        if red_src != expr:
+            return _reduce_hom_expr(red_src, cmap, op_src, ops_dst)
+    raise ValueError(f"Cannot symbolically map expr under {cmap.name}: {expr}")
+
+
+def _prove_branch_eq_custom(
+    lhs: SymTerm,
+    rhs: SymTerm,
+    *,
+    schema_dst: InfiniteSchema,
+    ops_dst: dict[str, RecursiveOp],
+    var_to_ast: dict[str, Term],
+    ihs: list[tuple[SymTerm, SymTerm, Term]],
+    proved_lemmas_dst: list[ProvedEquation],
+    depth: int = 0,
+) -> Term | None:
+    """Prove ``Eq T2 lhs rhs`` where symbolic leaves map to arbitrary T2 AST terms (e.g. ``h y``)."""
+    T2 = const(schema_dst.name)
+    lhs_n = _sym_reduce(lhs, ops_dst)
+    rhs_n = _sym_reduce(rhs, ops_dst)
+
+    def _to_ast(t: SymTerm) -> Term:
+        return _sym_to_ast_with_custom(t, schema_dst, var_to_ast)
+
+    def _refl(t: SymTerm) -> Term:
+        return apps(const(EQ_REFL_NAME, [1]), T2, _to_ast(t))
+
+    def _symm(a: SymTerm, b: SymTerm, h: Term) -> Term:
+        return apps(const(EQ_SYMM_NAME, [1]), T2, _to_ast(a), _to_ast(b), h)
+
+    def _trans(a: SymTerm, b: SymTerm, c: SymTerm, h1: Term, h2: Term) -> Term:
+        return apps(const(EQ_TRANS_NAME, [1]), T2, _to_ast(a), _to_ast(b), _to_ast(c), h1, h2)
+
+    if lhs_n == rhs_n:
+        return _refl(lhs_n)
+
+    for ih_l, ih_r, ih_pf in ihs:
+        if lhs_n == ih_l and rhs_n == ih_r:
+            return ih_pf
+        if lhs_n == ih_r and rhs_n == ih_l:
+            return _symm(ih_l, ih_r, ih_pf)
+
+    for lem in proved_lemmas_dst:
+        if lem.schema_name != schema_dst.name:
+            continue
+        for forward in (True, False):
+            pat_l = lem.lhs_sym if forward else lem.rhs_sym
+            pat_r = lem.rhs_sym if forward else lem.lhs_sym
+            sub: dict[str, SymTerm] = {}
+            if _match_pattern(pat_l, lhs_n, sub) and _match_pattern(pat_r, rhs_n, sub):
+                if all(f"v{i}" in sub for i in range(lem.num_vars)):
+                    arg_asts = [_to_ast(sub[f"v{i}"]) for i in range(lem.num_vars)]
+                    pf = apps(const(lem.name), *arg_asts)
+                    if not forward:
+                        pf = _symm(_sym_subst(lem.lhs_sym, sub), _sym_subst(lem.rhs_sym, sub), pf)
+                    return pf
+
+    if depth >= 3:
+        return None
+
+    if lhs_n[0] == rhs_n[0] and lhs_n[1] == rhs_n[1] and lhs_n[0] in ("ctor", "op"):
+        head_ast = const(schema_dst.ctor_names[lhs_n[1]]) if lhs_n[0] == "ctor" else const(lhs_n[1])
+        la, ra = lhs_n[2], rhs_n[2]
+        if len(la) == 1:
+            p0 = _prove_branch_eq_custom(
+                la[0], ra[0],
+                schema_dst=schema_dst, ops_dst=ops_dst, var_to_ast=var_to_ast,
+                ihs=ihs, proved_lemmas_dst=proved_lemmas_dst, depth=depth + 1,
+            )
+            if p0 is not None:
+                return apps(const(CONGR_ARG_NAME, [1, 1]), T2, T2, head_ast, _to_ast(la[0]), _to_ast(ra[0]), p0)
+        elif len(la) == 2:
+            p0 = _prove_branch_eq_custom(
+                la[0], ra[0],
+                schema_dst=schema_dst, ops_dst=ops_dst, var_to_ast=var_to_ast,
+                ihs=ihs, proved_lemmas_dst=proved_lemmas_dst, depth=depth + 1,
+            )
+            p1 = _prove_branch_eq_custom(
+                la[1], ra[1],
+                schema_dst=schema_dst, ops_dst=ops_dst, var_to_ast=var_to_ast,
+                ihs=ihs, proved_lemmas_dst=proved_lemmas_dst, depth=depth + 1,
+            )
+            if p0 is not None and p1 is not None:
+                return apps(
+                    const(CONGR_ARG2_NAME, [1, 1, 1]),
+                    T2, T2, T2, head_ast,
+                    _to_ast(la[0]), _to_ast(ra[0]), _to_ast(la[1]), _to_ast(ra[1]),
+                    p0, p1,
+                )
+
+    # Single-step rewrite via proved_lemmas_dst at root
+    if depth <= 1:
+        for lem in proved_lemmas_dst:
+            if lem.schema_name != schema_dst.name:
+                continue
+            for forward in (True, False):
+                pat_l = lem.lhs_sym if forward else lem.rhs_sym
+                pat_r = lem.rhs_sym if forward else lem.lhs_sym
+                sub = {}
+                if _match_pattern(pat_l, lhs_n, sub) and all(f"v{i}" in sub for i in range(lem.num_vars)):
+                    mid = _sym_reduce(_sym_subst(pat_r, sub), ops_dst)
+                    if mid == lhs_n:
+                        continue
+                    arg_asts = [_to_ast(sub[f"v{i}"]) for i in range(lem.num_vars)]
+                    pf_step = apps(const(lem.name), *arg_asts)
+                    if not forward:
+                        pf_step = _symm(_sym_subst(lem.lhs_sym, sub), _sym_subst(lem.rhs_sym, sub), pf_step)
+                    rest = _prove_branch_eq_custom(
+                        mid, rhs_n,
+                        schema_dst=schema_dst, ops_dst=ops_dst, var_to_ast=var_to_ast,
+                        ihs=ihs, proved_lemmas_dst=proved_lemmas_dst, depth=depth + 1,
+                    )
+                    if rest is not None:
+                        return _trans(lhs_n, mid, rhs_n, pf_step, rest)
+    return None
+
+
+def discover_cross_type_homomorphisms(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema_src: InfiniteSchema,
+    ops_src: list[RecursiveOp],
+    schema_dst: InfiniteSchema,
+    ops_dst: list[RecursiveOp],
+    lemmas_dst: list[ProvedEquation],
+    *,
+    max_maps: int = 4,
+    start_map_id: int = 1,
+    start_hom_id: int = 1,
+) -> tuple[list[CrossTypeMap], list[dict[str, Any]]]:
+    """Synthesize recursive maps ``h : T1 -> T2`` and prove structure-preserving
+    homomorphism theorems ``h(op1 x y) = op2 (h x) (h y)`` via ``T1.rec.{0}``."""
+    T1 = const(schema_src.name)
+    T2 = const(schema_dst.name)
+    ops_dst_map = {o.name: o for o in ops_dst}
+    samples_src = enumerate_closed_samples(schema_src, max_depth=2, max_samples=6)
+
+    # 1. Synthesize non-constant recursive maps h : T1 -> T2 via T1.rec.{1}
+    branch_opts: list[list[SymTerm]] = []
+    dst_b2 = [o for o in ops_dst if o.arity == 2]
+    for c_ar in schema_src.arity_sig:
+        if c_ar == 0:
+            opts = _enumerate_branch_terms(schema_dst, [], max_size=2)[:4]
+        else:
+            ih_vars = [f"ih{i}" for i in range(c_ar)]
+            opts = _enumerate_branch_terms(schema_dst, ih_vars, max_size=c_ar + 1)
+            # Also include binary op combinations of ih0, ih1 on T2 (e.g. tree size/sum!)
+            if c_ar == 2:
+                for b_op in dst_b2[:2]:
+                    opts.append(("op", b_op.name, (("var", "ih0"), ("var", "ih1"))))
+                    for d_idx, d_ar in enumerate(schema_dst.arity_sig):
+                        if d_ar == 1:
+                            opts.append(("ctor", d_idx, (("op", b_op.name, (("var", "ih0"), ("var", "ih1"))),)))
+            # Keep recursive branches using all ih_i
+            opts = [t for t in opts if all(f"ih{i}" in str(t) for i in range(c_ar))][:6]
+        branch_opts.append(opts)
+
+    maps: list[CrossTypeMap] = []
+    seen_sigs: set[tuple[SymTerm, ...]] = set()
+    mid = start_map_id
+    for combo in product(*branch_opts):
+        if len(maps) >= max_maps:
+            break
+        m_name = f"MG.Map.{mid:04d}"
+        tmp_map = CrossTypeMap(m_name, schema_src.name, schema_dst.name, combo)
+        sig = tuple(_eval_cross_map(s, tmp_map, ops_dst_map) for s in samples_src)
+        if len(set(sig)) <= 1 or sig in seen_sigs:
+            continue
+        # Compile to Lean T1.rec.{1} (fun _ => T2) minors... x
+        motive = lam(T1, T2, name="_")
+        minors: list[Term] = []
+        for c_idx, c_ar in enumerate(schema_src.arity_sig):
+            var_to_ast = {f"ih{i}": bvar(c_ar - 1 - i) for i in range(c_ar)}
+            body = _sym_to_ast_with_custom(combo[c_idx], schema_dst, var_to_ast)
+            for i in range(c_ar - 1, -1, -1):
+                body = lam(T2, body, name=f"ih{i}")
+            for i in range(c_ar - 1, -1, -1):
+                body = lam(T1, body, name=f"x{i}")
+            minors.append(body)
+        val_ast = lam(T1, apps(const(schema_src.rec_name, [1]), motive, *minors, bvar(0)), name="x")
+        ty = arrow(T1, T2)
+        res = client.check_decl(define_decl(m_name, ty, val_ast), commit=True)
+        if not res.get("ok") or res.get("used_axioms"):
+            continue
+        db.record_declaration("def", m_name, ty, value_ast=val_ast, used_axioms=[], origin="abstraction")
+        seen_sigs.add(sig)
+        maps.append(tmp_map)
+        mid += 1
+
+    # 2. Propose & prove homomorphism theorems: ∀ x y : T1, h (op1 x y) = op2 (h x) (h y)
+    hom_theorems: list[dict[str, Any]] = []
+    hid = start_hom_id
+    for cmap in maps:
+        h_c = const(cmap.name)
+        for op1 in ops_src:
+            for op2 in ops_dst:
+                if op1.arity != op2.arity:
+                    continue
+                # Fast observational test on samples_src
+                ok_obs = True
+                if op1.arity == 1:
+                    for x in samples_src:
+                        lhs_v = _eval_cross_map(_sym_reduce(("op", op1.name, (x,)), {op1.name: op1}), cmap, ops_dst_map)
+                        rhs_v = _sym_reduce(("op", op2.name, (_eval_cross_map(x, cmap, ops_dst_map),)), ops_dst_map)
+                        if lhs_v != rhs_v:
+                            ok_obs = False
+                            break
+                else:
+                    for x in samples_src[:4]:
+                        for y in samples_src[:4]:
+                            lhs_v = _eval_cross_map(_sym_reduce(("op", op1.name, (x, y)), {op1.name: op1}), cmap, ops_dst_map)
+                            rhs_v = _sym_reduce(
+                                ("op", op2.name, (_eval_cross_map(x, cmap, ops_dst_map), _eval_cross_map(y, cmap, ops_dst_map))),
+                                ops_dst_map,
+                            )
+                            if lhs_v != rhs_v:
+                                ok_obs = False
+                                break
+                        if not ok_obs:
+                            break
+                if not ok_obs:
+                    continue
+
+                # Prove via T1.rec.{0} on x : T1!
+                if op1.arity == 1:
+                    # Goal: ∀ x : T1, Eq T2 (h (op1 x)) (op2 (h x))
+                    goal = forall_(
+                        T1,
+                        apps(const(EQ_NAME, [1]), T2, app(h_c, app(const(op1.name), bvar(0))), app(const(op2.name), app(h_c, bvar(0)))),
+                        name="x",
+                    )
+                    motive = lam(
+                        T1,
+                        apps(const(EQ_NAME, [1]), T2, app(h_c, app(const(op1.name), bvar(0))), app(const(op2.name), app(h_c, bvar(0)))),
+                        name="z",
+                    )
+                    minors_pf: list[Term] = []
+                    ok_all = True
+                    for c_idx, c_ar in enumerate(schema_src.arity_sig):
+                        ctor_t: SymTerm = ("ctor", c_idx, tuple(("var", f"x{i}") for i in range(c_ar)))
+                        b_lhs = _reduce_hom_expr(("op", op1.name, (ctor_t,)), cmap, op1, ops_dst_map)
+                        b_rhs = _sym_reduce(("op", op2.name, (_reduce_hom_expr(ctor_t, cmap, op1, ops_dst_map),)), ops_dst_map)
+                        var_to_ast: dict[str, Term] = {}
+                        ihs: list[tuple[SymTerm, SymTerm, Term]] = []
+                        for i in range(c_ar):
+                            x_bv = bvar(2 * c_ar - 1 - i)
+                            var_to_ast[f"h_x{i}"] = app(h_c, x_bv)
+                            var_to_ast[f"hop_x{i}"] = app(h_c, app(const(op1.name), x_bv))
+                            ihs.append((("var", f"hop_x{i}"), ("op", op2.name, (("var", f"h_x{i}"),)), bvar(c_ar - 1 - i)))
+                        b_pf = _prove_branch_eq_custom(
+                            b_lhs, b_rhs,
+                            schema_dst=schema_dst, ops_dst=ops_dst_map, var_to_ast=var_to_ast,
+                            ihs=ihs, proved_lemmas_dst=lemmas_dst,
+                        )
+                        if b_pf is None:
+                            ok_all = False
+                            break
+                        minor = b_pf
+                        for i in range(c_ar - 1, -1, -1):
+                            xi_bv = bvar(c_ar - 1)
+                            ih_ty = apps(const(EQ_NAME, [1]), T2, app(h_c, app(const(op1.name), xi_bv)), app(const(op2.name), app(h_c, xi_bv)))
+                            minor = lam(ih_ty, minor, name=f"ih{i}")
+                        for i in range(c_ar - 1, -1, -1):
+                            minor = lam(T1, minor, name=f"x{i}")
+                        minors_pf.append(minor)
+                    if not ok_all:
+                        continue
+                    pf = lam(T1, apps(const(schema_src.rec_name, [0]), motive, *minors_pf, bvar(0)), name="x")
+                else:
+                    # Goal: ∀ (x y : T1), Eq T2 (h (op1 x y)) (op2 (h x) (h y))
+                    goal = forall_(
+                        T1,
+                        forall_(
+                            T1,
+                            apps(
+                                const(EQ_NAME, [1]), T2,
+                                app(h_c, apps(const(op1.name), bvar(1), bvar(0))),
+                                apps(const(op2.name), app(h_c, bvar(1)), app(h_c, bvar(0))),
+                            ),
+                            name="y",
+                        ),
+                        name="x",
+                    )
+                    # Inside (x : T1) (y : T1): y = bvar(0), x = bvar(1); inside motive (z : T1): z = bvar(0), y = bvar(1)
+                    motive = lam(
+                        T1,
+                        apps(
+                            const(EQ_NAME, [1]), T2,
+                            app(h_c, apps(const(op1.name), bvar(0), bvar(1))),
+                            apps(const(op2.name), app(h_c, bvar(0)), app(h_c, bvar(1))),
+                        ),
+                        name="z",
+                    )
+                    minors_pf = []
+                    ok_all = True
+                    for c_idx, c_ar in enumerate(schema_src.arity_sig):
+                        ctor_t = ("ctor", c_idx, tuple(("var", f"x{i}") for i in range(c_ar)))
+                        b_lhs = _reduce_hom_expr(("op", op1.name, (ctor_t, ("var", "y"))), cmap, op1, ops_dst_map)
+                        b_rhs = _sym_reduce(
+                            ("op", op2.name, (_reduce_hom_expr(ctor_t, cmap, op1, ops_dst_map), ("var", "h_y"))),
+                            ops_dst_map,
+                        )
+                        y_bv = bvar(2 * c_ar)
+                        var_to_ast = {"h_y": app(h_c, y_bv)}
+                        ihs = []
+                        for i in range(c_ar):
+                            x_bv = bvar(2 * c_ar - 1 - i)
+                            var_to_ast[f"h_x{i}"] = app(h_c, x_bv)
+                            var_to_ast[f"hop_x{i}"] = app(h_c, apps(const(op1.name), x_bv, y_bv))
+                            ihs.append(
+                                (("var", f"hop_x{i}"), ("op", op2.name, (("var", f"h_x{i}"), ("var", "h_y"))), bvar(c_ar - 1 - i))
+                            )
+                        b_pf = _prove_branch_eq_custom(
+                            b_lhs, b_rhs,
+                            schema_dst=schema_dst, ops_dst=ops_dst_map, var_to_ast=var_to_ast,
+                            ihs=ihs, proved_lemmas_dst=lemmas_dst,
+                        )
+                        if b_pf is None:
+                            ok_all = False
+                            break
+                        minor = b_pf
+                        for i in range(c_ar - 1, -1, -1):
+                            xi_bv = bvar(c_ar - 1)
+                            y_at_ih = bvar(c_ar + i)
+                            ih_ty = apps(
+                                const(EQ_NAME, [1]), T2,
+                                app(h_c, apps(const(op1.name), xi_bv, y_at_ih)),
+                                apps(const(op2.name), app(h_c, xi_bv), app(h_c, y_at_ih)),
+                            )
+                            minor = lam(ih_ty, minor, name=f"ih{i}")
+                        for i in range(c_ar - 1, -1, -1):
+                            minor = lam(T1, minor, name=f"x{i}")
+                        minors_pf.append(minor)
+                    if not ok_all:
+                        continue
+                    pf = lam(T1, lam(T1, apps(const(schema_src.rec_name, [0]), motive, *minors_pf, bvar(1)), name="y"), name="x")
+
+                h_thm_name = f"MG.VHom.{hid:04d}"
+                res = client.check_decl(prove_decl(h_thm_name, goal, pf), commit=True)
+                if res.get("ok") and not res.get("used_axioms"):
+                    db.record_declaration("theorem", h_thm_name, goal, value_ast=pf, used_axioms=[], origin="abstraction")
+                    hom_theorems.append({
+                        "name": h_thm_name,
+                        "map": cmap.name,
+                        "src_type": schema_src.name,
+                        "dst_type": schema_dst.name,
+                        "op_src": op1.name,
+                        "op_dst": op2.name,
+                        "arity": op1.arity,
+                    })
+                    hid += 1
+
+    return maps, hom_theorems
