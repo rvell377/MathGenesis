@@ -29,6 +29,8 @@ def test_reality_c_ablation_r0_r1_r2_and_unseen_infinite_transfer(tmp_path: Path
     assert r0["num_infinite_theorems"] == 0
     assert r1["num_infinite_theorems"] > 0
     assert r2["num_infinite_theorems"] > r1["num_infinite_theorems"]
+    assert r2["num_auto_lemmas"] >= 1
+    assert r2["num_existential_theorems"] >= 1
     assert r2["num_cross_type_bundles"] >= 1
     assert r2["num_unseen_infinite_instances"] >= 1
     assert r2["num_unseen_infinite_transfers"] >= 1

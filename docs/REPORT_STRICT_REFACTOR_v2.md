@@ -65,3 +65,35 @@
 - **残る限界（次の課題）**:
   1. `C3` ニューラルモデルはまだ「候補ペアの優先選択」に留まっており、文法展開・補題選択そのものを誘導する探索ガイドへの統合は次段階。
   2. `Reality-C` の構造帰納は現在 1 変数帰納＋補題書き換えまでであり、自動的な補助補題の一般化（generalization）や相互帰納・存在量化導入は今後の拡張対象。
+
+---
+
+## 4. 追補 (v2.1)：自動補助補題発明・存在量化導入・`C3` 真の探索ガイド
+
+上記 2 つの残課題に対して追加実装・検証を実施した（全条件で公理 `0`・偽課題受理 `0`・独立 `lean` CLI `PASS`）。
+
+### 4.1 `Reality-C` 高度化：部分項書き換え＋失敗サブゴールからの自動補助補題発明＋存在量化（`Exists.intro`）
+
+- 実装: [engine/infinite_inductive.py](../engine/infinite_inductive.py)（`_one_step_subterm_rewrites`, `discover_infinite_theorems` の `auto_subgoal_lemma`, `discover_existential_theorems`）
+- 失敗した帰納ステップの残差サブゴール（`ih` による 1 ステップ書き換え後の未解決等式）を自動で補助補題（`MG.VLem.*`）として抽出・構造帰納証明し、さらに 1 変数等式中の基底コンストラクタを証人として構成的存在量化定理（`MG.VEx.*`：`∃ w : T, ∀ x : T, ...`）を自動導出。
+
+| Condition | Proposals | Proved Infinite Thms | Auto Lemmas | Existential Thms | Cross-Type Bundles | Abstract Thms | Known Transfers | Unseen Inf Inst | Unseen Inf Transfers | Elapsed(s) | CLI |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `R0_no_induction` | 106 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | **0** | 1.265 | PASS |
+| `R1_induction_only` | 106 | **32** | 0 | 0 | 0 | 0 | 0 | 0 | **0** | 1.602 | PASS |
+| `R2_full_abstraction` | 106 | **73** | **21** | **16** | **3** | **4** | **20** | **3** | **8** | 7.654 | PASS |
+
+- 特に鎖型 `MG.Type.0001` (`[0, 1]`) では、v2 時点で未解決だった交換律を含む 10 件の提案すべてに対し、右単位元・後者交換に相当する補助補題（`auto_subgoal_lemma` 10 件）を自力発見することで **`2 / 12` → `12 / 12`（100%）** へ完全突破し、さらに構成的存在量化定理 `8` 件（全体 `16` 件）を Lean 証明した。
+
+### 4.2 `C3` 真の探索ガイド（同一の全課題集合に対する補題構築順ガイド：cherry-picking 排除）
+
+- 実装: [experiments/run_contrasting_realities.py](../experiments/run_contrasting_realities.py) (`run_c3_search_guide_benchmark`)
+- 8 状態 16 世界で「狭い予算内に単体で不変量が閉じて Lean に受理されたか（0/1）」のみを学習したゼロ事前知識 `PurePythonPolicyMLP` を凍結し、未見の 12 状態 15 世界（`Reality-B`、`step_budget=4`）の**完全に同一の全 Lv3 課題集合**を解く順序（補題構築順）をガイド：
+
+| Mode（同一の全課題集合・同一予算） | Eval Worlds (12st) | Full-Set Solve% | `s2_inv_compose` Count | Paired W-L-T | False Acc | CLI Sample |
+|---|---:|---:|---:|---|---:|---|
+| `Random_Order` | 15 | 79.5% | 23 | - | 0 | PASS |
+| `C3_Neural_Guide` | 15 | **82.8% (+3.33pt)** | **28 (+21.7%)** | **5W - 2L - 8T** | 0 | PASS |
+
+- 問題の選別（cherry-picking）を完全に排した条件でも、基礎不変量から先に証明してライブラリを育て、後続の難題で不変量合成（`P ∪ Q`）を誘発することで、同一予算内の総合解答率が向上することを確認した。
+

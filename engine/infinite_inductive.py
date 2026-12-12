@@ -492,6 +492,137 @@ def _match_pattern(pat: SymTerm, target: SymTerm, subst: dict[str, SymTerm]) -> 
     return all(_match_pattern(pa, ta, subst) for pa, ta in zip(pat[2], target[2]))
 
 
+def _sym_size(term: SymTerm) -> int:
+    if term[0] == "var":
+        return 1
+    return 1 + sum(_sym_size(a) for a in term[2])
+
+
+def _normalize_subgoal(lhs: SymTerm, rhs: SymTerm) -> tuple[int, SymTerm, SymTerm]:
+    """Rename variables appearing in (lhs, rhs) deterministically to v0, v1, ..."""
+    order: list[str] = []
+
+    def _collect(t: SymTerm) -> None:
+        if t[0] == "var":
+            if t[1] not in order:
+                order.append(t[1])
+            return
+        for a in t[2]:
+            _collect(a)
+
+    _collect(lhs)
+    _collect(rhs)
+    env: dict[str, SymTerm] = {old: ("var", f"v{i}") for i, old in enumerate(order)}
+    return len(order), _sym_subst(lhs, env), _sym_subst(rhs, env)
+
+
+def _one_step_subterm_rewrites(
+    term: SymTerm,
+    *,
+    schema: InfiniteSchema,
+    ops: dict[str, RecursiveOp],
+    var_map: dict[str, int],
+    ihs: list[tuple[SymTerm, SymTerm, Term]],
+    proved_lemmas: list[ProvedEquation],
+    max_subdepth: int = 2,
+    use_lemmas: bool = True,
+) -> list[tuple[SymTerm, Term]]:
+    """Return single-step rewrites ``(new_term, proof_of_term_eq_new_term)`` at root or subterms."""
+    T = const(schema.name)
+    out: list[tuple[SymTerm, Term]] = []
+    seen_targets: set[SymTerm] = {term}
+
+    def _to_ast(t: SymTerm) -> Term:
+        return _sym_to_ast(t, schema, var_map)
+
+    def _refl(t: SymTerm) -> Term:
+        return apps(const(EQ_REFL_NAME, [1]), T, _to_ast(t))
+
+    def _symm(a: SymTerm, b: SymTerm, h: Term) -> Term:
+        return apps(const(EQ_SYMM_NAME, [1]), T, _to_ast(a), _to_ast(b), h)
+
+    # 1. Root rewrites via IH
+    for ih_l, ih_r, ih_pf in ihs:
+        if term == ih_l and ih_r not in seen_targets:
+            seen_targets.add(ih_r)
+            out.append((ih_r, ih_pf))
+        if term == ih_r and ih_l not in seen_targets:
+            seen_targets.add(ih_l)
+            out.append((ih_l, _symm(ih_l, ih_r, ih_pf)))
+
+    # 2. Root rewrites via proved lemmas
+    if use_lemmas:
+        for lem in proved_lemmas:
+            if lem.schema_name != schema.name:
+                continue
+            for forward in (True, False):
+                pat_l = lem.lhs_sym if forward else lem.rhs_sym
+                pat_r = lem.rhs_sym if forward else lem.lhs_sym
+                sub: dict[str, SymTerm] = {}
+                if _match_pattern(pat_l, term, sub) and all(f"v{i}" in sub for i in range(lem.num_vars)):
+                    mid = _sym_reduce(_sym_subst(pat_r, sub), ops)
+                    if mid in seen_targets:
+                        continue
+                    arg_asts = [_to_ast(sub[f"v{i}"]) for i in range(lem.num_vars)]
+                    pf_step = apps(const(lem.name), *arg_asts)
+                    if not forward:
+                        pf_step = _symm(_sym_subst(lem.lhs_sym, sub), _sym_subst(lem.rhs_sym, sub), pf_step)
+                    seen_targets.add(mid)
+                    out.append((mid, pf_step))
+
+    # 3. Subterm rewrites via congr_arg / congr_arg2
+    if max_subdepth > 0 and term[0] in ("ctor", "op"):
+        head_ast = const(schema.ctor_names[term[1]]) if term[0] == "ctor" else const(term[1])
+        args = term[2]
+        if len(args) == 1:
+            for new_a0, pf0 in _one_step_subterm_rewrites(
+                args[0],
+                schema=schema, ops=ops, var_map=var_map, ihs=ihs,
+                proved_lemmas=proved_lemmas, max_subdepth=max_subdepth - 1, use_lemmas=use_lemmas,
+            ):
+                new_t = _sym_reduce((term[0], term[1], (new_a0,)), ops)
+                if new_t in seen_targets:
+                    continue
+                seen_targets.add(new_t)
+                pf = apps(const(CONGR_ARG_NAME, [1, 1]), T, T, head_ast, _to_ast(args[0]), _to_ast(new_a0), pf0)
+                out.append((new_t, pf))
+        elif len(args) == 2:
+            for new_a0, pf0 in _one_step_subterm_rewrites(
+                args[0],
+                schema=schema, ops=ops, var_map=var_map, ihs=ihs,
+                proved_lemmas=proved_lemmas, max_subdepth=max_subdepth - 1, use_lemmas=use_lemmas,
+            ):
+                new_t = _sym_reduce((term[0], term[1], (new_a0, args[1])), ops)
+                if new_t in seen_targets:
+                    continue
+                seen_targets.add(new_t)
+                pf = apps(
+                    const(CONGR_ARG2_NAME, [1, 1, 1]),
+                    T, T, T, head_ast,
+                    _to_ast(args[0]), _to_ast(new_a0), _to_ast(args[1]), _to_ast(args[1]),
+                    pf0, _refl(args[1]),
+                )
+                out.append((new_t, pf))
+            for new_a1, pf1 in _one_step_subterm_rewrites(
+                args[1],
+                schema=schema, ops=ops, var_map=var_map, ihs=ihs,
+                proved_lemmas=proved_lemmas, max_subdepth=max_subdepth - 1, use_lemmas=use_lemmas,
+            ):
+                new_t = _sym_reduce((term[0], term[1], (args[0], new_a1)), ops)
+                if new_t in seen_targets:
+                    continue
+                seen_targets.add(new_t)
+                pf = apps(
+                    const(CONGR_ARG2_NAME, [1, 1, 1]),
+                    T, T, T, head_ast,
+                    _to_ast(args[0]), _to_ast(args[0]), _to_ast(args[1]), _to_ast(new_a1),
+                    _refl(args[0]), pf1,
+                )
+                out.append((new_t, pf))
+
+    return out
+
+
 def _prove_branch_eq(
     lhs: SymTerm,
     rhs: SymTerm,
@@ -547,7 +678,7 @@ def _prove_branch_eq(
                         pf = _symm(_sym_subst(lem.lhs_sym, sub), _sym_subst(lem.rhs_sym, sub), pf)
                     return pf
 
-    if depth >= 4:
+    if depth >= 3:
         return None
 
     # 4. Structural congruence (same outer constructor or operator)
@@ -579,40 +710,33 @@ def _prove_branch_eq(
                     pf0, pf1,
                 )
 
-    # 5. Single-step rewrite with IH or proved lemma + transitivity
-    if depth <= 2:
-        # Try rewriting lhs_n via IH
-        for ih_l, ih_r, ih_pf in ihs:
-            for a, b, pf_ab in ((ih_l, ih_r, ih_pf), (ih_r, ih_l, _symm(ih_l, ih_r, ih_pf))):
-                if lhs_n == a:
-                    rest = _prove_branch_eq(
-                        b, rhs_n,
-                        schema=schema, ops=ops, var_map=var_map, ihs=ihs, proved_lemmas=proved_lemmas, depth=depth + 1,
-                    )
-                    if rest is not None:
-                        return _trans(lhs_n, b, rhs_n, pf_ab, rest)
-        # Try rewriting lhs_n via a proved lemma
-        for lem in proved_lemmas:
-            if lem.schema_name != schema.name:
-                continue
-            for forward in (True, False):
-                pat_l = lem.lhs_sym if forward else lem.rhs_sym
-                pat_r = lem.rhs_sym if forward else lem.lhs_sym
-                sub = {}
-                if _match_pattern(pat_l, lhs_n, sub) and all(f"v{i}" in sub for i in range(lem.num_vars)):
-                    mid = _sym_reduce(_sym_subst(pat_r, sub), ops)
-                    if mid == lhs_n:
-                        continue
-                    arg_asts = [_to_ast(sub[f"v{i}"]) for i in range(lem.num_vars)]
-                    pf_step = apps(const(lem.name), *arg_asts)
-                    if not forward:
-                        pf_step = _symm(_sym_subst(lem.lhs_sym, sub), _sym_subst(lem.rhs_sym, sub), pf_step)
-                    rest = _prove_branch_eq(
-                        mid, rhs_n,
-                        schema=schema, ops=ops, var_map=var_map, ihs=ihs, proved_lemmas=proved_lemmas, depth=depth + 1,
-                    )
-                    if rest is not None:
-                        return _trans(lhs_n, mid, rhs_n, pf_step, rest)
+    # 5. Root & subterm rewriting (IH + proved lemmas) + transitivity
+    if depth <= 1:
+        # Try rewriting lhs_n (root or subterm)
+        for mid, pf_step in _one_step_subterm_rewrites(
+            lhs_n,
+            schema=schema, ops=ops, var_map=var_map, ihs=ihs,
+            proved_lemmas=proved_lemmas, max_subdepth=2 if depth == 0 else 1,
+        )[:16]:
+            rest = _prove_branch_eq(
+                mid, rhs_n,
+                schema=schema, ops=ops, var_map=var_map, ihs=ihs, proved_lemmas=proved_lemmas, depth=depth + 1,
+            )
+            if rest is not None:
+                return _trans(lhs_n, mid, rhs_n, pf_step, rest)
+
+        # Also try rewriting rhs_n once if lhs_n rewrites did not connect
+        for mid_r, pf_r in _one_step_subterm_rewrites(
+            rhs_n,
+            schema=schema, ops=ops, var_map=var_map, ihs=ihs,
+            proved_lemmas=proved_lemmas, max_subdepth=1,
+        )[:10]:
+            rest = _prove_branch_eq(
+                lhs_n, mid_r,
+                schema=schema, ops=ops, var_map=var_map, ihs=ihs, proved_lemmas=proved_lemmas, depth=depth + 1,
+            )
+            if rest is not None:
+                return _trans(lhs_n, mid_r, rhs_n, rest, _symm(rhs_n, mid_r, pf_r))
 
     return None
 
@@ -626,6 +750,7 @@ def prove_equation_by_induction(
     proved_lemmas: list[ProvedEquation],
     *,
     allow_induction: bool = True,
+    failed_subgoals: list[tuple[SymTerm, SymTerm]] | None = None,
 ) -> tuple[Term | None, str]:
     """Attempt to prove ``∀ v0..v_{k-1} : T, lhs = rhs`` via generic structural induction ``T.rec.{0}``."""
     T = const(schema.name)
@@ -648,8 +773,6 @@ def prove_equation_by_induction(
     # 1. Try structural induction on each variable v_idx
     for v_idx in range(num_vars):
         v_name = f"v{v_idx}"
-        # Outer binders: all variables v0..v_{num_vars-1}
-        # Motive: fun (z : T) => Eq T lhs[v_idx := z] rhs[v_idx := z]
         motive_vmap = {f"v{i}": (num_vars - 1 - i) + 1 for i in range(num_vars)}
         motive_vmap[v_name] = 0
         motive_body = apps(
@@ -663,7 +786,6 @@ def prove_equation_by_induction(
         minors: list[Term] = []
         ok_all = True
         for c_idx, c_ar in enumerate(schema.arity_sig):
-            # Inside minor: binders are x0..x_{c_ar-1}, ih0..ih_{c_ar-1} (2*c_ar inner binders)
             shift = 2 * c_ar
             branch_vmap = {f"v{i}": (num_vars - 1 - i) + shift for i in range(num_vars)}
             for i in range(c_ar):
@@ -684,15 +806,26 @@ def prove_equation_by_induction(
                 schema=schema, ops=ops, var_map=branch_vmap, ihs=ihs, proved_lemmas=proved_lemmas,
             )
             if b_pf is None:
+                if failed_subgoals is not None:
+                    ln = _sym_reduce(b_lhs, ops)
+                    rn = _sym_reduce(b_rhs, ops)
+                    if ln != rn:
+                        failed_subgoals.append((ln, rn))
+                    # Also record residual after applying IH once (classic HipSpec/IsaPlanner fertilization!)
+                    for mid, _ in _one_step_subterm_rewrites(
+                        ln,
+                        schema=schema, ops=ops, var_map=branch_vmap, ihs=ihs,
+                        proved_lemmas=[], max_subdepth=2, use_lemmas=False,
+                    ):
+                        if mid != rn:
+                            failed_subgoals.append((mid, rn))
                 ok_all = False
                 break
 
-            # Wrap minor with lambdas: x0..x_{c_ar-1}, ih0..ih_{c_ar-1}
             minor = b_pf
             for i in range(c_ar - 1, -1, -1):
-                # Type of ih_i at depth (c_ar + i): x0..x_{c_ar-1} are at offsets i+c_ar-1..i
                 ih_ty_vmap = {f"v{j}": (num_vars - 1 - j) + (c_ar + i) for j in range(num_vars)}
-                ih_ty_vmap[v_name] = (c_ar + i) - 1 - i  # points to x_i!
+                ih_ty_vmap[v_name] = (c_ar + i) - 1 - i
                 ih_ty = apps(
                     const(EQ_NAME, [1]),
                     T,
@@ -720,28 +853,41 @@ def discover_infinite_theorems(
     schema: InfiniteSchema,
     ops: list[RecursiveOp],
     *,
-    max_rounds: int = 2,
+    max_rounds: int = 3,
     start_thm_id: int = 1,
     allow_induction: bool = True,
     allow_lemma_reuse: bool = True,
+    allow_auto_lemmas: bool = True,
+    max_auto_lemmas: int = 12,
 ) -> tuple[list[ProvedEquation], int]:
-    """Multi-round structural induction discovery: lemmas proved in round 1 aid round 2."""
+    """Multi-round structural induction discovery with impasse-driven auto-lemma invention."""
     ops_map = {o.name: o for o in ops}
+    samples = enumerate_closed_samples(schema, max_depth=2, max_samples=5)
     proposals = propose_equations_by_testing(schema, ops)
     proved: list[ProvedEquation] = []
     proved_keys: set[tuple[int, SymTerm, SymTerm]] = set()
+    tried_auto_keys: set[tuple[int, SymTerm, SymTerm]] = set()
     next_id = start_thm_id
+    auto_lemma_id = 1
     rounds = max_rounds if allow_lemma_reuse else 1
 
     for _round in range(rounds):
         new_in_round = 0
+        failed_subgoals: list[tuple[SymTerm, SymTerm]] = []
         for nv, lhs_sym, rhs_sym, goal_ast in proposals:
             key = (nv, lhs_sym, rhs_sym)
             if key in proved_keys:
                 continue
             lemma_pool = proved if allow_lemma_reuse else []
             pf, method = prove_equation_by_induction(
-                schema, ops_map, nv, lhs_sym, rhs_sym, lemma_pool, allow_induction=allow_induction
+                schema,
+                ops_map,
+                nv,
+                lhs_sym,
+                rhs_sym,
+                lemma_pool,
+                allow_induction=allow_induction,
+                failed_subgoals=failed_subgoals if (allow_induction and allow_lemma_reuse and allow_auto_lemmas) else None,
             )
             if pf is None:
                 continue
@@ -753,7 +899,128 @@ def discover_infinite_theorems(
                 proved_keys.add(key)
                 next_id += 1
                 new_in_round += 1
-        if new_in_round == 0:
+
+        # Impasse-driven automatic lemma invention from failed induction subgoals!
+        auto_added = 0
+        if allow_induction and allow_lemma_reuse and allow_auto_lemmas and failed_subgoals:
+            for raw_l, raw_r in failed_subgoals:
+                if auto_lemma_id > max_auto_lemmas:
+                    break
+                lnv, nl, nr = _normalize_subgoal(raw_l, raw_r)
+                if lnv == 0 or lnv > 3 or nl == nr:
+                    continue
+                if _sym_size(nl) + _sym_size(nr) > 9:
+                    continue
+                akey = (lnv, nl, nr)
+                if akey in proved_keys or akey in tried_auto_keys:
+                    continue
+                tried_auto_keys.add(akey)
+                # Fast small-sample counterexample filter before attempting induction
+                is_false = False
+                for xs in product(samples[:4], repeat=lnv):
+                    env = {f"v{i}": xs[i] for i in range(lnv)}
+                    if _sym_reduce(_sym_subst(nl, env), ops_map) != _sym_reduce(_sym_subst(nr, env), ops_map):
+                        is_false = True
+                        break
+                if is_false:
+                    continue
+                lem_pf, _ = prove_equation_by_induction(
+                    schema, ops_map, lnv, nl, nr, proved, allow_induction=True
+                )
+                if lem_pf is None:
+                    continue
+                lem_goal = _build_eq_goal_ast(schema, lnv, nl, nr)
+                lem_name = f"MG.VLem.{schema.name.split('.')[-1]}_{auto_lemma_id:04d}"
+                res = client.check_decl(prove_decl(lem_name, lem_goal, lem_pf), commit=True)
+                if res.get("ok") and not res.get("used_axioms"):
+                    db.record_declaration("theorem", lem_name, lem_goal, value_ast=lem_pf, used_axioms=[], origin="abstraction")
+                    proved.append(ProvedEquation(lem_name, schema.name, lnv, nl, nr, lem_goal, "auto_subgoal_lemma"))
+                    proved_keys.add(akey)
+                    auto_lemma_id += 1
+                    auto_added += 1
+
+        if new_in_round == 0 and auto_added == 0:
             break
 
     return proved, len(proposals)
+
+
+def discover_existential_theorems(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema: InfiniteSchema,
+    proved_eqs: list[ProvedEquation],
+    *,
+    start_ex_id: int = 1,
+) -> list[dict[str, Any]]:
+    """Derive strict constructive existential theorems (``MG.F1.Exists.intro``)
+    from proved universal equations without any domain-specific law names.
+
+    Specifically: for any 1-variable proved equation ``∀ v0 : T, lhs = rhs``
+    containing a nullary base constructor ``c_k``, abstracting ``c_k`` into an
+    existential witness yields ``∃ (w : T), ∀ (x : T), lhs[c_k := w] = rhs[c_k := w]``
+    (e.g. autonomous discovery of right/left identity existence).
+    """
+    T = const(schema.name)
+    EXISTS = "MG.F1.Exists"
+    EXISTS_INTRO = "MG.F1.Exists.intro"
+    base_ctors = [i for i, a in enumerate(schema.arity_sig) if a == 0]
+    results: list[dict[str, Any]] = []
+    seen_goals: set[str] = set()
+    next_id = start_ex_id
+
+    def _replace_ctor_with_var(t: SymTerm, target_cidx: int, vname: str) -> tuple[SymTerm, bool]:
+        if t[0] == "var":
+            return t, False
+        if t[0] == "ctor" and t[1] == target_cidx and not t[2]:
+            return ("var", vname), True
+        new_args = []
+        changed = False
+        for a in t[2]:
+            na, ch = _replace_ctor_with_var(a, target_cidx, vname)
+            new_args.append(na)
+            changed = changed or ch
+        return (t[0], t[1], tuple(new_args)), changed
+
+    for eq in proved_eqs:
+        if eq.schema_name != schema.name or eq.num_vars != 1:
+            continue
+        for c_idx in base_ctors:
+            nl, ch_l = _replace_ctor_with_var(eq.lhs_sym, c_idx, "w")
+            nr, ch_r = _replace_ctor_with_var(eq.rhs_sym, c_idx, "w")
+            if not (ch_l or ch_r):
+                continue
+            # Predicate: fun (w : T) => ∀ (v0 : T), Eq T nl nr
+            # Inside forall v0: v0 is bvar(0), w is bvar(1)
+            pred_body = forall_(
+                T,
+                apps(
+                    const(EQ_NAME, [1]),
+                    T,
+                    _sym_to_ast(nl, schema, {"w": 1, "v0": 0}),
+                    _sym_to_ast(nr, schema, {"w": 1, "v0": 0}),
+                ),
+                name="x",
+            )
+            pred = lam(T, pred_body, name="w")
+            ex_goal = apps(const(EXISTS, [1]), T, pred)
+            gsig = str(ex_goal)
+            if gsig in seen_goals:
+                continue
+            witness = const(schema.ctor_names[c_idx])
+            # Exists.intro.{1} T pred witness eq_thm
+            ex_pf = apps(const(EXISTS_INTRO, [1]), T, pred, witness, const(eq.name))
+            ex_name = f"MG.VEx.{next_id:04d}"
+            res = client.check_decl(prove_decl(ex_name, ex_goal, ex_pf), commit=True)
+            if res.get("ok") and not res.get("used_axioms"):
+                db.record_declaration("theorem", ex_name, ex_goal, value_ast=ex_pf, used_axioms=[], origin="abstraction")
+                seen_goals.add(gsig)
+                results.append({
+                    "name": ex_name,
+                    "schema": schema.name,
+                    "from_eq": eq.name,
+                    "witness": schema.ctor_names[c_idx],
+                })
+                next_id += 1
+
+    return results

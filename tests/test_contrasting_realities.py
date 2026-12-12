@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from experiments.run_contrasting_realities import (
+    run_c3_search_guide_benchmark,
     run_contrasting_realities_experiment,
     run_single_reality_world,
 )
@@ -71,3 +72,19 @@ def test_budgeted_cegar_reuse_outperforms_no_reuse(tmp_path: Path) -> None:
     # C2 should need strictly fewer invented invariants and smaller MDL than C1
     assert r_c2["num_invariants_invented"] < r_c1["num_invariants_invented"]
     assert r_c2["mdl_ast_nodes"] < r_c1["mdl_ast_nodes"]
+
+
+def test_c3_true_search_guide_no_cherry_picking_cli_verified(tmp_path: Path) -> None:
+    """Verify C3 search-guide solves identical full Lv3 task sets with 0 false accepted and CLI PASS."""
+    res = run_c3_search_guide_benchmark(
+        reality="Reality-B",
+        train_seeds=[8500, 8501, 8502, 8503],
+        eval_seeds=[8600, 8601],
+        eval_num_states=12,
+        train_step_budget=3,
+        eval_step_budget=4,
+        out_dir=tmp_path / "c3_guide_test",
+        verify_cli_sample=2,
+    )
+    assert res["false_accepted"] == 0
+    assert res["cli_verified_sample"] is True

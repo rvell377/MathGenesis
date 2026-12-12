@@ -28,6 +28,7 @@ from engine.infinite_inductive import (
     ProvedEquation,
     RecursiveOp,
     declare_infinite_schema,
+    discover_existential_theorems,
     discover_infinite_theorems,
     synthesize_grammar_ops,
 )
@@ -168,6 +169,7 @@ def run_reality_c_infinite(
     max_internal_theorems: int = 4,
     allow_induction: bool = True,
     allow_lemma_reuse: bool = True,
+    allow_auto_lemmas: bool = True,
     do_abstraction: bool = True,
     out_dir: Path = ROOT / "runs" / "reality_c_infinite_v1",
     verify_cli: bool = True,
@@ -185,6 +187,7 @@ def run_reality_c_infinite(
     schemas: list[InfiniteSchema] = []
     all_ops: list[RecursiveOp] = []
     all_theorems: list[ProvedEquation] = []
+    all_existentials: list[dict[str, Any]] = []
     per_schema_stats: list[dict[str, Any]] = []
     theory_reports: list[dict[str, Any]] = []
     unseen_transfer_summary: dict[str, Any] = {"unseen_instances": [], "unseen_transfers": []}
@@ -198,6 +201,7 @@ def run_reality_c_infinite(
 
         next_op_id = 1
         next_thm_id = 1
+        next_ex_id = 1
         for idx, sig in enumerate(sigs, start=1):
             t_name = f"MG.Type.{idx:04d}"
             schema = declare_infinite_schema(client, db, name=t_name, arity_sig=sig)
@@ -219,13 +223,22 @@ def run_reality_c_infinite(
                 db,
                 schema,
                 ops,
-                max_rounds=2,
+                max_rounds=3,
                 start_thm_id=next_thm_id,
                 allow_induction=allow_induction,
                 allow_lemma_reuse=allow_lemma_reuse,
+                allow_auto_lemmas=allow_auto_lemmas,
             )
             next_thm_id += len(thms)
             all_theorems.extend(thms)
+
+            ex_thms: list[dict[str, Any]] = []
+            if do_abstraction:
+                ex_thms = discover_existential_theorems(
+                    client, db, schema, thms, start_ex_id=next_ex_id
+                )
+                next_ex_id += len(ex_thms)
+                all_existentials.extend(ex_thms)
 
             per_schema_stats.append({
                 "type_name": t_name,
@@ -233,6 +246,8 @@ def run_reality_c_infinite(
                 "num_ops": len(ops),
                 "num_proposals": num_props,
                 "num_proved_theorems": len(thms),
+                "num_auto_lemmas": sum(1 for t in thms if t.method == "auto_subgoal_lemma"),
+                "num_existential_theorems": len(ex_thms),
                 "methods": {
                     m: sum(1 for t in thms if t.method == m)
                     for m in sorted({t.method for t in thms})
@@ -304,6 +319,8 @@ def run_reality_c_infinite(
         "num_recursive_ops": len(all_ops),
         "num_proposals": total_proposals,
         "num_infinite_theorems": len(all_theorems),
+        "num_auto_lemmas": sum(1 for t in all_theorems if t.method == "auto_subgoal_lemma"),
+        "num_existential_theorems": len(all_existentials),
         "num_structural_induction_theorems": num_ind_thms,
         "num_cross_type_bundles": len(theory_reports),
         "num_abstract_theorems": sum(len(r["abstract_theorems"]) for r in theory_reports),
@@ -357,9 +374,9 @@ def run_reality_c_ablation(
     """Compare R0 (no induction) vs R1 (induction, no reuse) vs R2 (induction + reuse + abstraction + unseen transfer)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     configs = {
-        "R0_no_induction": dict(allow_induction=False, allow_lemma_reuse=False, do_abstraction=False),
-        "R1_induction_only": dict(allow_induction=True, allow_lemma_reuse=False, do_abstraction=False),
-        "R2_full_abstraction": dict(allow_induction=True, allow_lemma_reuse=True, do_abstraction=True),
+        "R0_no_induction": dict(allow_induction=False, allow_lemma_reuse=False, allow_auto_lemmas=False, do_abstraction=False),
+        "R1_induction_only": dict(allow_induction=True, allow_lemma_reuse=False, allow_auto_lemmas=False, do_abstraction=False),
+        "R2_full_abstraction": dict(allow_induction=True, allow_lemma_reuse=True, allow_auto_lemmas=True, do_abstraction=True),
     }
     results: dict[str, Any] = {}
     for cond, kw in configs.items():
@@ -375,12 +392,12 @@ def run_reality_c_ablation(
         "- **Foundation**: `F1` (ZERO `Nat`, ZERO axioms, ZERO domain templates)",
         "- **Exploration Infinite Schemas**: `(0,1)`, `(0,2)`, `(0,1,1)` | **Unseen Infinite Schema**: `(0,1,2)`",
         "",
-        "| Condition | Proposals | Proved Infinite Thms | Structural Ind Thms | Cross-Type Bundles | Abstract Thms | Known Transfers | Unseen Inf Inst | Unseen Inf Transfers | Elapsed(s) | CLI |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Condition | Proposals | Proved Infinite Thms | Auto Lemmas | Existential Thms | Cross-Type Bundles | Abstract Thms | Known Transfers | Unseen Inf Inst | Unseen Inf Transfers | Elapsed(s) | CLI |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for cond, r in results.items():
         lines.append(
-            f"| `{cond}` | {r['num_proposals']} | **{r['num_infinite_theorems']}** | {r['num_structural_induction_theorems']} | "
+            f"| `{cond}` | {r['num_proposals']} | **{r['num_infinite_theorems']}** | {r['num_auto_lemmas']} | {r['num_existential_theorems']} | "
             f"{r['num_cross_type_bundles']} | {r['num_abstract_theorems']} | {r['num_transferred_theorems']} | "
             f"{r['num_unseen_infinite_instances']} | **{r['num_unseen_infinite_transfers']}** | {r['elapsed_sec']} | "
             f"{'PASS' if r['cli_verified'] else 'FAIL'} |"

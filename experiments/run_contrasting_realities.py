@@ -413,6 +413,189 @@ def _run_c3_exogenous_neural_for_reality(
     }
 
 
+def run_c3_search_guide_benchmark(
+    *,
+    reality: str = "Reality-B",
+    train_seeds: list[int] | None = None,
+    eval_seeds: list[int] | None = None,
+    eval_num_states: int = 12,
+    train_step_budget: int = 3,
+    eval_step_budget: int = 4,
+    out_dir: Path = ROOT / "runs" / "c3_search_guide_v1",
+    verify_cli_sample: int = 5,
+    lean_backend_dir: Path = DEFAULT_LEAN_BACKEND_DIR,
+) -> dict[str, Any]:
+    """True Search-Guide C3 Benchmark (NO task cherry-picking!).
+
+    Trains a randomly-initialized PurePythonPolicyMLP on 8-state worlds strictly from
+    binary exogenous Lean outcomes (1 = standalone invariant closed within tight budget,
+    0 = failed/exceeded). Then freezes weights and evaluates on the EXACT SAME FULL SET
+    of Lv3 unreachability tasks in unseen 12-state worlds:
+      - ``Random_Order``: solves all Lv3 tasks in shuffled order with ``allow_reuse=True``.
+      - ``C3_Neural_Guide``: solves the EXACT SAME full task set ordered by the neural
+        guide so foundational invariants are discovered first and composed (``P ∪ Q``)
+        to break harder tasks within the same ``eval_step_budget``.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tr_seeds = list(range(8000, 8016)) if train_seeds is None else list(train_seeds)
+    ev_seeds = list(range(8100, 8112)) if eval_seeds is None else list(eval_seeds)
+
+    model = PurePythonPolicyMLP(seed=42)
+    rx: list[list[float]] = []
+    ry: list[float] = []
+
+    # 1. Train on 8-state worlds: learn which pairs close standalone invariants within tight budget
+    for g, ws in enumerate(tr_seeds):
+        w_dir = out_dir / "train" / f"g{g:02d}"
+        w_dir.mkdir(parents=True, exist_ok=True)
+        dbp = w_dir / "knowledge.db"
+        if dbp.exists():
+            dbp.unlink()
+        tables = generate_reality_tables(reality=reality, num_states=8, num_actions=3, seed=ws)
+        with KnowledgeDB(dbp) as db, KernelClient(lean_backend_dir=lean_backend_dir) as client:
+            assert client.init("F1", classical_axioms=[]).get("ok")
+            db.create_run(f"C3G_tr_{ws}", "F1", classical_axioms=[], seed=ws, reward_weights={}, lean_version="4.24.0")
+            world = declare_transition_world(client, db, world_id=1, num_states=8, action_tables=tables)
+            tasks, _ = build_reality_tasks(
+                world, reality=reality, seed=ws * 9973 + 41,
+                max_lv1_reach=0, max_lv2_eq_true=0, max_lv2_eq_false=0,
+                max_lv3_unreach_true=10, max_lv3_unreach_false=2,
+            )
+            R = const(world.reach_name)
+            sol_c = 1
+            inv_c = [1]
+            for task in tasks:
+                assert task.src is not None and task.dst is not None
+                inv_lib: list[InventedInvariant] = []
+                pf, _ = search_invariant_proof(
+                    client, db, world, task.src, task.dst, inv_lib, inv_c,
+                    allow_reuse=False, step_budget=train_step_budget,
+                )
+                ok = False
+                if pf is not None:
+                    res = client.check_decl(prove_decl(f"MG.GTr.{sol_c:04d}", task.goal, pf), commit=True)
+                    if res.get("ok") and not res.get("used_axioms"):
+                        sol_c += 1
+                        ok = True
+                rx.append(extract_pair_structural_features(world, task.src, task.dst))
+                ry.append(1.0 if ok else 0.0)
+        model.train(rx, ry, epochs=18, lr=0.05, seed=42 + g * 17)
+
+    # 2. Frozen evaluation on EXACT SAME full Lv3 task sets in unseen worlds
+    def _solve_full_set(
+        ws: int, use_guide: bool, w_dir: Path, do_cli: bool
+    ) -> dict[str, Any]:
+        w_dir.mkdir(parents=True, exist_ok=True)
+        dbp = w_dir / "knowledge.db"
+        if dbp.exists():
+            dbp.unlink()
+        tables = generate_reality_tables(reality=reality, num_states=eval_num_states, num_actions=3, seed=ws)
+        with KnowledgeDB(dbp) as db, KernelClient(lean_backend_dir=lean_backend_dir) as client:
+            assert client.init("F1", classical_axioms=[]).get("ok")
+            db.create_run(f"C3G_ev_{ws}", "F1", classical_axioms=[], seed=ws, reward_weights={}, lean_version="4.24.0")
+            world = declare_transition_world(client, db, world_id=1, num_states=eval_num_states, action_tables=tables)
+            tasks, truth = build_reality_tasks(
+                world, reality=reality, seed=ws * 9973 + 41,
+                max_lv1_reach=0, max_lv2_eq_true=0, max_lv2_eq_false=0,
+                max_lv3_unreach_true=12, max_lv3_unreach_false=2,
+            )
+            # Order the EXACT SAME full task list
+            if use_guide:
+                feats = [extract_pair_structural_features(world, t.src or 0, t.dst or 0) for t in tasks]
+                scores = model.score_features(feats)
+                order = sorted(range(len(tasks)), key=lambda i: scores[i], reverse=True)
+                ordered_tasks = [tasks[i] for i in order]
+            else:
+                rng = random.Random(ws * 31337 + 9)
+                ordered_tasks = list(tasks)
+                rng.shuffle(ordered_tasks)
+
+            inv_lib: list[InventedInvariant] = []
+            inv_c = [1]
+            sol_c = 1
+            true_total = 0
+            true_solved = 0
+            false_acc = 0
+            composes = 0
+            for task in ordered_tasks:
+                assert task.src is not None and task.dst is not None
+                is_true = truth[task.task_id]
+                if is_true:
+                    true_total += 1
+                pf, method = search_invariant_proof(
+                    client, db, world, task.src, task.dst, inv_lib, inv_c,
+                    allow_reuse=True, step_budget=eval_step_budget,
+                )
+                if pf is not None:
+                    res = client.check_decl(prove_decl(f"MG.GEv.{sol_c:04d}", task.goal, pf), commit=True)
+                    if res.get("ok") and not res.get("used_axioms"):
+                        sol_c += 1
+                        db.record_declaration("theorem", f"MG.GEv.{sol_c-1:04d}", task.goal, value_ast=pf, used_axioms=[], origin="search")
+                        if is_true:
+                            true_solved += 1
+                            if method == "s2_inv_compose":
+                                composes += 1
+                        else:
+                            false_acc += 1
+            cli_ok = None
+            if do_cli:
+                exp = client.export_lean()
+                assert exp.get("ok")
+                cli_ok, _ = verify_lean_file_cli(exp["source"], lean_backend_dir.resolve())
+            return {
+                "true_total": true_total,
+                "true_solved": true_solved,
+                "solve_rate": round(true_solved / max(1, true_total), 4),
+                "false_accepted": false_acc,
+                "composes": composes,
+                "invariants": len(inv_lib),
+                "cli_ok": cli_ok,
+            }
+
+    rand_rates, guide_rates = [], []
+    rand_comp, guide_comp = 0, 0
+    wins = losses = ties = 0
+    false_total = 0
+    cli_all = True
+    for idx, ws in enumerate(ev_seeds):
+        do_cli = idx < verify_cli_sample
+        r0 = _solve_full_set(ws, False, out_dir / "eval" / f"s{ws}" / "random_order", do_cli)
+        r1 = _solve_full_set(ws, True, out_dir / "eval" / f"s{ws}" / "neural_guide", do_cli)
+        rand_rates.append(r0["solve_rate"])
+        guide_rates.append(r1["solve_rate"])
+        rand_comp += r0["composes"]
+        guide_comp += r1["composes"]
+        false_total += r0["false_accepted"] + r1["false_accepted"]
+        if r1["true_solved"] > r0["true_solved"]:
+            wins += 1
+        elif r1["true_solved"] < r0["true_solved"]:
+            losses += 1
+        else:
+            ties += 1
+        if do_cli and (r0["cli_ok"] is not True or r1["cli_ok"] is not True):
+            cli_all = False
+
+    res = {
+        "reality": reality,
+        "train_worlds_8st": len(tr_seeds),
+        "eval_worlds": len(ev_seeds),
+        "eval_num_states": eval_num_states,
+        "eval_step_budget": eval_step_budget,
+        "random_order_solve_rate": round(sum(rand_rates) / len(rand_rates), 4),
+        "neural_guide_solve_rate": round(sum(guide_rates) / len(guide_rates), 4),
+        "delta_pt": round((sum(guide_rates) - sum(rand_rates)) / len(rand_rates) * 100.0, 2),
+        "random_composes": rand_comp,
+        "neural_composes": guide_comp,
+        "wins": wins,
+        "losses": losses,
+        "ties": ties,
+        "false_accepted": false_total,
+        "cli_verified_sample": cli_all,
+    }
+    (out_dir / "c3_search_guide_summary.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    return res
+
+
 def run_contrasting_realities_experiment(
     *,
     seeds_per_reality: int = 12,
