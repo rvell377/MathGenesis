@@ -352,6 +352,165 @@ def _build_invariant_induction_proof(
     )
 
 
+def _commit_invariant_predicate(
+    client: KernelClient,
+    db: KnowledgeDB,
+    world: TransitionWorld,
+    mask: tuple[bool, ...],
+    inv_library: list[InventedInvariant],
+    inv_counter: list[int],
+) -> InventedInvariant:
+    """Declare ``Inv : S -> Prop`` and prove action preservation in Lean F1."""
+    S = const(world.world_name)
+    inv_id = inv_counter[0]
+    inv_counter[0] += 1
+    inv_name = f"MG.Inv.{inv_id:04d}"
+    minors = [const(TRUE_NAME if b else FALSE_NAME) for b in mask]
+    inv_val = lam(S, apps(const(f"{world.world_name}.rec", [1]), lam(S, PROP), *minors, bvar(0)))
+    commit(client, db, define_decl(inv_name, arrow(S, PROP), inv_val), origin="abstraction")
+    Inv = const(inv_name)
+
+    pres_names: list[str] = []
+    for a_idx, a_name in enumerate(world.action_names):
+        A_c = const(a_name)
+        pres_name = f"MG.Pres.{inv_id:04d}_{a_idx}"
+        pres_ty = forall_(S, forall_(app(Inv, bvar(0)), app(Inv, app(A_c, bvar(1))), name="hx"), name="x")
+        m_pres = lam(S, forall_(app(Inv, bvar(0)), app(Inv, app(A_c, bvar(1))), name="hx"), name="x")
+        case_proofs: list[Term] = []
+        for i in range(world.num_states):
+            ci = const(world.ctor_names[i])
+            if mask[i]:
+                case_proofs.append(lam(app(Inv, ci), const(TRUE_INTRO), name="_"))
+            else:
+                tgt_ty = app(Inv, app(A_c, ci))
+                case_proofs.append(
+                    lam(app(Inv, ci), apps(const("MG.F1.False.rec", [0]), lam(const(FALSE_NAME), tgt_ty, name="_"), bvar(0)), name="hf")
+                )
+        pres_val = lam(S, apps(const(f"{world.world_name}.rec", [0]), m_pres, *case_proofs, bvar(0)), name="x")
+        commit(client, db, prove_decl(pres_name, pres_ty, pres_val), origin="abstraction")
+        pres_names.append(pres_name)
+
+    inv_obj = InventedInvariant(inv_name=inv_name, world_name=world.world_name, mask=mask, pres_names=pres_names)
+    inv_library.append(inv_obj)
+    return inv_obj
+
+
+def _is_mask_preserved(world: TransitionWorld, mask: tuple[bool, ...]) -> bool:
+    for tbl in world.action_tables:
+        for u, in_set in enumerate(mask):
+            if in_set and not mask[tbl[u]]:
+                return False
+    return True
+
+
+def search_invariant_proof(
+    client: KernelClient,
+    db: KnowledgeDB,
+    world: TransitionWorld,
+    src: int,
+    dst: int,
+    inv_library: list[InventedInvariant],
+    inv_counter: list[int],
+    *,
+    allow_reuse: bool = True,
+    step_budget: int | None = None,
+) -> tuple[Term | None, str]:
+    """Budgeted counterexample-guided grammar search for invariant ``Inv : S -> Prop``.
+
+    Unlike the legacy BFS oracle compiler (``invent_or_reuse_invariant_proof``), this
+    function NEVER runs unconstrained full-graph BFS. Under a finite ``step_budget``:
+      1. Direct reuse of a verified invariant ``Q`` in ``inv_library`` (if ``allow_reuse``).
+      2. Complement reuse ``¬Q`` when preserved (naturally captures reversible orbits).
+      3. Zero-step atomic grammar predicates (action fixed-point sets and action images).
+      4. Counterexample-guided refinement (CEGAR) from ``{src}``, where each step either
+         composes with a library invariant ``P ∪ Q`` (when ``allow_reuse``) or absorbs a
+         single counterexample transition, failing cleanly with ``budget_exceeded`` if
+         the budget is exhausted.
+    """
+    n = world.num_states
+    budget = max(2, n // 2) if step_budget is None else step_budget
+    same_world_invs = [inv for inv in inv_library if inv.world_name == world.world_name]
+
+    # 1) Direct library reuse
+    if allow_reuse:
+        for inv in same_world_invs:
+            if inv.mask[src] and not inv.mask[dst]:
+                return _build_invariant_induction_proof(world, inv, src, dst), "s2_inv_reuse"
+
+        # 2) Complement reuse (¬Q): preserved automatically in reversible/partitioned spaces
+        for inv in same_world_invs:
+            comp_mask = tuple(not b for b in inv.mask)
+            if comp_mask[src] and not comp_mask[dst] and _is_mask_preserved(world, comp_mask):
+                comp_inv = _commit_invariant_predicate(client, db, world, comp_mask, inv_library, inv_counter)
+                return _build_invariant_induction_proof(world, comp_inv, src, dst), "s2_inv_complement"
+
+    # 3) Atomic grammar predicates (fixed points & images of single actions)
+    atomic_candidates: list[tuple[bool, ...]] = []
+    for tbl in world.action_tables:
+        fp_mask = tuple(tbl[i] == i for i in range(n))
+        img_set = set(tbl)
+        img_mask = tuple(i in img_set for i in range(n))
+        atomic_candidates.append(fp_mask)
+        atomic_candidates.append(img_mask)
+
+    for mask in atomic_candidates:
+        if mask[src] and not mask[dst] and _is_mask_preserved(world, mask):
+            inv_obj = _commit_invariant_predicate(client, db, world, mask, inv_library, inv_counter)
+            return _build_invariant_induction_proof(world, inv_obj, src, dst), "s2_inv_atomic"
+
+    # 4) Budgeted CEGAR refinement with optional library composition (P ∪ Q)
+    cur_set: set[int] = {src}
+    steps = 0
+    used_composition = False
+
+    while True:
+        # Find a preservation counterexample: u ∈ cur_set with act_a(u) ∉ cur_set
+        counterexample: int | None = None
+        for u in sorted(cur_set):
+            for tbl in world.action_tables:
+                v = tbl[u]
+                if v not in cur_set:
+                    counterexample = v
+                    break
+            if counterexample is not None:
+                break
+
+        if counterexample is None:
+            # Preserved invariant found within budget!
+            mask = tuple(i in cur_set for i in range(n))
+            inv_obj = _commit_invariant_predicate(client, db, world, mask, inv_library, inv_counter)
+            tag = "s2_inv_compose" if used_composition else "s2_inv_cegar"
+            return _build_invariant_induction_proof(world, inv_obj, src, dst), tag
+
+        if counterexample == dst:
+            return None, "refuted_reachable"
+
+        if steps >= budget:
+            return None, "budget_exceeded"
+
+        steps += 1
+        # If reuse is allowed, try composing with a verified library invariant Q containing counterexample
+        composed = False
+        if allow_reuse:
+            best_q: InventedInvariant | None = None
+            best_gain = 0
+            for inv in same_world_invs:
+                if inv.mask[counterexample] and not inv.mask[dst]:
+                    gain = sum(1 for i, b in enumerate(inv.mask) if b and i not in cur_set)
+                    if gain > best_gain:
+                        best_gain = gain
+                        best_q = inv
+            if best_q is not None:
+                for i, b in enumerate(best_q.mask):
+                    if b:
+                        cur_set.add(i)
+                used_composition = True
+                composed = True
+
+        if not composed:
+            cur_set.add(counterexample)
+
+
 def invent_or_reuse_invariant_proof(
     client: KernelClient,
     db: KnowledgeDB,
@@ -363,14 +522,17 @@ def invent_or_reuse_invariant_proof(
     *,
     allow_reuse: bool = True,
 ) -> tuple[Term | None, str]:
-    """Solve ``Reach src dst -> False`` by reusing or inventing a closed invariant predicate Inv : S -> Prop."""
-    # 1) Reuse an already-invented & kernel-verified invariant from the library if it separates (src, dst)
+    """Legacy BFS-oracle compiler for ``Reach src dst -> False`` (retained for baseline comparison).
+
+    Note: Computes the exact forward-reachable closure via unconstrained Python BFS and
+    compiles it into a Lean predicate + ``Reach.rec`` proof. Use ``search_invariant_proof``
+    for budgeted grammar/CEGAR discovery without an unconstrained BFS oracle.
+    """
     if allow_reuse:
         for inv in inv_library:
             if inv.world_name == world.world_name and inv.mask[src] and not inv.mask[dst]:
                 return _build_invariant_induction_proof(world, inv, src, dst), "s2_inv_reuse"
 
-    # 2) Invent a new intermediate predicate Inv : S -> Prop (minimal forward-closed set containing src)
     closed_set = {src}
     q = deque([src])
     while q:
@@ -382,42 +544,8 @@ def invent_or_reuse_invariant_proof(
                 q.append(v)
 
     if dst in closed_set:
-        # No closed invariant containing src can exclude dst (dst is reachable from src)
         return None, "none"
 
     mask = tuple(i in closed_set for i in range(world.num_states))
-    S = const(world.world_name)
-    inv_id = inv_counter[0]
-    inv_counter[0] += 1
-    inv_name = f"MG.Inv.{inv_id:04d}"
-    minors = [const(TRUE_NAME if b else FALSE_NAME) for b in mask]
-    inv_val = lam(S, apps(const(f"{world.world_name}.rec", [1]), lam(S, PROP), *minors, bvar(0)))
-    commit(client, db, define_decl(inv_name, arrow(S, PROP), inv_val), origin="abstraction")
-    Inv = const(inv_name)
-
-    # Prove preservation for every action: ∀ x : S, Inv x -> Inv (act_i x)
-    pres_names: list[str] = []
-    for a_idx, a_name in enumerate(world.action_names):
-        A_c = const(a_name)
-        pres_name = f"MG.Pres.{inv_id:04d}_{a_idx}"
-        pres_ty = forall_(S, forall_(app(Inv, bvar(0)), app(Inv, app(A_c, bvar(1))), name="hx"), name="x")
-        m_pres = lam(S, forall_(app(Inv, bvar(0)), app(Inv, app(A_c, bvar(1))), name="hx"), name="x")
-        case_proofs: list[Term] = []
-        for i in range(world.num_states):
-            ci = const(world.ctor_names[i])
-            if mask[i]:
-                # Inv ci = True, Inv (act ci) = True (by closure) -> fun _ => True.intro
-                case_proofs.append(lam(app(Inv, ci), const(TRUE_INTRO), name="_"))
-            else:
-                # Inv ci = False -> exfalso via False.rec
-                tgt_ty = app(Inv, app(A_c, ci))
-                case_proofs.append(
-                    lam(app(Inv, ci), apps(const("MG.F1.False.rec", [0]), lam(const(FALSE_NAME), tgt_ty, name="_"), bvar(0)), name="hf")
-                )
-        pres_val = lam(S, apps(const(f"{world.world_name}.rec", [0]), m_pres, *case_proofs, bvar(0)), name="x")
-        commit(client, db, prove_decl(pres_name, pres_ty, pres_val), origin="abstraction")
-        pres_names.append(pres_name)
-
-    inv_obj = InventedInvariant(inv_name=inv_name, world_name=world.world_name, mask=mask, pres_names=pres_names)
-    inv_library.append(inv_obj)
+    inv_obj = _commit_invariant_predicate(client, db, world, mask, inv_library, inv_counter)
     return _build_invariant_induction_proof(world, inv_obj, src, dst), "s2_inv_invent"

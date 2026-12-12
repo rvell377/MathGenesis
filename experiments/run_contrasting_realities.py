@@ -41,6 +41,7 @@ from engine.grounded_worlds import (
     declare_transition_world,
     invent_or_reuse_invariant_proof,
     prove_reachable_bounded,
+    search_invariant_proof,
 )
 from engine.kernel_client import DEFAULT_LEAN_BACKEND_DIR, KernelClient, verify_lean_file_cli
 from engine.knowledge_db import KnowledgeDB
@@ -116,7 +117,7 @@ def _prove_action_eq_by_lemmas(
                     arg_t = _compose_action_term(world, prefix, x)
                     base_pf = app(const(lem_name), arg_t)
                     if not forward:
-                        base_pf = _symm(prefix + r_s, prefix + l_s, base_pf)
+                        base_pf = _symm(prefix + l_s, prefix + r_s, base_pf)
                     step_pf = _apply_outer(suffix, prefix + pat, prefix + rep, base_pf)
                     full_pf = step_pf if dist == 0 else _trans(lhs_seq, cur, nxt, cur_pf, step_pf)
                     if nxt == rhs_seq:
@@ -135,6 +136,8 @@ def run_single_reality_world(
     num_actions: int,
     out_dir: Path,
     verify_cli: bool = True,
+    invariant_mode: str = "search",  # "search" (budgeted CEGAR/grammar) | "bfs_oracle" (legacy)
+    step_budget: int | None = None,
     lean_backend_dir: Path = DEFAULT_LEAN_BACKEND_DIR,
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -182,9 +185,13 @@ def run_single_reality_world(
 
             elif task.level == "Lv2_action_eq":
                 if condition == "C2" and action_lemmas:
-                    pf = _prove_action_eq_by_lemmas(world, task.lhs_seq, task.rhs_seq, action_lemmas)
-                    if pf is not None:
-                        method = "c2_action_rewrite"
+                    rw_pf = _prove_action_eq_by_lemmas(world, task.lhs_seq, task.rhs_seq, action_lemmas)
+                    if rw_pf is not None:
+                        sol_name = f"MG.RSol.{sol_counter:04d}"
+                        rw_res = client.check_decl(prove_decl(sol_name, task.goal, rw_pf), commit=False)
+                        if rw_res.get("ok") and not rw_res.get("used_axioms"):
+                            pf = rw_pf
+                            method = "c2_action_rewrite"
                 if pf is None:
                     pf = prove_action_eq_exhaustive(world, task.goal)
                     method = "c0_action_exhaustive"
@@ -193,19 +200,32 @@ def run_single_reality_world(
                 if condition == "C0":
                     genealogy.append({"step": step_no, "level": "Lv3_unreach", "event": "impasse_hit", "task_id": task.task_id})
                 else:
-                    pf, method = invent_or_reuse_invariant_proof(
-                        client, db, world, task.src, task.dst,
-                        inv_library, inv_counter,
-                        allow_reuse=(condition == "C2"),
-                    )
-                    if method == "s2_inv_invent":
+                    if invariant_mode == "bfs_oracle":
+                        pf, method = invent_or_reuse_invariant_proof(
+                            client, db, world, task.src, task.dst,
+                            inv_library, inv_counter,
+                            allow_reuse=(condition == "C2"),
+                        )
+                    else:
+                        pf, method = search_invariant_proof(
+                            client, db, world, task.src, task.dst,
+                            inv_library, inv_counter,
+                            allow_reuse=(condition == "C2"),
+                            step_budget=step_budget,
+                        )
+                    if method in ("s2_inv_invent", "s2_inv_cegar", "s2_inv_atomic", "s2_inv_compose", "s2_inv_complement"):
                         genealogy.append({
-                            "step": step_no, "level": "Lv3_unreach", "event": "invariant_invented",
+                            "step": step_no, "level": "Lv3_unreach", "event": method,
                             "concept": inv_library[-1].inv_name, "task_id": task.task_id,
                         })
                     elif method == "s2_inv_reuse":
                         genealogy.append({
                             "step": step_no, "level": "Lv3_unreach", "event": "invariant_reused",
+                            "task_id": task.task_id,
+                        })
+                    elif method == "budget_exceeded":
+                        genealogy.append({
+                            "step": step_no, "level": "Lv3_unreach", "event": "budget_exceeded",
                             "task_id": task.task_id,
                         })
 
