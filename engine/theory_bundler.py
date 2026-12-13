@@ -338,9 +338,16 @@ def _has_unused_quantifier(term: Term) -> bool:
 class TheoryBundler:
     """Discovers and commits multi-law abstract theories across concrete types."""
 
-    def __init__(self, *, structural_only: bool = True, drop_unused_var_laws: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        structural_only: bool = True,
+        drop_unused_var_laws: bool = False,
+        include_multi_op: bool = False,
+    ) -> None:
         self.structural_only = structural_only
         self.drop_unused_var_laws = drop_unused_var_laws
+        self.include_multi_op = include_multi_op
 
     def discover_bundles(
         self,
@@ -353,11 +360,12 @@ class TheoryBundler:
         step: int = 100,
     ) -> list[BundledTheory]:
         """Find recurring multi-law bundles over ``MG.VT.*`` and commit ``MG.Theory.*``."""
+        prefixes = ("MG.VT.", "MG.VMOp.") if self.include_multi_op else ("MG.VT.",)
         theorems = sorted(
             (
                 d
                 for d in db.list_declarations(kind="theorem")
-                if d["name"].startswith("MG.VT.") and d["origin"] != "abstraction"
+                if d["name"].startswith(prefixes) and d["origin"] != "abstraction"
             ),
             key=lambda d: d["name"],
         )
@@ -423,13 +431,15 @@ class TheoryBundler:
             k = len(fk_tuple)
             unique_sets = sorted({frozenset(lm.keys()) for _, _, lm in recs}, key=lambda x: tuple(sorted(x)))
             closed: set[frozenset[str]] = set()
-            for lset in unique_sets:
+            for lset in unique_sets[:60]:
                 additions = {lset}
                 for existing in closed:
                     inter = existing & lset
                     if len(inter) >= min_laws:
                         additions.add(inter)
                 closed |= additions
+                if len(closed) >= 300:
+                    break
 
             for lset in sorted(closed, key=lambda x: tuple(sorted(x))):
                 matched_map: dict[tuple[str, tuple[str, ...]], dict[str, tuple[Term, str]]] = {}
@@ -478,9 +488,28 @@ class TheoryBundler:
         )
 
         # 5. Commit top bundles as MG.Theory.XXXX and instances as MG.TInst.XXXX_k
+        # Use signature-diverse round-robin across field_kinds so one arity-tuple
+        # (e.g. ['u1','u1','u1']) cannot monopolize all bundle slots.
+        by_fk: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
+        fk_order: list[tuple[str, ...]] = []
+        for cand in kept:
+            fk = tuple(cand["field_kinds"])
+            if fk not in by_fk:
+                fk_order.append(fk)
+            by_fk[fk].append(cand)
+        diverse_kept: list[dict[str, Any]] = []
+        while len(diverse_kept) < len(kept):
+            progressed = False
+            for fk in fk_order:
+                if by_fk[fk]:
+                    diverse_kept.append(by_fk[fk].pop(0))
+                    progressed = True
+            if not progressed:
+                break
+
         discovered: list[BundledTheory] = []
         next_idx = 1
-        for cand in kept:
+        for cand in diverse_kept:
             if len(discovered) >= max_bundles:
                 break
             while db.get_declaration(f"MG.Theory.{next_idx:04d}") is not None:

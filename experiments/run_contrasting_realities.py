@@ -441,10 +441,16 @@ def run_c3_search_guide_benchmark(
     ev_seeds = list(range(8100, 8112)) if eval_seeds is None else list(eval_seeds)
 
     model = PurePythonPolicyMLP(seed=42)
+    step_model = PurePythonPolicyMLP(in_dim=10, hidden_dim=32, seed=137)
     rx: list[list[float]] = []
     ry: list[float] = []
+    sx: list[list[float]] = []
+    sy: list[float] = []
 
-    # 1. Train on 8-state worlds: learn which pairs close standalone invariants within tight budget
+    # 1. Train on 8-state worlds:
+    #    (a) `model`: which pairs close standalone invariants within tight budget
+    #    (b) `step_model`: which frontier counterexamples (cur_set & library-aware 10-dim
+    #        features) lead to Lean-verified proofs within budget when inv_library is growing
     for g, ws in enumerate(tr_seeds):
         w_dir = out_dir / "train" / f"g{g:02d}"
         w_dir.mkdir(parents=True, exist_ok=True)
@@ -452,6 +458,7 @@ def run_c3_search_guide_benchmark(
         if dbp.exists():
             dbp.unlink()
         tables = generate_reality_tables(reality=reality, num_states=8, num_actions=3, seed=ws)
+        tr_rng = random.Random(ws * 1009 + g)
         with KnowledgeDB(dbp) as db, KernelClient(lean_backend_dir=lean_backend_dir) as client:
             assert client.init("F1", classical_axioms=[]).get("ok")
             db.create_run(f"C3G_tr_{ws}", "F1", classical_axioms=[], seed=ws, reward_weights={}, lean_version="4.24.0")
@@ -461,14 +468,14 @@ def run_c3_search_guide_benchmark(
                 max_lv1_reach=0, max_lv2_eq_true=0, max_lv2_eq_false=0,
                 max_lv3_unreach_true=10, max_lv3_unreach_false=2,
             )
-            R = const(world.reach_name)
             sol_c = 1
             inv_c = [1]
+            # (a) Standalone task-order labels
             for task in tasks:
                 assert task.src is not None and task.dst is not None
-                inv_lib: list[InventedInvariant] = []
+                inv_lib_empty: list[InventedInvariant] = []
                 pf, _ = search_invariant_proof(
-                    client, db, world, task.src, task.dst, inv_lib, inv_c,
+                    client, db, world, task.src, task.dst, inv_lib_empty, inv_c,
                     allow_reuse=False, step_budget=train_step_budget,
                 )
                 ok = False
@@ -479,12 +486,45 @@ def run_c3_search_guide_benchmark(
                         ok = True
                 rx.append(extract_pair_structural_features(world, task.src, task.dst))
                 ry.append(1.0 if ok else 0.0)
+
+            # (b) Growing-library CEGAR frontier traces (epsilon-greedy / random exploration)
+            inv_lib_shared: list[InventedInvariant] = []
+            for task in tasks:
+                assert task.src is not None and task.dst is not None
+                trace: list[list[float]] = []
+
+                def _tr_step_scorer(feat: list[float]) -> float:
+                    if g == 0 or tr_rng.random() < 0.35 or len(sx) < 8:
+                        return tr_rng.random()
+                    return step_model.score_features([feat])[0]
+
+                pf, _ = search_invariant_proof(
+                    client, db, world, task.src, task.dst, inv_lib_shared, inv_c,
+                    allow_reuse=True, step_budget=train_step_budget,
+                    step_scorer=_tr_step_scorer, frontier_trace=trace,
+                )
+                ok = False
+                if pf is not None:
+                    res = client.check_decl(prove_decl(f"MG.GTrS.{sol_c:04d}", task.goal, pf), commit=True)
+                    if res.get("ok") and not res.get("used_axioms"):
+                        sol_c += 1
+                        ok = True
+                # Step-local exogenous credit assignment: steps near a Lean-accepted
+                # closure/composition (within last 2 steps) receive 1.0; steps that
+                # led to budget exhaustion or long detours receive 0.0.
+                n_tr = len(trace)
+                for idx_f, fvec in enumerate(trace):
+                    sx.append(fvec)
+                    near_win = ok and ((n_tr - idx_f) <= 2)
+                    sy.append(1.0 if near_win else 0.0)
+
         model.train(rx, ry, epochs=18, lr=0.05, seed=42 + g * 17)
+        if len(sx) >= 6 and len(set(sy)) >= 2:
+            step_model.train(sx, sy, epochs=18, lr=0.05, seed=137 + g * 19)
 
     # 2. Frozen evaluation on EXACT SAME full Lv3 task sets in unseen worlds
-    def _step_scorer(w: TransitionWorld, cand_v: int, _src: int, dst: int) -> float:
-        # Score how likely cand_v stays separated from dst (same frozen exogenous model!)
-        return model.score_features([extract_pair_structural_features(w, cand_v, dst)])[0]
+    def _step_scorer(feat: list[float]) -> float:
+        return step_model.score_features([feat])[0]
 
     def _solve_full_set(
         ws: int, mode: str, w_dir: Path, do_cli: bool
@@ -567,6 +607,7 @@ def run_c3_search_guide_benchmark(
     rand_steps = guide_steps = full_steps = 0
     wins = losses = ties = 0
     full_wins = full_losses = full_ties = 0
+    full_vs_task_wins = full_vs_task_losses = full_vs_task_ties = 0
     false_total = 0
     cli_all = True
     for idx, ws in enumerate(ev_seeds):
@@ -596,6 +637,12 @@ def run_c3_search_guide_benchmark(
             full_losses += 1
         else:
             full_ties += 1
+        if r2["true_solved"] > r1["true_solved"]:
+            full_vs_task_wins += 1
+        elif r2["true_solved"] < r1["true_solved"]:
+            full_vs_task_losses += 1
+        else:
+            full_vs_task_ties += 1
         if do_cli and (r0["cli_ok"] is not True or r1["cli_ok"] is not True or r2["cli_ok"] is not True):
             cli_all = False
 
@@ -610,6 +657,7 @@ def run_c3_search_guide_benchmark(
         "full_step_guide_solve_rate": round(sum(full_rates) / len(full_rates), 4),
         "delta_pt": round((sum(guide_rates) - sum(rand_rates)) / len(rand_rates) * 100.0, 2),
         "full_step_delta_pt": round((sum(full_rates) - sum(rand_rates)) / len(rand_rates) * 100.0, 2),
+        "full_vs_task_delta_pt": round((sum(full_rates) - sum(guide_rates)) / len(guide_rates) * 100.0, 2),
         "random_composes": rand_comp,
         "neural_composes": guide_comp,
         "full_step_composes": full_comp,
@@ -622,6 +670,7 @@ def run_c3_search_guide_benchmark(
         "full_step_wins": full_wins,
         "full_step_losses": full_losses,
         "full_step_ties": full_ties,
+        "full_vs_task_wlt": f"{full_vs_task_wins}W-{full_vs_task_losses}L-{full_vs_task_ties}T",
         "false_accepted": false_total,
         "cli_verified_sample": cli_all,
     }

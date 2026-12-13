@@ -65,37 +65,58 @@ def _transfer_theories_to_unseen_schema(
     thms: list[ProvedEquation],
     bundles: list[BundledTheory],
     theory_reports: list[dict[str, Any]],
+    *,
+    start_uinst_id: int = 1,
+    start_uxfer_id: int = 1,
 ) -> dict[str, Any]:
-    """Instantiate exploration-phase abstract theories on an UNSEEN infinite type
+    """Instantiate 1-op or 2-op exploration-phase abstract theories on an UNSEEN infinite type
     and transfer their abstract internal theorems in 1 step, verified by Lean."""
-    # Group proved theorems on this unseen schema by (op_name)
-    by_op: dict[str, list[ProvedEquation]] = {}
-    for t in thms:
-        for op in ops:
-            if op.name in str(t.goal_ast):
-                by_op.setdefault(op.name, []).append(t)
+    from itertools import permutations as _perms
 
     unseen_instances: list[dict[str, Any]] = []
     unseen_transfers: list[dict[str, Any]] = []
-    uinst_counter = 1
-    uxfer_counter = 1
+    uinst_counter = start_uinst_id
+    uxfer_counter = start_uxfer_id
+
+    # Pre-index theorems by the set of op names referenced in goal_ast
+    thm_ops: list[tuple[ProvedEquation, set[str]]] = [
+        (t, {op.name for op in ops if op.name in str(t.goal_ast)}) for t in thms
+    ]
 
     for theory, rep in zip(bundles, theory_reports):
-        if len(theory.field_kinds) != 1:
+        k = len(theory.field_kinds)
+        if k not in (1, 2):
             continue
-        req_kind = theory.field_kinds[0]  # "u1" or "b2"
-        req_arity = 1 if req_kind == "u1" else (2 if req_kind == "b2" else -1)
-        if req_arity < 0:
+        req_arities: list[int] = []
+        valid_kinds = True
+        for fk in theory.field_kinds:
+            if fk == "u1":
+                req_arities.append(1)
+            elif fk == "b2":
+                req_arities.append(2)
+            else:
+                valid_kinds = False
+                break
+        if not valid_kinds:
             continue
         target_law_sigs = [alpha_canonical_json(la) for la in theory.law_asts]
 
-        for op in ops:
-            if op.arity != req_arity:
-                continue
-            op_thms = by_op.get(op.name, [])
+        cand_tuples: list[tuple[RecursiveOp, ...]] = []
+        if k == 1:
+            cand_tuples = [(op,) for op in ops if op.arity == req_arities[0]]
+        else:
+            for o1, o2 in _perms(ops, 2):
+                if o1.arity == req_arities[0] and o2.arity == req_arities[1]:
+                    cand_tuples.append((o1, o2))
+
+        for op_tuple in cand_tuples:
+            op_names = tuple(o.name for o in op_tuple)
+            op_set = set(op_names)
             sig_to_thm: dict[str, str] = {}
-            for t in op_thms:
-                lifted = _lift_concrete_law(t.goal_ast, schema.name, (op.name,))
+            for t, t_ops in thm_ops:
+                if not t_ops or not t_ops <= op_set:
+                    continue
+                lifted = _lift_concrete_law(t.goal_ast, schema.name, op_names)
                 sig = alpha_canonical_json(lifted)
                 if sig not in sig_to_thm:
                     sig_to_thm[sig] = t.name
@@ -103,10 +124,14 @@ def _transfer_theories_to_unseen_schema(
             if not all(ls in sig_to_thm for ls in target_law_sigs):
                 continue
 
-            # Instantiate the exploration-phase abstract theory on this unseen infinite type!
             proof_args = [const(sig_to_thm[ls]) for ls in target_law_sigs]
             uinst_name = f"MG.UInst.{uinst_counter:04d}"
-            uinst_val = apps(const(theory.ctor_name), const(schema.name), const(op.name), *proof_args)
+            uinst_val = apps(
+                const(theory.ctor_name),
+                const(schema.name),
+                *(const(on) for on in op_names),
+                *proof_args,
+            )
             res = client.check_decl(define_decl(uinst_name, const(theory.name), uinst_val), commit=True)
             if not res.get("ok") or res.get("used_axioms"):
                 continue
@@ -122,17 +147,17 @@ def _transfer_theories_to_unseen_schema(
             unseen_instances.append({
                 "instance": uinst_name,
                 "theory": theory.name,
+                "field_kinds": list(theory.field_kinds),
                 "unseen_type": schema.name,
                 "arity_sig": list(schema.arity_sig),
-                "op": op.name,
+                "ops": list(op_names),
             })
 
-            # 1-step transfer of every abstract internal theorem of this theory!
             for athm in rep.get("abstract_theorems", []):
                 t_prop = athm.get("target_prop")
                 if t_prop is None:
                     continue
-                concrete_prop = _instantiate_target_prop(t_prop, theory, schema.name, [op.name])
+                concrete_prop = _instantiate_target_prop(t_prop, theory, schema.name, list(op_names))
                 uxfer_name = f"MG.UXfer.{uxfer_counter:04d}"
                 uxfer_val = app(const(athm["name"]), const(uinst_name))
                 xres = client.check_decl(prove_decl(uxfer_name, concrete_prop, uxfer_val), commit=True)
@@ -153,12 +178,14 @@ def _transfer_theories_to_unseen_schema(
                     "theory": theory.name,
                     "instance": uinst_name,
                     "unseen_type": schema.name,
-                    "op": op.name,
+                    "ops": list(op_names),
                 })
 
     return {
         "unseen_instances": unseen_instances,
         "unseen_transfers": unseen_transfers,
+        "next_uinst_id": uinst_counter,
+        "next_uxfer_id": uxfer_counter,
     }
 
 
@@ -296,10 +323,10 @@ def run_reality_c_infinite(
                 hom_id += len(homs)
                 all_homomorphisms.extend(homs)
 
-        # Cross-structure abstraction across distinct exploration infinite types
+        # Cross-structure abstraction across distinct exploration infinite types (1-op & 2-op composite!)
         bundles: list[BundledTheory] = []
         if do_abstraction:
-            bundler = TheoryBundler(structural_only=True, drop_unused_var_laws=True)
+            bundler = TheoryBundler(structural_only=True, drop_unused_var_laws=True, include_multi_op=True)
             bundles = bundler.discover_bundles(client, db, max_bundles=max_bundles)
             prover = AbstractTheoryProver()
             for theory in bundles:
@@ -308,6 +335,8 @@ def run_reality_c_infinite(
                 )
 
             # Evaluate 1-step transfer to completely UNSEEN infinite inductive schemas!
+            next_uinst_id = 1
+            next_uxfer_id = 1
             for u_idx, u_sig in enumerate(unseen_sigs, start=len(sigs) + 1):
                 u_name = f"MG.UType.{u_idx:04d}"
                 u_schema = declare_infinite_schema(client, db, name=u_name, arity_sig=u_sig)
@@ -331,9 +360,16 @@ def run_reality_c_infinite(
                     allow_lemma_reuse=allow_lemma_reuse,
                 )
                 next_thm_id += len(u_thms)
-                tr = _transfer_theories_to_unseen_schema(
-                    client, db, u_schema, u_ops, u_thms, bundles, theory_reports
+                u_mops, _ = discover_multi_op_theorems(
+                    client, db, u_schema, u_ops, u_thms, start_thm_id=next_mop_id
                 )
+                next_mop_id += len(u_mops)
+                tr = _transfer_theories_to_unseen_schema(
+                    client, db, u_schema, u_ops, u_thms + u_mops, bundles, theory_reports,
+                    start_uinst_id=next_uinst_id, start_uxfer_id=next_uxfer_id,
+                )
+                next_uinst_id = tr["next_uinst_id"]
+                next_uxfer_id = tr["next_uxfer_id"]
                 unseen_transfer_summary["unseen_instances"].extend(tr["unseen_instances"])
                 unseen_transfer_summary["unseen_transfers"].extend(tr["unseen_transfers"])
 
@@ -368,6 +404,7 @@ def run_reality_c_infinite(
         "num_structural_induction_theorems": num_ind_thms,
         "induction_var_attempts": effort_counter[0],
         "num_cross_type_bundles": len(theory_reports),
+        "num_multi_op_bundles": sum(1 for b in bundles if len(b.field_kinds) >= 2),
         "num_abstract_theorems": sum(len(r["abstract_theorems"]) for r in theory_reports),
         "num_transferred_theorems": sum(len(r["transferred_theorems"]) for r in theory_reports),
         "num_unseen_infinite_instances": len(unseen_transfer_summary["unseen_instances"]),
@@ -379,11 +416,12 @@ def run_reality_c_infinite(
         "theories": [
             {
                 "theory_name": r["theory_name"],
+                "field_kinds": list(b.field_kinds),
                 "num_instances": r["num_instances"],
                 "num_abstract_theorems": len(r["abstract_theorems"]),
                 "num_transferred_theorems": len(r["transferred_theorems"]),
             }
-            for r in theory_reports
+            for b, r in zip(bundles, theory_reports)
         ],
         "unseen_transfer": unseen_transfer_summary,
     }

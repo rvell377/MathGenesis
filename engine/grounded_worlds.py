@@ -403,6 +403,65 @@ def _is_mask_preserved(world: TransitionWorld, mask: tuple[bool, ...]) -> bool:
     return True
 
 
+def extract_cegar_frontier_features(
+    world: TransitionWorld,
+    cand_v: int,
+    cur_set: set[int],
+    same_world_invs: list[InventedInvariant],
+    dst: int,
+) -> list[float]:
+    """Extract state-set & library-aware features for a CEGAR frontier candidate ``cand_v``.
+
+    Strictly bounded local (<= 2-hop) features — NEVER runs full-graph BFS:
+      0: direct library composition gain (|Q \\ cur_set| / n) if cand_v in Q
+      1: 1-hop library reachability (max |Q \\ cur_set| / n for Q hit in 1 step from cand_v)
+      2: 2-hop library reachability (max |Q \\ cur_set| / n for Q hit in 2 steps from cand_v)
+      3: fraction of 1-hop transitions from cand_v that stay inside cur_set ∪ {cand_v}
+      4: 1-hop fan-out (new states outside cur_set ∪ {cand_v}) normalized by num_actions
+      5: 1.0 if cand_v has a self-loop else 0.0
+      6: 1.0 if dst is in 1-hop forward neighbors of cand_v else 0.0
+      7: 1.0 if dst is in 2-hop forward neighbors of cand_v else 0.0
+      8: in-degree of cand_v normalized by (n * k)
+      9: |cur_set| / n (progress ratio)
+    """
+    n = float(max(1, world.num_states))
+    k = float(max(1, len(world.action_tables)))
+    valid_invs = [inv for inv in same_world_invs if not inv.mask[dst]]
+
+    def _max_gain(states: set[int]) -> float:
+        best = 0
+        for inv in valid_invs:
+            if any(inv.mask[s] for s in states):
+                g = sum(1 for i, b in enumerate(inv.mask) if b and i not in cur_set)
+                if g > best:
+                    best = g
+        return best / n
+
+    fwd1 = {tbl[cand_v] for tbl in world.action_tables}
+    fwd2 = set(fwd1)
+    for u in fwd1:
+        for tbl in world.action_tables:
+            fwd2.add(tbl[u])
+
+    in_deg = sum(1 for tbl in world.action_tables for x in tbl if x == cand_v)
+    expanded = cur_set | {cand_v}
+    stay_inside = sum(1 for tbl in world.action_tables if tbl[cand_v] in expanded) / k
+    new_out = len(fwd1 - expanded) / k
+
+    return [
+        _max_gain({cand_v}),
+        _max_gain(fwd1),
+        _max_gain(fwd2),
+        stay_inside,
+        new_out,
+        1.0 if cand_v in fwd1 else 0.0,
+        1.0 if dst in fwd1 else 0.0,
+        1.0 if dst in fwd2 else 0.0,
+        in_deg / (n * k),
+        len(cur_set) / n,
+    ]
+
+
 def search_invariant_proof(
     client: KernelClient,
     db: KnowledgeDB,
@@ -416,6 +475,7 @@ def search_invariant_proof(
     step_budget: int | None = None,
     step_scorer: Any | None = None,
     step_counter: list[int] | None = None,
+    frontier_trace: list[list[float]] | None = None,
 ) -> tuple[Term | None, str]:
     """Budgeted counterexample-guided grammar search for invariant ``Inv : S -> Prop``.
 
@@ -494,19 +554,19 @@ def search_invariant_proof(
 
         # Pick which frontier counterexample to resolve next
         if step_scorer is not None and len(frontier) > 1:
-            # Prefer counterexamples that can immediately compose with a library invariant,
-            # breaking ties (or ranking all candidates) with the neural step_scorer!
-            scored: list[tuple[int, float, int]] = []
+            scored: list[tuple[float, int, list[float]]] = []
             for v in frontier:
-                can_comp = 1 if (
-                    allow_reuse and any(inv.mask[v] and not inv.mask[dst] for inv in same_world_invs)
-                ) else 0
-                sc = float(step_scorer(world, v, src, dst))
-                scored.append((can_comp, sc, v))
-            scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-            counterexample = scored[0][2]
+                feat = extract_cegar_frontier_features(world, v, cur_set, same_world_invs, dst)
+                sc = float(step_scorer(feat))
+                scored.append((sc, v, feat))
+            scored.sort(key=lambda x: x[0], reverse=True)
+            counterexample = scored[0][1]
+            if frontier_trace is not None:
+                frontier_trace.append(scored[0][2])
         else:
             counterexample = frontier[0]
+            if frontier_trace is not None and len(frontier) > 1:
+                frontier_trace.append(extract_cegar_frontier_features(world, counterexample, cur_set, same_world_invs, dst))
 
         # If reuse is allowed, try composing with a verified library invariant Q containing counterexample
         composed = False
