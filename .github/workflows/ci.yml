@@ -25,9 +25,11 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
 
       - name: Sync Python dependencies
-        run: uv sync
+        run: uv sync --python 3.12
 
       - name: Run strict, Reality-C infinite, and v3 component tests
-        run: uv run pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py -q
+        run: uv run --python 3.12 pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py -q

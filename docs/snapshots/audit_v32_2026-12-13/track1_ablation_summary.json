@@ -1,0 +1,1249 @@
+{
+  "experiment": "audit_v32_track1_ablation",
+  "foundation": "F1",
+  "schemas_sigs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "unseen_schemas_sigs": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2,
+      1
+    ]
+  ],
+  "config": {
+    "max_unary_per_type": 4,
+    "max_binary_per_type": 4,
+    "max_bundles": 6,
+    "max_internal_theorems": 4,
+    "verify_cli": true
+  },
+  "total_elapsed_sec": 108.505,
+  "all_zero_axioms": true,
+  "all_cli_verified": true,
+  "conditions": {
+    "R0_no_induction": {
+      "foundation": "F1",
+      "elapsed_sec": 2.159,
+      "allow_induction": false,
+      "allow_lemma_reuse": false,
+      "allow_auto_lemmas": false,
+      "allow_generalization": false,
+      "do_abstraction": false,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 0,
+      "num_infinite_theorems": 0,
+      "num_auto_lemmas": 0,
+      "num_multi_op_theorems": 0,
+      "num_existential_theorems": 0,
+      "num_homomorphisms": 0,
+      "num_structural_induction_theorems": 0,
+      "induction_var_attempts": 0,
+      "lean_kernel_calls": 51,
+      "num_cross_type_bundles": 0,
+      "num_multi_op_bundles": 0,
+      "num_abstract_theorems": 0,
+      "num_transferred_theorems": 0,
+      "num_unseen_infinite_instances": 0,
+      "num_unseen_infinite_transfers": 0,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 0,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {}
+        }
+      ],
+      "theories": [],
+      "unseen_transfer": {
+        "unseen_instances": [],
+        "unseen_transfers": []
+      }
+    },
+    "R1_induction_only": {
+      "foundation": "F1",
+      "elapsed_sec": 3.075,
+      "allow_induction": true,
+      "allow_lemma_reuse": false,
+      "allow_auto_lemmas": false,
+      "allow_generalization": false,
+      "do_abstraction": false,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 63,
+      "num_infinite_theorems": 63,
+      "num_auto_lemmas": 0,
+      "num_multi_op_theorems": 0,
+      "num_existential_theorems": 0,
+      "num_homomorphisms": 0,
+      "num_structural_induction_theorems": 63,
+      "induction_var_attempts": 486,
+      "lean_kernel_calls": 114,
+      "num_cross_type_bundles": 0,
+      "num_multi_op_bundles": 0,
+      "num_abstract_theorems": 0,
+      "num_transferred_theorems": 0,
+      "num_unseen_infinite_instances": 0,
+      "num_unseen_infinite_transfers": 0,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 1,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 17,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v0": 11,
+            "structural_induction_v1": 4,
+            "structural_induction_v2": 2
+          }
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 14,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v0": 11,
+            "structural_induction_v1": 3
+          }
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 11,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v0": 10,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 10,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v0": 10
+          }
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 10,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "structural_induction_v0": 9,
+            "structural_induction_v1": 1
+          }
+        }
+      ],
+      "theories": [],
+      "unseen_transfer": {
+        "unseen_instances": [],
+        "unseen_transfers": []
+      }
+    },
+    "R1b_reuse_only": {
+      "foundation": "F1",
+      "elapsed_sec": 5.837,
+      "allow_induction": true,
+      "allow_lemma_reuse": true,
+      "allow_auto_lemmas": false,
+      "allow_generalization": false,
+      "do_abstraction": false,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 75,
+      "num_infinite_theorems": 75,
+      "num_auto_lemmas": 0,
+      "num_multi_op_theorems": 0,
+      "num_existential_theorems": 0,
+      "num_homomorphisms": 0,
+      "num_structural_induction_theorems": 28,
+      "induction_var_attempts": 1153,
+      "lean_kernel_calls": 126,
+      "num_cross_type_bundles": 0,
+      "num_multi_op_bundles": 0,
+      "num_abstract_theorems": 0,
+      "num_transferred_theorems": 0,
+      "num_unseen_infinite_instances": 0,
+      "num_unseen_infinite_transfers": 0,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 2,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 1,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 23,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 17,
+            "structural_induction_v0": 3,
+            "structural_induction_v1": 2,
+            "structural_induction_v2": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 17,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 10,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 3
+          }
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 12,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 7,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 10,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 6,
+            "structural_induction_v0": 4
+          }
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 11,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 6,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 1
+          }
+        }
+      ],
+      "theories": [],
+      "unseen_transfer": {
+        "unseen_instances": [],
+        "unseen_transfers": []
+      }
+    },
+    "R2a_auto_no_gen": {
+      "foundation": "F1",
+      "elapsed_sec": 12.064,
+      "allow_induction": true,
+      "allow_lemma_reuse": true,
+      "allow_auto_lemmas": true,
+      "allow_generalization": false,
+      "do_abstraction": false,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 85,
+      "num_infinite_theorems": 108,
+      "num_auto_lemmas": 23,
+      "num_multi_op_theorems": 0,
+      "num_existential_theorems": 0,
+      "num_homomorphisms": 0,
+      "num_structural_induction_theorems": 29,
+      "induction_var_attempts": 1134,
+      "lean_kernel_calls": 159,
+      "num_cross_type_bundles": 0,
+      "num_multi_op_bundles": 0,
+      "num_abstract_theorems": 0,
+      "num_transferred_theorems": 0,
+      "num_unseen_infinite_instances": 0,
+      "num_unseen_infinite_transfers": 0,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 22,
+          "num_auto_lemmas": 10,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 10,
+            "direct_defeq_or_lemma": 10,
+            "structural_induction_v0": 1,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 31,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 17,
+            "structural_induction_v0": 3,
+            "structural_induction_v1": 2,
+            "structural_induction_v2": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 20,
+          "num_auto_lemmas": 3,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 3,
+            "direct_defeq_or_lemma": 10,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 3
+          }
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 13,
+          "num_auto_lemmas": 1,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 1,
+            "direct_defeq_or_lemma": 7,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 10,
+          "num_auto_lemmas": 0,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "direct_defeq_or_lemma": 6,
+            "structural_induction_v0": 4
+          }
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 12,
+          "num_auto_lemmas": 1,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 1,
+            "direct_defeq_or_lemma": 6,
+            "structural_induction_v0": 4,
+            "structural_induction_v1": 1
+          }
+        }
+      ],
+      "theories": [],
+      "unseen_transfer": {
+        "unseen_instances": [],
+        "unseen_transfers": []
+      }
+    },
+    "R2b_auto_plus_gen": {
+      "foundation": "F1",
+      "elapsed_sec": 10.252,
+      "allow_induction": true,
+      "allow_lemma_reuse": true,
+      "allow_auto_lemmas": true,
+      "allow_generalization": true,
+      "do_abstraction": false,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 179,
+      "num_infinite_theorems": 220,
+      "num_auto_lemmas": 41,
+      "num_multi_op_theorems": 0,
+      "num_existential_theorems": 0,
+      "num_homomorphisms": 0,
+      "num_structural_induction_theorems": 47,
+      "induction_var_attempts": 829,
+      "lean_kernel_calls": 271,
+      "num_cross_type_bundles": 0,
+      "num_multi_op_bundles": 0,
+      "num_abstract_theorems": 0,
+      "num_transferred_theorems": 0,
+      "num_unseen_infinite_instances": 0,
+      "num_unseen_infinite_transfers": 0,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 22,
+          "num_auto_lemmas": 10,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 10,
+            "direct_defeq_or_lemma": 10,
+            "structural_induction_v0": 1,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 31,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 17,
+            "structural_induction_v0": 3,
+            "structural_induction_v1": 2,
+            "structural_induction_v2": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 53,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 30,
+            "structural_induction_v0": 8,
+            "structural_induction_v1": 7
+          }
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 31,
+          "num_auto_lemmas": 4,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 4,
+            "direct_defeq_or_lemma": 20,
+            "structural_induction_v0": 5,
+            "structural_induction_v1": 2
+          }
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 28,
+          "num_auto_lemmas": 3,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 3,
+            "direct_defeq_or_lemma": 21,
+            "structural_induction_v0": 4
+          }
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 55,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 0,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 34,
+            "structural_induction_v0": 8,
+            "structural_induction_v1": 5
+          }
+        }
+      ],
+      "theories": [],
+      "unseen_transfer": {
+        "unseen_instances": [],
+        "unseen_transfers": []
+      }
+    },
+    "R2c_full_abstraction": {
+      "foundation": "F1",
+      "elapsed_sec": 75.075,
+      "allow_induction": true,
+      "allow_lemma_reuse": true,
+      "allow_auto_lemmas": true,
+      "allow_generalization": true,
+      "do_abstraction": true,
+      "num_infinite_types": 6,
+      "num_recursive_ops": 41,
+      "num_proposals": 250,
+      "num_proved_proposals": 179,
+      "num_infinite_theorems": 220,
+      "num_auto_lemmas": 41,
+      "num_multi_op_theorems": 206,
+      "num_existential_theorems": 18,
+      "num_homomorphisms": 4,
+      "num_structural_induction_theorems": 47,
+      "induction_var_attempts": 829,
+      "lean_kernel_calls": 888,
+      "num_cross_type_bundles": 6,
+      "num_multi_op_bundles": 5,
+      "num_abstract_theorems": 24,
+      "num_transferred_theorems": 96,
+      "num_unseen_infinite_instances": 4,
+      "num_unseen_infinite_transfers": 16,
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": "",
+      "per_schema": [
+        {
+          "type_name": "MG.Type.0001",
+          "arity_sig": [
+            0,
+            1
+          ],
+          "num_ops": 2,
+          "num_proposals": 12,
+          "num_proved_theorems": 22,
+          "num_auto_lemmas": 10,
+          "num_multi_op_theorems": 2,
+          "num_existential_theorems": 8,
+          "methods": {
+            "auto_subgoal_lemma": 10,
+            "direct_defeq_or_lemma": 10,
+            "structural_induction_v0": 1,
+            "structural_induction_v1": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0002",
+          "arity_sig": [
+            0,
+            2
+          ],
+          "num_ops": 7,
+          "num_proposals": 37,
+          "num_proved_theorems": 31,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 39,
+          "num_existential_theorems": 5,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 17,
+            "structural_induction_v0": 3,
+            "structural_induction_v1": 2,
+            "structural_induction_v2": 1
+          }
+        },
+        {
+          "type_name": "MG.Type.0003",
+          "arity_sig": [
+            0,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 57,
+          "num_proved_theorems": 53,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 49,
+          "num_existential_theorems": 3,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 30,
+            "structural_induction_v0": 8,
+            "structural_induction_v1": 7
+          }
+        },
+        {
+          "type_name": "MG.Type.0004",
+          "arity_sig": [
+            0,
+            1,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 47,
+          "num_proved_theorems": 31,
+          "num_auto_lemmas": 4,
+          "num_multi_op_theorems": 43,
+          "num_existential_theorems": 1,
+          "methods": {
+            "auto_subgoal_lemma": 4,
+            "direct_defeq_or_lemma": 20,
+            "structural_induction_v0": 5,
+            "structural_induction_v1": 2
+          }
+        },
+        {
+          "type_name": "MG.Type.0005",
+          "arity_sig": [
+            0,
+            2,
+            2
+          ],
+          "num_ops": 8,
+          "num_proposals": 46,
+          "num_proved_theorems": 28,
+          "num_auto_lemmas": 3,
+          "num_multi_op_theorems": 27,
+          "num_existential_theorems": 0,
+          "methods": {
+            "auto_subgoal_lemma": 3,
+            "direct_defeq_or_lemma": 21,
+            "structural_induction_v0": 4
+          }
+        },
+        {
+          "type_name": "MG.Type.0006",
+          "arity_sig": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "num_ops": 8,
+          "num_proposals": 51,
+          "num_proved_theorems": 55,
+          "num_auto_lemmas": 8,
+          "num_multi_op_theorems": 46,
+          "num_existential_theorems": 1,
+          "methods": {
+            "auto_subgoal_lemma": 8,
+            "direct_defeq_or_lemma": 34,
+            "structural_induction_v0": 8,
+            "structural_induction_v1": 5
+          }
+        }
+      ],
+      "theories": [
+        {
+          "theory_name": "MG.Theory.0001",
+          "field_kinds": [
+            "b2",
+            "u1",
+            "u1"
+          ],
+          "num_instances": 4,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 16
+        },
+        {
+          "theory_name": "MG.Theory.0002",
+          "field_kinds": [
+            "u1",
+            "u1",
+            "u1"
+          ],
+          "num_instances": 2,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 8
+        },
+        {
+          "theory_name": "MG.Theory.0003",
+          "field_kinds": [
+            "b2",
+            "b2",
+            "u1"
+          ],
+          "num_instances": 4,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 16
+        },
+        {
+          "theory_name": "MG.Theory.0004",
+          "field_kinds": [
+            "u1",
+            "u1"
+          ],
+          "num_instances": 5,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 20
+        },
+        {
+          "theory_name": "MG.Theory.0005",
+          "field_kinds": [
+            "b2",
+            "u1"
+          ],
+          "num_instances": 4,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 16
+        },
+        {
+          "theory_name": "MG.Theory.0006",
+          "field_kinds": [
+            "b2"
+          ],
+          "num_instances": 5,
+          "num_abstract_theorems": 4,
+          "num_transferred_theorems": 20
+        }
+      ],
+      "unseen_transfer": {
+        "unseen_instances": [
+          {
+            "instance": "MG.UInst.0001",
+            "theory": "MG.Theory.0005",
+            "field_kinds": [
+              "b2",
+              "u1"
+            ],
+            "unseen_type": "MG.UType.0008",
+            "arity_sig": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "ops": [
+              "MG.Op.0046",
+              "MG.Op.0042"
+            ]
+          },
+          {
+            "instance": "MG.UInst.0002",
+            "theory": "MG.Theory.0006",
+            "field_kinds": [
+              "b2"
+            ],
+            "unseen_type": "MG.UType.0008",
+            "arity_sig": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "ops": [
+              "MG.Op.0046"
+            ]
+          },
+          {
+            "instance": "MG.UInst.0003",
+            "theory": "MG.Theory.0006",
+            "field_kinds": [
+              "b2"
+            ],
+            "unseen_type": "MG.UType.0008",
+            "arity_sig": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "ops": [
+              "MG.Op.0047"
+            ]
+          },
+          {
+            "instance": "MG.UInst.0004",
+            "theory": "MG.Theory.0006",
+            "field_kinds": [
+              "b2"
+            ],
+            "unseen_type": "MG.UType.0009",
+            "arity_sig": [
+              0,
+              2,
+              2,
+              1
+            ],
+            "ops": [
+              "MG.Op.0055"
+            ]
+          }
+        ],
+        "unseen_transfers": [
+          {
+            "name": "MG.UXfer.0001",
+            "from_abstract": "MG.TThm.0017",
+            "theory": "MG.Theory.0005",
+            "instance": "MG.UInst.0001",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046",
+              "MG.Op.0042"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0002",
+            "from_abstract": "MG.TThm.0018",
+            "theory": "MG.Theory.0005",
+            "instance": "MG.UInst.0001",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046",
+              "MG.Op.0042"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0003",
+            "from_abstract": "MG.TThm.0019",
+            "theory": "MG.Theory.0005",
+            "instance": "MG.UInst.0001",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046",
+              "MG.Op.0042"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0004",
+            "from_abstract": "MG.TThm.0020",
+            "theory": "MG.Theory.0005",
+            "instance": "MG.UInst.0001",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046",
+              "MG.Op.0042"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0005",
+            "from_abstract": "MG.TThm.0021",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0002",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0006",
+            "from_abstract": "MG.TThm.0022",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0002",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0007",
+            "from_abstract": "MG.TThm.0023",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0002",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0008",
+            "from_abstract": "MG.TThm.0024",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0002",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0046"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0009",
+            "from_abstract": "MG.TThm.0021",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0003",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0047"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0010",
+            "from_abstract": "MG.TThm.0022",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0003",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0047"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0011",
+            "from_abstract": "MG.TThm.0023",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0003",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0047"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0012",
+            "from_abstract": "MG.TThm.0024",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0003",
+            "unseen_type": "MG.UType.0008",
+            "ops": [
+              "MG.Op.0047"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0013",
+            "from_abstract": "MG.TThm.0021",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0004",
+            "unseen_type": "MG.UType.0009",
+            "ops": [
+              "MG.Op.0055"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0014",
+            "from_abstract": "MG.TThm.0022",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0004",
+            "unseen_type": "MG.UType.0009",
+            "ops": [
+              "MG.Op.0055"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0015",
+            "from_abstract": "MG.TThm.0023",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0004",
+            "unseen_type": "MG.UType.0009",
+            "ops": [
+              "MG.Op.0055"
+            ]
+          },
+          {
+            "name": "MG.UXfer.0016",
+            "from_abstract": "MG.TThm.0024",
+            "theory": "MG.Theory.0006",
+            "instance": "MG.UInst.0004",
+            "unseen_type": "MG.UType.0009",
+            "ops": [
+              "MG.Op.0055"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

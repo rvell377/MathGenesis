@@ -200,6 +200,7 @@ def run_reality_c_infinite(
     allow_induction: bool = True,
     allow_lemma_reuse: bool = True,
     allow_auto_lemmas: bool = True,
+    allow_generalization: bool = True,
     do_abstraction: bool = True,
     use_var_guide: bool = False,
     guide_seed: int = 42,
@@ -228,7 +229,16 @@ def run_reality_c_infinite(
     theory_reports: list[dict[str, Any]] = []
     unseen_transfer_summary: dict[str, Any] = {"unseen_instances": [], "unseen_transfers": []}
 
-    with KnowledgeDB(db_path) as db, KernelClient(lean_backend_dir=lean_backend_dir) as client:
+    with KnowledgeDB(db_path) as db, KernelClient(lean_backend_dir=lean_backend_dir) as raw_client:
+        lean_calls = [0]
+        _orig_check = raw_client.check_decl
+
+        def _counted_check(*args: Any, **kwargs: Any) -> Any:
+            lean_calls[0] += 1
+            return _orig_check(*args, **kwargs)
+
+        raw_client.check_decl = _counted_check  # type: ignore[method-assign]
+        client = raw_client
         assert client.init("F1", classical_axioms=[]).get("ok")
         db.create_run("reality_c_infinite", "F1", classical_axioms=[], seed=0, reward_weights={}, lean_version="4.24.0")
         ensure_f1_eq_helpers(client, db)
@@ -268,6 +278,7 @@ def run_reality_c_infinite(
                 allow_induction=allow_induction,
                 allow_lemma_reuse=allow_lemma_reuse,
                 allow_auto_lemmas=allow_auto_lemmas,
+                allow_generalization=allow_generalization,
                 var_guide=var_guide,
                 train_guide=(var_guide is not None and idx <= max(2, len(sigs) // 2)),
                 effort_counter=effort_counter,
@@ -387,22 +398,28 @@ def run_reality_c_infinite(
         cnt for s in per_schema_stats for m, cnt in s["methods"].items() if m.startswith("structural_induction")
     )
 
+    num_auto_lemmas = sum(1 for t in all_theorems if t.method == "auto_subgoal_lemma")
+    num_proved_proposals = len(all_theorems) - num_auto_lemmas
     summary = {
         "foundation": "F1",
         "elapsed_sec": elapsed,
         "allow_induction": allow_induction,
         "allow_lemma_reuse": allow_lemma_reuse,
+        "allow_auto_lemmas": allow_auto_lemmas,
+        "allow_generalization": allow_generalization,
         "do_abstraction": do_abstraction,
         "num_infinite_types": len(schemas),
         "num_recursive_ops": len(all_ops),
         "num_proposals": total_proposals,
+        "num_proved_proposals": num_proved_proposals,
         "num_infinite_theorems": len(all_theorems),
-        "num_auto_lemmas": sum(1 for t in all_theorems if t.method == "auto_subgoal_lemma"),
+        "num_auto_lemmas": num_auto_lemmas,
         "num_multi_op_theorems": len(all_multi_op_theorems),
         "num_existential_theorems": len(all_existentials),
         "num_homomorphisms": len(all_homomorphisms),
         "num_structural_induction_theorems": num_ind_thms,
         "induction_var_attempts": effort_counter[0],
+        "lean_kernel_calls": lean_calls[0],
         "num_cross_type_bundles": len(theory_reports),
         "num_multi_op_bundles": sum(1 for b in bundles if len(b.field_kinds) >= 2),
         "num_abstract_theorems": sum(len(r["abstract_theorems"]) for r in theory_reports),

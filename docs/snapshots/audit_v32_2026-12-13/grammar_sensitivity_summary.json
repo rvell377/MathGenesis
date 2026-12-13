@@ -1,0 +1,519 @@
+{
+  "experiment": "audit_v32_grammar_sensitivity",
+  "foundation": "F1",
+  "schemas_sigs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "config": {
+    "max_unary": 4,
+    "max_binary": 4,
+    "max_bundles": 6,
+    "max_internal_theorems": 4,
+    "include_multi_op": false,
+    "verify_cli": true
+  },
+  "total_elapsed_sec": 56.667,
+  "all_zero_axioms": true,
+  "all_cli_verified": true,
+  "orders": {
+    "default_order": {
+      "order_mode": "default_order",
+      "elapsed_sec": 17.474,
+      "num_ops": 25,
+      "num_unary_ops": 12,
+      "num_binary_ops": 13,
+      "num_proposals": 153,
+      "num_proved_proposals": 107,
+      "num_auto_lemmas": 30,
+      "num_infinite_theorems": 137,
+      "num_bundles": 6,
+      "num_abstract_theorems": 23,
+      "num_transferred_theorems": 97,
+      "entailment_audit": {
+        "total_theories": 6,
+        "provably_entailed_count": 6,
+        "not_entailed_by_tested_reference_varieties_count": 0,
+        "undetermined_count": 0,
+        "evaluation_error_count": 0,
+        "varieties_entailed": [
+          "CommSemigroup",
+          "Semigroup",
+          "Semilattice",
+          "UnaryIdempotent"
+        ],
+        "varieties_entailed_counts": {
+          "CommSemigroup": 3,
+          "Semigroup": 2,
+          "Semilattice": 4,
+          "UnaryIdempotent": 2
+        },
+        "theories": [
+          {
+            "theory": "MG.Theory.0001",
+            "arity": 2,
+            "num_laws": 10,
+            "matched_standard_laws": [],
+            "novel_laws": 10,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0002",
+            "arity": 1,
+            "num_laws": 3,
+            "matched_standard_laws": [
+              "unary_idempotence"
+            ],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0003",
+            "arity": 2,
+            "num_laws": 2,
+            "matched_standard_laws": [],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0004",
+            "arity": 1,
+            "num_laws": 2,
+            "matched_standard_laws": [
+              "unary_stabilize2"
+            ],
+            "novel_laws": 1,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0005",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0006",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          }
+        ]
+      },
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": ""
+    },
+    "reversed_order": {
+      "order_mode": "reversed_order",
+      "elapsed_sec": 12.242,
+      "num_ops": 25,
+      "num_unary_ops": 12,
+      "num_binary_ops": 13,
+      "num_proposals": 96,
+      "num_proved_proposals": 63,
+      "num_auto_lemmas": 22,
+      "num_infinite_theorems": 85,
+      "num_bundles": 4,
+      "num_abstract_theorems": 16,
+      "num_transferred_theorems": 48,
+      "entailment_audit": {
+        "total_theories": 4,
+        "provably_entailed_count": 4,
+        "not_entailed_by_tested_reference_varieties_count": 0,
+        "undetermined_count": 0,
+        "evaluation_error_count": 0,
+        "varieties_entailed": [
+          "CommSemigroup",
+          "Semigroup",
+          "Semilattice"
+        ],
+        "varieties_entailed_counts": {
+          "CommSemigroup": 3,
+          "Semigroup": 2,
+          "Semilattice": 4
+        },
+        "theories": [
+          {
+            "theory": "MG.Theory.0001",
+            "arity": 2,
+            "num_laws": 2,
+            "matched_standard_laws": [],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0002",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [
+              "right_absorption_square"
+            ],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0003",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0004",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Group"
+            ]
+          }
+        ]
+      },
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": ""
+    },
+    "shuffled_seed1": {
+      "order_mode": "shuffled_seed1",
+      "elapsed_sec": 13.96,
+      "num_ops": 25,
+      "num_unary_ops": 12,
+      "num_binary_ops": 13,
+      "num_proposals": 121,
+      "num_proved_proposals": 86,
+      "num_auto_lemmas": 28,
+      "num_infinite_theorems": 114,
+      "num_bundles": 6,
+      "num_abstract_theorems": 23,
+      "num_transferred_theorems": 76,
+      "entailment_audit": {
+        "total_theories": 6,
+        "provably_entailed_count": 6,
+        "not_entailed_by_tested_reference_varieties_count": 0,
+        "undetermined_count": 0,
+        "evaluation_error_count": 0,
+        "varieties_entailed": [
+          "CommSemigroup",
+          "Semigroup",
+          "Semilattice",
+          "UnaryIdempotent"
+        ],
+        "varieties_entailed_counts": {
+          "CommSemigroup": 3,
+          "Semigroup": 3,
+          "Semilattice": 4,
+          "UnaryIdempotent": 2
+        },
+        "theories": [
+          {
+            "theory": "MG.Theory.0001",
+            "arity": 2,
+            "num_laws": 12,
+            "matched_standard_laws": [],
+            "novel_laws": 12,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0002",
+            "arity": 1,
+            "num_laws": 3,
+            "matched_standard_laws": [
+              "unary_idempotence"
+            ],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0003",
+            "arity": 2,
+            "num_laws": 5,
+            "matched_standard_laws": [],
+            "novel_laws": 5,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0004",
+            "arity": 1,
+            "num_laws": 2,
+            "matched_standard_laws": [
+              "unary_stabilize2"
+            ],
+            "novel_laws": 1,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0005",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0006",
+            "arity": 2,
+            "num_laws": 2,
+            "matched_standard_laws": [],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          }
+        ]
+      },
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": ""
+    },
+    "shuffled_seed2": {
+      "order_mode": "shuffled_seed2",
+      "elapsed_sec": 12.874,
+      "num_ops": 25,
+      "num_unary_ops": 12,
+      "num_binary_ops": 13,
+      "num_proposals": 149,
+      "num_proved_proposals": 103,
+      "num_auto_lemmas": 31,
+      "num_infinite_theorems": 134,
+      "num_bundles": 6,
+      "num_abstract_theorems": 23,
+      "num_transferred_theorems": 73,
+      "entailment_audit": {
+        "total_theories": 6,
+        "provably_entailed_count": 6,
+        "not_entailed_by_tested_reference_varieties_count": 0,
+        "undetermined_count": 0,
+        "evaluation_error_count": 0,
+        "varieties_entailed": [
+          "CommSemigroup",
+          "Semigroup",
+          "Semilattice",
+          "UnaryIdempotent"
+        ],
+        "varieties_entailed_counts": {
+          "CommSemigroup": 3,
+          "Semigroup": 1,
+          "Semilattice": 4,
+          "UnaryIdempotent": 2
+        },
+        "theories": [
+          {
+            "theory": "MG.Theory.0001",
+            "arity": 2,
+            "num_laws": 12,
+            "matched_standard_laws": [],
+            "novel_laws": 12,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semigroup",
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Band",
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0002",
+            "arity": 1,
+            "num_laws": 3,
+            "matched_standard_laws": [
+              "unary_idempotence"
+            ],
+            "novel_laws": 2,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0003",
+            "arity": 2,
+            "num_laws": 8,
+            "matched_standard_laws": [],
+            "novel_laws": 8,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Group"
+            ]
+          },
+          {
+            "theory": "MG.Theory.0004",
+            "arity": 1,
+            "num_laws": 2,
+            "matched_standard_laws": [
+              "unary_stabilize2"
+            ],
+            "novel_laws": 1,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "UnaryIdempotent"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0005",
+            "arity": 2,
+            "num_laws": 5,
+            "matched_standard_laws": [],
+            "novel_laws": 5,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": []
+          },
+          {
+            "theory": "MG.Theory.0006",
+            "arity": 2,
+            "num_laws": 3,
+            "matched_standard_laws": [],
+            "novel_laws": 3,
+            "entailment_status": "provably_entailed",
+            "provably_entailed_by": [
+              "CommSemigroup",
+              "Semilattice"
+            ],
+            "undetermined_in_varieties": [
+              "Group"
+            ]
+          }
+        ]
+      },
+      "any_axioms": false,
+      "cli_verified": true,
+      "cli_error": ""
+    }
+  }
+}

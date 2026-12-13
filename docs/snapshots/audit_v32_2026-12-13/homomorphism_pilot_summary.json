@@ -1,0 +1,645 @@
+{
+  "foundation": "F1",
+  "elapsed_sec": 7.326,
+  "grammar_max_size": 5,
+  "grammar_t2_terms": 10,
+  "candidate_pairs_per_triple": 45,
+  "T1_to_T2": {
+    "pair": "MG.Type.0001->MG.Type.0002",
+    "num_maps": 4,
+    "num_src_b2": 3,
+    "num_dst_b2": 3,
+    "grammar_t2_terms": 10,
+    "total_candidate_equations_tested": 1620,
+    "observational_survivors": 378,
+    "proved_general_cross_equations": 112,
+    "proved_homomorphism_equations": 28,
+    "homomorphisms": [
+      {
+        "name": "MG.GCross.12_0005",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0006",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0011",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0012",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0019",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0020",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0025",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0026",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0033",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0034",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0043",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0044",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0053",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0054",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0014",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0055",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0056",
+        "map": "MG.GMap.0002",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0063",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0064",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0069",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0070",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0081",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0082",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0087",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0088",
+        "map": "MG.GMap.0003",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0095",
+        "map": "MG.GMap.0004",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0096",
+        "map": "MG.GMap.0004",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0101",
+        "map": "MG.GMap.0004",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0102",
+        "map": "MG.GMap.0004",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      }
+    ],
+    "sample_general_equations": [
+      {
+        "name": "MG.GCross.12_0001",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0002",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0003",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0004",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0005",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0006",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0012",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.12_0007",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0008",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0009",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.12_0010",
+        "map": "MG.GMap.0001",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0013",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": false
+      }
+    ]
+  },
+  "T2_to_T3": {
+    "pair": "MG.Type.0002->MG.Type.0003",
+    "num_maps": 4,
+    "num_src_b2": 3,
+    "num_dst_b2": 1,
+    "grammar_t2_terms": 10,
+    "total_candidate_equations_tested": 540,
+    "observational_survivors": 57,
+    "proved_general_cross_equations": 26,
+    "proved_homomorphism_equations": 4,
+    "homomorphisms": [
+      {
+        "name": "MG.GCross.23_0004",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0013",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.23_0005",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0013",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.23_0014",
+        "map": "MG.GMap.0011",
+        "op_src": "MG.Op.0014",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.23_0015",
+        "map": "MG.GMap.0011",
+        "op_src": "MG.Op.0014",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      }
+    ],
+    "sample_general_equations": [
+      {
+        "name": "MG.GCross.23_0001",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0012",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0002",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0012",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0003",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0012",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0004",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0013",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.23_0005",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0013",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.23_0006",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0013",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0007",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0014",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0008",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0014",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0009",
+        "map": "MG.GMap.0010",
+        "op_src": "MG.Op.0014",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.23_0010",
+        "map": "MG.GMap.0011",
+        "op_src": "MG.Op.0012",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      }
+    ]
+  },
+  "T1_to_T3": {
+    "pair": "MG.Type.0001->MG.Type.0003",
+    "num_maps": 4,
+    "num_src_b2": 3,
+    "num_dst_b2": 1,
+    "grammar_t2_terms": 10,
+    "total_candidate_equations_tested": 540,
+    "observational_survivors": 61,
+    "proved_general_cross_equations": 28,
+    "proved_homomorphism_equations": 2,
+    "homomorphisms": [
+      {
+        "name": "MG.GCross.13_0007",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.13_0008",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      }
+    ],
+    "sample_general_equations": [
+      {
+        "name": "MG.GCross.13_0001",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0002",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0003",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0004",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0005",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'y'))",
+        "rhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0006",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0004",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0007",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.13_0008",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": true
+      },
+      {
+        "name": "MG.GCross.13_0009",
+        "map": "MG.GMap.0020",
+        "op_src": "MG.Op.0005",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))",
+        "rhs": "('g', ('h', ('v', 'y')), ('h', ('v', 'x')))",
+        "is_homomorphism_shape": false
+      },
+      {
+        "name": "MG.GCross.13_0010",
+        "map": "MG.GMap.0021",
+        "op_src": "MG.Op.0003",
+        "op_dst": "MG.Op.0021",
+        "lhs": "('h', ('v', 'x'))",
+        "rhs": "('h', ('f', ('v', 'y'), ('v', 'x')))",
+        "is_homomorphism_shape": false
+      }
+    ]
+  },
+  "composed_homomorphisms_count": 1,
+  "composed_homomorphisms": [
+    {
+      "composite_map": "MG.CompMap.0001",
+      "theorem": "MG.CompHom.0001",
+      "h": "MG.GMap.0001",
+      "k": "MG.GMap.0010",
+      "h_theorem": "MG.GCross.12_0011",
+      "k_theorem": "MG.GCross.23_0004",
+      "f": "MG.Op.0003",
+      "g": "MG.Op.0013",
+      "p": "MG.Op.0021"
+    }
+  ],
+  "any_axioms": false,
+  "cli_verified": true,
+  "cli_error": ""
+}

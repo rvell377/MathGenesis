@@ -11,7 +11,9 @@ into search/rewards). Inspects completed H1 / strict experiment databases offlin
 from __future__ import annotations
 
 import argparse
+import functools
 import json
+import math
 from pathlib import Path
 import sqlite3
 import sys
@@ -195,14 +197,166 @@ def analyze_h1_run_novelty(run_dir: Path) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Item 4: Model-Theoretic Non-Reducibility Auditor (Offline Only)
+# Item 4: Model-Theoretic Reference-Variety Entailment Auditor (Offline Only)
 # ---------------------------------------------------------------------------
 
 
-def _eval_lifted_law_on_table(law: Term, arity: int, n: int, table: tuple[int, ...]) -> bool:
-    """Evaluate a lifted 1-op equational law ``∀ x0..x_{nv-1}, lhs = rhs`` on a finite table."""
+def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Exact Clopper-Pearson (1 - alpha) confidence interval for a binomial proportion k / n."""
+    if n <= 0:
+        return (0.0, 1.0)
+    k = max(0, min(n, k))
+
+    def _binom_cdf_upper(p: float, k_min: int) -> float:
+        # P(X >= k_min) for X ~ Binomial(n, p)
+        return sum(math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i)) for i in range(k_min, n + 1))
+
+    def _binom_cdf_lower(p: float, k_max: int) -> float:
+        # P(X <= k_max) for X ~ Binomial(n, p)
+        return sum(math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i)) for i in range(0, k_max + 1))
+
+    if k == 0:
+        lo = 0.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(60):
+            mid = 0.5 * (a + b)
+            if _binom_cdf_upper(mid, k) < alpha / 2.0:
+                a = mid
+            else:
+                b = mid
+        lo = 0.5 * (a + b)
+
+    if k == n:
+        hi = 1.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(60):
+            mid = 0.5 * (a + b)
+            if _binom_cdf_lower(mid, k) > alpha / 2.0:
+                a = mid
+            else:
+                b = mid
+        hi = 0.5 * (a + b)
+
+    return (round(lo, 4), round(hi, 4))
+
+
+def _count_theory_ops_and_arities(ctor_type: Term) -> list[int]:
+    """Inspect a theory constructor ``∀ A (f0 : ...) (f1 : ...) (h0 : ...)`` and return op arities."""
+    cur = ctor_type
+    if cur.get("tag") != "forall":
+        return []
+    cur = cur["body"]  # skip carrier A
+    arities: list[int] = []
+    op_idx = 0
+    while cur.get("tag") == "forall":
+        bt = cur["binderType"]
+        # An op binder has type A -> A (bvar(op_idx) -> bvar(op_idx+1)) or A -> A -> A,
+        # whereas a law binder starts with ∀ x : A, ... returning Eq ...
+        c = bt
+        ar = 0
+        is_op = True
+        while c.get("tag") == "forall":
+            # Domain must be carrier A = bvar(op_idx + ar)
+            dom = c["binderType"]
+            if dom.get("tag") != "bvar" or dom.get("idx") != op_idx + ar:
+                is_op = False
+                break
+            ar += 1
+            c = c["body"]
+        if is_op and ar >= 1 and c.get("tag") == "bvar" and c.get("idx") == op_idx + ar:
+            arities.append(ar)
+            op_idx += 1
+            cur = cur["body"]
+        else:
+            break
+    return arities
+
+
+def _eval_lifted_law_checked(
+    law: Term, arity: int, n: int, table: tuple[int, ...]
+) -> tuple[bool | None, str | None]:
+    """Evaluate a lifted 1-op equational law ``∀ x0..x_{nv-1}, lhs = rhs`` on a finite table.
+
+    Strictly distinguishes mathematical falsification (counterexample) from evaluation errors:
+      - ``(True, None)``: law holds for all assignments on ``table``.
+      - ``(False, None)``: concrete counterexample assignment found on ``table``.
+      - ``(None, reason)``: AST could not be evaluated (e.g., unsupported tag / arity mismatch).
+    """
     from itertools import product as _prod
 
+    nv = 0
+    cur = law
+    while cur.get("tag") == "forall":
+        nv += 1
+        cur = cur["body"]
+    if nv == 0:
+        return (None, "no_universal_quantifiers")
+    if cur.get("tag") != "app":
+        return (None, f"body_not_app:{cur.get('tag')}")
+    rhs = cur["arg"]
+    fn_part = cur["fn"]
+    if fn_part.get("tag") != "app":
+        return (None, f"eq_lhs_not_app:{fn_part.get('tag')}")
+    lhs = fn_part["arg"]
+    eq_head = fn_part["fn"]
+    if eq_head.get("tag") != "app" or eq_head["fn"].get("tag") != "const" or eq_head["fn"].get("name") != EQ_NAME:
+        return (None, "body_not_mg_eq")
+
+    def _ev(node: Term, env: tuple[int, ...]) -> int:
+        tag = node["tag"]
+        if tag == "bvar":
+            idx_v = node["idx"]
+            if idx_v < 0 or idx_v >= nv:
+                raise ValueError(f"bvar_out_of_range:{idx_v}_nv:{nv}")
+            return env[nv - 1 - idx_v]
+        if tag == "app":
+            args: list[Term] = []
+            c = node
+            while c["tag"] == "app":
+                args.append(c["arg"])
+                c = c["fn"]
+            if c.get("tag") != "bvar" or c.get("idx") != nv:
+                raise ValueError(f"op_head_mismatch:{c}")
+            args.reverse()
+            if len(args) != arity:
+                raise ValueError(f"arity_mismatch:{len(args)}!={arity}")
+            vals = [_ev(a, env) for a in args]
+            idx = 0
+            for v in vals:
+                idx = idx * n + v
+            return table[idx]
+        raise ValueError(f"unsupported_ast_tag:{tag}")
+
+    try:
+        for assign in _prod(range(n), repeat=nv):
+            if _ev(lhs, assign) != _ev(rhs, assign):
+                return (False, None)
+        return (True, None)
+    except Exception as exc:
+        return (None, str(exc))
+
+
+def _eval_lifted_law_on_table(law: Term, arity: int, n: int, table: tuple[int, ...]) -> bool:
+    """Backward-compatible wrapper that raises ValueError on AST evaluation errors."""
+    ok, err = _eval_lifted_law_checked(law, arity, n, table)
+    if err is not None:
+        raise ValueError(f"Law evaluation error: {err}")
+    return bool(ok)
+
+
+def _is_provably_entailed_by_variety(law: Term, arity: int, variety: str) -> bool:
+    """Exact, sound decision procedure for equational entailment V ⊢ law on varieties
+    with a canonical normal form (free-algebra word problem):
+      - UnaryIdempotent: u^k(x) = u^m(y) iff x=y and (k=m or (k>=1 and m>=1))
+      - UnaryInvolution: u^k(x) = u^m(y) iff x=y and k ≡ m (mod 2)
+      - Semigroup:       equal sequence of leaf variables (associativity)
+      - CommSemigroup:   equal multiset of leaf variables (assoc + comm)
+      - Semilattice:     equal set of leaf variables (assoc + comm + idempotence)
+    Returns False for varieties without an exact normal-form checker here (e.g., Band, Group),
+    which are then handled conservatively via catalog match + bounded counterexample search.
+    """
     nv = 0
     cur = law
     while cur.get("tag") == "forall":
@@ -211,82 +365,234 @@ def _eval_lifted_law_on_table(law: Term, arity: int, n: int, table: tuple[int, .
     if nv == 0 or cur.get("tag") != "app":
         return False
     rhs = cur["arg"]
-    cur = cur["fn"]
-    if cur.get("tag") != "app":
+    fn_part = cur["fn"]
+    if fn_part.get("tag") != "app":
         return False
-    lhs = cur["arg"]
+    lhs = fn_part["arg"]
+    eq_head = fn_part["fn"]
+    if eq_head.get("tag") != "app" or eq_head["fn"].get("tag") != "const" or eq_head["fn"].get("name") != EQ_NAME:
+        return False
 
-    def _ev(node: Term, env: tuple[int, ...]) -> int:
-        tag = node["tag"]
-        if tag == "bvar":
-            return env[nv - 1 - node["idx"]]
-        if tag == "app":
-            args: list[Term] = []
+    if arity == 1 and variety in ("UnaryIdempotent", "UnaryInvolution"):
+        def _unary_nf(node: Term) -> tuple[int, int] | None:
+            depth = 0
             c = node
-            while c["tag"] == "app":
-                args.append(c["arg"])
-                c = c["fn"]
-            args.reverse()
-            if len(args) != arity:
-                raise ValueError("Arity mismatch")
-            vals = [_ev(a, env) for a in args]
-            idx = 0
-            for v in vals:
-                idx = idx * n + v
-            return table[idx]
-        raise ValueError(f"Unsupported AST in lifted law: {tag}")
+            while c.get("tag") == "app":
+                if c["fn"].get("tag") != "bvar" or c["fn"].get("idx") != nv:
+                    return None
+                depth += 1
+                c = c["arg"]
+            if c.get("tag") != "bvar" or not (0 <= c["idx"] < nv):
+                return None
+            return (c["idx"], depth)
 
-    try:
-        for assign in _prod(range(n), repeat=nv):
-            if _ev(lhs, assign) != _ev(rhs, assign):
-                return False
-        return True
-    except Exception:
+        nl = _unary_nf(lhs)
+        nr = _unary_nf(rhs)
+        if nl is None or nr is None or nl[0] != nr[0]:
+            return False
+        kl, kr = nl[1], nr[1]
+        if variety == "UnaryIdempotent":
+            return kl == kr or (kl >= 1 and kr >= 1)
+        if variety == "UnaryInvolution":
+            return (kl % 2) == (kr % 2)
         return False
 
+    if arity == 2 and variety in ("Semigroup", "CommSemigroup", "Semilattice"):
+        def _bin_leaves(node: Term) -> list[int] | None:
+            tag = node.get("tag")
+            if tag == "bvar":
+                idx_v = node["idx"]
+                return [idx_v] if 0 <= idx_v < nv else None
+            if tag == "app":
+                args: list[Term] = []
+                c = node
+                while c.get("tag") == "app":
+                    args.append(c["arg"])
+                    c = c["fn"]
+                if c.get("tag") != "bvar" or c.get("idx") != nv or len(args) != 2:
+                    return None
+                args.reverse()
+                ll = _bin_leaves(args[0])
+                rr = _bin_leaves(args[1])
+                if ll is None or rr is None:
+                    return None
+                return ll + rr
+            return None
 
-def _standard_algebra_models() -> dict[str, tuple[int, int, list[tuple[int, ...]]]]:
-    """Small representative finite models of standard human algebraic varieties:
-    name -> (arity, carrier_size, list_of_tables).
+        ll = _bin_leaves(lhs)
+        rr = _bin_leaves(rhs)
+        if ll is None or rr is None:
+            return False
+        if variety == "Semigroup":
+            return ll == rr
+        if variety == "CommSemigroup":
+            return sorted(ll) == sorted(rr)
+        if variety == "Semilattice":
+            return set(ll) == set(rr)
+    return False
+
+
+# Laws mathematically known to be provably entailed by each reference variety's axioms.
+# Used ONLY to certify ``provably_entailed`` when every law in a theory is in this set.
+_VARIETY_PROVABLY_ENTAILED_CATALOG_LAWS: dict[str, frozenset[str]] = {
+    "UnaryIdempotent": frozenset({"unary_idempotence", "unary_stabilize2"}),
+    "UnaryInvolution": frozenset({"unary_involution", "unary_period4"}),
+    "Semigroup": frozenset({"associativity"}),
+    "CommSemigroup": frozenset({"associativity", "commutativity"}),
+    "Band": frozenset({
+        "associativity",
+        "binary_idempotence",
+        "binary_square_idem",
+        "left_absorption_square",
+        "right_absorption_square",
+    }),
+    "Semilattice": frozenset({
+        "associativity",
+        "commutativity",
+        "binary_idempotence",
+        "binary_square_idem",
+        "left_absorption_square",
+        "right_absorption_square",
+        "left_self_distributivity",
+        "right_self_distributivity",
+    }),
+    "Group": frozenset({"associativity"}),
+}
+
+
+@functools.lru_cache(maxsize=1)
+def _standard_algebra_models() -> dict[str, tuple[int, list[tuple[int, tuple[int, ...]]]]]:
+    """Finite counterexample-search models of standard reference algebraic varieties.
+
+    Returns ``variety_name -> (arity, list of (carrier_size, flat_table))``.
+    Includes:
+      - Unary: all tables on n=2 (4) and n=3 (27), plus all n=4 (256) idempotent/involution tables.
+      - Binary: all n=2 tables (16), ALL n=3 semigroups (113) / comm semigroups (63) / bands /
+        semilattices / C_3, plus representative n=4 models (C_4, V_4, chains, Boolean semilattice,
+        left/right-zero bands, nilpotent semigroup).
     """
     from itertools import product as _prod
 
-    # Unary models on n=3 (all 27 tables)
-    u3_all = list(_prod(range(3), repeat=3))
-    u_idem = [t for t in u3_all if all(t[t[x]] == t[x] for x in range(3))]
-    u_invol = [t for t in u3_all if all(t[t[x]] == x for x in range(3))]
-
-    # Binary models on n=2 (all 16 tables) + select n=3 standard models
-    b2_all = list(_prod(range(2), repeat=4))
+    # Unary models on n=2, 3, 4
+    u_idem: list[tuple[int, tuple[int, ...]]] = []
+    u_invol: list[tuple[int, tuple[int, ...]]] = []
+    for n in (2, 3, 4):
+        for t in _prod(range(n), repeat=n):
+            if all(t[t[x]] == t[x] for x in range(n)):
+                u_idem.append((n, t))
+            if all(t[t[x]] == x for x in range(n)):
+                u_invol.append((n, t))
 
     def _is_assoc(t: tuple[int, ...], n: int) -> bool:
-        return all(
-            t[t[x * n + y] * n + z] == t[x * n + t[y * n + z]]
-            for x in range(n) for y in range(n) for z in range(n)
-        )
+        for x in range(n):
+            xn = x * n
+            for y in range(n):
+                xy = t[xn + y]
+                xyn = xy * n
+                yn = y * n
+                for z in range(n):
+                    if t[xyn + z] != t[xn + t[yn + z]]:
+                        return False
+        return True
 
     def _is_comm(t: tuple[int, ...], n: int) -> bool:
-        return all(t[x * n + y] == t[y * n + x] for x in range(n) for y in range(n))
+        return all(t[x * n + y] == t[y * n + x] for x in range(n) for y in range(x + 1, n))
 
     def _is_idem(t: tuple[int, ...], n: int) -> bool:
         return all(t[x * n + x] == x for x in range(n))
 
-    b_sg = [t for t in b2_all if _is_assoc(t, 2)]
-    b_csg = [t for t in b_sg if _is_comm(t, 2)]
-    b_band = [t for t in b_sg if _is_idem(t, 2)]
-    b_slat = [t for t in b_csg if _is_idem(t, 2)]
+    def _is_group(t: tuple[int, ...], n: int) -> bool:
+        if not _is_assoc(t, n):
+            return False
+        # Must be a Latin square (every row and column is a permutation)
+        full = set(range(n))
+        for x in range(n):
+            if {t[x * n + y] for y in range(n)} != full:
+                return False
+            if {t[y * n + x] for y in range(n)} != full:
+                return False
+        return True
+
+    b_sg: list[tuple[int, tuple[int, ...]]] = []
+    b_csg: list[tuple[int, tuple[int, ...]]] = []
+    b_band: list[tuple[int, tuple[int, ...]]] = []
+    b_slat: list[tuple[int, tuple[int, ...]]] = []
+    b_grp: list[tuple[int, tuple[int, ...]]] = []
+
+    # Exhaustive n=2 (16 tables) and n=3 (19,683 tables -> 113 semigroups)
+    for n in (2, 3):
+        for t in _prod(range(n), repeat=n * n):
+            if not _is_assoc(t, n):
+                continue
+            b_sg.append((n, t))
+            cm = _is_comm(t, n)
+            id_ = _is_idem(t, n)
+            if cm:
+                b_csg.append((n, t))
+            if id_:
+                b_band.append((n, t))
+            if cm and id_:
+                b_slat.append((n, t))
+            if _is_group(t, n):
+                b_grp.append((n, t))
+
+    # Representative n=4 models (to catch higher-exponent laws like x^2 = x^4, x^3 = x, etc.)
+    n4_candidates: list[tuple[int, ...]] = [
+        # C_4: addition mod 4
+        tuple((x + y) % 4 for x in range(4) for y in range(4)),
+        # V_4: Klein four-group (bitwise XOR)
+        tuple(x ^ y for x in range(4) for y in range(4)),
+        # 4-element chain semilattice (min)
+        tuple(min(x, y) for x in range(4) for y in range(4)),
+        # 4-element Boolean semilattice (bitwise AND)
+        tuple(x & y for x in range(4) for y in range(4)),
+        # 4-element left-zero band
+        tuple(x for x in range(4) for _y in range(4)),
+        # 4-element right-zero band
+        tuple(y for _x in range(4) for y in range(4)),
+        # 4-element nilpotent commutative semigroup (min(3, x + y + 1) shifted: 0 is zero, a^3=0)
+        tuple(min(3, x + y) for x in range(4) for y in range(4)),
+        # 4-element non-commutative rectangular band (2x2)
+        tuple(((x // 2) * 2 + (y % 2)) for x in range(4) for y in range(4)),
+    ]
+    for t in n4_candidates:
+        if not _is_assoc(t, 4):
+            continue
+        b_sg.append((4, t))
+        cm = _is_comm(t, 4)
+        id_ = _is_idem(t, 4)
+        if cm:
+            b_csg.append((4, t))
+        if id_:
+            b_band.append((4, t))
+        if cm and id_:
+            b_slat.append((4, t))
+        if _is_group(t, 4):
+            b_grp.append((4, t))
+
     return {
-        "UnaryIdempotent": (1, 3, u_idem),
-        "UnaryInvolution": (1, 3, u_invol),
-        "Semigroup": (2, 2, b_sg),
-        "CommSemigroup": (2, 2, b_csg),
-        "Band": (2, 2, b_band),
-        "Semilattice": (2, 2, b_slat),
+        "UnaryIdempotent": (1, u_idem),
+        "UnaryInvolution": (1, u_invol),
+        "Semigroup": (2, b_sg),
+        "CommSemigroup": (2, b_csg),
+        "Band": (2, b_band),
+        "Semilattice": (2, b_slat),
+        "Group": (2, b_grp),
     }
 
 
 def audit_db_non_reducibility(db_path: Path) -> list[dict[str, Any]]:
-    """Audit every ``MG.Theory.*`` in a single SQLite DB for model-theoretic non-reducibility."""
+    """Audit every ``MG.Theory.*`` in a single SQLite DB against tested reference varieties.
+
+    Uses a rigorous 3-state (+ error/unsupported) classification:
+      - ``provably_entailed``: every law in the theory is provably entailed by a tested variety.
+      - ``not_entailed_by_tested_reference_varieties``: every tested variety of matching arity
+        has a concrete finite counterexample model violating at least one law of the theory.
+      - ``undetermined``: no derivation proof confirmed, but at least one tested variety has no
+        counterexample in the bounded finite model suite (cannot claim entailment from finite check).
+      - ``unsupported_multi_op``: theory has >1 operation (outside the 1-op reference variety suite).
+      - ``evaluation_error``: AST evaluation raised an error (never misclassified as counterexample).
+    """
     catalog = _build_standard_law_catalog()
     std_models = _standard_algebra_models()
     out: list[dict[str, Any]] = []
@@ -303,35 +609,112 @@ def audit_db_non_reducibility(db_path: Path) -> list[dict[str, Any]]:
             tname = row["name"]
             val = json.loads(row["value_ast_json"])
             ctor_ty = val["ctors"][0]["type"]
-            # Infer op arity from 2nd binder of ctor_ty (∀ A (op : A -> A | A -> A -> A) ...)
-            op_ty = ctor_ty["body"]["binderType"]
-            arity = 0
-            c = op_ty
-            while c.get("tag") == "forall":
-                arity += 1
-                c = c["body"]
+            op_arities = _count_theory_ops_and_arities(ctor_ty)
+            num_ops = len(op_arities)
+            if num_ops != 1:
+                out.append({
+                    "db": str(db_path),
+                    "theory": tname,
+                    "num_ops": num_ops,
+                    "op_arities": op_arities,
+                    "arity": op_arities[0] if op_arities else 0,
+                    "num_laws": 0,
+                    "matched_standard_laws": [],
+                    "novel_laws": 0,
+                    "entailment_status": "unsupported_multi_op",
+                    "provably_entailed_by": [],
+                    "provably_not_entailed_by": [],
+                    "undetermined_in_varieties": [],
+                    "counterexample_witnesses": {},
+                    "evaluation_errors": [],
+                    "not_entailed_by_tested_reference_varieties": False,
+                    "reducible_to_standard_variety": [],
+                    "non_reducible": False,
+                    "formula": format_abstract_law(ctor_ty),
+                })
+                continue
+
+            arity = op_arities[0]
             laws = _extract_theory_laws_from_ctor(ctor_ty)
             matched_std = [catalog[canonical_equation_key(lw)] for lw in laws if canonical_equation_key(lw) in catalog]
+            matched_set = set(matched_std)
+            all_laws_in_catalog = (len(laws) > 0 and len(matched_std) == len(laws))
             novel_laws = len(laws) - len(matched_std)
 
-            reducible_to: list[str] = []
-            for sname, (s_ar, n_st, tables) in std_models.items():
-                if s_ar != arity or not tables:
-                    continue
-                # If EVERY standard model of sname satisfies ALL laws of this theory,
-                # then this theory is entailed by (reducible to) sname on small models!
-                if all(all(_eval_lifted_law_on_table(lw, arity, n_st, tbl) for lw in laws) for tbl in tables):
-                    reducible_to.append(sname)
+            provably_entailed_by: list[str] = []
+            provably_not_entailed_by: list[str] = []
+            undetermined_in_varieties: list[str] = []
+            counterexample_witnesses: dict[str, dict[str, Any]] = {}
+            evaluation_errors: list[str] = []
 
+            for sname, (s_ar, models) in std_models.items():
+                if s_ar != arity or not models:
+                    continue
+                # Step A: Check direct provable entailment from reference variety axioms
+                # (either via exact free-algebra normal form or certified catalog subset)
+                entailed_catalog = _VARIETY_PROVABLY_ENTAILED_CATALOG_LAWS.get(sname, frozenset())
+                if (all_laws_in_catalog and matched_set.issubset(entailed_catalog)) or (
+                    len(laws) > 0 and all(_is_provably_entailed_by_variety(lw, arity, sname) for lw in laws)
+                ):
+                    provably_entailed_by.append(sname)
+                    continue
+
+                # Step B: Search finite models of sname for a concrete counterexample
+                found_cex: tuple[int, tuple[int, ...]] | None = None
+                had_error = False
+                for n_st, tbl in models:
+                    for lw in laws:
+                        ok, err = _eval_lifted_law_checked(lw, arity, n_st, tbl)
+                        if err is not None:
+                            had_error = True
+                            if err not in evaluation_errors:
+                                evaluation_errors.append(err)
+                            break
+                        if ok is False:
+                            found_cex = (n_st, tbl)
+                            break
+                    if found_cex is not None or had_error:
+                        break
+
+                if had_error:
+                    continue
+                if found_cex is not None:
+                    provably_not_entailed_by.append(sname)
+                    counterexample_witnesses[sname] = {"n": found_cex[0], "table": list(found_cex[1])}
+                else:
+                    undetermined_in_varieties.append(sname)
+
+            if evaluation_errors:
+                status = "evaluation_error"
+            elif provably_entailed_by:
+                status = "provably_entailed"
+            elif undetermined_in_varieties:
+                status = "undetermined"
+            elif provably_not_entailed_by:
+                status = "not_entailed_by_tested_reference_varieties"
+            else:
+                status = "evaluation_error"
+
+            is_not_entailed = (status == "not_entailed_by_tested_reference_varieties")
             out.append({
                 "db": str(db_path),
                 "theory": tname,
+                "num_ops": 1,
+                "op_arities": op_arities,
                 "arity": arity,
                 "num_laws": len(laws),
                 "matched_standard_laws": matched_std,
                 "novel_laws": novel_laws,
-                "reducible_to_standard_variety": reducible_to,
-                "non_reducible": (len(reducible_to) == 0 and novel_laws > 0),
+                "entailment_status": status,
+                "provably_entailed_by": provably_entailed_by,
+                "provably_not_entailed_by": provably_not_entailed_by,
+                "undetermined_in_varieties": undetermined_in_varieties,
+                "counterexample_witnesses": counterexample_witnesses,
+                "evaluation_errors": evaluation_errors,
+                "not_entailed_by_tested_reference_varieties": is_not_entailed,
+                # Backward-compatible summary fields (strictly reflecting provable entailment / counterexample):
+                "reducible_to_standard_variety": provably_entailed_by,
+                "non_reducible": is_not_entailed,
                 "formula": format_abstract_law(ctor_ty),
             })
     finally:
@@ -340,21 +723,40 @@ def audit_db_non_reducibility(db_path: Path) -> list[dict[str, Any]]:
 
 
 def audit_directory_non_reducibility(root_dir: Path) -> dict[str, Any]:
-    """Recursively audit all ``knowledge.db`` files under ``root_dir`` for non-reducibility."""
+    """Recursively audit all ``knowledge.db`` files under ``root_dir`` with 3-state classification."""
     all_recs: list[dict[str, Any]] = []
     for dbp in sorted(root_dir.rglob("knowledge.db")):
         all_recs.extend(audit_db_non_reducibility(dbp))
-    total = len(all_recs)
-    non_red = [r for r in all_recs if r["non_reducible"]]
-    reducible = [r for r in all_recs if r["reducible_to_standard_variety"]]
+    tested = [r for r in all_recs if r["entailment_status"] not in ("unsupported_multi_op", "evaluation_error")]
+    provably_entailed = [r for r in tested if r["entailment_status"] == "provably_entailed"]
+    not_entailed = [r for r in tested if r["entailment_status"] == "not_entailed_by_tested_reference_varieties"]
+    undetermined = [r for r in tested if r["entailment_status"] == "undetermined"]
+    eval_errors = [r for r in all_recs if r["entailment_status"] == "evaluation_error"]
+    multi_op = [r for r in all_recs if r["entailment_status"] == "unsupported_multi_op"]
+
+    n_tested = len(tested)
+    k_not_ent = len(not_entailed)
+    ci_lo, ci_hi = clopper_pearson_ci(k_not_ent, n_tested)
     return {
         "root_dir": str(root_dir),
-        "total_theories": total,
-        "reducible_to_standard_count": len(reducible),
-        "genuinely_non_reducible_count": len(non_red),
-        "non_reducible_ratio": round(len(non_red) / max(1, total), 4),
-        "sample_non_reducible": non_red[:15],
-        "sample_reducible": reducible[:15],
+        "total_theories": len(all_recs),
+        "tested_1op_theories": n_tested,
+        "provably_entailed_count": len(provably_entailed),
+        "not_entailed_by_tested_reference_varieties_count": k_not_ent,
+        "undetermined_count": len(undetermined),
+        "evaluation_error_count": len(eval_errors),
+        "unsupported_multi_op_count": len(multi_op),
+        "not_entailed_ratio": round(k_not_ent / max(1, n_tested), 4),
+        "not_entailed_95ci_clopper_pearson": [ci_lo, ci_hi],
+        # Backward-compatible aliases:
+        "reducible_to_standard_count": len(provably_entailed),
+        "genuinely_non_reducible_count": k_not_ent,
+        "non_reducible_ratio": round(k_not_ent / max(1, n_tested), 4),
+        "sample_not_entailed": not_entailed[:15],
+        "sample_undetermined": undetermined[:15],
+        "sample_provably_entailed": provably_entailed[:15],
+        "sample_non_reducible": not_entailed[:15],
+        "sample_reducible": provably_entailed[:15],
     }
 
 

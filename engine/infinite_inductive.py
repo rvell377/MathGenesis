@@ -970,6 +970,7 @@ def discover_infinite_theorems(
     allow_induction: bool = True,
     allow_lemma_reuse: bool = True,
     allow_auto_lemmas: bool = True,
+    allow_generalization: bool = True,
     max_auto_lemmas: int = 12,
     var_guide: InductionVarGuide | None = None,
     train_guide: bool = False,
@@ -1024,7 +1025,8 @@ def discover_infinite_theorems(
             expanded_subgoals: list[tuple[SymTerm, SymTerm]] = []
             for raw_l, raw_r in failed_subgoals:
                 expanded_subgoals.append((raw_l, raw_r))
-                expanded_subgoals.extend(_generalize_common_subterms(raw_l, raw_r))
+                if allow_generalization:
+                    expanded_subgoals.extend(_generalize_common_subterms(raw_l, raw_r))
 
             for raw_l, raw_r in expanded_subgoals:
                 if auto_lemma_id > max_auto_lemmas:
