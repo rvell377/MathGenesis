@@ -8,13 +8,21 @@ from __future__ import annotations
 from pathlib import Path
 
 from evaluator.novelty_pareto import (
+    VARIETY_METADATA,
     _eval_lifted_law_checked,
     _is_provably_entailed_by_variety,
     _standard_algebra_models,
+    analyze_variable_preservation,
     audit_db_non_reducibility,
+    canonical_1op_equation_key,
+    canonical_theory_signature,
+    classify_bidirectional_entailment,
     clopper_pearson_ci,
+    cluster_bootstrap_ci,
+    deduplicate_theory_records,
+    match_etp_catalog,
 )
-from engine.ast_types import apps, bvar, const, forall_
+from engine.ast_types import app, apps, bvar, const, forall_
 from engine.search import EQ_NAME
 from experiments.run_contrasting_realities import run_c3_search_guide_benchmark
 from experiments.run_reality_c_infinite import run_reality_c_infinite
@@ -94,3 +102,121 @@ def test_non_reducibility_auditor_rigor() -> None:
     # Exact Clopper-Pearson 95% CI for 0/6
     lo, hi = clopper_pearson_ci(0, 6)
     assert lo == 0.0 and 0.45 <= hi <= 0.46
+
+
+def _mk_bin_law(nv: int, lhs, rhs):
+    A = bvar(1 + nv)
+    g = apps(const(EQ_NAME, [1]), A, lhs, rhs)
+    for r in range(nv - 1, -1, -1):
+        g = forall_(bvar(1 + r), g)
+    return g
+
+
+def test_bidirectional_entailment_4state_and_group_role() -> None:
+    """Verify 4-state bidirectional classification and Group role annotation."""
+    assert VARIETY_METADATA["Group"]["role"] == "finite_group_subclass_of_semigroup"
+    assert VARIETY_METADATA["Group"]["in_6_equational"] is False
+
+    f1, x1 = bvar(1), bvar(0)
+    f2, x2, y2 = bvar(2), bvar(1), bvar(0)
+    f3, x3, y3, z3 = bvar(3), bvar(2), bvar(1), bvar(0)
+
+    law_assoc = _mk_bin_law(3, apps(f3, apps(f3, x3, y3), z3), apps(f3, x3, apps(f3, y3, z3)))
+    law_comm = _mk_bin_law(2, apps(f2, x2, y2), apps(f2, y2, x2))
+    law_idem = _mk_bin_law(1, apps(f1, x1, x1), x1)
+    law_lcomm = _mk_bin_law(3, apps(f3, x3, apps(f3, y3, z3)), apps(f3, y3, apps(f3, x3, z3)))
+    law_eq40 = _mk_bin_law(2, apps(f2, x2, x2), apps(f2, y2, y2))
+
+    # 1. Exact Semilattice axioms -> provably_equivalent to Semilattice, stronger_than_ref_only wrt Semigroup
+    r_slat = classify_bidirectional_entailment([law_assoc, law_comm, law_idem], arity=2)
+    assert r_slat["variety_relations"]["Semilattice"] == "provably_equivalent"
+    assert r_slat["variety_relations"]["Semigroup"] == "stronger_than_ref_only"
+    assert r_slat["bidirectional_status_6var"] == "provably_equivalent"
+
+    # 2. Left-commutativity alone -> entailed_by_ref_only wrt CommSemigroup & Semilattice (strictly weaker)
+    r_lcomm = classify_bidirectional_entailment([law_lcomm], arity=2)
+    assert r_lcomm["variety_relations"]["CommSemigroup"] == "entailed_by_ref_only"
+    assert r_lcomm["variety_relations"]["Semilattice"] == "entailed_by_ref_only"
+    assert r_lcomm["variety_relations"]["Semigroup"] == "incomparable"
+    assert r_lcomm["bidirectional_status_6var"] == "entailed_by_ref_only"
+    assert "CommSemigroup" in r_lcomm["reverse_counterexample_witnesses"]
+
+    # 3. Eq40 (x*x = y*y) -> incomparable with all tested binary varieties
+    r_eq40 = classify_bidirectional_entailment([law_eq40], arity=2)
+    assert r_eq40["bidirectional_status_6var"] == "incomparable"
+    assert r_eq40["bidirectional_status_7var"] == "incomparable"
+
+    # 4. Unary involution -> provably_equivalent to UnaryInvolution
+    u1, ux = bvar(1), bvar(0)
+    law_invol = forall_(bvar(1), apps(const(EQ_NAME, [1]), bvar(2), app(u1, app(u1, ux)), ux))
+    r_invol = classify_bidirectional_entailment([law_invol], arity=1)
+    assert r_invol["variety_relations"]["UnaryInvolution"] == "provably_equivalent"
+    assert r_invol["variety_relations"]["UnaryIdempotent"] == "incomparable"
+
+
+def test_variable_preservation_diagnostics() -> None:
+    """Verify var_set, var_multiset, and var_order preservation metrics."""
+    f1, x1 = bvar(1), bvar(0)
+    f2, x2, y2 = bvar(2), bvar(1), bvar(0)
+    f3, x3, y3, z3 = bvar(3), bvar(2), bvar(1), bvar(0)
+
+    law_assoc = _mk_bin_law(3, apps(f3, apps(f3, x3, y3), z3), apps(f3, x3, apps(f3, y3, z3)))  # all 3 true
+    law_comm = _mk_bin_law(2, apps(f2, x2, y2), apps(f2, y2, x2))  # set + multiset true, order false
+    law_idem = _mk_bin_law(1, apps(f1, x1, x1), x1)  # set true, multiset + order false
+    law_eq40 = _mk_bin_law(2, apps(f2, x2, x2), apps(f2, y2, y2))  # all 3 false
+
+    vp = analyze_variable_preservation([law_assoc, law_comm, law_idem, law_eq40])
+    assert vp["num_binary_laws"] == 4
+    assert vp["var_set_preserved_count"] == 3
+    assert vp["var_multiset_preserved_count"] == 2
+    assert vp["var_order_preserved_count"] == 1
+    assert vp["all_var_set_preserved"] is False
+
+
+def test_cluster_bootstrap_and_semantic_dedup() -> None:
+    """Verify deterministic world-clustered bootstrap CI and variable-renaming semantic dedup."""
+    flags = {
+        "w1": [True, True],
+        "w2": [False, False],
+        "w3": [True, False],
+        "w4": [True, True],
+    }
+    ci1 = cluster_bootstrap_ci(flags, n_boot=500, seed=42)
+    ci2 = cluster_bootstrap_ci(flags, n_boot=500, seed=42)
+    assert ci1 == ci2
+    assert ci1["n_worlds"] == 4 and ci1["n_items"] == 8
+    assert ci1["point_estimate"] == 0.625
+    assert 0.0 <= ci1["ci_low"] <= ci1["point_estimate"] <= ci1["ci_high"] <= 1.0
+
+    # Two theories with renamed variables and swapped L/R must deduplicate to 1 signature
+    f2, x2, y2 = bvar(2), bvar(1), bvar(0)
+    law_a = _mk_bin_law(2, apps(f2, apps(f2, x2, x2), y2), apps(f2, x2, y2))
+    law_b = _mk_bin_law(2, apps(f2, y2, x2), apps(f2, apps(f2, y2, y2), x2))
+    sig_a = canonical_theory_signature([law_a], 2)
+    sig_b = canonical_theory_signature([law_b], 2)
+    assert sig_a == sig_b
+    deduped = deduplicate_theory_records([
+        {"db": "d1", "theory": "T1", "canonical_signature": sig_a},
+        {"db": "d2", "theory": "T2", "canonical_signature": sig_b},
+    ])
+    assert len(deduped) == 1 and deduped[0]["occurrence_count"] == 2
+
+
+def test_etp_catalog_mapping() -> None:
+    """Verify offline ETP magma catalog matching up to variable renaming & L/R symmetry."""
+    f1, x1 = bvar(1), bvar(0)
+    f2, x2, y2 = bvar(2), bvar(1), bvar(0)
+    f3, x3, y3, z3 = bvar(3), bvar(2), bvar(1), bvar(0)
+
+    # Eq3 (idempotence), Eq43 (commutativity), Eq4512 (associativity), Eq40 (x*x = y*y)
+    m3 = match_etp_catalog(_mk_bin_law(1, apps(f1, x1, x1), x1))
+    m43 = match_etp_catalog(_mk_bin_law(2, apps(f2, y2, x2), apps(f2, x2, y2)))
+    m4512 = match_etp_catalog(_mk_bin_law(3, apps(f3, x3, apps(f3, y3, z3)), apps(f3, apps(f3, x3, y3), z3)))
+    m40 = match_etp_catalog(_mk_bin_law(2, apps(f2, y2, y2), apps(f2, x2, x2)))
+
+    assert m3 is not None and m3["etp_id"] == "Eq3"
+    assert m43 is not None and m43["etp_id"] == "Eq43"
+    assert m4512 is not None and m4512["etp_id"] == "Eq4512"
+    assert m40 is not None and m40["etp_id"] == "Eq40"
+    assert canonical_1op_equation_key(_mk_bin_law(2, apps(f2, x2, y2), apps(f2, y2, x2)), 2) == m43["canonical"]
+

@@ -1,0 +1,1273 @@
+{
+  "foundation": "F1",
+  "elapsed_sec": 13.031,
+  "total_declarations": 435,
+  "any_axioms": false,
+  "false_accepted": 0,
+  "cli_verified": true,
+  "cli_error": "",
+  "pillar1_prop_relations": {
+    "total_relations": 26,
+    "strict_preorders": 5,
+    "equivalences": 12,
+    "all_preorders_including_equivalences": 17,
+    "by_kind": {
+      "R_ex": 7,
+      "R_exL": 7,
+      "R_cong": 7,
+      "R_ker": 5
+    },
+    "relations": [
+      {
+        "name": "MG.PropRel.0001",
+        "kind": "R_ker",
+        "schema_name": "MG.Type.0001",
+        "op_name": "MG.Op.0001",
+        "formula": "fun x y => MG.Op.0001 x = MG.Op.0001 y",
+        "sample_stats": {
+          "num_samples": 3,
+          "pairs_holding": 3,
+          "total_pairs": 9,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0001",
+        "symm_thm": "MG.RelThm.0002",
+        "trans_thm": "MG.RelThm.0003",
+        "compat_thm": "MG.RelThm.0004",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0002",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0001",
+        "op_name": "MG.Op.0002",
+        "formula": "fun x y => Exists MG.Type.0001 (fun z => MG.Op.0002 x z = y)",
+        "sample_stats": {
+          "num_samples": 3,
+          "pairs_holding": 6,
+          "total_pairs": 9,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0005",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0006",
+        "compat_thm": null,
+        "is_preorder": true,
+        "is_equivalence": false,
+        "classification": "preorder",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0003",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0001",
+        "op_name": "MG.Op.0002",
+        "formula": "fun x y => Exists MG.Type.0001 (fun z => MG.Op.0002 z x = y)",
+        "sample_stats": {
+          "num_samples": 3,
+          "pairs_holding": 6,
+          "total_pairs": 9,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0007",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0008",
+        "compat_thm": null,
+        "is_preorder": true,
+        "is_equivalence": false,
+        "classification": "preorder",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0004",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0001",
+        "op_name": "MG.Op.0002",
+        "formula": "fun x y => forall z : MG.Type.0001, MG.Op.0002 x z = MG.Op.0002 y z",
+        "sample_stats": {
+          "num_samples": 3,
+          "pairs_holding": 3,
+          "total_pairs": 9,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0009",
+        "symm_thm": "MG.RelThm.0010",
+        "trans_thm": "MG.RelThm.0011",
+        "compat_thm": "MG.RelThm.0012",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0005",
+        "kind": "R_ker",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0020",
+        "formula": "fun x y => MG.Op.0020 x = MG.Op.0020 y",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 13,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0013",
+        "symm_thm": "MG.RelThm.0014",
+        "trans_thm": "MG.RelThm.0015",
+        "compat_thm": "MG.RelThm.0016",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0006",
+        "kind": "R_ker",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0021",
+        "formula": "fun x y => MG.Op.0021 x = MG.Op.0021 y",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 13,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0017",
+        "symm_thm": "MG.RelThm.0018",
+        "trans_thm": "MG.RelThm.0019",
+        "compat_thm": "MG.RelThm.0020",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0007",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0022",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0022 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 21,
+          "total_pairs": 25,
+          "empirical_refl": false,
+          "empirical_symm": false,
+          "empirical_trans": false
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "other",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0008",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0022",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0022 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 9,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0021",
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "reflexive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0009",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0022",
+        "formula": "fun x y => forall z : MG.Type.0002, MG.Op.0022 x z = MG.Op.0022 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 13,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0022",
+        "symm_thm": "MG.RelThm.0023",
+        "trans_thm": "MG.RelThm.0024",
+        "compat_thm": "MG.RelThm.0025",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0010",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0023",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0023 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": false,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0026",
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "transitive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0011",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0023",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0023 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 6,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0027",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0028",
+        "compat_thm": null,
+        "is_preorder": true,
+        "is_equivalence": false,
+        "classification": "preorder",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0012",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0023",
+        "formula": "fun x y => forall z : MG.Type.0002, MG.Op.0023 x z = MG.Op.0023 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 13,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0029",
+        "symm_thm": "MG.RelThm.0030",
+        "trans_thm": "MG.RelThm.0031",
+        "compat_thm": "MG.RelThm.0032",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0013",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0024",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0024 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0033",
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "transitive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0014",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0024",
+        "formula": "fun x y => Exists MG.Type.0002 (fun z => MG.Op.0024 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 9,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0034",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0035",
+        "compat_thm": null,
+        "is_preorder": true,
+        "is_equivalence": false,
+        "classification": "preorder",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0015",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0002",
+        "op_name": "MG.Op.0024",
+        "formula": "fun x y => forall z : MG.Type.0002, MG.Op.0024 x z = MG.Op.0024 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 9,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0036",
+        "symm_thm": "MG.RelThm.0037",
+        "trans_thm": "MG.RelThm.0038",
+        "compat_thm": "MG.RelThm.0039",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0016",
+        "kind": "R_ker",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0040",
+        "formula": "fun x y => MG.Op.0040 x = MG.Op.0040 y",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0040",
+        "symm_thm": "MG.RelThm.0041",
+        "trans_thm": "MG.RelThm.0042",
+        "compat_thm": "MG.RelThm.0043",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0017",
+        "kind": "R_ker",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0041",
+        "formula": "fun x y => MG.Op.0041 x = MG.Op.0041 y",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0044",
+        "symm_thm": "MG.RelThm.0045",
+        "trans_thm": "MG.RelThm.0046",
+        "compat_thm": "MG.RelThm.0047",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0018",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0042",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0042 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 22,
+          "total_pairs": 25,
+          "empirical_refl": false,
+          "empirical_symm": false,
+          "empirical_trans": false
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "other",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0019",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0042",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0042 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 7,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": false
+        },
+        "refl_thm": "MG.RelThm.0048",
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "reflexive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0020",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0042",
+        "formula": "fun x y => forall z : MG.Type.0003, MG.Op.0042 x z = MG.Op.0042 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0049",
+        "symm_thm": "MG.RelThm.0050",
+        "trans_thm": "MG.RelThm.0051",
+        "compat_thm": "MG.RelThm.0052",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0021",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0043",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0043 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 21,
+          "total_pairs": 25,
+          "empirical_refl": false,
+          "empirical_symm": false,
+          "empirical_trans": false
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "other",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0022",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0043",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0043 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 6,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0053",
+        "symm_thm": null,
+        "trans_thm": null,
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "reflexive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0023",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0043",
+        "formula": "fun x y => forall z : MG.Type.0003, MG.Op.0043 x z = MG.Op.0043 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0054",
+        "symm_thm": "MG.RelThm.0055",
+        "trans_thm": "MG.RelThm.0056",
+        "compat_thm": "MG.RelThm.0057",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0024",
+        "kind": "R_ex",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0044",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0044 x z = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 21,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0058",
+        "compat_thm": null,
+        "is_preorder": false,
+        "is_equivalence": false,
+        "classification": "transitive",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0025",
+        "kind": "R_exL",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0044",
+        "formula": "fun x y => Exists MG.Type.0003 (fun z => MG.Op.0044 z x = y)",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 6,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": false,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0059",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0060",
+        "compat_thm": null,
+        "is_preorder": true,
+        "is_equivalence": false,
+        "classification": "preorder",
+        "used_axioms": []
+      },
+      {
+        "name": "MG.PropRel.0026",
+        "kind": "R_cong",
+        "schema_name": "MG.Type.0003",
+        "op_name": "MG.Op.0044",
+        "formula": "fun x y => forall z : MG.Type.0003, MG.Op.0044 x z = MG.Op.0044 y z",
+        "sample_stats": {
+          "num_samples": 5,
+          "pairs_holding": 17,
+          "total_pairs": 25,
+          "empirical_refl": true,
+          "empirical_symm": true,
+          "empirical_trans": true
+        },
+        "refl_thm": "MG.RelThm.0061",
+        "symm_thm": "MG.RelThm.0062",
+        "trans_thm": "MG.RelThm.0063",
+        "compat_thm": "MG.RelThm.0064",
+        "is_preorder": true,
+        "is_equivalence": true,
+        "classification": "equivalence",
+        "used_axioms": []
+      }
+    ]
+  },
+  "pillar2_higher_order_ishom": {
+    "predicate_name": "MG.Pred.IsHom",
+    "comp_theorem_name": "MG.Pred.IsHom_comp",
+    "predicate_and_comp_verified": true,
+    "total_deduplicated_homomorphisms": 17,
+    "T3_to_T2": {
+      "pair": "MG.Type.0003->MG.Type.0002",
+      "num_maps": 4,
+      "num_src_b2": 3,
+      "num_dst_b2": 3,
+      "grammar_t2_terms": 10,
+      "dedup_candidate_pairs": 25,
+      "total_candidate_equations_tested": 900,
+      "observational_survivors": 198,
+      "proved_general_cross_equations": 56,
+      "proved_homomorphism_equations": 14,
+      "homomorphisms": [
+        {
+          "theorem_name": "MG.GCross.32_0003",
+          "map": "MG.GMap.0001",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0022",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0006",
+          "map": "MG.GMap.0001",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0010",
+          "map": "MG.GMap.0001",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0043",
+          "op_dst": "MG.Op.0022",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0013",
+          "map": "MG.GMap.0001",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0043",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0017",
+          "map": "MG.GMap.0001",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0044",
+          "op_dst": "MG.Op.0024",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0022",
+          "map": "MG.GMap.0002",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0024",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0027",
+          "map": "MG.GMap.0002",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0043",
+          "op_dst": "MG.Op.0024",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0028",
+          "map": "MG.GMap.0002",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0044",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0032",
+          "map": "MG.GMap.0003",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0022",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0035",
+          "map": "MG.GMap.0003",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0041",
+          "map": "MG.GMap.0003",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0044",
+          "op_dst": "MG.Op.0022",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0044",
+          "map": "MG.GMap.0003",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0044",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0048",
+          "map": "MG.GMap.0004",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0022",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.32_0051",
+          "map": "MG.GMap.0004",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0002",
+          "op_src": "MG.Op.0042",
+          "op_dst": "MG.Op.0023",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        }
+      ]
+    },
+    "T2_to_T1": {
+      "pair": "MG.Type.0002->MG.Type.0001",
+      "num_maps": 4,
+      "num_src_b2": 3,
+      "num_dst_b2": 1,
+      "grammar_t2_terms": 10,
+      "dedup_candidate_pairs": 25,
+      "total_candidate_equations_tested": 300,
+      "observational_survivors": 36,
+      "proved_general_cross_equations": 19,
+      "proved_homomorphism_equations": 2,
+      "homomorphisms": [
+        {
+          "theorem_name": "MG.GCross.21_0003",
+          "map": "MG.GMap.0010",
+          "src_schema": "MG.Type.0002",
+          "dst_schema": "MG.Type.0001",
+          "op_src": "MG.Op.0023",
+          "op_dst": "MG.Op.0002",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        },
+        {
+          "theorem_name": "MG.GCross.21_0010",
+          "map": "MG.GMap.0011",
+          "src_schema": "MG.Type.0002",
+          "dst_schema": "MG.Type.0001",
+          "op_src": "MG.Op.0024",
+          "op_dst": "MG.Op.0002",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        }
+      ]
+    },
+    "T3_to_T1": {
+      "pair": "MG.Type.0003->MG.Type.0001",
+      "num_maps": 4,
+      "num_src_b2": 3,
+      "num_dst_b2": 1,
+      "grammar_t2_terms": 10,
+      "dedup_candidate_pairs": 25,
+      "total_candidate_equations_tested": 300,
+      "observational_survivors": 37,
+      "proved_general_cross_equations": 20,
+      "proved_homomorphism_equations": 1,
+      "homomorphisms": [
+        {
+          "theorem_name": "MG.GCross.31_0005",
+          "map": "MG.GMap.0020",
+          "src_schema": "MG.Type.0003",
+          "dst_schema": "MG.Type.0001",
+          "op_src": "MG.Op.0044",
+          "op_dst": "MG.Op.0002",
+          "lhs": "('h', ('f', ('v', 'x'), ('v', 'y')))",
+          "rhs": "('g', ('h', ('v', 'x')), ('h', ('v', 'y')))"
+        }
+      ]
+    },
+    "ishom_comp_instantiations_count": 9,
+    "ishom_comp_instantiations": [
+      {
+        "theorem": "MG.IsHomCompInst.0001",
+        "composite_map": "MG.CompMap.0001",
+        "h": "MG.GMap.0001",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0006",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0042",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0002",
+        "composite_map": "MG.CompMap.0002",
+        "h": "MG.GMap.0001",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0013",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0043",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0003",
+        "composite_map": "MG.CompMap.0003",
+        "h": "MG.GMap.0001",
+        "k": "MG.GMap.0011",
+        "h_theorem": "MG.GCross.32_0017",
+        "k_theorem": "MG.GCross.21_0010",
+        "f": "MG.Op.0044",
+        "g": "MG.Op.0024",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0004",
+        "composite_map": "MG.CompMap.0004",
+        "h": "MG.GMap.0002",
+        "k": "MG.GMap.0011",
+        "h_theorem": "MG.GCross.32_0022",
+        "k_theorem": "MG.GCross.21_0010",
+        "f": "MG.Op.0042",
+        "g": "MG.Op.0024",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0005",
+        "composite_map": "MG.CompMap.0005",
+        "h": "MG.GMap.0002",
+        "k": "MG.GMap.0011",
+        "h_theorem": "MG.GCross.32_0027",
+        "k_theorem": "MG.GCross.21_0010",
+        "f": "MG.Op.0043",
+        "g": "MG.Op.0024",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0006",
+        "composite_map": "MG.CompMap.0006",
+        "h": "MG.GMap.0002",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0028",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0044",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0007",
+        "composite_map": "MG.CompMap.0007",
+        "h": "MG.GMap.0003",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0035",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0042",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0008",
+        "composite_map": "MG.CompMap.0008",
+        "h": "MG.GMap.0003",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0044",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0044",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      },
+      {
+        "theorem": "MG.IsHomCompInst.0009",
+        "composite_map": "MG.CompMap.0009",
+        "h": "MG.GMap.0004",
+        "k": "MG.GMap.0010",
+        "h_theorem": "MG.GCross.32_0051",
+        "k_theorem": "MG.GCross.21_0003",
+        "f": "MG.Op.0042",
+        "g": "MG.Op.0023",
+        "p": "MG.Op.0002",
+        "proof_steps": 1,
+        "instantiates": "MG.Pred.IsHom_comp"
+      }
+    ]
+  },
+  "pillar3_b2_b2_distributivity": {
+    "derived_binary_ops": [
+      "MG.Op.0100",
+      "MG.Op.0120",
+      "MG.Op.0121",
+      "MG.Op.0140",
+      "MG.Op.0141"
+    ],
+    "total_b2_b2_interaction_laws": 14,
+    "by_law_kind": {
+      "general_2var": 11,
+      "left_distrib": 1,
+      "mixed_assoc": 1,
+      "right_distrib": 1
+    },
+    "interaction_laws": [
+      {
+        "name": "MG.VMOp.0001",
+        "schema": "MG.Type.0001",
+        "law_kind": "right_distrib",
+        "op1": "MG.Op.0100",
+        "op2": "MG.Op.0002",
+        "num_vars": 3,
+        "method": "structural_induction_v0"
+      },
+      {
+        "name": "MG.VMOp.0002",
+        "schema": "MG.Type.0001",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0002",
+        "op2": "MG.Op.0100",
+        "num_vars": 1,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0003",
+        "schema": "MG.Type.0001",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0002",
+        "op2": "MG.Op.0100",
+        "num_vars": 2,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0004",
+        "schema": "MG.Type.0001",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0002",
+        "op2": "MG.Op.0100",
+        "num_vars": 2,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0100",
+        "schema": "MG.Type.0002",
+        "law_kind": "left_distrib",
+        "op1": "MG.Op.0024",
+        "op2": "MG.Op.0022",
+        "num_vars": 3,
+        "method": "structural_induction_v0"
+      },
+      {
+        "name": "MG.VMOp.0101",
+        "schema": "MG.Type.0002",
+        "law_kind": "mixed_assoc",
+        "op1": "MG.Op.0024",
+        "op2": "MG.Op.0022",
+        "num_vars": 3,
+        "method": "structural_induction_v0"
+      },
+      {
+        "name": "MG.VMOp.0102",
+        "schema": "MG.Type.0002",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0022",
+        "op2": "MG.Op.0023",
+        "num_vars": 2,
+        "method": "multi_op:structural_induction_v1"
+      },
+      {
+        "name": "MG.VMOp.0103",
+        "schema": "MG.Type.0002",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0022",
+        "op2": "MG.Op.0023",
+        "num_vars": 1,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0104",
+        "schema": "MG.Type.0002",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0022",
+        "op2": "MG.Op.0023",
+        "num_vars": 1,
+        "method": "multi_op:structural_induction_v0"
+      },
+      {
+        "name": "MG.VMOp.0105",
+        "schema": "MG.Type.0002",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0022",
+        "op2": "MG.Op.0023",
+        "num_vars": 1,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0200",
+        "schema": "MG.Type.0003",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0042",
+        "op2": "MG.Op.0043",
+        "num_vars": 2,
+        "method": "multi_op:structural_induction_v1"
+      },
+      {
+        "name": "MG.VMOp.0201",
+        "schema": "MG.Type.0003",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0042",
+        "op2": "MG.Op.0043",
+        "num_vars": 1,
+        "method": "multi_op:structural_induction_v0"
+      },
+      {
+        "name": "MG.VMOp.0202",
+        "schema": "MG.Type.0003",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0042",
+        "op2": "MG.Op.0043",
+        "num_vars": 1,
+        "method": "multi_op:direct_defeq_or_lemma"
+      },
+      {
+        "name": "MG.VMOp.0203",
+        "schema": "MG.Type.0003",
+        "law_kind": "general_2var",
+        "op1": "MG.Op.0042",
+        "op2": "MG.Op.0043",
+        "num_vars": 2,
+        "method": "multi_op:structural_induction_v1"
+      }
+    ],
+    "total_bundles": 16,
+    "b2_b2_bundles_count": 6,
+    "b2_b2_bundles": [
+      {
+        "name": "MG.Theory.0002",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "assoc",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law"
+        ],
+        "num_laws": 20,
+        "distinct_types": [
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 3,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x y z, g(g(x, y), z) = g(x, g(y, z)); \u2200 x, g(g(x, x), x) = g(x, g(x, x)); \u2200 x, f(f(x, x), x) = f(x, x); \u2200 x y, g(x, g(y, y)) = g(y, g(x, y)); \u2200 x y, g(g(x, y), y) = g(y, g(x, y)); \u2200 x y, f(x, f(y, y)) = f(y, f(x, y)); \u2200 x y, g(x, g(y, x)) = g(y, g(x, x)); \u2200 x y, g(g(y, x), x) = g(y, g(x, x)); \u2200 x y, f(x, f(y, x)) = f(y, f(x, x)); \u2200 x y, f(g(y, x), x) = f(y, f(x, x)); \u2200 x y, f(f(y, x), y) = f(x, y); \u2200 x y, f(f(x, x), y) = f(x, y); \u2200 x y, f(f(y, y), x) = f(y, x); \u2200 x y, f(f(x, y), x) = f(y, x); \u2200 x y z, g(x, g(y, z)) = g(y, g(x, z)); \u2200 x y z, f(x, f(y, z)) = f(y, f(x, z)); \u2200 x y z, g(x, g(z, y)) = g(z, g(x, y)); \u2200 x y z, f(x, f(z, y)) = f(z, f(x, y)); \u2200 x y z, g(y, g(z, x)) = g(z, g(y, x)); \u2200 x y z, f(y, f(z, x)) = f(z, f(y, x))\u27e9"
+      },
+      {
+        "name": "MG.Theory.0006",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "assoc",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law"
+        ],
+        "num_laws": 20,
+        "distinct_types": [
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 3,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x y z, f(f(x, y), z) = f(x, f(y, z)); \u2200 x, f(f(x, x), x) = f(x, f(x, x)); \u2200 x, g(g(x, x), x) = g(x, x); \u2200 x y, g(x, g(y, y)) = g(y, g(x, y)); \u2200 x y, f(x, f(y, y)) = f(y, f(x, y)); \u2200 x y, f(f(x, y), y) = f(y, f(x, y)); \u2200 x y, g(x, g(y, x)) = g(y, g(x, x)); \u2200 x y, g(f(y, x), x) = g(y, g(x, x)); \u2200 x y, f(x, f(y, x)) = f(y, f(x, x)); \u2200 x y, f(f(y, x), x) = f(y, f(x, x)); \u2200 x y, g(g(y, x), y) = g(x, y); \u2200 x y, g(g(x, x), y) = g(x, y); \u2200 x y, g(g(y, y), x) = g(y, x); \u2200 x y, g(g(x, y), x) = g(y, x); \u2200 x y z, g(x, g(y, z)) = g(y, g(x, z)); \u2200 x y z, f(x, f(y, z)) = f(y, f(x, z)); \u2200 x y z, g(x, g(z, y)) = g(z, g(x, y)); \u2200 x y z, f(x, f(z, y)) = f(z, f(x, y)); \u2200 x y z, g(y, g(z, x)) = g(z, g(y, x)); \u2200 x y z, f(y, f(z, x)) = f(z, f(y, x))\u27e9"
+      },
+      {
+        "name": "MG.Theory.0009",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law"
+        ],
+        "num_laws": 12,
+        "distinct_types": [
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 2,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x, g(f(x, x), x) = g(g(x, x), x); \u2200 x, g(g(x, x), x) = g(x, x); \u2200 x, g(f(x, x), x) = g(x, x); \u2200 x y, g(x, g(y, y)) = g(y, g(x, y)); \u2200 x y, g(x, g(y, x)) = g(y, g(x, x)); \u2200 x y, g(g(y, x), y) = g(x, y); \u2200 x y, g(g(x, x), y) = g(x, y); \u2200 x y, g(g(y, y), x) = g(y, x); \u2200 x y, g(g(x, y), x) = g(y, x); \u2200 x y z, g(x, g(y, z)) = g(y, g(x, z)); \u2200 x y z, g(x, g(z, y)) = g(z, g(x, y)); \u2200 x y z, g(y, g(z, x)) = g(z, g(y, x))\u27e9"
+      },
+      {
+        "name": "MG.Theory.0012",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law",
+          "law"
+        ],
+        "num_laws": 12,
+        "distinct_types": [
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 2,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x, f(g(x, x), x) = f(f(x, x), x); \u2200 x, f(g(x, x), x) = f(x, x); \u2200 x, f(f(x, x), x) = f(x, x); \u2200 x y, f(x, f(y, y)) = f(y, f(x, y)); \u2200 x y, f(x, f(y, x)) = f(y, f(x, x)); \u2200 x y, f(f(y, x), y) = f(x, y); \u2200 x y, f(f(x, x), y) = f(x, y); \u2200 x y, f(f(y, y), x) = f(y, x); \u2200 x y, f(f(x, y), x) = f(y, x); \u2200 x y z, f(x, f(y, z)) = f(y, f(x, z)); \u2200 x y z, f(x, f(z, y)) = f(z, f(x, y)); \u2200 x y z, f(y, f(z, x)) = f(z, f(y, x))\u27e9"
+      },
+      {
+        "name": "MG.Theory.0014",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "assoc",
+          "law"
+        ],
+        "num_laws": 2,
+        "distinct_types": [
+          "MG.Type.0001",
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 5,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x y z, f(f(x, y), z) = f(x, f(y, z)); \u2200 x y, g(x, g(y, x)) = g(y, g(x, x))\u27e9"
+      },
+      {
+        "name": "MG.Theory.0016",
+        "field_kinds": [
+          "b2",
+          "b2"
+        ],
+        "law_tags": [
+          "assoc",
+          "law"
+        ],
+        "num_laws": 2,
+        "distinct_types": [
+          "MG.Type.0001",
+          "MG.Type.0002",
+          "MG.Type.0003"
+        ],
+        "num_instances": 5,
+        "formula": "\u27e8A, f : A\u2192A\u2192A, g : A\u2192A\u2192A | \u2200 x y z, g(g(x, y), z) = g(x, g(y, z)); \u2200 x y, f(x, f(y, x)) = f(y, f(x, x))\u27e9"
+      }
+    ]
+  }
+}

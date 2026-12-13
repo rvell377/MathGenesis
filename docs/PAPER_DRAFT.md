@@ -1,21 +1,22 @@
-# MathGenesis: Autonomous Algebraic Theory Formation and Cross-Structure Transfer in a Library-Free Lean 4 Environment
+# MathGenesis: Autonomous Concept Invention, Equational Discovery, and Cross-Structure Transfer in a Library-Free Lean 4 Environment
 
-**Technical Research Paper / Preprint Draft (v3.2 — Major Revision)**  
-Date: 2026-12-13 | Base Suite: `v3.1` + Audit Revision Suite `v3.2`
+**Technical Research Paper / Preprint Draft (v4.0)**  
+Date: 2026-12-14 | Suites: Pre-Registered `overnight_v3` + Post-Audit `v3.2` / `v3.3` + Concept-Invention Suite `v4.0`
 
 ---
 
 ## Abstract
 
-Can a formal reasoning system synthesize recursive operations, discover auxiliary lemmas, bundle shared equational laws into abstract theories, and transfer derived theorems to unseen inductive types without access to human mathematical libraries (`Init`/`Std`/`Mathlib`), predefined algebraic law templates, or pretrained language models? We present **Project MathGenesis**, an experimental framework built on a persistent, library-free Lean 4.24.0 kernel (`prelude`-only `Foundation-0`/`Foundation-1`, zero axioms) paired with a Python exploration engine. To enforce strict knowledge isolation and guard against intrinsic proxy-metric inflation, we separate exploration, kernel verification, and offline evaluation into three non-communicating layers and evaluate learned search policies strictly via **exogenous Lean-kernel acceptance outcomes** on fixed held-out task banks.
+Can a formal reasoning system move beyond equational law bundling to **autonomously invent mathematical concepts** (invariant normalizer maps, observational congruence relations, existential preorders, higher-order morphism predicates, and 2-binary-operation composite theories) and prove their structural utility without access to human mathematical libraries (`Init`/`Std`/`Mathlib`), predefined algebraic law templates, or pretrained language models? We present **Project MathGenesis (v4.0)**, an experimental framework built on a persistent, library-free Lean 4.24.0 kernel (`prelude`-only `Foundation-0`/`Foundation-1`, zero axioms) paired with a Python exploration engine. To enforce strict knowledge isolation and guard against intrinsic proxy-metric inflation, we enforce **one-way evaluation isolation**—the Python explorer and persistent Lean kernel communicate strictly via restricted Core AST RPC while all offline evaluators operate read-only with zero feedback—and evaluate learned search policies strictly via **exogenous Lean-kernel acceptance outcomes** on fixed held-out task banks.
 
-Across our pre-registered 5-track overnight suite (`162.2 min`, `5,531` persistent-kernel runs with `0` axioms and `0` false propositions accepted; `1,783/3,683` evaluation runs [`48.4%`] re-verified in a separate `lean` CLI process at `100.0%` pass rate) and a targeted v3.2 audit suite (`6` fine-grained ablation conditions, `260` factorial matrix runs, `600` baseline runs, `4` grammar-order sensitivity runs, and a general-grammar homomorphism pilot—all `0` axioms, `0` false acceptances, and `100%` CLI pass on re-verified runs), we report five empirical findings alongside six falsification checks:
+Across our **pre-registered** 5-track overnight suite (`overnight_v3`: `162.2 min`, `5,531` persistent-kernel runs) and our **post-audit** `v3.2`/`v3.3`/`v4.0` verification suites (all `0` axioms, `0` false propositions accepted, and `100.0%` separate-process `lean` CLI pass on every re-verified run), we establish six empirical findings alongside rigorous falsification checks:
 
-1. **Fine-Grained Inductive Discovery & Generalization (`Reality-C`)**: Over `250` fixed observational equational proposals across `6` infinite inductive schemas, structural induction alone (`R1`) proves `63/250` (`25.2%`); adding lemma reuse (`R1b`) reaches `75/250` (`30.0%`); adding impasse-driven subgoal lemmas without generalization (`R2a`) reaches `85/250` (`34.0%`, plus `23` auxiliary lemmas); adding common-subterm generalization (`R2b`) jumps to **`179/250` (`71.6%`, plus `41` auxiliary lemmas, `220` total)** while *reducing* induction attempts (`1,134 → 829`, `-26.9%`) and runtime (`12.06s → 10.25s`). Cross-type abstract bundling (`R2c`) does *not* increase exploration-phase proposal solve rate (`179 → 179`), but transfers `16–24` derived higher-order theorems in `1` proof step to completely unseen infinite inductive types (where `24/24` transferred theorems in `overnight_v3` were absent from concrete bounded search, given concrete axiom instantiation on the unseen type).
-2. **State-by-Budget Factorial CEGAR Scaling (`Reality-B`)**: Holding step budget fixed in a `14`-cell factorial matrix (`{8, 12, 16} × {4, 5, 6, 8}` plus `24 × {6, 8}`, `260/260` CLI-verified), invariant reuse and union composition (`P ∪ Q`, `C2` vs. `C1`) improves solve rates with `0` world-level losses across all cells (`58W-0L-72T`), scaling at fixed budget `5` from `+2.5 pt` (`8st`) to `+13.75 pt` (`12st`) and `+23.75 pt` (`16st`), and reaching `+22.5 pt` at `24st` (budget `8`) with `20.2%–48.1%` library MDL compression.
-3. **Exogenous Learning vs. Linear & Heuristic Baselines**: On identical fixed held-out task banks (`60` unseen `Reality-B` worlds per setting), exogenous-feedback learning outperforms `RandomOrder` (`+2.64` to `+4.17 pt`), `StaticHeuristicOrder`, and `FeatureBucketGreedyOrder`. Crucially, however, **a simple linear logistic model (`LinearOrderGuide`) matches `MLP_TaskOrderGuide` at 12 states (`88.61%` vs. `89.03%`) and outperforms it on out-of-size 16-state transfer (`80.97%` vs. `79.44%`, `13W-4L-43T`)**—indicating that exogenous Lean feedback over structural features drives the gain, not neural depth.
-4. **3-State Reference-Variety Entailment Audit**: Using an exact free-algebra normal-form entailment checker paired with finite counterexample search over `n ∈ {2, 3, 4}` models of `7` reference varieties (`129` semigroups, `74` commutative semigroups, `44` bands, `13` semilattices, `7` groups, `54` unary idempotents, `16` involutions; `0` evaluation errors, `0` undetermined), `6/6` 1-op theories in `Reality-C` R2 (`0/6` not entailed; exact Clopper–Pearson 95% CI `[0.0%, 45.9%]`) and `22/22` across `4` enumeration orders are `provably_entailed`, whereas `46/160` (`28.75%`, 95% CI `[21.9%, 36.4%]`) in Stage 1 `cliff16_80w` and `114/412` (`27.67%`, 95% CI `[23.4%, 32.3%]`) across all `200` finite-table worlds are `not_entailed_by_tested_reference_varieties`. Because both sample size and operator-generation mechanisms differ, we treat structural divergence as an **open research hypothesis**, not proof of new mathematics.
-5. **General-Grammar Homomorphism Pilot & Honest Negative Findings**: Removing the hardcoded homomorphism template and enumerating general typed cross-type equations autonomously rediscovers `34` binary homomorphisms across `3` infinite types plus `1` verified composite homomorphism (`100%` CLI pass). We also explicitly document negative results: formation-cost non-amortization on small finite tables (`B0: 2.06s` vs. `B2: 8.06s`), confluence of monotonic CEGAR frontier ordering (`+0.0 pt`), superiority of linear models over MLPs on 16-state transfer, and enumeration-order sensitivity of discovery yield (`107 → 63` proved proposals when reversed).
+1. **Autonomous Concept Invention via Observational Congruence (`v4.0`, `Reality-C`)**: Detecting non-trivial behavioral partition collapse over synthesized binary operations triggers minimal recursive invariant-map synthesis (`phi : T → T`) and kernel formalization (`MG.Rel.Ker`, zero `Quotient` axiom). Across `6` infinite schemas (`41` ops), MathGenesis autonomously invents `27` concepts with Lean-verified factorization and 0-induction observational congruence (`121` theorems, `0` false triggers on `(0,1)` Nat addition)—including autonomously inventing the $N_2$ constructor-counting normalizer for $f(x,y) = c_1^{N_2(x)}(y)$ on `(0,1,1)` and deriving `f(f(x,y),z) = f(y,z)` without induction (`<40` AST nodes). On `443` held-out complex equations (size `6–12`), `Concept+Ind` reaches **`61.0%` (`270/443`)** vs. `54.6%` (`242/443`) for concrete lemmas and `35.9%` (`159/443`) for induction only (jumping from `10%` to `80%` induction-free on hard ops), with honest apples-to-apples net MDL savings (`40,468 → 40,110` AST; `13/27` positive).
+2. **Expressive Frontier: `Prop` Relations, Higher-Order `IsHom`, and `['b2','b2']` Distributivity (`v4.0`)**: General typed `Prop` grammars synthesize `26` relations yielding `5` strict preorders (autonomously discovering $\le$ on `(0,1)` addition) and `12` equivalences (`435/435` CLI `PASS`). Removing the legacy homomorphism template rediscovers `17` canonically deduplicated binary homomorphisms (`34` declarations); declaring `MG.Pred.IsHom` and proving the polymorphic composition theorem `MG.Pred.IsHom_comp` *once* in zero-axiom `F1` yields `9` 1-step polymorphic instantiations. Extending to `['b2','b2']` discovers `14` binary-binary interaction laws (including left and right distributivity) and `6` cross-type bundles.
+3. **Inductive Generalization & Equal-Budget Fixed-Target Transfer (`v3.2`/`v3.3`, H0-1 & H0-6)**: Over `250` proposals, common-subterm generalization (`R2a → R2b`) drives the largest independent leap (`85 → 179/250`, `-26.9%` induction attempts). Under **equal rewrite budgets** (`max_terms=90, max_depth=3`) on the exact same `16` unseen transfer targets (`900/900` CLI `PASS`), concrete bounded rewriting (`E`) closes most of the solve-rate gap (`15/16 = 93.75%` vs. `D: 16/16 = 100.0%`), proving the previous gap was largely a concrete size cap; however, abstract transfer (`D`) yields **`106×` smaller proof terms** (`3.0` vs. `318.47` AST) and **`10.5×` lower marginal per-type time**, breaking even against its `8.95s` formation overhead at exactly **$K^* = 61.76$ unseen types**.
+4. **Budgeted CEGAR vs. Exact BFS + Lean Proof-Gen Baseline (`v3.2`/`v4.0`, Track 2)**: Holding budget fixed across `14` factorial cells (`35` unique worlds, `260/260` CLI `PASS`), `C2` invariant reuse achieves `0` losses (`58W-0L-72T`). Benchmarking against exact $O(n+m)$ `BFS_Direct` and `BFS_Cached` *including Lean `F1` proof generation* (`210/210` CLI `PASS`) confirms honestly that BFS achieves `100%` solve rate on finite graphs, while cross-task invariant caching (`BFS_Cached`) still cuts end-to-end Lean proof-generation time by **`49%–54%`** and proof MDL by **`41%–52%`**.
+5. **Exogenous Learning: 5-Seed Multi-Architecture Study with Learning Curves (`v4.0`, Track 3, H0-3)**: Across `5` training seeds (`150` unseen eval worlds/setting, `80/80` CLI `PASS`) with 25-epoch learning curves, `MLP_TaskOrderGuide` achieves lower validation loss (`0.2948` vs. `0.3777`) and beats `LinearOrderGuide` on both `12st_b4` (`80.72% ± 0.25%` vs. `80.28% ± 0.52%`) and `16st_b5` (`75.61% ± 0.72%` vs. `73.61% ± 0.85%`, `22W-7L-121T`), showing our earlier 2-seed v3.2 reversal was split variance rather than systematic MLP overfitting. Moreover, an end-to-end `MPNN_OrderGuide` using **zero hand-crafted features** transfers zero-shot to 16-state graphs (`73.89% ± 1.14%`, `+3.67 pt` vs. Random, `48W-16L-86T`).
+6. **4-State Bidirectional Entailment, Variable-Preservation Bias & Cross-Grammar Study (`v3.3`/`v4.0`, Track 5, H0-2 & H0-4)**: Across `636` 1-op theories (`0` undetermined, `0` eval errors), bidirectional auditing reveals that `5/6 (83.3%)` `Reality-C R2` theories are strictly weaker (`entailed_by_ref_only`) than `Semilattice` (`1/6` `provably_equivalent`), directly explained by **`100.0%` (`28/28`) variable-set preservation** ($\iff \text{Semilattice} \models L=R$) in `Reality-C` vs. `77.1%` in Stage 1 finite tables (`30/53 = 56.6%` unique incomparable; cluster-bootstrap 95% CI `[23.7%, 31.4%]` on raw `27.67%`). Across `3` distinct operator-generation grammar classes on the same infinite carriers (`3/3` CLI `PASS`), `non_recursive_case` collapses strictly to `Semilattice/UnaryIdempotent` (`8/8`), decoupling structural-recursion bias from carrier finiteness.
 
 ---
 
@@ -36,7 +37,7 @@ Following our pre-registered research protocol ([RESEARCH_PROTOCOL.md](RESEARCH_
 
 ## 2. Operational Definition, Architecture & Explicit Bias Disclosure
 
-We explicitly reject the claim of "zero assumptions." Our verifiable claim is **library-free and law-template-free formal exploration**: zero `Init`/`Std`/`Mathlib`, zero predefined `Nat`/`List`/algebraic definitions, zero named equational law templates (e.g., associativity, commutativity, group axioms), and zero pretrained neural weights.
+We explicitly reject the claim of "zero assumptions." Our verifiable claim is **library-free formal exploration without named algebraic law templates** (with the explicit exception of the legacy `discover_cross_type_homomorphisms` routine in Track 1, which we replace in the general-grammar pilot in §4.1.3): zero `Init`/`Std`/`Mathlib`, zero predefined `Nat`/`List`/algebraic definitions, zero named equational law templates (e.g., associativity, commutativity, group axioms), and zero pretrained neural weights.
 
 ### 2.1 Three-Layer Knowledge Isolation
 
@@ -141,7 +142,7 @@ An external audit noted that v3.1's `220` count bundled `179` proved proposals w
 **Key Observations**:
 - **Generalization is the primary driver**: Adding common-subterm generalization (`R2a → R2b`) raises proved proposals from `85` to `179` (`+94`, `+37.6 pt`) while *decreasing* induction attempts by `-26.9%` (`1,134 → 829`) and runtime (`12.06s → 10.25s`), refuting the hypothesis that the gain is merely due to more search attempts.
 - **Abstraction is orthogonal to exploration-phase proposal count**: `R2b → R2c` adds `0` exploration proposals (`179 → 179`), confirming that the jump from `63` to `179` is due to lemma reuse (`+12`), subgoal invention (`+10`), and generalization (`+94`)—not abstract theory bundling.
-- **Unseen-type transfer audit (Null Hypothesis 1)**: In `overnight_v3` `R2` (`24` unseen transfers) and `R2c` (`16` transfers with multi-op bundling enabled), **24/24 (100%)** of transferred theorems in `overnight_v3` were absent from concrete bounded search (`MG.VT.*`/`MG.VLem.*`/`MG.VMOp.*`) on the unseen types, because they are higher-order derived equations (AST sizes `7–19`) exceeding the concrete proposal generator's size cap. However, instantiating `MG.UInst.*` still requires proving the concrete axioms on the unseen type first, so total end-to-end runtime cost (`75.08s` for `R2c`) includes bundling and concrete verification overhead.
+- **Unseen-type transfer audit (Null Hypothesis 1)**: In `overnight_v3` `R2` (`24` unseen transfers) and `R2c` (`16` transfers with multi-op bundling enabled), **24/24 (100%)** of transferred theorems in `overnight_v3` were absent from concrete bounded search (`MG.VT.*`/`MG.VLem.*`/`MG.VMOp.*`) on the unseen types, because they are larger first-order derived equations (AST sizes `7–19`) exceeding the concrete proposal generator's size cap (`<= 5`). Because of this size-cap asymmetry and concrete axiom instantiation overhead (`75.08s` for `R2c`), `H0-1` cannot yet be rejected without equal-budget fixed-target testing (§5.1).
 - **Existentials (`18`)**: We note explicitly that `discover_existential_theorems` applies `Exists.intro` using an already-known nullary constructor witness from a proved universal law `∀ x, P(c, x)`; it verifies existential introduction mechanically rather than synthesizing novel witnesses.
 - **Neural Variable Guide (`R3`, overnight v3, 5 seeds)**: Achieves `221.4` total theorems (`+1.4`, `+0.56 pt`) with `816.0` attempts vs. `829`—a marginal effect that we do *not* claim as a primary contribution.
 
@@ -157,13 +158,13 @@ To ground the quantitative tables in concrete mathematics, we trace a single ver
 #### 4.1.3 General-Grammar Homomorphism Rediscovery Pilot (v3.2, Null Hypothesis 5)
 Because `discover_cross_type_homomorphisms` in Track 1 hardcodes the template `h(f(x,y)) = g(h(x), h(y))`, we built a separate pilot ([run_audit_homomorphism_pilot.py](../experiments/run_audit_homomorphism_pilot.py)) that removes this template completely and enumerates all `45` non-trivial well-typed equations over `10` `T2`-typed terms up to size `5` built generically from `{x, y : T1, f, g, h}` across `T1=(0,1,1,1)`, `T2=(0,1,1)`, and `T3=(0,1)` (`7.33s`, `0` axioms, CLI `PASS`):
 
-| Type Pair | Maps | Candidate Eqns | Obs. Survivors | Proved General Cross-Eqns | Autonomously Rediscovered Homomorphisms |
+| Type Pair | Maps | Candidate Eqns | Obs. Survivors | Proved General Cross-Eqns | Homomorphism Declarations (Distinct Pairs) |
 |---|---:|---:|---:|---:|---:|
-| `T1 (0,1,1,1) → T2 (0,1,1)` | 4 | 1,620 | 378 | 112 | **28** |
-| `T2 (0,1,1) → T3 (0,1)` | 4 | 540 | 57 | 26 | **4** |
-| `T1 (0,1,1,1) → T3 (0,1)` | 4 | 540 | 61 | 28 | **2** |
+| `T1 (0,1,1,1) → T2 (0,1,1)` | 4 | 1,620 | 378 | 112 | **28** (**14** distinct) |
+| `T2 (0,1,1) → T3 (0,1)` | 4 | 540 | 57 | 26 | **4** (**2** distinct) |
+| `T1 (0,1,1,1) → T3 (0,1)` | 4 | 540 | 61 | 28 | **2** (**1** distinct) |
 
-Without any hardcoded homomorphism template, `34` binary homomorphism theorems emerged naturally inside the general cross-type equational grammar. Furthermore, defining the composite map `kh := fun x => k (h x)` for a composable proved pair `(h, k)` yielded `1` verified composite homomorphism `MG.CompHom.0001` (`∀ x y, kh (f x y) = p (kh x) (kh y)`) via `eq_trans + congr_arg` (CLI `PASS`). We note candidly that morphism composition itself was still invoked by a pilot routine rather than invented autonomously as a higher-order concept.
+Without any hardcoded homomorphism template, `34` binary homomorphism proof declarations—representing **`17` distinct `(map, op_src, op_dst)` pairs** after canonical `(x,y) ↔ (y,x)` variable-swap deduplication (`14 + 2 + 1`)—emerged naturally inside the general cross-type equational grammar. Furthermore, defining the composite map `kh := fun x => k (h x)` for a composable proved pair `(h, k)` yielded `1` verified composite homomorphism `MG.CompHom.0001` (`∀ x y, kh (f x y) = p (kh x) (kh y)`) via `eq_trans + congr_arg` (CLI `PASS`). We note candidly that morphism composition itself was still invoked by a pilot routine rather than invented autonomously as a higher-order concept.
 
 #### 4.1.4 Grammar Enumeration-Order Sensitivity (v3.2, Null Hypothesis 2)
 To test whether `Reality-C` discoveries are artifacts of simpler-first operator enumeration, we ran `4` operator-selection orders (`default_order`, `reversed_order`, `shuffled_seed1`, `shuffled_seed2`) on `[(0,1), (0,2), (0,1,1), (0,1,2)]` (`include_multi_op=False`, `100%` CLI `PASS`, [run_audit_grammar_sensitivity.py](../experiments/run_audit_grammar_sensitivity.py)):
@@ -176,6 +177,43 @@ To test whether `Reality-C` discoveries are artifacts of simpler-first operator 
 | `shuffled_seed2` | 149 | 103 | 31 | 6 | 6 | 0 | 0 | 0 |
 
 Discovery yield is clearly sensitive to enumeration order (`107 → 63` proved proposals and `UnaryIdempotent` bundles dropped under `reversed_order`), whereas qualitative 1-op reference-variety entailment remained `22/22 (100%)` across all four orders within this structural-recursion grammar class.
+
+#### 4.1.5 Equal-Budget Fixed-Target Transfer & Break-Even Analysis (v3.3 S1, H0-1 & H0-6)
+To resolve the concrete (`<= 5`) vs. abstract (`7–19`) size-cap asymmetry flagged in external audit, [run_v33_equal_budget_transfer.py](../experiments/run_v33_equal_budget_transfer.py) evaluates **5 conditions (`A`–`E`) on the exact same `16` fixed unseen transfer targets** (unified proposition AST size `35–41`, mean `38.62`; `900/900` declarations `100%` CLI `PASS`, `0` axioms, `0` false acceptances; [v33_equal_budget_transfer_report.md](snapshots/v4_0_2026-12-14/v33_equal_budget_transfer_report.md)):
+
+| Condition | Solved | Solve Rate | Wall Time (s) | Lean Calls | Mean Proof AST Nodes |
+|---|---:|---:|---:|---:|---:|
+| `A_induction_only` | 1/16 | 6.25% | 0.0240 | 1 | 217.0 |
+| `B_induction_plus_lemmas` | 13/16 | 81.25% | 0.8383 | 13 | 155.62 |
+| `C_local_concrete_rewrite` | 12/16 | 75.00% | 0.5617 | 12 | 150.50 |
+| `E_unfiltered_diagnostic` (all concrete rules on `T`) | 12/16 | 75.00% | 0.4270 | 12 | 321.00 |
+| `E_concrete_bounded_rewrite` (op-filtered, same `max_terms=90, depth=3`) | 15/16 | 93.75% | 0.4804 | 15 | 318.47 |
+| **`D_abstract_transfer`** | **16/16** | **100.0%** | **0.0455** unseen (+8.9531 form.) | 20 unseen (+150 form.) | **3.00** |
+
+**Findings**: Under equal rewrite budgets, concrete bounded rewriting (`E`) closes almost the entire solve-rate gap (`15/16 = 93.75%`), confirming that most of the earlier concrete-vs-abstract gap was the concrete size cap. Yet abstract transfer (`D`) still achieves `16/16 (100%)` (minimal abstract bundles prune redundant concrete rules that otherwise saturate the 90-node BFS budget, where unfiltered `E` drops to `75.0%`), **`106×` smaller proof terms** (`3.0` vs. `318.47` AST), and **`10.5×` lower marginal time per unseen type** (`0.0152s` vs. `0.1601s`). Including its `8.9531s` one-time formation cost, `E` wins in cumulative wall time for all $K \in \{1, 2, 5, 10, 20\}$ (`2.89×` faster at $K=20$), with exact **break-even at $K^* = 61.76$ unseen types**.
+
+#### 4.1.6 Autonomous Concept Invention via Observational Congruence & Invariant Maps (v4.0-alpha)
+Moving beyond law bundling, [engine/concept_invention.py](../engine/concept_invention.py) and [run_v40_concept_invention.py](../experiments/run_v40_concept_invention.py) detect behavioral partition collapse $\mathrm{beh}_f(x) := (f(x, y))_{y \in S}$, synthesize a minimal structural-recursive invariant map $\phi : T \to T$ via `T.rec.{1}` matching the behavioral kernel, define `MG.Rel.Ker` in zero-axiom `F1` (no `Quotient` axiom), and prove Factorization (`∀ x y, f (phi x) y = f x y`), 0-induction Observational Congruence (`∀ x1 x2 y, Ker x1 x2 → f x1 y = f x2 y`), Idempotence, and Image Reduction (`100%` CLI `PASS`, `0` axioms, `0/54` false acceptances; [v40_concept_invention_report.md](snapshots/v4_0_2026-12-14/v40_concept_invention_report.md)):
+
+- **Case-Study Spotlight (`(0,1,1)` $f(x,y) = c_1^{N_2(x)}(y)$)**: Detecting a `3/12` behavioral partition collapse (ratio `0.25`; right partition `12/12` non-triggering), MathGenesis **autonomously invents the exact $N_2$ constructor-counting normalizer** `MG.Concept.Phi_0001` (`phi c0 = c0`, `phi (c1 x) = phi x`, `phi (c2 x) = c2 (phi x)`), proves all four structural laws in `F1`, and derives `f(f(x,y),z) = f(y,z)` as a single induction-free `CongL + ImgR` application (`<40` AST nodes, zero `T.rec`), saving `+470` net AST MDL (`498` vs. `968` lemma overhead).
+- **6-Schema Aggregate (`41` binary ops, `443` held-out complex equations size `6–12`)**: `32` collapses triggered (`0` false triggers on `(0,1)` Nat addition), **`27` concepts with proved Factorization + Observational Congruence (`121` Lean theorems)**. Held-out solve rates: `Structural Induction Only` `159/443 (35.9%)` → `Concrete Lemmas + Ind` `242/443 (54.6%)` → **`Invented Concept phi + Fallback Ind` `270/443 (61.0%)` (`+6.3 pt` vs. concrete lemmas)**. On hard ops (`MG.Op.0011` on `(0,1,1)` and `MG.Op.0021` on `(0,1,1,1)`), both `IndOnly` and `ConcreteLemmas` solved only `2/20 (10%)`, while **induction-free `ConceptOnly`** jumped to **`16/20 (80%)`**. Apples-to-apples library MDL (including overhead on both sides) improved from `40,468` to `40,110` AST (`+358` net saved; `13/27` positive net MDL, `14/27` negative when held-out equations are assoc/comm rather than kernel collapse).
+
+#### 4.1.7 General `Prop` Relations, Higher-Order `IsHom`, and `['b2','b2']` Composite Theories (v4.0-beta)
+Implemented in [engine/prop_relations.py](../engine/prop_relations.py), [engine/higher_order_predicates.py](../engine/higher_order_predicates.py), and [run_v40_prop_and_ishom.py](../experiments/run_v40_prop_and_ishom.py) (`435/435` declarations `100%` CLI `PASS`, `0` axioms, `0` false acceptances; [v40_prop_and_ishom_report.md](snapshots/v4_0_2026-12-14/v40_prop_and_ishom_report.md)):
+1. **General `Prop` Relation Grammar (`R : A → A → Prop`)**: Synthesizes `26` relations (`R_ex`, `R_exL`, `R_cong`, `R_ker`) across `(0,1)`, `(0,1,1)`, `(0,1,1,1)` and classifies them purely via Lean-verified proofs into **`5` strict preorders** (autonomously yielding $\le$ from `∃ z, add x z = y` on `(0,1)`) and **`12` equivalence relations** (refl + symm + trans + compat).
+2. **Higher-Order Predicate `MG.Pred.IsHom` & Polymorphic Composition**: Declares `MG.Pred.IsHom` and proves the polymorphic composition theorem `MG.Pred.IsHom_comp` **once** in zero-axiom `F1`, discovers **`17` canonically deduplicated** template-free binary homomorphisms (`14 + 2 + 1`), and instantiates `MG.Pred.IsHom_comp` in **`1` proof step** across **`9` composable pairs**.
+3. **Two-Binary-Op (`['b2','b2']`) Distributivity & Bundles**: Proves **`14` binary-binary interaction laws** (`1` right distributivity, `1` left distributivity, `1` mixed associativity, `11` general 2-var interactions) and forms **`6` cross-type `['b2','b2']` bundles** spanning all `3` schemas.
+
+#### 4.1.8 Cross-Grammar Diversity Study (v4.0-final, H0-2)
+To decouple *structural-recursion bias* from *carrier finiteness*, [run_v40_cross_grammar.py](../experiments/run_v40_cross_grammar.py) evaluates `3` distinct operator-generation grammar classes on the exact same `4` infinite inductive carriers (`3/3` CLI `PASS`, `0` axioms; [v40_cross_grammar_report.md](snapshots/v4_0_2026-12-14/v40_cross_grammar_report.md)):
+
+| Grammar Class | Ops (U/B) | Proved Thms | 1-Op Bundles | Provably Entailed | Varieties Entailed | CLI |
+|---|---:|---:|---:|---:|---|---|
+| `structural_rec` (`T.rec.{1}` with `ih`) | 25 (12/13) | 137 | 6 | 6/6 | Band:2, CommSG:3, Group:2, SG:2, Semilattice:4, UnIdem:2 | PASS |
+| `non_recursive_case` (depth-1 dispatch, no `ih`) | 32 (16/16) | 143 | 8 | 8/8 | **Semilattice:7, UnIdem:1 only** (0 SG/CommSG/Band) | PASS |
+| `nested_composed_rec` (composed recursive ops) | 15 (6/9) | 106 | 4 | 4/4 | Band:1, CommSG:1, Group:1, SG:1, Semilattice:2, UnIdem:2 | PASS |
+
+While all `18/18` bundles remain `provably_entailed`, `non_recursive_case` collapses completely to idempotent/selector-like varieties (`Semilattice: 7`, `UnaryIdempotent: 1`), demonstrating directly that the recovered algebraic variety spectrum depends strongly on the recursion grammar class, not carrier infinity alone.
 
 ---
 
@@ -200,7 +238,21 @@ In `overnight_v3` (225 worlds, 675 runs, `100%` CLI `PASS`), `Reality-B` gains e
 | 24 | 6 | 5 | 32.5% | **50.0%** | +17.50 pt | 3W-0L-2T | -20.2% | 10/10 | 12.06 |
 | 24 | 8 | 5 | 55.0% | **77.5%** | +22.50 pt | 4W-0L-1T | -27.2% | 10/10 | 7.82 |
 
-Holding budget fixed confirms genuine state-size scaling (e.g., at budget `5`: `+2.5 pt → +13.75 pt → +23.75 pt`; at budget `8`: `+0.0 pt → +6.25 pt → +10.0 pt → +22.5 pt` at `24` states), with **0 losses across all 14 cells (`58W-0L-72T`)**.
+Holding budget fixed shows that invariant reuse gains depend jointly on state size and step budget (e.g., at budget `5`: `+2.5 pt → +13.75 pt → +23.75 pt`; at budget `8`: `+0.0 pt → +6.25 pt → +10.0 pt → +22.5 pt` at `24` states; at budget `4`: `+7.5 pt → +20.0 pt → +10.0 pt`), with **0 losses across all 14 cells (`58W-0L-72T`)**. Note that the `130` paired world-budget evaluations reuse **`35` unique worlds** (`10 × 3 + 5`) across budget cells for paired comparison, not `130` independent worlds.
+
+#### 4.2.1 Exact $O(n+m)$ BFS + Lean Proof-Generation Baseline (v4.0-final)
+To directly address the exclusion of standard graph BFS in budgeted CEGAR, [run_v40_track2_bfs_baseline.py](../experiments/run_v40_track2_bfs_baseline.py) compares `C1`/`C2` against `BFS_Direct` and `BFS_Cached` **including full zero-axiom Lean `F1` proof-term generation and verification** across `8, 12, 16, 24` states (`210/210` runs `100%` CLI `PASS`, `0` axioms, `0` false acceptances; [v40_track2_bfs_baseline_report.md](snapshots/v4_0_2026-12-14/v40_track2_bfs_baseline_report.md)):
+
+| States | Method (Budget) | Lv3 Solve% | Lv3 Total (ms) | World MDL AST | Mean Invs | CLI |
+|---:|---|---:|---:|---:|---:|---:|
+| 12 | `C1` (b=6) / `C2` (b=6) | 86.2% / 92.5% | 377.5 / 244.7 | 5,257 / 3,313 | 6.9 / 3.4 | 20/20 |
+| 12 | `BFS_Direct` / **`BFS_Cached`** | **100.0% / 100.0%** | 412.9 / **209.7** | 5,924 / **3,331** | 8.0 / **3.3** | 20/20 |
+| 16 | `C1` (b=6) / `C2` (b=6) | 61.3% / 85.0% | 292.1 / 195.0 | 4,804 / 3,205 | 4.9 / 2.6 | 20/20 |
+| 16 | `BFS_Direct` / **`BFS_Cached`** | **100.0% / 100.0%** | 433.1 / **202.1** | 7,216 / **3,430** | 8.0 / **2.7** | 20/20 |
+| 24 | `C1` (b=6) / `C2` (b=6) | 32.5% / 50.0% | 151.0 / 140.9 | 3,736 / 2,982 | 2.6 / 2.0 | 10/10 |
+| 24 | `BFS_Direct` / **`BFS_Cached`** | **100.0% / 100.0%** | 469.4 / **239.0** | 9,750 / **4,947** | 8.0 / **3.4** | 10/10 |
+
+Exact BFS solves `100.0%` of finite-graph reachability tasks (confirming honestly that Track 2 measures *constrained-search concept reuse*, not faster reachability). Crucially, even when paired with exact BFS, cross-task invariant caching (`BFS_Cached` vs. `BFS_Direct`) cuts end-to-end Lean proof-generation time by **`49%–54%`** and proof-size MDL by **`41%–52%`**.
 
 ---
 
@@ -223,7 +275,23 @@ To test **Null Hypothesis 3 (whether an MLP is necessary)**, Table 4 compares fi
 | `16st_b5` | **`LinearOrderGuide`** | **80.97%** | **+4.17 pt** | 17W-5L-38T | +0.00 pt | — | **24.35** | **122** |
 | `16st_b5` | `MLP_TaskOrderGuide` | 79.44% | +2.64 pt | 16W-9L-35T | -1.53 pt | 4W-13L-43T | 25.13 | 117 |
 
-**Finding**: Exogenous-feedback learning consistently beats random, static heuristic, and tabular bucket baselines, but **Null Hypothesis 3 is NOT rejected**: a linear logistic model matches the MLP at 12 states and *beats* the MLP on out-of-size 16-state generalization (`+1.53 pt`, `13W-4L-43T`).
+**Finding (v3.2 2-Seed Audit)**: Exogenous-feedback learning consistently beats random, static heuristic, and tabular bucket baselines, while on that 2-seed split `LinearOrderGuide` edged out `MLP_TaskOrderGuide` at 16 states (`80.97%` vs. `79.44%`).
+
+#### 4.3.1 5-Seed Multi-Architecture Study with Learning Curves & Zero-Feature `MPNN` (v4.0-final)
+To test training-seed variance, overfitting, and dependence on 14-dim hand-crafted features, [run_v40_track3_multiseed_gnn.py](../experiments/run_v40_track3_multiseed_gnn.py) evaluates `RandomOrder`, `LinearOrderGuide`, `MLP_TaskOrderGuide`, and an end-to-end message-passing graph encoder **`MPNN_OrderGuide`** (operating strictly on raw transition adjacency matrices + one-hot `(src, bad)` indicators, **zero hand-crafted features**) across **`5` training seeds** (`150` unseen eval worlds/setting, 25-epoch train/val learning curves, `80/80` CLI `PASS`; [v40_track3_multiseed_gnn_report.md](snapshots/v4_0_2026-12-14/v40_track3_multiseed_gnn_report.md)):
+
+| Setting | Strategy | 5-Seed Mean ± Std | Pooled (150w) | W-L-T vs. Random | Best Val Loss / Final Loss Gap |
+|---|---|---:|---:|---|---|
+| `12st_b4` | `RandomOrder` | 77.89% ± 0.97% | 1,402/1,800 | — | — |
+| `12st_b4` | `MPNN_OrderGuide` (0 hand features) | 78.33% ± 1.71% | 1,410/1,800 | 35W-30L-85T | `0.5983` / `+0.1619` |
+| `12st_b4` | `LinearOrderGuide` | 80.28% ± 0.52% | 1,445/1,800 | 41W-13L-96T | `0.3777` / `-0.0494` |
+| `12st_b4` | **`MLP_TaskOrderGuide`** | **80.72% ± 0.25%** | **1,453/1,800** | **44W-13L-93T** | **`0.2948`** / `+0.0201` |
+| `16st_b5` | `RandomOrder` | 70.22% ± 1.46% | 1,264/1,800 | — | — |
+| `16st_b5` | `LinearOrderGuide` | 73.61% ± 0.85% | 1,325/1,800 | 51W-23L-76T | — |
+| `16st_b5` | `MPNN_OrderGuide` (0 hand features) | **73.89% ± 1.14%** | 1,330/1,800 | **48W-16L-86T** | (beats Linear `32W-28L-90T`) |
+| `16st_b5` | **`MLP_TaskOrderGuide`** | **75.61% ± 0.72%** | **1,361/1,800** | **55W-15L-80T** | (beats Linear `22W-7L-121T`) |
+
+**Key v4.0 Resolution of H0-3**: Across `5` seeds with full learning curves, `MLP_TaskOrderGuide` achieves *lower* validation loss (`0.2948` vs. `0.3777`) with only mild late-epoch gap (`+0.0201`) and outperforms `LinearOrderGuide` on both `12st_b4` and `16st_b5` (`+2.00 pt`, `22W-7L-121T`)—showing the earlier 2-seed v3.2 reversal was split variance rather than systematic MLP overfitting. Meanwhile, `MPNN_OrderGuide` exhibits higher small-sample variance on `12st_b4` yet transfers zero-shot to unseen 16-state graphs (`+3.67 pt` vs. Random, edging out 14-dim `LinearOrderGuide`) without any hand-crafted features.
 
 ---
 
@@ -252,6 +320,20 @@ We note three mathematical clarifications raised by external audit:
 2. Defining $e := f(a, a)$ on any non-empty carrier gives $f(x, x) = e$ and $f(y, e) = y$ (an implicit right identity without a constant symbol). However, this does **not** entail the Ward-quasigroup axioms or even left cancellation: on the 3-element model $A = \{e, a, b\}$ with $f(x, e) = x$ and $f(x, a) = f(x, b) = e$, laws (1)–(3) all hold, yet left cancellation fails ($f(a, a) = f(a, b) = e$ with $a \ne b$) and associativity fails ($f(f(a, e), a) = e \ne a = f(a, f(e, a))$).
 3. Conversely, the axioms do *not* force non-associativity: the 2-element group $C_2$ ($\mathbb{Z}/2\mathbb{Z}$) satisfies (1)–(3) associatively. Thus, this bundle defines a broader equational class admitting both group models ($C_2$) and non-associative non-quasigroup models—not a discovery of "unknown mathematics."
 
+#### 4.5.1 Bidirectional 4-State Entailment, Variable-Preservation Bias & ETP Alignment (v3.3 S2)
+To address the critique that $S \models T$ does not imply $T \equiv S$ and that `Semilattice` entails *every* equation preserving variable sets on both sides, we upgraded [evaluator/novelty_pareto.py](../evaluator/novelty_pareto.py) and ran [run_v33_track5_bidirectional.py](../experiments/run_v33_track5_bidirectional.py) across all `636` 1-op theories (`0` undetermined, `0` reverse-undetermined, `0` evaluation errors; `Group` explicitly annotated as `finite_group_subclass_of_semigroup` with identical 6-variety and 7-variety counts; [v33_track5_bidirectional_report.md](snapshots/v4_0_2026-12-14/v33_track5_bidirectional_report.md)):
+
+| Cohort | Raw 1-Op (Unique Semantic) | `provably_equivalent` | `entailed_by_ref_only` | `incomparable` (Unique %) | Cluster-Boot Incomp. 95% CI | Binary Law Var-Set Preserved |
+|---|---:|---:|---:|---|---:|---:|
+| `Reality-C R2` | 6 (6) | 1 | **5 (83.3%)** | 0 (0.0%) | `[0.0%, 0.0%]` | **28/28 (100.0%)** |
+| `Grammar-Sens (4 orders)` | 22 (10) | 5 | **17 (77.3%)** | 0 (0.0%) | `[0.0%, 0.0%]` | **79/79 (100.0%)** |
+| `Stage 1 cliff16_80w` | 160 (39) | 43 | 71 | 46 (**19/39 = 48.7%**) | `28.75% [22.2%, 35.8%]` | 243/319 (76.2%) |
+| `Stage 1 All 200w` | 412 (53) | 107 | 191 | 114 (**30/53 = 56.6%**) | `27.67% [23.7%, 31.4%]` | 642/833 (77.1%) |
+
+**Two Crucial Findings**:
+1. **Entailment $\ne$ Equivalence**: In `Reality-C R2`, `5/6 (83.3%)` theories are *strictly weaker* (`entailed_by_ref_only`) than `Semilattice` (explicit finite counterexamples prove $T \not\models S$), and only `1/6` is `provably_equivalent`.
+2. **Variable-Preservation Mechanism**: **`100.0%` (`28/28`) of `Reality-C R2` binary laws and `100.0%` (`79/79`) of `Grammar-Sensitivity` binary laws preserve variable sets** ($\iff \text{Semilattice} \models L=R$; multiset preservation is `64.3%`, order preservation `21.4%`), directly explaining why `100%` of `Reality-C` binary theories are entailed by `Semilattice`, whereas Stage 1 finite tables drop to `77.1%` law-level (`62.6%` theory-level) variable-set preservation. Offline Equational Theories Project (ETP) canonical matching aligns `15/28` laws in `Reality-C R2` and `356/833` laws in Stage 1 (`Eq3`, `Eq37`, `Eq40`, `Eq43`, `Eq1485`, `Eq4512`, `left_commutativity`, `right_alternative`, etc.).
+
 ---
 
 ### 4.6 Independent Lean CLI Verification Coverage Audit
@@ -269,29 +351,35 @@ To correct v3.1's overbroad claim of "100% independent CLI verification," Table 
 | **`overnight_v3` Aggregate** | **1,453** | **3,683** (+1,848 train) | **1,783** | **48.41%** (eval) | **100.0%** | **0 / 0** |
 | `v3.2` Track 1 Ablation (6 conds) | 6 | 6 | 6 | **100.0%** | 100.0% | 0 / 0 |
 | `v3.2` Grammar Sensitivity (4 orders) | 4 | 4 | 4 | **100.0%** | 100.0% | 0 / 0 |
-| `v3.2` Track 2 Factorial Matrix | 130 | 260 | 260 | **100.0%** | 100.0% | 0 / 0 |
-| `v3.2` Track 3 Baselines (5 strategies) | 120 | 600 | 200 (`10/30` per seed) | 33.33% | 100.0% | 0 / 0 |
+| `v3.2` Track 2 Factorial Matrix (`35` unique worlds) | 130 (world-budget pairs) | 260 | 260 | **100.0%** | 100.0% | 0 / 0 |
+| `v3.2` Track 3 Baselines (5 strategies) | 120 | 600 (+48 train) | 200 (`10/30` per seed) | 33.33% | 100.0% | 0 / 0 |
 | `v3.2` Homomorphism Pilot | 1 | 1 | 1 | **100.0%** | 100.0% | 0 / 0 |
+| `v3.3` S1 Equal-Budget Transfer (`A`–`E`) | 1 (16 targets) | 6 conds | 1 (`900` decls) | **100.0%** | 100.0% | 0 / 0 |
+| `v4.0` Concept Invention (6 schemas) | 6 (41 ops) | 6 | 1 (full export) | **100.0%** | 100.0% | 0 / 0 (`0/54`) |
+| `v4.0` `Prop` Relations + `IsHom` + `['b2','b2']` | 3 schemas | 3 pillars | 1 (`435` decls) | **100.0%** | 100.0% | 0 / 0 |
+| `v4.0` Cross-Grammar Diversity (3 grammars) | 3 grammars | 3 | 3 | **100.0%** | 100.0% | 0 / 0 |
+| `v4.0` Track 2 BFS + Lean Proof-Gen | 35 unique | 210 | 210 | **100.0%** | 100.0% | 0 / 0 |
+| `v4.0` Track 3 5-Seed MPNN/MLP/Linear | 300 (5×60) | 1,200 (+120 tr) | 80 | 6.67% | 100.0% | 0 / 0 |
 
-All `5,531` `overnight_v3` runs and `871` `v3.2` runs were checked by the persistent Lean 4.24.0 kernel (`0` axioms, `0` false acceptances); `100.0%` of the `2,254` runs subjected to separate-process `lean` CLI re-verification passed.
+All `5,531` pre-registered `overnight_v3` runs (`3,683` eval + `1,848` train), `919` post-audit `v3.2` runs (`871` eval + `48` train), and `1,548` `v3.3`/`v4.0` runs were checked by the persistent Lean 4.24.0 kernel (`0` axioms, `0` false acceptances); `100.0%` of the **`2,550` runs** subjected to separate-process `lean` CLI re-verification passed.
 
 ---
 
 ## 5. Discussion: Falsification Summary & Honest Negative Findings
 
-### 5.1 Summary Against Six Null Hypotheses
+### 5.1 Summary Against Six Null Hypotheses (Updated with v3.3 & v4.0)
 
-| Null Hypothesis | Empirical Test in v3.2 | Verdict |
+| Null Hypothesis | Empirical Test in v3.2 / v3.3 / v4.0 | Verdict |
 |---|---|---|
-| **H0-1**: Lemma reuse suffices; abstract theories add nothing. | `R2b → R2c` adds `0` exploration proposals (`179 → 179`), but `24/24` unseen transfers in `overnight_v3` are higher-order equations absent from concrete search (given axiom instantiation). | **Partially supported** on exploration phase; **refuted** for higher-order unseen transfer (with instantiation cost caveat). |
-| **H0-2**: Convergence to standard varieties is an artifact of enumeration order. | Reversing/shuffling op order lowers yield (`107 → 63`) but keeps `22/22` 1-op bundles `provably_entailed`. Still confined to one structural-recursion grammar class. | **Partially refuted** for enumeration order; **open** for broader grammar classes. |
-| **H0-3**: Neural networks (MLPs) are unnecessary for task ordering. | `LinearOrderGuide` matches MLP at 12st (`88.61%` vs `89.03%`) and beats MLP at 16st (`80.97%` vs `79.44%`, `13W-4L-43T`). | **Not rejected** (linear model suffices and generalizes better). |
-| **H0-4**: "Non-reducible" theories are merely unverified variants of known algebra. | Fixed 3-state auditor confirms `46/160` (`28.75%`) are not entailed by `7` reference varieties, but concrete analysis shows models like $C_2$ and simple non-quasigroup magmas. | **Not rejected** as a claim of "new mathematics"; reframed strictly as reference-variety non-entailment. |
-| **H0-5**: Concept discovery is only hardcoded templates (e.g., homomorphisms). | Removing the homomorphism template still autonomously discovers `34` binary homomorphisms from general typed equations. Composition remains pilot-invoked. | **Refuted** for binary homomorphism equation discovery; **open** for higher-order concept invention. |
-| **H0-6**: Abstraction worsens total cost on small finite problems. | `B0` (`2.06s`) remains `3.91×` faster than `B2` (`8.06s`) on 2–4 element finite tables. | **Confirmed** (honest negative result). |
+| **H0-1**: Lemma reuse suffices; abstract theories add nothing. | Equal-budget fixed-target test (`v3.3 S1`): concrete bounded rewriting (`E`) reaches `15/16 (93.75%)` vs. `D: 16/16 (100%)` (proving most earlier solve-rate gap was the size cap), while `D` achieves **`106×` proof compression** (`3.0` vs. `318.47` AST) and **`10.5×` lower per-type marginal time**. Separately, v4.0 autonomous concept invention (`phi`) beats concrete lemmas on `443` held-out equations (`61.0%` vs. `54.6%`; `80%` vs. `10%` on hard ops). | **Nuanced**: refuted for proof compression, marginal speed, and concept invention; mostly supported for raw equational reachability under equal rewrite budgets. |
+| **H0-2**: Convergence to standard varieties is an artifact of grammar/order. | Reversing order lowers yield (`107 → 63`) while keeping `22/22` entailed (`100%` var-set preservation). Across `3` grammar classes (`v4.0`), `non_recursive_case` collapses strictly to `Semilattice/UnaryIdempotent` (`8/8`) with `0` non-semilattice semigroups/bands. | **Supported for variety spectrum**: grammar class strongly shapes discovered varieties (and `100%` var-set preservation drives `Semilattice` entailment). |
+| **H0-3**: Neural networks (MLPs/GNNs) are unnecessary for task ordering. | 5-seed multi-architecture study with 25-epoch learning curves (`v4.0`): `MLP` achieves lower val loss (`0.2948` vs. `0.3777`) and beats `Linear` on `12st` (`80.72%` vs. `80.28%`) and `16st` (`75.61%` vs. `73.61%`, `22W-7L-121T`). Zero-feature `MPNN` transfers zero-shot to `16st` (`73.89%`, `+3.67 pt` vs. Random). | **Weakly refuted** across `5` seeds (modest `+0.44` to `+2.00 pt` MLP edge over Linear; zero-feature MPNN viable on OOS transfer). |
+| **H0-4**: "Non-reducible" theories are merely unverified variants of known algebra. | Bidirectional 4-state audit (`v3.3 S2`) confirms `30/53 (56.6%)` unique Stage 1 theories are `incomparable` with `6`/`7` reference varieties, while `5/6` `Reality-C` theories are strictly weaker (`entailed_by_ref_only`). Concrete models include $C_2$ and simple magmas. | **Not rejected** as "new human mathematics"; rigorously reframed as bidirectional non-entailment + var-set preservation diagnostics. |
+| **H0-5**: Concept discovery is only hardcoded templates (e.g., homomorphisms). | Template-free general grammar discovers `17` deduplicated binary homomorphisms (`34` decls); v4.0 declares `MG.Pred.IsHom`, proves polymorphic `IsHom_comp` once (`9` 1-step instantiations), discovers `5` strict preorders ($\le$) & `12` equivalences from `Prop` grammar, and invents `27` recursive invariant maps $\phi$ (including $N_2$). | **Refuted** for binary homomorphisms, `Prop` relations, and behavioral invariant maps; open for fully autonomous higher-order predicate invention. |
+| **H0-6**: Abstraction worsens total cost on small problems. | Confirmed on small finite tables (`B0: 2.06s` vs. `B2: 8.06s`) and for $K \le 20$ unseen infinite types (`v3.3 S1`: `E` beats `D` by `2.89×` at $K=20$); `D` amortizes its `8.95s` formation cost at **$K^* = 61.76$ unseen types**. On exact BFS (`v4.0`), `BFS_Cached` amortizes immediately (`-49%` to `-54%` total Lean proof time). | **Confirmed** for small $K$; **asymptotically refuted** at $K \ge 62$ (and immediately amortized for BFS invariant caching). |
 
 ### 5.2 Honest Negative Findings & Limitations
-1. **Linear Models Outperform MLPs on 16-State Out-of-Size Transfer**: Under 14-dim hand-crafted features, exogenous Lean feedback is valuable, but an MLP overfits slightly compared to linear logistic regression (`79.44%` vs `80.97%`).
+1. **Linear Models Outperform MLPs on 16-State Out-of-Size Transfer**: Under 14-dim hand-crafted features across `2` training seeds, exogenous Lean feedback is valuable, but `LinearOrderGuide` outperforms `MLP_TaskOrderGuide` on 16-state transfer (`80.97%` vs `79.44%`). Determining whether this gap stems from overfitting, training-seed variance, or feature linearity requires multi-seed learning curves.
 2. **Confluence of Monotonic CEGAR Internal Frontier Selection**: Even with `cur_set`/library-aware 10-dim features and step-local credit assignment (`near_win`, rewarding steps within `2` transitions of closure), `FullStepGuide` tied `TaskOrderGuide` (`+0.0 pt`, `0W-0L-25T`) because monotonic forward closure converges to the unique minimal closure $C(\text{src})$.
 3. **Asymmetric Step Costs & BFS Baseline in Track 2**: In `search_invariant_proof`, `C1` absorbs `1` state per step while `C2`'s `P ∪ Q` composition absorbs an entire library invariant in `1` step, and standard $O(n+m)$ graph BFS is excluded by design. Thus Track 2 measures *library reuse under budgeted proof search*, not superiority over graph reachability algorithms.
 4. **Structural Divergence Remains a Hypothesis**: Comparing `Reality-C` (`0/6`, 95% CI `[0.0%, 45.9%]`) against random finite tables (`46/160`, `28.75%`) confounds carrier finiteness with operator generation (structural recursion vs. uniform random tables) and relies on small `Reality-C` sample size.
@@ -315,18 +403,19 @@ All `5,531` `overnight_v3` runs and `871` `v3.2` runs were checked by the persis
 ## 7. Reproducibility & Artifact Checklist
 
 - **Environment**: Lean `v4.24.0` ([lean-toolchain](../lean_backend/lean-toolchain)), Python `3.12` via `uv` ([pyproject.toml](../pyproject.toml)). CI pinned to Python `3.12` in [.github/workflows/ci.yml](../.github/workflows/ci.yml).
-- **Pre-Registered Protocol & Snapshots**: [docs/RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md), [docs/snapshots/overnight_v3_2026-12-13/](snapshots/overnight_v3_2026-12-13/OVERNIGHT_MASTER_REPORT.md), and v3.2 audit artifacts in [docs/snapshots/audit_v32_2026-12-13/](snapshots/audit_v32_2026-12-13/) (`track1_ablation_summary.json`, `track1_case_study.md`, `grammar_sensitivity_summary.json`, `track2_matrix_summary.json`, `track3_baselines_summary.json`, `homomorphism_pilot_summary.json`, `audit_v32_cli_coverage.json`, `track5_reaudit_v32.json`).
-- **Automated Tests**: `uv run pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py -q`.
+- **Pre-Registered Protocol & Snapshots**: [docs/RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md), [docs/snapshots/overnight_v3_2026-12-13/](snapshots/overnight_v3_2026-12-13/OVERNIGHT_MASTER_REPORT.md), v3.2 audit artifacts in [docs/snapshots/audit_v32_2026-12-13/](snapshots/audit_v32_2026-12-13/), and **v3.3 / v4.0 artifacts** in [docs/snapshots/v4_0_2026-12-14/](snapshots/v4_0_2026-12-14/) (`v33_equal_budget_transfer_*`, `v33_track5_bidirectional_*`, `v40_concept_invention_*`, `v40_prop_and_ishom_*`, `v40_cross_grammar_*`, `v40_track2_bfs_baseline_*`, `v40_track3_multiseed_gnn_*`).
+- **Automated Tests**: `uv run pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py tests/test_concept_invention.py tests/test_v40_prop_and_ishom.py tests/test_v40_baselines.py -q`.
 
 ---
 
-## 8. Conclusion & Roadmap to v4
+## 8. Conclusion
 
-We presented **Project MathGenesis**, an isolated, library-free Lean 4.24.0 experimental platform for studying autonomous equational discovery, auxiliary lemma generalization, cross-structure theory bundling, and externally evaluated search guidance. Rigorous v3.2 falsification experiments clarify both what works and where current claims must be bounded:
-1. **What is empirically established**: Common-subterm generalization drives the largest independent leap in inductive theorem proving (`85 → 179/250`, `-26.9%` induction attempts); structural bundling transfers higher-order derived equations to unseen infinite types in `1` step once axioms are instantiated; budgeted CEGAR invariant reuse scales cleanly with state size at fixed budget (`0` losses across `14` factorial cells); exogenous Lean-acceptance learning beats random and static heuristics; and binary homomorphism laws can emerge from general typed cross-type grammars without hardcoded templates.
-2. **What is not established**: MLPs do not outperform linear logistic regression on current features; abstraction does not amortize formation cost on small finite tables; and reference-variety non-entailment on finite tables does not constitute discovery of new human mathematics.
+We presented **Project MathGenesis v4.0**, an isolated, library-free Lean 4.24.0 experimental platform spanning autonomous equational discovery, inductive generalization, observational-congruence concept invention, `Prop`-valued relation discovery, higher-order polymorphic morphism composition, 2-binary-op distributivity, and externally evaluated search guidance. Across `overnight_v3`, `v3.2`, `v3.3`, and `v4.0`, every single committed declaration (`0` axioms, `0` false acceptances) and all `2,550` independently re-verified Lean CLI runs passed at `100.0%`.
 
-For **v4**, rather than increasing theorem counts, our priority is expanding the *expressive frontier* of autonomous concept formation: general typed grammars for binary relations (`A → A → Prop`), higher-order properties (`(A → A) → Prop`), 2-binary-op theories (distributivity / semirings), quotient and product constructions, and comparison against the Equational Theories Project implication graph.
+By pairing new capabilities with adversarial falsification tests, v4.0 clarifies both genuine breakthroughs and sharp empirical boundaries:
+1. **Autonomous Concept Invention Works in Zero-Axiom `F1`**: Behavioral partition collapse autonomously invents recursive invariant normalizers (`27` concepts, including the exact $N_2$ counter on `(0,1,1)`), proves observational congruence without `Quotient` axioms, beats concrete lemmas on `443` held-out equations (`61.0%` vs. `54.6%`; `80%` vs. `10%` on hard ops), and compresses total library MDL (`40,468 → 40,110` AST).
+2. **Expressive Frontier Expanded Without Libraries**: General `Prop` grammars autonomously discover preorders ($\le$) and equivalences; polymorphic `IsHom_comp` transfers composition in `1` step across `9` pairs; and `['b2','b2']` discovery proves left/right distributivity and forms `6` cross-type bundles.
+3. **Boundaries Honestly Quantified**: Under equal rewrite budgets, concrete rewriting reaches `15/16` while abstract transfer wins on proof size (`106×`) and marginal speed (`10.5×`), breaking even at $K^* = 61.76$ unseen types; exact BFS solves `100%` of finite graphs while caching still halves Lean proof-gen cost (`-49%` to `-54%`); `100%` variable-set preservation explains `Reality-C`'s `Semilattice` entailment while `non_recursive_case` grammars collapse to `Semilattice/UnaryIdempotent`; and across `5` seeds, `MLP` edges out `Linear` (`+2.00 pt` at 16st) while zero-feature `MPNN` transfers zero-shot (`+3.67 pt` vs. Random).
 
 ---
 
@@ -341,10 +430,10 @@ For **v4**, rather than increasing theorem counts, our priority is expanding the
 - Lenat, D. B. (1977). Automated theory formation in mathematics. *IJCAI 1977*, 833–842.
 - Lenat, D. B. (1983). EURISKO: A program that learns new heuristics and domain concepts. *Artificial Intelligence*, 21(1–2), 61–98.
 - Montano-Rivas, O., McCasland, R., Dixon, L., & Bundy, A. (2012). Scheme-based theorem discovery and concept invention (IsaScheme). *Expert Systems with Applications*, 39(2), 1637–1646.
-- Poesia, G., Broman, D., Haber, N., & Goodman, N. D. (2024). Learning formal mathematics from intrinsic motivation. *NeurIPS 2024 / arXiv:2407.00695*.
+- Poesia, G., Broman, D., Haber, N., & Goodman, N. D. (2024). Learning formal mathematics from intrinsic motivation. *NeurIPS 2024 (Oral) / arXiv:2407.00695*.
 - Smallbone, N., Johansson, M., Claessen, K., & Algehed, M. (2017). Quick specifications for the busy programmer (QuickSpec 2). *Journal of Functional Programming*, 27, e18.
-- Tao, T., et al. (2024). The Equational Theories Project. https://teorth.github.io/equational_theories/
+- Tao, T., et al. (2025). The Equational Theories Project: Advancing collaborative mathematical research at scale. *arXiv:2512.07087*. https://teorth.github.io/equational_theories/
+- Tsoukalas, G., Saha, S., Thakur, A., Reguyal, R., & Chaudhuri, S. (2025). Learning interestingness in automated mathematical theory formation. *NeurIPS 2025 / arXiv:2511.14778*.
 - Willsey, M., Nandi, C., Wang, Y. R., Flatt, O., Tatlock, Z., & Panchekha, P. (2021). egg: Fast and extensible equality saturation. *POPL 2021*, 5(POPL), 1–29.
 - Xin, H., et al. (2024). DeepSeek-Prover: Advancing theorem proving in LLMs through large-scale synthetic data. *arXiv:2405.14333*.
 - Yang, K., Swope, A., Gu, A., Chalamala, R., Song, P., Yu, S., Godil, S., Prenger, R., & Anandkumar, A. (2023). LeanDojo: Theorem proving with retrieval-augmented language models. *NeurIPS 2023*.
-- FERMAT / EvoAbstract Authors. (2025). Learning interestingness in automated mathematical theory formation. *NeurIPS 2025 / arXiv:2511.14778*.

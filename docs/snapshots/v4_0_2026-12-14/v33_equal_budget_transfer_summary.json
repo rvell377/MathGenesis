@@ -1,0 +1,299 @@
+{
+  "experiment": "v3.3_S1_equal_budget_transfer",
+  "elapsed_sec": 89.41,
+  "include_multi_op": true,
+  "explore_sigs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "unseen_sigs": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2,
+      1
+    ]
+  ],
+  "num_bundles": 6,
+  "num_fixed_targets": 16,
+  "target_ast_stats": {
+    "lhs_term_size_min_max_mean": [
+      13,
+      13,
+      13.0
+    ],
+    "rhs_term_size_min_max_mean": [
+      15,
+      21,
+      18.62
+    ],
+    "lhs_sym_size_min_max_mean": [
+      7,
+      7,
+      7.0
+    ],
+    "rhs_sym_size_min_max_mean": [
+      8,
+      11,
+      9.81
+    ],
+    "prop_ast_nodes_min_max_mean": [
+      35,
+      41,
+      38.62
+    ],
+    "abstract_tags": {
+      "bounded_rewrite_d3_v1": 16
+    }
+  },
+  "conditions": {
+    "A_induction_only": {
+      "targets_total": 16,
+      "targets_solved": 1,
+      "solve_rate": 0.0625,
+      "wall_time_sec": 0.024,
+      "lean_calls": 1,
+      "mean_proof_ast_nodes": 217.0,
+      "lean_rejected": 0,
+      "per_type_time_sec": {
+        "MG.UType.0007": 0.0,
+        "MG.UType.0008": 0.0234,
+        "MG.UType.0009": 0.0006
+      },
+      "per_type_solved": {
+        "MG.UType.0007": 0,
+        "MG.UType.0008": 1,
+        "MG.UType.0009": 0
+      }
+    },
+    "B_induction_plus_lemmas": {
+      "targets_total": 16,
+      "targets_solved": 13,
+      "solve_rate": 0.8125,
+      "wall_time_sec": 0.8383,
+      "lean_calls": 13,
+      "mean_proof_ast_nodes": 155.62,
+      "lean_rejected": 0,
+      "per_type_time_sec": {
+        "MG.UType.0007": 0.0,
+        "MG.UType.0008": 0.7453,
+        "MG.UType.0009": 0.0929
+      },
+      "per_type_solved": {
+        "MG.UType.0007": 0,
+        "MG.UType.0008": 9,
+        "MG.UType.0009": 4
+      }
+    },
+    "C_local_concrete_rewrite": {
+      "targets_total": 16,
+      "targets_solved": 12,
+      "solve_rate": 0.75,
+      "wall_time_sec": 0.5617,
+      "lean_calls": 12,
+      "mean_proof_ast_nodes": 150.5,
+      "lean_rejected": 0,
+      "per_type_time_sec": {
+        "MG.UType.0007": 0.0,
+        "MG.UType.0008": 0.4683,
+        "MG.UType.0009": 0.0934
+      },
+      "per_type_solved": {
+        "MG.UType.0007": 0,
+        "MG.UType.0008": 8,
+        "MG.UType.0009": 4
+      }
+    },
+    "D_abstract_transfer": {
+      "targets_total": 16,
+      "targets_solved": 16,
+      "solve_rate": 1.0,
+      "formation_time_sec": 8.9531,
+      "formation_lean_calls": 150,
+      "instantiation_time_sec": 0.0256,
+      "transfer_time_sec": 0.0199,
+      "wall_time_sec_unseen_only": 0.0455,
+      "wall_time_sec_total_with_formation": 8.9986,
+      "lean_calls_unseen_only": 20,
+      "lean_calls_total_with_formation": 170,
+      "mean_proof_ast_nodes": 3.0,
+      "per_type_timing": {
+        "MG.UType.0007": {
+          "arity_sig": [
+            0,
+            3
+          ],
+          "base_discovery_time_sec": 0.0291,
+          "instantiation_time_sec": 0.0,
+          "transfer_time_sec": 0.0,
+          "total_d_time_sec": 0.0,
+          "instantiation_lean_calls": 0,
+          "transfer_lean_calls": 0,
+          "num_instances": 0,
+          "num_transfers": 0
+        },
+        "MG.UType.0008": {
+          "arity_sig": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "base_discovery_time_sec": 5.9655,
+          "instantiation_time_sec": 0.0141,
+          "transfer_time_sec": 0.0149,
+          "total_d_time_sec": 0.0291,
+          "instantiation_lean_calls": 3,
+          "transfer_lean_calls": 12,
+          "num_instances": 3,
+          "num_transfers": 12
+        },
+        "MG.UType.0009": {
+          "arity_sig": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "base_discovery_time_sec": 5.791,
+          "instantiation_time_sec": 0.0115,
+          "transfer_time_sec": 0.0049,
+          "total_d_time_sec": 0.0164,
+          "instantiation_lean_calls": 1,
+          "transfer_lean_calls": 4,
+          "num_instances": 1,
+          "num_transfers": 4
+        }
+      }
+    },
+    "E_concrete_bounded_rewrite": {
+      "targets_total": 16,
+      "targets_solved": 15,
+      "solve_rate": 0.9375,
+      "wall_time_sec": 0.4804,
+      "lean_calls": 15,
+      "mean_proof_ast_nodes": 318.47,
+      "lean_rejected": 0,
+      "per_type_time_sec": {
+        "MG.UType.0007": 0.0,
+        "MG.UType.0008": 0.3604,
+        "MG.UType.0009": 0.1199
+      },
+      "per_type_solved": {
+        "MG.UType.0007": 0,
+        "MG.UType.0008": 11,
+        "MG.UType.0009": 4
+      },
+      "mean_bfs_nodes_visited": 36.62,
+      "mean_bfs_dist": 3.0
+    },
+    "E_unfiltered_diagnostic": {
+      "targets_total": 16,
+      "targets_solved": 12,
+      "solve_rate": 0.75,
+      "wall_time_sec": 0.427,
+      "lean_calls": 12,
+      "mean_proof_ast_nodes": 321.0,
+      "lean_rejected": 0,
+      "per_type_time_sec": {
+        "MG.UType.0007": 0.0,
+        "MG.UType.0008": 0.2957,
+        "MG.UType.0009": 0.1312
+      },
+      "per_type_solved": {
+        "MG.UType.0007": 0,
+        "MG.UType.0008": 8,
+        "MG.UType.0009": 4
+      },
+      "mean_bfs_nodes_visited": 44.44,
+      "mean_bfs_dist": 3.0
+    }
+  },
+  "break_even_analysis": {
+    "formation_time_sec": 8.9531,
+    "mean_D_per_unseen_type_sec": 0.0152,
+    "mean_E_per_unseen_type_sec": 0.1601,
+    "mean_E_unfiltered_per_unseen_type_sec": 0.1423,
+    "break_even_K_star": 61.76,
+    "k_grid": {
+      "1": {
+        "D_cumulative_sec": 8.9683,
+        "E_cumulative_sec": 0.1601,
+        "winner": "E",
+        "ratio_D_over_E": 56.005
+      },
+      "2": {
+        "D_cumulative_sec": 8.9835,
+        "E_cumulative_sec": 0.3203,
+        "winner": "E",
+        "ratio_D_over_E": 28.05
+      },
+      "5": {
+        "D_cumulative_sec": 9.029,
+        "E_cumulative_sec": 0.8007,
+        "winner": "E",
+        "ratio_D_over_E": 11.277
+      },
+      "10": {
+        "D_cumulative_sec": 9.1048,
+        "E_cumulative_sec": 1.6013,
+        "winner": "E",
+        "ratio_D_over_E": 5.686
+      },
+      "20": {
+        "D_cumulative_sec": 9.2564,
+        "E_cumulative_sec": 3.2027,
+        "winner": "E",
+        "ratio_D_over_E": 2.89
+      }
+    }
+  },
+  "verification": {
+    "total_committed_declarations": 900,
+    "any_axioms": false,
+    "false_accepted": 0,
+    "cli_verified": true,
+    "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_quvj0z9q\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_quvj0z9q\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_quvj0z9q\\ExportVerify.lean:8:94: warning: unused v"
+  },
+  "verdicts": {
+    "H0_1": "D_OUTPERFORMS_E",
+    "H0_6": "D_AMORTIZES_AT_K_STAR=61.76"
+  }
+}

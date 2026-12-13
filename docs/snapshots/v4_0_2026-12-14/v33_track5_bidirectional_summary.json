@@ -1,0 +1,1899 @@
+{
+  "reality_c_r2": {
+    "root_dir": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+    "variety_metadata": {
+      "UnaryIdempotent": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "UnaryInvolution": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "CommSemigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Band": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semilattice": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Group": {
+        "arity": 2,
+        "role": "finite_group_subclass_of_semigroup",
+        "in_6_equational": false,
+        "note": "In a 1-binary-op signature without inv/e, group equational identities coincide with semigroup identities; Group is tracked as a finite-model subclass of Semigroup rather than a distinct equational variety."
+      }
+    },
+    "total_theories": 6,
+    "tested_1op_theories": 6,
+    "unsupported_multi_op_count": 0,
+    "evaluation_error_count": 0,
+    "bidirectional_6var_counts": {
+      "entailed_by_ref_only": 5,
+      "provably_equivalent": 1
+    },
+    "bidirectional_7var_counts": {
+      "entailed_by_ref_only": 5,
+      "provably_equivalent": 1
+    },
+    "per_variety_relations": {
+      "UnaryIdempotent": {
+        "provably_equivalent": 1
+      },
+      "UnaryInvolution": {
+        "incomparable": 1
+      },
+      "Semigroup": {
+        "incomparable": 4,
+        "entailed_by_ref_only": 1
+      },
+      "CommSemigroup": {
+        "incomparable": 2,
+        "entailed_by_ref_only": 3
+      },
+      "Band": {
+        "incomparable": 4,
+        "entailed_by_ref_only": 1
+      },
+      "Semilattice": {
+        "entailed_by_ref_only": 5
+      },
+      "Group": {
+        "incomparable": 4,
+        "entailed_by_ref_only": 1
+      }
+    },
+    "semantic_dedup": {
+      "unique_1op_theories": 6,
+      "dedup_6var_counts": {
+        "entailed_by_ref_only": 5,
+        "provably_equivalent": 1
+      },
+      "dedup_7var_counts": {
+        "entailed_by_ref_only": 5,
+        "provably_equivalent": 1
+      },
+      "dedup_incomparable_ratio_6var": 0.0,
+      "dedup_incomparable_95ci_cp_6var": [
+        0.0,
+        0.4593
+      ],
+      "dedup_incomparable_ratio_7var": 0.0,
+      "dedup_incomparable_95ci_cp_7var": [
+        0.0,
+        0.4593
+      ]
+    },
+    "cluster_bootstrap": {
+      "incomparable_6var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 1,
+        "n_items": 6,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "incomparable_7var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 1,
+        "n_items": 6,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "entailed_by_ref_only_6var": {
+        "point_estimate": 0.8333,
+        "ci_low": 0.8333,
+        "ci_high": 0.8333,
+        "n_worlds": 1,
+        "n_items": 6,
+        "n_boot": 2000,
+        "seed": 42
+      }
+    },
+    "variable_preservation": {
+      "binary_theories": 5,
+      "binary_laws": 28,
+      "law_var_set_preserved_count": 28,
+      "law_var_set_preserved_rate": 1.0,
+      "law_var_multiset_preserved_count": 18,
+      "law_var_multiset_preserved_rate": 0.6429,
+      "law_var_order_preserved_count": 6,
+      "law_var_order_preserved_rate": 0.2143,
+      "theory_all_var_set_preserved_count": 5,
+      "theory_all_var_set_preserved_rate": 1.0,
+      "theory_all_var_multiset_preserved_count": 3,
+      "theory_all_var_multiset_preserved_rate": 0.6,
+      "theory_all_var_order_preserved_count": 1,
+      "theory_all_var_order_preserved_rate": 0.2
+    },
+    "etp_alignment": {
+      "binary_theories_with_etp_match": 5,
+      "binary_theories_total": 5,
+      "binary_laws_matched": 15,
+      "binary_laws_total": 28,
+      "etp_id_counts": {
+        "Named:left_commutativity": 6,
+        "Named:left_square_absorption": 4,
+        "Named:right_alternative": 3,
+        "Eq37": 2
+      }
+    },
+    "samples_by_status_6var": {
+      "entailed_by_ref_only": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 10,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37",
+            "Named:left_commutativity",
+            "Named:left_square_absorption"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x y, f(x, f(y, y)) = f(y, f(x, y)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), y) = f(x, y); ∀ x y, f(f(x, x), y) = f(x, y); ∀ x y, f(f(y, y), x) = f(y, x); ∀ x y, f(f(x, y), x) = f(y, x); ∀ x y z, f(x, f(y, z)) = f(y, f(x, z)); ∀ x y z, f(x, f(z, y)) = f(z, f(x, y)); ∀ x y z, f(y, f(z, x)) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 5,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37",
+            "Named:left_square_absorption"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x y, f(f(y, x), y) = f(x, y); ∀ x y, f(f(x, x), y) = f(x, y); ∀ x y, f(f(y, y), x) = f(y, x); ∀ x y, f(f(x, y), x) = f(y, x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0003",
+          "arity": 2,
+          "num_laws": 8,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:left_commutativity",
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(x, f(y, y)) = f(y, f(x, y)); ∀ x y, f(f(x, y), y) = f(y, f(x, y)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x)); ∀ x y z, f(x, f(y, z)) = f(y, f(x, z)); ∀ x y z, f(x, f(z, y)) = f(z, f(x, y)); ∀ x y z, f(y, f(z, x)) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0005",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "entailed_by_ref_only",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0006",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        }
+      ],
+      "provably_equivalent": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        }
+      ]
+    },
+    "label": "Reality-C R2 (Full Abstraction)",
+    "elapsed_s": 0.1
+  },
+  "reality_c_all": {
+    "root_dir": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c",
+    "variety_metadata": {
+      "UnaryIdempotent": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "UnaryInvolution": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "CommSemigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Band": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semilattice": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Group": {
+        "arity": 2,
+        "role": "finite_group_subclass_of_semigroup",
+        "in_6_equational": false,
+        "note": "In a 1-binary-op signature without inv/e, group equational identities coincide with semigroup identities; Group is tracked as a finite-model subclass of Semigroup rather than a distinct equational variety."
+      }
+    },
+    "total_theories": 36,
+    "tested_1op_theories": 36,
+    "unsupported_multi_op_count": 0,
+    "evaluation_error_count": 0,
+    "bidirectional_6var_counts": {
+      "entailed_by_ref_only": 30,
+      "provably_equivalent": 6
+    },
+    "bidirectional_7var_counts": {
+      "entailed_by_ref_only": 30,
+      "provably_equivalent": 6
+    },
+    "per_variety_relations": {
+      "UnaryIdempotent": {
+        "provably_equivalent": 6
+      },
+      "UnaryInvolution": {
+        "incomparable": 6
+      },
+      "Semigroup": {
+        "incomparable": 24,
+        "entailed_by_ref_only": 6
+      },
+      "CommSemigroup": {
+        "incomparable": 12,
+        "entailed_by_ref_only": 18
+      },
+      "Band": {
+        "incomparable": 24,
+        "entailed_by_ref_only": 6
+      },
+      "Semilattice": {
+        "entailed_by_ref_only": 30
+      },
+      "Group": {
+        "incomparable": 24,
+        "entailed_by_ref_only": 6
+      }
+    },
+    "semantic_dedup": {
+      "unique_1op_theories": 6,
+      "dedup_6var_counts": {
+        "entailed_by_ref_only": 5,
+        "provably_equivalent": 1
+      },
+      "dedup_7var_counts": {
+        "entailed_by_ref_only": 5,
+        "provably_equivalent": 1
+      },
+      "dedup_incomparable_ratio_6var": 0.0,
+      "dedup_incomparable_95ci_cp_6var": [
+        0.0,
+        0.4593
+      ],
+      "dedup_incomparable_ratio_7var": 0.0,
+      "dedup_incomparable_95ci_cp_7var": [
+        0.0,
+        0.4593
+      ]
+    },
+    "cluster_bootstrap": {
+      "incomparable_6var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 6,
+        "n_items": 36,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "incomparable_7var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 6,
+        "n_items": 36,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "entailed_by_ref_only_6var": {
+        "point_estimate": 0.8333,
+        "ci_low": 0.8333,
+        "ci_high": 0.8333,
+        "n_worlds": 6,
+        "n_items": 36,
+        "n_boot": 2000,
+        "seed": 42
+      }
+    },
+    "variable_preservation": {
+      "binary_theories": 30,
+      "binary_laws": 168,
+      "law_var_set_preserved_count": 168,
+      "law_var_set_preserved_rate": 1.0,
+      "law_var_multiset_preserved_count": 108,
+      "law_var_multiset_preserved_rate": 0.6429,
+      "law_var_order_preserved_count": 36,
+      "law_var_order_preserved_rate": 0.2143,
+      "theory_all_var_set_preserved_count": 30,
+      "theory_all_var_set_preserved_rate": 1.0,
+      "theory_all_var_multiset_preserved_count": 18,
+      "theory_all_var_multiset_preserved_rate": 0.6,
+      "theory_all_var_order_preserved_count": 6,
+      "theory_all_var_order_preserved_rate": 0.2
+    },
+    "etp_alignment": {
+      "binary_theories_with_etp_match": 30,
+      "binary_theories_total": 30,
+      "binary_laws_matched": 90,
+      "binary_laws_total": 168,
+      "etp_id_counts": {
+        "Named:left_commutativity": 36,
+        "Named:left_square_absorption": 24,
+        "Named:right_alternative": 18,
+        "Eq37": 12
+      }
+    },
+    "samples_by_status_6var": {
+      "entailed_by_ref_only": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 10,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37",
+            "Named:left_commutativity",
+            "Named:left_square_absorption"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x y, f(x, f(y, y)) = f(y, f(x, y)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), y) = f(x, y); ∀ x y, f(f(x, x), y) = f(x, y); ∀ x y, f(f(y, y), x) = f(y, x); ∀ x y, f(f(x, y), x) = f(y, x); ∀ x y z, f(x, f(y, z)) = f(y, f(x, z)); ∀ x y z, f(x, f(z, y)) = f(z, f(x, y)); ∀ x y z, f(y, f(z, x)) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 5,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37",
+            "Named:left_square_absorption"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x y, f(f(y, x), y) = f(x, y); ∀ x y, f(f(x, x), y) = f(x, y); ∀ x y, f(f(y, y), x) = f(y, x); ∀ x y, f(f(x, y), x) = f(y, x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0003",
+          "arity": 2,
+          "num_laws": 8,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:left_commutativity",
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(x, f(y, y)) = f(y, f(x, y)); ∀ x y, f(f(x, y), y) = f(y, f(x, y)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x)); ∀ x y z, f(x, f(y, z)) = f(y, f(x, z)); ∀ x y z, f(x, f(z, y)) = f(z, f(x, y)); ∀ x y z, f(y, f(z, x)) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0005",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "entailed_by_ref_only",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0006",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        }
+      ],
+      "provably_equivalent": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R2_full_abstraction\\knowledge.db",
+          "world_cluster_id": "R2_full_abstraction",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R3_seed101\\knowledge.db",
+          "world_cluster_id": "R3_seed101",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R3_seed202\\knowledge.db",
+          "world_cluster_id": "R3_seed202",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R3_seed303\\knowledge.db",
+          "world_cluster_id": "R3_seed303",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track1_reality_c\\R3_seed404\\knowledge.db",
+          "world_cluster_id": "R3_seed404",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        }
+      ]
+    },
+    "label": "Reality-C All Arms (Track 1)",
+    "elapsed_s": 0.55
+  },
+  "grammar_sensitivity_4orders": {
+    "root_dir": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity",
+    "variety_metadata": {
+      "UnaryIdempotent": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "UnaryInvolution": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "CommSemigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Band": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semilattice": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Group": {
+        "arity": 2,
+        "role": "finite_group_subclass_of_semigroup",
+        "in_6_equational": false,
+        "note": "In a 1-binary-op signature without inv/e, group equational identities coincide with semigroup identities; Group is tracked as a finite-model subclass of Semigroup rather than a distinct equational variety."
+      }
+    },
+    "total_theories": 22,
+    "tested_1op_theories": 22,
+    "unsupported_multi_op_count": 0,
+    "evaluation_error_count": 0,
+    "bidirectional_6var_counts": {
+      "entailed_by_ref_only": 17,
+      "provably_equivalent": 5
+    },
+    "bidirectional_7var_counts": {
+      "entailed_by_ref_only": 17,
+      "provably_equivalent": 5
+    },
+    "per_variety_relations": {
+      "UnaryIdempotent": {
+        "provably_equivalent": 3,
+        "entailed_by_ref_only": 3
+      },
+      "UnaryInvolution": {
+        "incomparable": 6
+      },
+      "Semigroup": {
+        "incomparable": 8,
+        "entailed_by_ref_only": 6,
+        "provably_equivalent": 2
+      },
+      "CommSemigroup": {
+        "incomparable": 4,
+        "entailed_by_ref_only": 12
+      },
+      "Band": {
+        "incomparable": 7,
+        "entailed_by_ref_only": 8,
+        "undetermined": 1
+      },
+      "Semilattice": {
+        "entailed_by_ref_only": 16
+      },
+      "Group": {
+        "incomparable": 8,
+        "entailed_by_ref_only": 8
+      }
+    },
+    "semantic_dedup": {
+      "unique_1op_theories": 10,
+      "dedup_6var_counts": {
+        "entailed_by_ref_only": 8,
+        "provably_equivalent": 2
+      },
+      "dedup_7var_counts": {
+        "entailed_by_ref_only": 8,
+        "provably_equivalent": 2
+      },
+      "dedup_incomparable_ratio_6var": 0.0,
+      "dedup_incomparable_95ci_cp_6var": [
+        0.0,
+        0.3085
+      ],
+      "dedup_incomparable_ratio_7var": 0.0,
+      "dedup_incomparable_95ci_cp_7var": [
+        0.0,
+        0.3085
+      ]
+    },
+    "cluster_bootstrap": {
+      "incomparable_6var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 4,
+        "n_items": 22,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "incomparable_7var": {
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_worlds": 4,
+        "n_items": 22,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "entailed_by_ref_only_6var": {
+        "point_estimate": 0.7727,
+        "ci_low": 0.6667,
+        "ci_high": 0.9,
+        "n_worlds": 4,
+        "n_items": 22,
+        "n_boot": 2000,
+        "seed": 42
+      }
+    },
+    "variable_preservation": {
+      "binary_theories": 16,
+      "binary_laws": 79,
+      "law_var_set_preserved_count": 79,
+      "law_var_set_preserved_rate": 1.0,
+      "law_var_multiset_preserved_count": 61,
+      "law_var_multiset_preserved_rate": 0.7722,
+      "law_var_order_preserved_count": 47,
+      "law_var_order_preserved_rate": 0.5949,
+      "theory_all_var_set_preserved_count": 16,
+      "theory_all_var_set_preserved_rate": 1.0,
+      "theory_all_var_multiset_preserved_count": 12,
+      "theory_all_var_multiset_preserved_rate": 0.75,
+      "theory_all_var_order_preserved_count": 8,
+      "theory_all_var_order_preserved_rate": 0.5
+    },
+    "etp_alignment": {
+      "binary_theories_with_etp_match": 16,
+      "binary_theories_total": 16,
+      "binary_laws_matched": 53,
+      "binary_laws_total": 79,
+      "etp_id_counts": {
+        "Named:right_alternative": 14,
+        "Eq4512": 10,
+        "Named:left_alternative": 7,
+        "Named:left_square_absorption": 6,
+        "Named:left_commutativity": 6,
+        "Eq37": 4,
+        "Named:flexible": 4,
+        "Named:right_absorption_square": 2
+      }
+    },
+    "samples_by_status_6var": {
+      "entailed_by_ref_only": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 10,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37",
+            "Named:left_commutativity",
+            "Named:left_square_absorption"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x y, f(x, f(y, y)) = f(y, f(x, y)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), y) = f(x, y); ∀ x y, f(f(x, x), y) = f(x, y); ∀ x y, f(f(y, y), x) = f(y, x); ∀ x y, f(f(x, y), x) = f(y, x); ∀ x y z, f(x, f(y, z)) = f(y, f(x, z)); ∀ x y z, f(x, f(z, y)) = f(z, f(x, y)); ∀ x y z, f(y, f(z, x)) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0003",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "entailed_by_ref_only",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0004",
+          "arity": 1,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "UnaryIdempotent": "entailed_by_ref_only",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(u(x)); ∀ x, u(u(u(x))) = u(u(x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0005",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "incomparable",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(x, f(y, x)) = f(y, f(x, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0006",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "entailed_by_ref_only",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Named:left_alternative",
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(y, y), x) = f(y, f(y, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x))⟩"
+        }
+      ],
+      "provably_equivalent": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\default_order\\knowledge.db",
+          "world_cluster_id": "default_order",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\shuffled_seed1\\knowledge.db",
+          "world_cluster_id": "shuffled_seed1",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 12,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "Semigroup": "provably_equivalent",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Eq4512",
+            "Named:flexible",
+            "Named:left_alternative",
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(x, y), y) = f(x, f(y, y)); ∀ x y, f(f(y, x), y) = f(y, f(x, y)); ∀ x y, f(f(x, x), y) = f(x, f(x, y)); ∀ x y, f(f(y, y), x) = f(y, f(y, x)); ∀ x y, f(f(x, y), x) = f(x, f(y, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x)); ∀ x y z, f(f(y, x), z) = f(y, f(x, z)); ∀ x y z, f(f(x, z), y) = f(x, f(z, y)); ∀ x y z, f(f(z, x), y) = f(z, f(x, y)); ∀ x y z, f(f(y, z), x) = f(y, f(z, x)); ∀ x y z, f(f(z, y), x) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\shuffled_seed1\\knowledge.db",
+          "world_cluster_id": "shuffled_seed1",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\shuffled_seed2\\knowledge.db",
+          "world_cluster_id": "shuffled_seed2",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 12,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "Semigroup": "provably_equivalent",
+            "CommSemigroup": "entailed_by_ref_only",
+            "Band": "entailed_by_ref_only",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "entailed_by_ref_only"
+          },
+          "etp_ids": [
+            "Eq4512",
+            "Named:flexible",
+            "Named:left_alternative",
+            "Named:right_alternative"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, f(x, x)); ∀ x y, f(f(x, y), y) = f(x, f(y, y)); ∀ x y, f(f(y, x), y) = f(y, f(x, y)); ∀ x y, f(f(x, x), y) = f(x, f(x, y)); ∀ x y, f(f(y, y), x) = f(y, f(y, x)); ∀ x y, f(f(x, y), x) = f(x, f(y, x)); ∀ x y, f(f(y, x), x) = f(y, f(x, x)); ∀ x y z, f(f(y, x), z) = f(y, f(x, z)); ∀ x y z, f(f(x, z), y) = f(x, f(z, y)); ∀ x y z, f(f(z, x), y) = f(z, f(x, y)); ∀ x y z, f(f(y, z), x) = f(y, f(z, x)); ∀ x y z, f(f(z, y), x) = f(z, f(y, x))⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\audit_v32_grammar_sensitivity\\shuffled_seed2\\knowledge.db",
+          "world_cluster_id": "shuffled_seed2",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "provably_equivalent",
+            "UnaryInvolution": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(u(x)))) = u(x); ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(x)) = u(x)⟩"
+        }
+      ]
+    },
+    "label": "Grammar-Sensitivity (4 Orders)",
+    "elapsed_s": 0.34
+  },
+  "stage1_cliff16_80w": {
+    "root_dir": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds",
+    "variety_metadata": {
+      "UnaryIdempotent": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "UnaryInvolution": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "CommSemigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Band": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semilattice": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Group": {
+        "arity": 2,
+        "role": "finite_group_subclass_of_semigroup",
+        "in_6_equational": false,
+        "note": "In a 1-binary-op signature without inv/e, group equational identities coincide with semigroup identities; Group is tracked as a finite-model subclass of Semigroup rather than a distinct equational variety."
+      }
+    },
+    "total_theories": 160,
+    "tested_1op_theories": 160,
+    "unsupported_multi_op_count": 0,
+    "evaluation_error_count": 0,
+    "bidirectional_6var_counts": {
+      "entailed_by_ref_only": 71,
+      "incomparable": 46,
+      "provably_equivalent": 43
+    },
+    "bidirectional_7var_counts": {
+      "entailed_by_ref_only": 71,
+      "incomparable": 46,
+      "provably_equivalent": 43
+    },
+    "per_variety_relations": {
+      "UnaryIdempotent": {
+        "incomparable": 43
+      },
+      "UnaryInvolution": {
+        "provably_equivalent": 43
+      },
+      "Semigroup": {
+        "incomparable": 117
+      },
+      "CommSemigroup": {
+        "incomparable": 107,
+        "entailed_by_ref_only": 10
+      },
+      "Band": {
+        "undetermined": 50,
+        "incomparable": 67
+      },
+      "Semilattice": {
+        "entailed_by_ref_only": 71,
+        "incomparable": 46
+      },
+      "Group": {
+        "incomparable": 117
+      }
+    },
+    "semantic_dedup": {
+      "unique_1op_theories": 39,
+      "dedup_6var_counts": {
+        "entailed_by_ref_only": 19,
+        "incomparable": 19,
+        "provably_equivalent": 1
+      },
+      "dedup_7var_counts": {
+        "entailed_by_ref_only": 19,
+        "incomparable": 19,
+        "provably_equivalent": 1
+      },
+      "dedup_incomparable_ratio_6var": 0.4872,
+      "dedup_incomparable_95ci_cp_6var": [
+        0.3242,
+        0.6522
+      ],
+      "dedup_incomparable_ratio_7var": 0.4872,
+      "dedup_incomparable_95ci_cp_7var": [
+        0.3242,
+        0.6522
+      ]
+    },
+    "cluster_bootstrap": {
+      "incomparable_6var": {
+        "point_estimate": 0.2875,
+        "ci_low": 0.2216,
+        "ci_high": 0.3576,
+        "n_worlds": 71,
+        "n_items": 160,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "incomparable_7var": {
+        "point_estimate": 0.2875,
+        "ci_low": 0.2216,
+        "ci_high": 0.3576,
+        "n_worlds": 71,
+        "n_items": 160,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "entailed_by_ref_only_6var": {
+        "point_estimate": 0.4437,
+        "ci_low": 0.375,
+        "ci_high": 0.509,
+        "n_worlds": 71,
+        "n_items": 160,
+        "n_boot": 2000,
+        "seed": 42
+      }
+    },
+    "variable_preservation": {
+      "binary_theories": 117,
+      "binary_laws": 319,
+      "law_var_set_preserved_count": 243,
+      "law_var_set_preserved_rate": 0.7618,
+      "law_var_multiset_preserved_count": 56,
+      "law_var_multiset_preserved_rate": 0.1755,
+      "law_var_order_preserved_count": 25,
+      "law_var_order_preserved_rate": 0.0784,
+      "theory_all_var_set_preserved_count": 71,
+      "theory_all_var_set_preserved_rate": 0.6068,
+      "theory_all_var_multiset_preserved_count": 10,
+      "theory_all_var_multiset_preserved_rate": 0.0855,
+      "theory_all_var_order_preserved_count": 0,
+      "theory_all_var_order_preserved_rate": 0.0
+    },
+    "etp_alignment": {
+      "binary_theories_with_etp_match": 84,
+      "binary_theories_total": 117,
+      "binary_laws_matched": 127,
+      "binary_laws_total": 319,
+      "etp_id_counts": {
+        "Named:square_absorb_left": 32,
+        "Named:left_absorption_square": 21,
+        "Eq40": 19,
+        "Eq1485": 18,
+        "Eq43": 17,
+        "Eq3": 11,
+        "Eq37": 7,
+        "Named:left_absorption_x": 2
+      }
+    },
+    "samples_by_status_6var": {
+      "entailed_by_ref_only": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2000\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2000",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x, f(x, f(x, x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2001\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2001",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x, f(x, f(x, x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2002\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2002",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x, f(f(x, x), x) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2003\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2003",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq3"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x, f(f(x, x), x) = x; ∀ x, f(x, x) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2007\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2007",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x, f(f(x, x), x) = x⟩"
+        }
+      ],
+      "incomparable": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2001\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2001",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 4,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq1485",
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(x, x)) = y; ∀ x y, f(x, f(y, y)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2002\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2002",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x y, f(y, f(x, y)) = f(y, y)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2004\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2004",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 4,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq1485",
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(x, x)) = y; ∀ x y, f(x, f(y, y)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2006\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2006",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = x; ∀ x y, f(x, x) = f(y, y)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2007\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2007",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 5,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq40",
+            "Named:left_absorption_square",
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x y, f(x, f(y, y)) = f(y, y); ∀ x y, f(y, f(x, x)) = f(y, y); ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(y, x)) = f(y, x)⟩"
+        }
+      ],
+      "provably_equivalent": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2003\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2003",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2004\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2004",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2006\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2006",
+          "theory": "MG.Theory.0001",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2008\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2008",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2009\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2009",
+          "theory": "MG.Theory.0001",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        }
+      ]
+    },
+    "label": "Stage 1 Cliff-16 (80 Worlds)",
+    "elapsed_s": 1.03
+  },
+  "stage1_all_200w": {
+    "root_dir": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w",
+    "variety_metadata": {
+      "UnaryIdempotent": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "UnaryInvolution": {
+        "arity": 1,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "CommSemigroup": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Band": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Semilattice": {
+        "arity": 2,
+        "role": "equational_variety",
+        "in_6_equational": true
+      },
+      "Group": {
+        "arity": 2,
+        "role": "finite_group_subclass_of_semigroup",
+        "in_6_equational": false,
+        "note": "In a 1-binary-op signature without inv/e, group equational identities coincide with semigroup identities; Group is tracked as a finite-model subclass of Semigroup rather than a distinct equational variety."
+      }
+    },
+    "total_theories": 412,
+    "tested_1op_theories": 412,
+    "unsupported_multi_op_count": 0,
+    "evaluation_error_count": 0,
+    "bidirectional_6var_counts": {
+      "entailed_by_ref_only": 191,
+      "incomparable": 114,
+      "provably_equivalent": 107
+    },
+    "bidirectional_7var_counts": {
+      "entailed_by_ref_only": 191,
+      "incomparable": 114,
+      "provably_equivalent": 107
+    },
+    "per_variety_relations": {
+      "UnaryIdempotent": {
+        "incomparable": 107
+      },
+      "UnaryInvolution": {
+        "provably_equivalent": 107
+      },
+      "Semigroup": {
+        "incomparable": 305
+      },
+      "CommSemigroup": {
+        "incomparable": 279,
+        "entailed_by_ref_only": 26
+      },
+      "Band": {
+        "undetermined": 143,
+        "incomparable": 162
+      },
+      "Semilattice": {
+        "entailed_by_ref_only": 191,
+        "incomparable": 114
+      },
+      "Group": {
+        "incomparable": 305
+      }
+    },
+    "semantic_dedup": {
+      "unique_1op_theories": 53,
+      "dedup_6var_counts": {
+        "entailed_by_ref_only": 22,
+        "incomparable": 30,
+        "provably_equivalent": 1
+      },
+      "dedup_7var_counts": {
+        "entailed_by_ref_only": 22,
+        "incomparable": 30,
+        "provably_equivalent": 1
+      },
+      "dedup_incomparable_ratio_6var": 0.566,
+      "dedup_incomparable_95ci_cp_6var": [
+        0.4228,
+        0.7016
+      ],
+      "dedup_incomparable_ratio_7var": 0.566,
+      "dedup_incomparable_95ci_cp_7var": [
+        0.4228,
+        0.7016
+      ]
+    },
+    "cluster_bootstrap": {
+      "incomparable_6var": {
+        "point_estimate": 0.2767,
+        "ci_low": 0.2374,
+        "ci_high": 0.3144,
+        "n_worlds": 184,
+        "n_items": 412,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "incomparable_7var": {
+        "point_estimate": 0.2767,
+        "ci_low": 0.2374,
+        "ci_high": 0.3144,
+        "n_worlds": 184,
+        "n_items": 412,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "entailed_by_ref_only_6var": {
+        "point_estimate": 0.4636,
+        "ci_low": 0.4231,
+        "ci_high": 0.5048,
+        "n_worlds": 184,
+        "n_items": 412,
+        "n_boot": 2000,
+        "seed": 42
+      }
+    },
+    "variable_preservation": {
+      "binary_theories": 305,
+      "binary_laws": 833,
+      "law_var_set_preserved_count": 642,
+      "law_var_set_preserved_rate": 0.7707,
+      "law_var_multiset_preserved_count": 132,
+      "law_var_multiset_preserved_rate": 0.1585,
+      "law_var_order_preserved_count": 55,
+      "law_var_order_preserved_rate": 0.066,
+      "theory_all_var_set_preserved_count": 191,
+      "theory_all_var_set_preserved_rate": 0.6262,
+      "theory_all_var_multiset_preserved_count": 26,
+      "theory_all_var_multiset_preserved_rate": 0.0852,
+      "theory_all_var_order_preserved_count": 0,
+      "theory_all_var_order_preserved_rate": 0.0
+    },
+    "etp_alignment": {
+      "binary_theories_with_etp_match": 234,
+      "binary_theories_total": 305,
+      "binary_laws_matched": 356,
+      "binary_laws_total": 833,
+      "etp_id_counts": {
+        "Named:square_absorb_left": 84,
+        "Named:left_absorption_square": 60,
+        "Eq40": 54,
+        "Eq43": 41,
+        "Eq37": 40,
+        "Eq1485": 37,
+        "Eq3": 31,
+        "Named:left_absorption_x": 7,
+        "Named:left_cancel_inv": 2
+      }
+    },
+    "samples_by_status_6var": {
+      "entailed_by_ref_only": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2000\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2000",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x, f(x, f(x, x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2001\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2001",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq37"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = f(x, x); ∀ x, f(x, f(x, x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2002\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2002",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x, f(f(x, x), x) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2003\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2003",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 3,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq3"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x, f(f(x, x), x) = x; ∀ x, f(x, x) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2007\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2007",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "entailed_by_ref_only",
+          "bidirectional_status_7var": "entailed_by_ref_only",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "undetermined",
+            "Semilattice": "entailed_by_ref_only",
+            "Group": "incomparable"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x, f(f(x, x), x) = x⟩"
+        }
+      ],
+      "incomparable": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2001\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2001",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 4,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq1485",
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(x, x)) = y; ∀ x y, f(x, f(y, y)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2002\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2002",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x y, f(y, f(x, y)) = f(y, y)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2004\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2004",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 4,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq1485",
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = x; ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(x, x)) = y; ∀ x y, f(x, f(y, y)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2006\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2006",
+          "theory": "MG.Theory.0002",
+          "arity": 2,
+          "num_laws": 2,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq40"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(f(x, x), x) = x; ∀ x y, f(x, x) = f(y, y)⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2007\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2007",
+          "theory": "MG.Theory.0001",
+          "arity": 2,
+          "num_laws": 5,
+          "bidirectional_status_6var": "incomparable",
+          "bidirectional_status_7var": "incomparable",
+          "variety_relations": {
+            "Semigroup": "incomparable",
+            "CommSemigroup": "incomparable",
+            "Band": "incomparable",
+            "Semilattice": "incomparable",
+            "Group": "incomparable"
+          },
+          "etp_ids": [
+            "Eq40",
+            "Named:left_absorption_square",
+            "Named:square_absorb_left"
+          ],
+          "formula": "⟨A, f : A→A→A | ∀ x, f(x, f(x, x)) = f(x, x); ∀ x y, f(x, f(y, y)) = f(y, y); ∀ x y, f(y, f(x, x)) = f(y, y); ∀ x y, f(x, x) = f(y, y); ∀ x y, f(y, f(y, x)) = f(y, x)⟩"
+        }
+      ],
+      "provably_equivalent": [
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2003\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2003",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2004\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2004",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2006\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2006",
+          "theory": "MG.Theory.0001",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2008\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2008",
+          "theory": "MG.Theory.0002",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        },
+        {
+          "db": "C:\\Users\\rechu\\Downloads\\mTes\\MathGenesis\\runs\\overnight_v3\\track4_stage1_200w\\cliff16_80worlds\\world_seed2009\\B2\\knowledge.db",
+          "world_cluster_id": "world_seed2009",
+          "theory": "MG.Theory.0001",
+          "arity": 1,
+          "num_laws": 3,
+          "bidirectional_status_6var": "provably_equivalent",
+          "bidirectional_status_7var": "provably_equivalent",
+          "variety_relations": {
+            "UnaryIdempotent": "incomparable",
+            "UnaryInvolution": "provably_equivalent"
+          },
+          "etp_ids": [],
+          "formula": "⟨A, u : A→A | ∀ x, u(u(u(x))) = u(x); ∀ x, u(u(u(u(x)))) = x; ∀ x, u(u(x)) = x⟩"
+        }
+      ]
+    },
+    "label": "Stage 1 All (200 Worlds)",
+    "elapsed_s": 2.59
+  }
+}
