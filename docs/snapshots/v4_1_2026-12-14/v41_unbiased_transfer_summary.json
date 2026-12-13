@@ -1,0 +1,509 @@
+{
+  "experiment": "v4.1_fix2_unbiased_transfer_and_k100_scaling",
+  "total_elapsed_sec": 789.405,
+  "part1_unbiased_transfer": {
+    "elapsed_sec": 164.587,
+    "unseen_sigs": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ]
+    ],
+    "num_bundles": 6,
+    "formation_time_sec": 10.12,
+    "formation_lean_calls": 150,
+    "num_frozen_targets": 90,
+    "per_schema_target_counts": {
+      "MG.UType.0007": 0,
+      "MG.UType.0008": 18,
+      "MG.UType.0009": 18,
+      "MG.UType.0010": 18,
+      "MG.UType.0011": 18,
+      "MG.UType.0012": 18
+    },
+    "target_stats": {
+      "lhs_sym_size_min_max_mean": [
+        6,
+        15,
+        8.41
+      ],
+      "rhs_sym_size_min_max_mean": [
+        1,
+        15,
+        6.96
+      ],
+      "prop_ast_nodes_min_max_mean": [
+        19,
+        69,
+        37.84
+      ],
+      "strata_counts": {
+        "multi_op_v1": 15,
+        "multi_op_v2": 15,
+        "multi_op_v3": 10,
+        "single_b2_v1": 10,
+        "single_b2_v2": 10,
+        "single_b2_v3": 10,
+        "single_b2_v4": 10,
+        "single_u1_v1": 10
+      }
+    },
+    "conditions": {
+      "A_induction_only": {
+        "targets_total": 90,
+        "targets_solved": 14,
+        "solve_rate": 0.1556,
+        "wall_time_sec": 0.3198,
+        "lean_calls": 14,
+        "mean_proof_ast_nodes": 159.71,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 0.0477,
+          "MG.UType.0009": 0.0708,
+          "MG.UType.0010": 0.0895,
+          "MG.UType.0011": 0.0616,
+          "MG.UType.0012": 0.0499
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 2,
+          "MG.UType.0009": 3,
+          "MG.UType.0010": 4,
+          "MG.UType.0011": 3,
+          "MG.UType.0012": 2
+        }
+      },
+      "B_induction_plus_lemmas": {
+        "targets_total": 90,
+        "targets_solved": 52,
+        "solve_rate": 0.5778,
+        "wall_time_sec": 6.2709,
+        "lean_calls": 52,
+        "mean_proof_ast_nodes": 135.46,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 1.7973,
+          "MG.UType.0009": 0.8026,
+          "MG.UType.0010": 0.7001,
+          "MG.UType.0011": 1.354,
+          "MG.UType.0012": 1.6165
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 10,
+          "MG.UType.0009": 10,
+          "MG.UType.0010": 13,
+          "MG.UType.0011": 12,
+          "MG.UType.0012": 7
+        }
+      },
+      "C_local_concrete_rewrite": {
+        "targets_total": 90,
+        "targets_solved": 43,
+        "solve_rate": 0.4778,
+        "wall_time_sec": 3.0066,
+        "lean_calls": 43,
+        "mean_proof_ast_nodes": 99.79,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 0.8316,
+          "MG.UType.0009": 0.4959,
+          "MG.UType.0010": 0.4103,
+          "MG.UType.0011": 0.6411,
+          "MG.UType.0012": 0.6273
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 10,
+          "MG.UType.0009": 7,
+          "MG.UType.0010": 11,
+          "MG.UType.0011": 8,
+          "MG.UType.0012": 7
+        }
+      },
+      "D_abstract_transfer": {
+        "targets_total": 90,
+        "targets_solved": 0,
+        "solve_rate": 0.0,
+        "wall_time_sec": 0.0073,
+        "lean_calls": 0,
+        "mean_proof_ast_nodes": null,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 0.0024,
+          "MG.UType.0009": 0.0014,
+          "MG.UType.0010": 0.0012,
+          "MG.UType.0011": 0.0012,
+          "MG.UType.0012": 0.0011
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 0,
+          "MG.UType.0009": 0,
+          "MG.UType.0010": 0,
+          "MG.UType.0011": 0,
+          "MG.UType.0012": 0
+        },
+        "formation_time_sec": 10.12,
+        "formation_lean_calls": 150,
+        "instantiation_time_sec": 0.1003,
+        "transfer_time_sec": 0.0533,
+        "target_matching_time_sec": 0.0073,
+        "wall_time_sec_unseen_only": 0.161,
+        "wall_time_sec_total_with_formation": 10.281,
+        "lean_calls_unseen_only": 55,
+        "lean_calls_total_with_formation": 205,
+        "match_kinds": {
+          "exact": 0,
+          "exact_symm": 0,
+          "inst": 0,
+          "inst_symm": 0,
+          "none": 90
+        },
+        "per_type_timing": {
+          "MG.UType.0007": {
+            "instantiation_time_sec": 0.00102,
+            "transfer_time_sec": 0.0,
+            "total_d_time_sec": 0.00102,
+            "instantiation_lean_calls": 0,
+            "transfer_lean_calls": 0,
+            "num_instances": 0,
+            "num_transfers": 0
+          },
+          "MG.UType.0008": {
+            "instantiation_time_sec": 0.02084,
+            "transfer_time_sec": 0.01453,
+            "total_d_time_sec": 0.03538,
+            "instantiation_lean_calls": 3,
+            "transfer_lean_calls": 12,
+            "num_instances": 3,
+            "num_transfers": 12
+          },
+          "MG.UType.0009": {
+            "instantiation_time_sec": 0.02057,
+            "transfer_time_sec": 0.00454,
+            "total_d_time_sec": 0.02511,
+            "instantiation_lean_calls": 1,
+            "transfer_lean_calls": 4,
+            "num_instances": 1,
+            "num_transfers": 4
+          },
+          "MG.UType.0010": {
+            "instantiation_time_sec": 0.0175,
+            "transfer_time_sec": 0.01295,
+            "total_d_time_sec": 0.03045,
+            "instantiation_lean_calls": 3,
+            "transfer_lean_calls": 12,
+            "num_instances": 3,
+            "num_transfers": 12
+          },
+          "MG.UType.0011": {
+            "instantiation_time_sec": 0.01524,
+            "transfer_time_sec": 0.00464,
+            "total_d_time_sec": 0.01988,
+            "instantiation_lean_calls": 1,
+            "transfer_lean_calls": 4,
+            "num_instances": 1,
+            "num_transfers": 4
+          },
+          "MG.UType.0012": {
+            "instantiation_time_sec": 0.02518,
+            "transfer_time_sec": 0.01668,
+            "total_d_time_sec": 0.04186,
+            "instantiation_lean_calls": 3,
+            "transfer_lean_calls": 12,
+            "num_instances": 3,
+            "num_transfers": 12
+          }
+        }
+      },
+      "E_concrete_bounded_rewrite": {
+        "targets_total": 90,
+        "targets_solved": 40,
+        "solve_rate": 0.4444,
+        "wall_time_sec": 1.5482,
+        "lean_calls": 40,
+        "mean_proof_ast_nodes": 91.5,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 0.4008,
+          "MG.UType.0009": 0.2213,
+          "MG.UType.0010": 0.3017,
+          "MG.UType.0011": 0.3267,
+          "MG.UType.0012": 0.2976
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 9,
+          "MG.UType.0009": 7,
+          "MG.UType.0010": 10,
+          "MG.UType.0011": 8,
+          "MG.UType.0012": 6
+        },
+        "mean_bfs_nodes_visited": 32.52,
+        "mean_bfs_dist": 1.8
+      },
+      "E_unfiltered_diagnostic": {
+        "targets_total": 90,
+        "targets_solved": 37,
+        "solve_rate": 0.4111,
+        "wall_time_sec": 1.9319,
+        "lean_calls": 37,
+        "mean_proof_ast_nodes": 93.54,
+        "lean_rejected": 0,
+        "per_type_time_sec": {
+          "MG.UType.0007": 0.0,
+          "MG.UType.0008": 0.4087,
+          "MG.UType.0009": 0.3722,
+          "MG.UType.0010": 0.3711,
+          "MG.UType.0011": 0.3723,
+          "MG.UType.0012": 0.4072
+        },
+        "per_type_solved": {
+          "MG.UType.0007": 0,
+          "MG.UType.0008": 7,
+          "MG.UType.0009": 6,
+          "MG.UType.0010": 10,
+          "MG.UType.0011": 8,
+          "MG.UType.0012": 6
+        },
+        "mean_bfs_nodes_visited": 45.31,
+        "mean_bfs_dist": 1.76
+      }
+    },
+    "contingency_D_vs_E": {
+      "both": 0,
+      "D_only": 0,
+      "E_only": 40,
+      "neither": 50,
+      "total": 90,
+      "P_D_unconditional": 0.0,
+      "P_E_unconditional": 0.4444,
+      "P_E_given_D": null,
+      "P_D_given_E": 0.0,
+      "mcnemar_exact_p": 0.0
+    },
+    "verification": {
+      "total_committed_declarations": 1330,
+      "any_axioms": false,
+      "false_accepted": 0,
+      "cli_verified": true,
+      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_7oli2uut\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_7oli2uut\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
+    }
+  },
+  "part2_k100_empirical_scaling": {
+    "elapsed_sec": 624.652,
+    "k_total": 100,
+    "formation_time_sec": 4.9675,
+    "formation_lean_calls": 150,
+    "schemas_with_theory_match": 68,
+    "total_targets": 444,
+    "total_D_solved": 444,
+    "total_E_solved": 430,
+    "mean_D_per_schema_sec": 0.01952,
+    "mean_E_per_schema_sec": 0.13696,
+    "mean_base_discovery_per_schema_sec": 5.1192,
+    "v33_linear_extrapolation_K_star": 61.76,
+    "observed_first_crossing_K": 44,
+    "observed_sustained_crossing_K": 44,
+    "empirical_100_schema_slope_K_star": 42.3,
+    "checkpoints": {
+      "1": {
+        "K": 1,
+        "schemas_with_theory_match": 0,
+        "cum_targets": 0,
+        "cum_D_solved": 0,
+        "cum_E_solved": 0,
+        "E_conditional_solve_rate": null,
+        "D_cum_marginal_sec": 4.9684,
+        "E_cum_marginal_sec": 0.0,
+        "D_cum_with_base_sec": 4.9973,
+        "E_cum_with_base_sec": 0.0288,
+        "D_minus_E_sec": 4.9684,
+        "ratio_D_over_E_marginal": 8281043.628,
+        "winner": "E",
+        "D_cum_lean_calls_with_form": 150,
+        "E_cum_lean_calls": 0
+      },
+      "5": {
+        "K": 5,
+        "schemas_with_theory_match": 0,
+        "cum_targets": 0,
+        "cum_D_solved": 0,
+        "cum_E_solved": 0,
+        "E_conditional_solve_rate": null,
+        "D_cum_marginal_sec": 4.9936,
+        "E_cum_marginal_sec": 0.0,
+        "D_cum_with_base_sec": 15.8575,
+        "E_cum_with_base_sec": 10.8639,
+        "D_minus_E_sec": 4.9936,
+        "ratio_D_over_E_marginal": 1513253.667,
+        "winner": "E",
+        "D_cum_lean_calls_with_form": 150,
+        "E_cum_lean_calls": 0
+      },
+      "10": {
+        "K": 10,
+        "schemas_with_theory_match": 3,
+        "cum_targets": 16,
+        "cum_D_solved": 16,
+        "cum_E_solved": 16,
+        "E_conditional_solve_rate": 1.0,
+        "D_cum_marginal_sec": 5.0691,
+        "E_cum_marginal_sec": 0.8448,
+        "D_cum_with_base_sec": 42.4583,
+        "E_cum_with_base_sec": 38.234,
+        "D_minus_E_sec": 4.2242,
+        "ratio_D_over_E_marginal": 6.0,
+        "winner": "E",
+        "D_cum_lean_calls_with_form": 170,
+        "E_cum_lean_calls": 16
+      },
+      "20": {
+        "K": 20,
+        "schemas_with_theory_match": 11,
+        "cum_targets": 84,
+        "cum_D_solved": 84,
+        "cum_E_solved": 82,
+        "E_conditional_solve_rate": 0.9762,
+        "D_cum_marginal_sec": 5.319,
+        "E_cum_marginal_sec": 2.5706,
+        "D_cum_with_base_sec": 81.2414,
+        "E_cum_with_base_sec": 78.493,
+        "D_minus_E_sec": 2.7484,
+        "ratio_D_over_E_marginal": 2.069,
+        "winner": "E",
+        "D_cum_lean_calls_with_form": 255,
+        "E_cum_lean_calls": 82
+      },
+      "40": {
+        "K": 40,
+        "schemas_with_theory_match": 25,
+        "cum_targets": 168,
+        "cum_D_solved": 168,
+        "cum_E_solved": 164,
+        "E_conditional_solve_rate": 0.9762,
+        "D_cum_marginal_sec": 5.7246,
+        "E_cum_marginal_sec": 5.4093,
+        "D_cum_with_base_sec": 199.6977,
+        "E_cum_with_base_sec": 199.3824,
+        "D_minus_E_sec": 0.3152,
+        "ratio_D_over_E_marginal": 1.058,
+        "winner": "E",
+        "D_cum_lean_calls_with_form": 360,
+        "E_cum_lean_calls": 164
+      },
+      "60": {
+        "K": 60,
+        "schemas_with_theory_match": 41,
+        "cum_targets": 264,
+        "cum_D_solved": 264,
+        "cum_E_solved": 256,
+        "E_conditional_solve_rate": 0.9697,
+        "D_cum_marginal_sec": 6.1085,
+        "E_cum_marginal_sec": 7.8044,
+        "D_cum_with_base_sec": 297.088,
+        "E_cum_with_base_sec": 298.7839,
+        "D_minus_E_sec": -1.6959,
+        "ratio_D_over_E_marginal": 0.783,
+        "winner": "D",
+        "D_cum_lean_calls_with_form": 480,
+        "E_cum_lean_calls": 256
+      },
+      "70": {
+        "K": 70,
+        "schemas_with_theory_match": 47,
+        "cum_targets": 316,
+        "cum_D_solved": 316,
+        "cum_E_solved": 305,
+        "E_conditional_solve_rate": 0.9652,
+        "D_cum_marginal_sec": 6.3126,
+        "E_cum_marginal_sec": 9.8153,
+        "D_cum_with_base_sec": 343.9968,
+        "E_cum_with_base_sec": 347.4995,
+        "D_minus_E_sec": -3.5027,
+        "ratio_D_over_E_marginal": 0.643,
+        "winner": "D",
+        "D_cum_lean_calls_with_form": 545,
+        "E_cum_lean_calls": 305
+      },
+      "80": {
+        "K": 80,
+        "schemas_with_theory_match": 52,
+        "cum_targets": 340,
+        "cum_D_solved": 340,
+        "cum_E_solved": 329,
+        "E_conditional_solve_rate": 0.9676,
+        "D_cum_marginal_sec": 6.4922,
+        "E_cum_marginal_sec": 10.4428,
+        "D_cum_with_base_sec": 407.2938,
+        "E_cum_with_base_sec": 411.2444,
+        "D_minus_E_sec": -3.9506,
+        "ratio_D_over_E_marginal": 0.622,
+        "winner": "D",
+        "D_cum_lean_calls_with_form": 575,
+        "E_cum_lean_calls": 329
+      },
+      "100": {
+        "K": 100,
+        "schemas_with_theory_match": 68,
+        "cum_targets": 444,
+        "cum_D_solved": 444,
+        "cum_E_solved": 430,
+        "E_conditional_solve_rate": 0.9685,
+        "D_cum_marginal_sec": 6.9199,
+        "E_cum_marginal_sec": 13.6959,
+        "D_cum_with_base_sec": 518.8363,
+        "E_cum_with_base_sec": 525.6122,
+        "D_minus_E_sec": -6.7759,
+        "ratio_D_over_E_marginal": 0.505,
+        "winner": "D",
+        "D_cum_lean_calls_with_form": 705,
+        "E_cum_lean_calls": 430
+      }
+    },
+    "verification": {
+      "total_committed_declarations": 9736,
+      "any_axioms": false,
+      "false_accepted": 0,
+      "cli_verified": true,
+      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_v368ftmm\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_v368ftmm\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
+    }
+  }
+}

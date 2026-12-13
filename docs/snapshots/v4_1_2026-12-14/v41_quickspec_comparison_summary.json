@@ -1,0 +1,3755 @@
+{
+  "version": "v4.1-fix5",
+  "foundation": "F1",
+  "unknown_seed": "v41_developer_isolated_unknown_worlds_2026",
+  "budgets": [
+    5,
+    15,
+    30
+  ],
+  "total_schemas": 18,
+  "num_standard": 6,
+  "num_unknown": 12,
+  "total_heldout_equations": 439,
+  "any_axioms": false,
+  "false_tested": 207,
+  "false_accepted": 0,
+  "total_exported_files": 54,
+  "cli_verified_files": 54,
+  "all_cli_verified": true,
+  "elapsed_sec": 355.05,
+  "aggregates": {
+    "all_18": {
+      "num_schemas": 18,
+      "by_budget": {
+        "5": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 652,
+              "concepts_formalized": 0,
+              "heldout_solved": 128,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.2916,
+              "kernel_calls": 652,
+              "induction_attempts": 29985,
+              "total_wall_time_sec": 64.86,
+              "mean_wall_time_sec": 3.6
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 669,
+              "concepts_formalized": 0,
+              "heldout_solved": 133,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.303,
+              "kernel_calls": 669,
+              "induction_attempts": 30350,
+              "total_wall_time_sec": 68.19,
+              "mean_wall_time_sec": 3.79
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 791,
+              "concepts_formalized": 80,
+              "heldout_solved": 143,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.3257,
+              "kernel_calls": 953,
+              "induction_attempts": 27216,
+              "total_wall_time_sec": 75.73,
+              "mean_wall_time_sec": 4.21
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 4,
+              "losses": 0,
+              "ties": 14
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            }
+          }
+        },
+        "15": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 683,
+              "concepts_formalized": 0,
+              "heldout_solved": 128,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.2916,
+              "kernel_calls": 683,
+              "induction_attempts": 33746,
+              "total_wall_time_sec": 79.95,
+              "mean_wall_time_sec": 4.44
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 686,
+              "concepts_formalized": 0,
+              "heldout_solved": 133,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.303,
+              "kernel_calls": 686,
+              "induction_attempts": 33704,
+              "total_wall_time_sec": 84.92,
+              "mean_wall_time_sec": 4.72
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 847,
+              "concepts_formalized": 80,
+              "heldout_solved": 143,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.3257,
+              "kernel_calls": 1009,
+              "induction_attempts": 33354,
+              "total_wall_time_sec": 111.39,
+              "mean_wall_time_sec": 6.19
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 4,
+              "losses": 0,
+              "ties": 14
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            }
+          }
+        },
+        "30": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 683,
+              "concepts_formalized": 0,
+              "heldout_solved": 128,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.2916,
+              "kernel_calls": 683,
+              "induction_attempts": 33746,
+              "total_wall_time_sec": 83.05,
+              "mean_wall_time_sec": 4.61
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 686,
+              "concepts_formalized": 0,
+              "heldout_solved": 133,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.303,
+              "kernel_calls": 686,
+              "induction_attempts": 33704,
+              "total_wall_time_sec": 87.37,
+              "mean_wall_time_sec": 4.85
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 847,
+              "concepts_formalized": 80,
+              "heldout_solved": 143,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 439,
+              "heldout_solve_rate": 0.3257,
+              "kernel_calls": 1009,
+              "induction_attempts": 33354,
+              "total_wall_time_sec": 114.64,
+              "mean_wall_time_sec": 6.37
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 4,
+              "losses": 0,
+              "ties": 14
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 16
+            }
+          }
+        }
+      }
+    },
+    "standard_6": {
+      "num_schemas": 6,
+      "by_budget": {
+        "5": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 199,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 199,
+              "induction_attempts": 7761,
+              "total_wall_time_sec": 22.54,
+              "mean_wall_time_sec": 3.76
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 215,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 215,
+              "induction_attempts": 8746,
+              "total_wall_time_sec": 24.31,
+              "mean_wall_time_sec": 4.05
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 283,
+              "concepts_formalized": 22,
+              "heldout_solved": 84,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.6043,
+              "kernel_calls": 327,
+              "induction_attempts": 6855,
+              "total_wall_time_sec": 25.29,
+              "mean_wall_time_sec": 4.21
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 6
+            }
+          }
+        },
+        "15": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 230,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 230,
+              "induction_attempts": 11522,
+              "total_wall_time_sec": 37.52,
+              "mean_wall_time_sec": 6.25
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 231,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 231,
+              "induction_attempts": 11522,
+              "total_wall_time_sec": 37.63,
+              "mean_wall_time_sec": 6.27
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 326,
+              "concepts_formalized": 22,
+              "heldout_solved": 84,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.6043,
+              "kernel_calls": 370,
+              "induction_attempts": 11172,
+              "total_wall_time_sec": 55.77,
+              "mean_wall_time_sec": 9.29
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 6
+            }
+          }
+        },
+        "30": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 230,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 230,
+              "induction_attempts": 11522,
+              "total_wall_time_sec": 40.61,
+              "mean_wall_time_sec": 6.77
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 231,
+              "concepts_formalized": 0,
+              "heldout_solved": 74,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.5324,
+              "kernel_calls": 231,
+              "induction_attempts": 11522,
+              "total_wall_time_sec": 40.08,
+              "mean_wall_time_sec": 6.68
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 326,
+              "concepts_formalized": 22,
+              "heldout_solved": 84,
+              "heldout_solved_by_concept": 11,
+              "heldout_total": 139,
+              "heldout_solve_rate": 0.6043,
+              "kernel_calls": 370,
+              "induction_attempts": 11172,
+              "total_wall_time_sec": 59.01,
+              "mean_wall_time_sec": 9.84
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 4
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 6
+            }
+          }
+        }
+      }
+    },
+    "unknown_12": {
+      "num_schemas": 12,
+      "by_budget": {
+        "5": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 453,
+              "concepts_formalized": 0,
+              "heldout_solved": 54,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.18,
+              "kernel_calls": 453,
+              "induction_attempts": 22224,
+              "total_wall_time_sec": 42.31,
+              "mean_wall_time_sec": 3.53
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 454,
+              "concepts_formalized": 0,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 454,
+              "induction_attempts": 21604,
+              "total_wall_time_sec": 43.88,
+              "mean_wall_time_sec": 3.66
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 508,
+              "concepts_formalized": 58,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 626,
+              "induction_attempts": 20361,
+              "total_wall_time_sec": 50.44,
+              "mean_wall_time_sec": 4.2
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 12
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            }
+          }
+        },
+        "15": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 453,
+              "concepts_formalized": 0,
+              "heldout_solved": 54,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.18,
+              "kernel_calls": 453,
+              "induction_attempts": 22224,
+              "total_wall_time_sec": 42.44,
+              "mean_wall_time_sec": 3.54
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 455,
+              "concepts_formalized": 0,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 455,
+              "induction_attempts": 22182,
+              "total_wall_time_sec": 47.3,
+              "mean_wall_time_sec": 3.94
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 521,
+              "concepts_formalized": 58,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 639,
+              "induction_attempts": 22182,
+              "total_wall_time_sec": 55.63,
+              "mean_wall_time_sec": 4.64
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 12
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            }
+          }
+        },
+        "30": {
+          "systems": {
+            "QuickSpec_Hipster_Baseline": {
+              "discovery_theorems": 453,
+              "concepts_formalized": 0,
+              "heldout_solved": 54,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.18,
+              "kernel_calls": 453,
+              "induction_attempts": 22224,
+              "total_wall_time_sec": 42.44,
+              "mean_wall_time_sec": 3.54
+            },
+            "MathGenesis_v3_Gen": {
+              "discovery_theorems": 455,
+              "concepts_formalized": 0,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 455,
+              "induction_attempts": 22182,
+              "total_wall_time_sec": 47.3,
+              "mean_wall_time_sec": 3.94
+            },
+            "MathGenesis_v4_Concept": {
+              "discovery_theorems": 521,
+              "concepts_formalized": 58,
+              "heldout_solved": 59,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 300,
+              "heldout_solve_rate": 0.1967,
+              "kernel_calls": 639,
+              "induction_attempts": 22182,
+              "total_wall_time_sec": 55.63,
+              "mean_wall_time_sec": 4.64
+            }
+          },
+          "paired_wlt": {
+            "MathGenesis_v4_Concept_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            },
+            "MathGenesis_v4_Concept_vs_MathGenesis_v3_Gen": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 12
+            },
+            "MathGenesis_v3_Gen_vs_QuickSpec_Hipster_Baseline": {
+              "wins": 2,
+              "losses": 0,
+              "ties": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "per_schema": [
+    {
+      "schema_idx": 0,
+      "group": "standard",
+      "schema_name": "MG.S00",
+      "arity_sig": [
+        0,
+        1
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 2,
+      "num_binary_ops": 1,
+      "heldout_count": 15,
+      "elapsed_sec": 2.4,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 0.272,
+          "total_decls": 15,
+          "any_axioms": false,
+          "false_tested": 1,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_00_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 0.272,
+              "discovery_theorems": 8,
+              "discovery_equations": 8,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 8,
+              "induction_attempts": 11
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 0.272,
+              "discovery_theorems": 8,
+              "discovery_equations": 8,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 8,
+              "induction_attempts": 11
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 0.272,
+              "discovery_theorems": 8,
+              "discovery_equations": 8,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 8,
+              "induction_attempts": 11
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 0.284,
+          "total_decls": 16,
+          "any_axioms": false,
+          "false_tested": 1,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_00_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 0.284,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 0.284,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 0.284,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 0.29,
+          "total_decls": 16,
+          "any_axioms": false,
+          "false_tested": 1,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_00_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 0.29,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 0.29,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 0.29,
+              "discovery_theorems": 9,
+              "discovery_equations": 9,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 15,
+              "heldout_solve_rate": 1.0,
+              "kernel_calls": 9,
+              "induction_attempts": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 1,
+      "group": "standard",
+      "schema_name": "MG.S01",
+      "arity_sig": [
+        0,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 24,
+      "elapsed_sec": 65.88,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 18.091,
+          "total_decls": 46,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_01_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 19,
+              "discovery_equations": 19,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 19,
+              "induction_attempts": 211
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 15.0,
+              "discovery_theorems": 33,
+              "discovery_equations": 33,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 33,
+              "induction_attempts": 2473
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 18.091,
+              "discovery_theorems": 33,
+              "discovery_equations": 33,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 33,
+              "induction_attempts": 2473
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 17.447,
+          "total_decls": 46,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_01_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 19,
+              "discovery_equations": 19,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 19,
+              "induction_attempts": 211
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 15.0,
+              "discovery_theorems": 33,
+              "discovery_equations": 33,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 33,
+              "induction_attempts": 2473
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 17.447,
+              "discovery_theorems": 33,
+              "discovery_equations": 33,
+              "concepts_formalized": 0,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 33,
+              "induction_attempts": 2473
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 18.245,
+          "total_decls": 60,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_01_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 27,
+              "discovery_equations": 23,
+              "concepts_formalized": 3,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 33,
+              "induction_attempts": 211
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 15.0,
+              "discovery_theorems": 41,
+              "discovery_equations": 37,
+              "concepts_formalized": 3,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 47,
+              "induction_attempts": 2473
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 18.245,
+              "discovery_theorems": 41,
+              "discovery_equations": 37,
+              "concepts_formalized": 3,
+              "heldout_solved": 21,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 24,
+              "heldout_solve_rate": 0.875,
+              "kernel_calls": 47,
+              "induction_attempts": 2473
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 2,
+      "group": "standard",
+      "schema_name": "MG.S02",
+      "arity_sig": [
+        0,
+        1,
+        1
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 29.47,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 5.911,
+          "total_decls": 71,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_02_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 56,
+              "induction_attempts": 1977
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.911,
+              "discovery_theorems": 58,
+              "discovery_equations": 58,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 58,
+              "induction_attempts": 2491
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.911,
+              "discovery_theorems": 58,
+              "discovery_equations": 58,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 58,
+              "induction_attempts": 2491
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 6.014,
+          "total_decls": 71,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_02_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 56,
+              "induction_attempts": 1977
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 6.014,
+              "discovery_theorems": 58,
+              "discovery_equations": 58,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 58,
+              "induction_attempts": 2491
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 6.014,
+              "discovery_theorems": 58,
+              "discovery_equations": 58,
+              "concepts_formalized": 0,
+              "heldout_solved": 15,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.6,
+              "kernel_calls": 58,
+              "induction_attempts": 2491
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 12.354,
+          "total_decls": 107,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_02_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 70,
+              "discovery_equations": 62,
+              "concepts_formalized": 4,
+              "heldout_solved": 17,
+              "heldout_solved_by_concept": 3,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.68,
+              "kernel_calls": 78,
+              "induction_attempts": 917
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 12.354,
+              "discovery_theorems": 86,
+              "discovery_equations": 78,
+              "concepts_formalized": 4,
+              "heldout_solved": 17,
+              "heldout_solved_by_concept": 3,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.68,
+              "kernel_calls": 94,
+              "induction_attempts": 2435
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 12.354,
+              "discovery_theorems": 86,
+              "discovery_equations": 78,
+              "concepts_formalized": 4,
+              "heldout_solved": 17,
+              "heldout_solved_by_concept": 3,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.68,
+              "kernel_calls": 94,
+              "induction_attempts": 2435
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 3,
+      "group": "standard",
+      "schema_name": "MG.S03",
+      "arity_sig": [
+        0,
+        1,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 29.83,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 9.064,
+          "total_decls": 69,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_03_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 41,
+              "discovery_equations": 41,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 41,
+              "induction_attempts": 1170
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 9.064,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 56,
+              "induction_attempts": 2155
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 9.064,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 56,
+              "induction_attempts": 2155
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 7.132,
+          "total_decls": 69,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_03_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 56,
+              "induction_attempts": 2155
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 7.132,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 56,
+              "induction_attempts": 2155
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 7.132,
+              "discovery_theorems": 56,
+              "discovery_equations": 56,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 56,
+              "induction_attempts": 2155
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 7.618,
+          "total_decls": 89,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_03_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 66,
+              "discovery_equations": 64,
+              "concepts_formalized": 5,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 76,
+              "induction_attempts": 2155
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 7.618,
+              "discovery_theorems": 66,
+              "discovery_equations": 64,
+              "concepts_formalized": 5,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 76,
+              "induction_attempts": 2155
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 7.618,
+              "discovery_theorems": 66,
+              "discovery_equations": 64,
+              "concepts_formalized": 5,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 76,
+              "induction_attempts": 2155
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 4,
+      "group": "standard",
+      "schema_name": "MG.S04",
+      "arity_sig": [
+        0,
+        2,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 19.36,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 4.723,
+          "total_decls": 49,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_04_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.723,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.723,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.723,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 5.169,
+          "total_decls": 49,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_04_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.169,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.169,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 5.679,
+          "total_decls": 66,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_04_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.679,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.679,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 5,
+      "group": "standard",
+      "schema_name": "MG.S05",
+      "arity_sig": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 26.37,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.549,
+          "total_decls": 52,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_05_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.549,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.549,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.549,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 4.03,
+          "total_decls": 52,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_05_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.03,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.03,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.03,
+              "discovery_theorems": 39,
+              "discovery_equations": 39,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 39,
+              "induction_attempts": 1286
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 14.825,
+          "total_decls": 104,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_05_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 68,
+              "discovery_equations": 58,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 8,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 78,
+              "induction_attempts": 455
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 14.825,
+              "discovery_theorems": 81,
+              "discovery_equations": 71,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 8,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 91,
+              "induction_attempts": 992
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 14.825,
+              "discovery_theorems": 81,
+              "discovery_equations": 71,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 8,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 91,
+              "induction_attempts": 992
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 6,
+      "group": "unknown",
+      "schema_name": "MG.S06",
+      "arity_sig": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 10.66,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.528,
+          "total_decls": 44,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_06_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.528,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1207
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.528,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1207
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.528,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1207
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 2.644,
+          "total_decls": 44,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_06_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.644,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1209
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.644,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1209
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.644,
+              "discovery_theorems": 31,
+              "discovery_equations": 31,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 31,
+              "induction_attempts": 1209
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 3.364,
+          "total_decls": 60,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_06_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.364,
+              "discovery_theorems": 37,
+              "discovery_equations": 37,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 47,
+              "induction_attempts": 1209
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.364,
+              "discovery_theorems": 37,
+              "discovery_equations": 37,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 47,
+              "induction_attempts": 1209
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.364,
+              "discovery_theorems": 37,
+              "discovery_equations": 37,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 47,
+              "induction_attempts": 1209
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 7,
+      "group": "unknown",
+      "schema_name": "MG.S07",
+      "arity_sig": [
+        0,
+        2,
+        2,
+        2,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 10.57,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.096,
+          "total_decls": 29,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_07_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.096,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.096,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.096,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 2.212,
+          "total_decls": 29,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_07_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.212,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.212,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.212,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 3.474,
+          "total_decls": 37,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_07_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.474,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.474,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.474,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 8,
+      "group": "unknown",
+      "schema_name": "MG.S08",
+      "arity_sig": [
+        0,
+        1,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 25.27,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 4.847,
+          "total_decls": 76,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_08_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.847,
+              "discovery_theorems": 63,
+              "discovery_equations": 63,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 63,
+              "induction_attempts": 1920
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.847,
+              "discovery_theorems": 63,
+              "discovery_equations": 63,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 63,
+              "induction_attempts": 1920
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.847,
+              "discovery_theorems": 63,
+              "discovery_equations": 63,
+              "concepts_formalized": 0,
+              "heldout_solved": 12,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.48,
+              "kernel_calls": 63,
+              "induction_attempts": 1920
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 8.105,
+          "total_decls": 79,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_08_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 65,
+              "discovery_equations": 65,
+              "concepts_formalized": 0,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 65,
+              "induction_attempts": 1307
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 8.105,
+              "discovery_theorems": 66,
+              "discovery_equations": 66,
+              "concepts_formalized": 0,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 66,
+              "induction_attempts": 1885
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 8.105,
+              "discovery_theorems": 66,
+              "discovery_equations": 66,
+              "concepts_formalized": 0,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 66,
+              "induction_attempts": 1885
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 8.453,
+          "total_decls": 103,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_08_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 68,
+              "discovery_equations": 66,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 78,
+              "induction_attempts": 732
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 8.453,
+              "discovery_theorems": 80,
+              "discovery_equations": 78,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 90,
+              "induction_attempts": 1885
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 8.453,
+              "discovery_theorems": 80,
+              "discovery_equations": 78,
+              "concepts_formalized": 5,
+              "heldout_solved": 14,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.56,
+              "kernel_calls": 90,
+              "induction_attempts": 1885
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 9,
+      "group": "unknown",
+      "schema_name": "MG.S09",
+      "arity_sig": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 10.05,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.215,
+          "total_decls": 37,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_09_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.215,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1081
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.215,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1081
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.215,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1081
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 2.301,
+          "total_decls": 37,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_09_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.301,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1083
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.301,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1083
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.301,
+              "discovery_theorems": 24,
+              "discovery_equations": 24,
+              "concepts_formalized": 0,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 24,
+              "induction_attempts": 1083
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 3.437,
+          "total_decls": 53,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_09_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.437,
+              "discovery_theorems": 30,
+              "discovery_equations": 30,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 40,
+              "induction_attempts": 1083
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.437,
+              "discovery_theorems": 30,
+              "discovery_equations": 30,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 40,
+              "induction_attempts": 1083
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.437,
+              "discovery_theorems": 30,
+              "discovery_equations": 30,
+              "concepts_formalized": 5,
+              "heldout_solved": 0,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.0,
+              "kernel_calls": 40,
+              "induction_attempts": 1083
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 10,
+      "group": "unknown",
+      "schema_name": "MG.S10",
+      "arity_sig": [
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 14.56,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 3.724,
+          "total_decls": 57,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_10_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.724,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.724,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.724,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 3.875,
+          "total_decls": 57,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_10_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.875,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.875,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.875,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 4.481,
+          "total_decls": 68,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_10_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.481,
+              "discovery_theorems": 45,
+              "discovery_equations": 45,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 55,
+              "induction_attempts": 1486
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.481,
+              "discovery_theorems": 45,
+              "discovery_equations": 45,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 55,
+              "induction_attempts": 1486
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.481,
+              "discovery_theorems": 45,
+              "discovery_equations": 45,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 55,
+              "induction_attempts": 1486
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 11,
+      "group": "unknown",
+      "schema_name": "MG.S11",
+      "arity_sig": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 18.29,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 4.855,
+          "total_decls": 65,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_11_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.855,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2477
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.855,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2477
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.855,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2477
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 4.954,
+          "total_decls": 65,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_11_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.954,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2478
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.954,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2478
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.954,
+              "discovery_theorems": 52,
+              "discovery_equations": 52,
+              "concepts_formalized": 0,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 52,
+              "induction_attempts": 2478
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 5.409,
+          "total_decls": 82,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_11_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 58,
+              "discovery_equations": 58,
+              "concepts_formalized": 5,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 68,
+              "induction_attempts": 1810
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.409,
+              "discovery_theorems": 59,
+              "discovery_equations": 59,
+              "concepts_formalized": 5,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 69,
+              "induction_attempts": 2478
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.409,
+              "discovery_theorems": 59,
+              "discovery_equations": 59,
+              "concepts_formalized": 5,
+              "heldout_solved": 8,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.32,
+              "kernel_calls": 69,
+              "induction_attempts": 2478
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 12,
+      "group": "unknown",
+      "schema_name": "MG.S12",
+      "arity_sig": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 16.66,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 4.275,
+          "total_decls": 75,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_12_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.275,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.275,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.275,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 4.289,
+          "total_decls": 75,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_12_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.289,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.289,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.289,
+              "discovery_theorems": 62,
+              "discovery_equations": 62,
+              "concepts_formalized": 0,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 62,
+              "induction_attempts": 2903
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 4.695,
+          "total_decls": 92,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_12_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.695,
+              "discovery_theorems": 69,
+              "discovery_equations": 69,
+              "concepts_formalized": 5,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 79,
+              "induction_attempts": 2903
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.695,
+              "discovery_theorems": 69,
+              "discovery_equations": 69,
+              "concepts_formalized": 5,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 79,
+              "induction_attempts": 2903
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.695,
+              "discovery_theorems": 69,
+              "discovery_equations": 69,
+              "concepts_formalized": 5,
+              "heldout_solved": 10,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.4,
+              "kernel_calls": 79,
+              "induction_attempts": 2903
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 13,
+      "group": "unknown",
+      "schema_name": "MG.S13",
+      "arity_sig": [
+        0,
+        2,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 20.08,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 5.121,
+          "total_decls": 49,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_13_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.121,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.121,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 5.311,
+          "total_decls": 49,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_13_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.311,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.311,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 36,
+              "induction_attempts": 3106
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 5.629,
+          "total_decls": 66,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_13_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.629,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.629,
+              "discovery_theorems": 43,
+              "discovery_equations": 43,
+              "concepts_formalized": 5,
+              "heldout_solved": 5,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.2,
+              "kernel_calls": 53,
+              "induction_attempts": 3106
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 14,
+      "group": "unknown",
+      "schema_name": "MG.S14",
+      "arity_sig": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 10.67,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.589,
+          "total_decls": 42,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_14_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.589,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.589,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.589,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 2.743,
+          "total_decls": 42,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_14_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.743,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.743,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.743,
+              "discovery_theorems": 29,
+              "discovery_equations": 29,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 29,
+              "induction_attempts": 1389
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 3.114,
+          "total_decls": 57,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_14_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.114,
+              "discovery_theorems": 34,
+              "discovery_equations": 34,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1389
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.114,
+              "discovery_theorems": 34,
+              "discovery_equations": 34,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1389
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.114,
+              "discovery_theorems": 34,
+              "discovery_equations": 34,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1389
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 15,
+      "group": "unknown",
+      "schema_name": "MG.S15",
+      "arity_sig": [
+        0,
+        2,
+        3,
+        3,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 12.1,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 2.372,
+          "total_decls": 29,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_15_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.372,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.372,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.372,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1924
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 2.49,
+          "total_decls": 29,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_15_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 2.49,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 2.49,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 2.49,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 0,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 16,
+              "induction_attempts": 1927
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 4.13,
+          "total_decls": 37,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_15_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.13,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.13,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.13,
+              "discovery_theorems": 16,
+              "discovery_equations": 16,
+              "concepts_formalized": 4,
+              "heldout_solved": 2,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.08,
+              "kernel_calls": 25,
+              "induction_attempts": 1927
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 16,
+      "group": "unknown",
+      "schema_name": "MG.S16",
+      "arity_sig": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 16.69,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 3.701,
+          "total_decls": 57,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_16_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.701,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.701,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.701,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1484
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 4.4,
+          "total_decls": 57,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_16_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.4,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.4,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.4,
+              "discovery_theorems": 44,
+              "discovery_equations": 44,
+              "concepts_formalized": 0,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 44,
+              "induction_attempts": 1486
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 5.696,
+          "total_decls": 73,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_16_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 5.0,
+              "discovery_theorems": 50,
+              "discovery_equations": 50,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 60,
+              "induction_attempts": 1486
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 5.696,
+              "discovery_theorems": 50,
+              "discovery_equations": 50,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 60,
+              "induction_attempts": 1486
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 5.696,
+              "discovery_theorems": 50,
+              "discovery_equations": 50,
+              "concepts_formalized": 5,
+              "heldout_solved": 3,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.12,
+              "kernel_calls": 60,
+              "induction_attempts": 1486
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_idx": 17,
+      "group": "unknown",
+      "schema_name": "MG.S17",
+      "arity_sig": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "budgets": [
+        5,
+        15,
+        30
+      ],
+      "num_ops": 8,
+      "num_binary_ops": 5,
+      "heldout_count": 25,
+      "elapsed_sec": 16.1,
+      "systems": {
+        "QuickSpec_Hipster_Baseline": {
+          "system": "QuickSpec_Hipster_Baseline",
+          "wall_time_used": 4.112,
+          "total_decls": 49,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_17_QuickSpec_Hipster_Baseline.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 4.112,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 36,
+              "induction_attempts": 1325
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 4.112,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 36,
+              "induction_attempts": 1325
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 4.112,
+              "discovery_theorems": 36,
+              "discovery_equations": 36,
+              "concepts_formalized": 0,
+              "heldout_solved": 6,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.24,
+              "kernel_calls": 36,
+              "induction_attempts": 1325
+            }
+          }
+        },
+        "MathGenesis_v3_Gen": {
+          "system": "MathGenesis_v3_Gen",
+          "wall_time_used": 3.971,
+          "total_decls": 48,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_17_MathGenesis_v3_Gen.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.971,
+              "discovery_theorems": 35,
+              "discovery_equations": 35,
+              "concepts_formalized": 0,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 35,
+              "induction_attempts": 1303
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.971,
+              "discovery_theorems": 35,
+              "discovery_equations": 35,
+              "concepts_formalized": 0,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 35,
+              "induction_attempts": 1303
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.971,
+              "discovery_theorems": 35,
+              "discovery_equations": 35,
+              "concepts_formalized": 0,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 35,
+              "induction_attempts": 1303
+            }
+          }
+        },
+        "MathGenesis_v4_Concept": {
+          "system": "MathGenesis_v4_Concept",
+          "wall_time_used": 3.747,
+          "total_decls": 65,
+          "any_axioms": false,
+          "false_tested": 4,
+          "false_accepted": 0,
+          "cli_verified": true,
+          "cli_error": "",
+          "lean_export_file": "runs\\v41_quickspec_comparison\\lean_exports\\schema_17_MathGenesis_v4_Concept.lean",
+          "by_budget": {
+            "5": {
+              "budget_sec": 5,
+              "wall_time_used": 3.747,
+              "discovery_theorems": 42,
+              "discovery_equations": 42,
+              "concepts_formalized": 5,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 52,
+              "induction_attempts": 1303
+            },
+            "15": {
+              "budget_sec": 15,
+              "wall_time_used": 3.747,
+              "discovery_theorems": 42,
+              "discovery_equations": 42,
+              "concepts_formalized": 5,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 52,
+              "induction_attempts": 1303
+            },
+            "30": {
+              "budget_sec": 30,
+              "wall_time_used": 3.747,
+              "discovery_theorems": 42,
+              "discovery_equations": 42,
+              "concepts_formalized": 5,
+              "heldout_solved": 9,
+              "heldout_solved_by_concept": 0,
+              "heldout_total": 25,
+              "heldout_solve_rate": 0.36,
+              "kernel_calls": 52,
+              "induction_attempts": 1303
+            }
+          }
+        }
+      }
+    }
+  ]
+}

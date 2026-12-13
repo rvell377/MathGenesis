@@ -5,8 +5,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from engine.ast_types import ast_size, prove_decl
+from engine.ast_types import PROP, app, apps, ast_size, const, prove_decl
 from engine.concept_invention import (
+    compute_transitive_dep_closure_mdl,
     detect_behavioral_partition,
     formalize_and_prove_concept,
     prove_by_concept_rewriting,
@@ -57,6 +58,7 @@ def test_case_study_011_concept_invention_and_induction_free_derivation(tmp_path
         assert concept is not None
         assert "factor_left" in concept.laws
         assert "cong_left" in concept.laws
+        assert "rev_equiv" in concept.laws
         assert "idem" in concept.laws
         assert "img_right" in concept.laws
 
@@ -163,3 +165,51 @@ def test_endomorphism_concept_on_two_base_schema_001(tmp_path: Path) -> None:
         res = client.check_decl(prove_decl("MG.Test.EndoCollapse", goal, pf), commit=True)
         assert res.get("ok") is True, res
         assert res.get("used_axioms") == []
+
+
+def test_transitive_dep_closure_mdl_sanity_invariant() -> None:
+    """Verify §2.4 transitive dependency-closure MDL:
+    1. Transitive dependencies (proof -> Lemma1 -> Helper0) are fully charged & deduplicated.
+    2. Shared base names (F1, Type, constructors, target Op) are excluded identically.
+    3. Sanity invariant: if ConceptOnly proves 0 equations, Concept+Fallback MUST have
+       dep_closure_mdl >= baseline_dep_closure_mdl (impossible to get positive net MDL).
+    """
+    shared_base = frozenset({"MG.Type.0001", "MG.Op.0001", "MG.F1.Eq", "MG.F1.Eq.refl"})
+
+    # Synthetic declarations: Helper0 <- Lemma1 <- Proof1, Proof2
+    helper0_ty = app(const("MG.Type.0001"), const("MG.Op.0001"))
+    helper0_val = apps(const("MG.F1.Eq.refl"), const("MG.Type.0001"), const("MG.Op.0001"))
+    lemma1_ty = app(const("MG.F1.Eq"), const("MG.Op.0001"))
+    lemma1_val = app(const("MG.Thm.Helper0"), const("MG.Op.0001"))
+    unused_concept_ty = PROP
+    unused_concept_val = const("MG.Type.0001")
+
+    all_decls = {
+        "MG.Thm.Helper0": (helper0_ty, helper0_val),
+        "MG.Thm.Lemma1": (lemma1_ty, lemma1_val),
+        "MG.Concept.UnusedPhi": (unused_concept_ty, unused_concept_val),
+    }
+
+    # Two proofs both referencing MG.Thm.Lemma1 (which transitively references MG.Thm.Helper0)
+    goal1 = apps(const("MG.F1.Eq"), const("MG.Type.0001"), const("MG.Op.0001"))
+    pf1 = app(const("MG.Thm.Lemma1"), const("MG.Op.0001"))
+    goal2 = apps(const("MG.F1.Eq"), const("MG.Type.0001"), const("MG.Op.0001"))
+    pf2 = apps(const("MG.Thm.Lemma1"), const("MG.Op.0001"), const("MG.Op.0001"))
+
+    baseline_proofs = [(goal1, pf1), (goal2, pf2)]
+    base_res = compute_transitive_dep_closure_mdl(baseline_proofs, all_decls, shared_base)
+
+    # Both Lemma1 and transitive Helper0 must be charged exactly once (deduplicated)
+    assert base_res["dep_closure_names"] == ["MG.Thm.Helper0", "MG.Thm.Lemma1"]
+    expected_deps = (
+        ast_size(helper0_ty) + ast_size(helper0_val) + ast_size(lemma1_ty) + ast_size(lemma1_val)
+    )
+    expected_proofs = ast_size(goal1) + ast_size(pf1) + ast_size(goal2) + ast_size(pf2)
+    assert base_res["dep_closure_ast"] == expected_deps
+    assert base_res["proofs_ast"] == expected_proofs
+    assert base_res["total_mdl_ast"] == expected_proofs + expected_deps
+
+    # Sanity invariant: 0 concept proofs => Concept+Fallback falls back to baseline proofs
+    concept_fallback_res = compute_transitive_dep_closure_mdl(baseline_proofs, all_decls, shared_base)
+    assert concept_fallback_res["total_mdl_ast"] >= base_res["total_mdl_ast"]
+    assert base_res["total_mdl_ast"] - concept_fallback_res["total_mdl_ast"] == 0

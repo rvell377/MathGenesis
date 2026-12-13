@@ -26,6 +26,7 @@ zero hardcoded concept templates are used:
 """
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence, Set as AbstractSet
 from dataclasses import dataclass
 from itertools import product
 from typing import Any
@@ -43,6 +44,7 @@ from engine.ast_types import (
     forall_,
     lam,
     prove_decl,
+    shift_bvars,
 )
 from engine.infinite_inductive import (
     InfiniteSchema,
@@ -68,9 +70,11 @@ from engine.search import (
     CONGR_ARG2_NAME,
     CONGR_ARG_NAME,
     EQ_NAME,
+    EQ_REC_NAME,
     EQ_REFL_NAME,
     EQ_SYMM_NAME,
     EQ_TRANS_NAME,
+    extract_consts,
 )
 from engine.structural_search import terms as enumerate_ast_terms
 
@@ -415,6 +419,459 @@ def _sample_check_eq(
     return True
 
 
+def _build_ctor_disjoint_proof(
+    schema: InfiniteSchema,
+    c_idx_lhs: int,
+    lhs_ast: Term,
+    rhs_ast: Term,
+    h_eq_ast: Term,
+    target_prop_ast: Term,
+) -> Term:
+    """Zero-axiom F1 proof of ``target_prop_ast`` from ``h_eq_ast : Eq T (c_i ...) (c_j ...)`` (``i != j``).
+
+    Constructs an inline discriminator ``disc : T -> Prop`` via ``T.rec.{1}`` returning
+    ``MG.F1.True`` on constructor ``c_idx_lhs`` and ``MG.F1.False`` on all other constructors,
+    transports ``MG.F1.True.intro`` across ``h_eq_ast`` via ``MG.F1.Eq.rec.{0, 1}``,
+    and eliminates ``MG.F1.False`` via ``MG.F1.False.rec.{0}``.
+    """
+    T = const(schema.name)
+    motive_disc = lam(T, PROP, name="_")
+    disc_branches: list[Term] = []
+    for k, ar_k in enumerate(schema.arity_sig):
+        br: Term = const("MG.F1.True") if k == c_idx_lhs else const("MG.F1.False")
+        # Wrap in ar_k IH binders (Prop) then ar_k arg binders (T)
+        for _ in range(ar_k):
+            br = lam(PROP, br, name="_ih")
+        for _ in range(ar_k):
+            br = lam(T, br, name="_x")
+        disc_branches.append(br)
+    # Closed discriminator: fun (t : T) => T.rec.{1} (fun _ => Prop) br_0 ... br_{n-1} t
+    disc = lam(T, apps(const(f"{schema.name}.rec", [1]), motive_disc, *disc_branches, bvar(0)), name="t")
+
+    # motive_eq = fun (x : T) (_ : Eq T lhs_ast x) => disc x
+    motive_eq = lam(
+        T,
+        lam(
+            apps(const(EQ_NAME, [1]), T, shift_bvars(lhs_ast, 1, 0), bvar(0)),
+            app(disc, bvar(1)),
+            name="_",
+        ),
+        name="x",
+    )
+    false_pf = apps(
+        const(EQ_REC_NAME, [0, 1]),
+        T,
+        lhs_ast,
+        motive_eq,
+        const("MG.F1.True.intro"),
+        rhs_ast,
+        h_eq_ast,
+    )
+    return apps(
+        const("MG.F1.False.rec", [0]),
+        lam(const("MG.F1.False"), shift_bvars(target_prop_ast, 1, 0), name="_"),
+        false_pf,
+    )
+
+
+def _build_ctor_proj_proof(
+    schema: InfiniteSchema,
+    c_idx: int,
+    arg_pos: int,
+    lhs_ctor_ast: Term,
+    rhs_ctor_ast: Term,
+    h_eq_ast: Term,
+) -> Term | None:
+    """Zero-axiom F1 proof of ``Eq T lhs_arg rhs_arg`` from ``Eq T (c_k lhs_args) (c_k rhs_args)``.
+
+    Constructs an inline projection ``proj : T -> T`` via ``T.rec.{1}`` returning ``x_{arg_pos}``
+    on constructor ``c_idx`` and a nullary base constructor on all other constructors, then
+    applies ``MG.H.congr_arg.{1, 1}``.
+    """
+    base_indices = [k for k, a in enumerate(schema.arity_sig) if a == 0]
+    if not base_indices:
+        return None
+    base_ctor = const(schema.ctor_names[base_indices[0]])
+    T = const(schema.name)
+    motive_proj = lam(T, T, name="_")
+    proj_branches: list[Term] = []
+    for k, ar_k in enumerate(schema.arity_sig):
+        if k == c_idx:
+            # Outside->inside: x_0 .. x_{ar_k-1}, ih_0 .. ih_{ar_k-1} => x_{arg_pos} = bvar(2*ar_k - 1 - arg_pos)
+            br: Term = bvar(2 * ar_k - 1 - arg_pos)
+        else:
+            br = base_ctor
+        for _ in range(ar_k):
+            br = lam(T, br, name="_ih")
+        for _ in range(ar_k):
+            br = lam(T, br, name="_x")
+        proj_branches.append(br)
+    proj = lam(T, apps(const(f"{schema.name}.rec", [1]), motive_proj, *proj_branches, bvar(0)), name="t")
+    return apps(
+        const(CONGR_ARG_NAME, [1, 1]),
+        T,
+        T,
+        proj,
+        lhs_ctor_ast,
+        rhs_ctor_ast,
+        h_eq_ast,
+    )
+
+
+def prove_reverse_observational_equivalence(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    phi_op: RecursiveOp,
+    partition: BehavioralPartition,
+) -> tuple[Term, Term, SymTerm] | None:
+    """Attempt to construct a ZERO-AXIOM F1 proof of the reverse observational equivalence:
+
+      Left:  ``∀ a b : T, (∀ y : T, Eq T (f a y) (f b y)) -> Eq T (phi a) (phi b)``
+      Right: ``∀ a b : T, (∀ x : T, Eq T (f x a) (f x b)) -> Eq T (phi a) (phi b)``
+
+    Uses single-probe specialization ``h y0`` + double structural induction on ``(a, b)`` +
+    zero-axiom constructor injectivity and disjointness via ``T.rec.{1}``.
+    Returns ``(goal_ast, proof_ast, probe_sym)`` if constructed, else ``None``.
+    """
+    side = partition.side
+    phi_name = phi_op.name
+    op_name = op.name
+    ops_map = {op_name: op, phi_name: phi_op}
+    T = const(schema.name)
+
+    def _obs_sym(t: SymTerm, probe_sym: SymTerm) -> SymTerm:
+        if side == "left":
+            return ("op", op_name, (t, probe_sym))
+        return ("op", op_name, (probe_sym, t))
+
+    # 1. Find candidate separating ground probes y0 (smallest first)
+    cand_probes: list[SymTerm] = []
+    seen_p: set[SymTerm] = set()
+    for p in sorted(partition.samples, key=lambda s: (_sym_size(s), str(s))):
+        if p in seen_p:
+            continue
+        seen_p.add(p)
+        # Check if obs(., p) has the exact same kernel as phi(.) on partition.samples
+        obs_to_phi: dict[SymTerm, SymTerm] = {}
+        ok_p = True
+        for s in partition.samples:
+            ov = _sym_reduce(_obs_sym(s, p), ops_map)
+            pv = _sym_reduce(("op", phi_name, (s,)), ops_map)
+            prev = obs_to_phi.get(ov)
+            if prev is not None and prev != pv:
+                ok_p = False
+                break
+            obs_to_phi[ov] = pv
+        if ok_p:
+            cand_probes.append(p)
+        if len(cand_probes) >= 3:
+            break
+
+    if not cand_probes:
+        return None
+
+    # Goal AST: ∀ (a b : T), (∀ y : T, Eq T (f a y) (f b y)) -> Eq T (phi a) (phi b)
+    if side == "left":
+        obs_hyp_goal = forall_(
+            T,
+            apps(
+                const(EQ_NAME, [1]),
+                T,
+                apps(const(op_name), bvar(2), bvar(0)),
+                apps(const(op_name), bvar(1), bvar(0)),
+            ),
+            name="y",
+        )
+    else:
+        obs_hyp_goal = forall_(
+            T,
+            apps(
+                const(EQ_NAME, [1]),
+                T,
+                apps(const(op_name), bvar(0), bvar(2)),
+                apps(const(op_name), bvar(0), bvar(1)),
+            ),
+            name="x",
+        )
+    eq_phi_goal = apps(
+        const(EQ_NAME, [1]),
+        T,
+        app(const(phi_name), bvar(1)),
+        app(const(phi_name), bvar(0)),
+    )
+    goal_ast = forall_(T, forall_(T, arrow(obs_hyp_goal, eq_phi_goal), name="b"), name="a")
+
+    # 2. Try each separating probe y0 to build the double-induction proof of P(a, b)
+    for y0 in cand_probes:
+        y0_ast = _sym_to_ast(y0, schema, {})
+
+        def _obs_ast(t_ast: Term) -> Term:
+            if side == "left":
+                return apps(const(op_name), t_ast, y0_ast)
+            return apps(const(op_name), y0_ast, t_ast)
+
+        # Outer motive M_a = fun (a : T) => ∀ (b : T), Eq T (obs a) (obs b) -> Eq T (phi a) (phi b)
+        m_a = lam(
+            T,
+            forall_(
+                T,
+                arrow(
+                    apps(const(EQ_NAME, [1]), T, _obs_ast(bvar(1)), _obs_ast(bvar(0))),
+                    apps(const(EQ_NAME, [1]), T, app(const(phi_name), bvar(1)), app(const(phi_name), bvar(0))),
+                ),
+                name="b",
+            ),
+            name="a",
+        )
+
+        outer_branches: list[Term] = []
+        outer_ok = True
+
+        for i, ar_i in enumerate(schema.arity_sig):
+            a_var_map = {f"a{m}": 2 * ar_i - 1 - m for m in range(ar_i)}
+            a_term: SymTerm = ("ctor", i, tuple(("var", f"a{m}") for m in range(ar_i)))
+            obs_a = _sym_reduce(_obs_sym(a_term, y0), ops_map)
+            phi_a = _sym_reduce(("op", phi_name, (a_term,)), ops_map)
+
+            # Shortcut 1: transparent constructor on a (obs(c_i ...) == obs(a_m) and phi(c_i ...) == phi(a_m))
+            body_i: Term | None = None
+            for m in range(ar_i):
+                am_sym: SymTerm = ("var", f"a{m}")
+                if (
+                    obs_a == _sym_reduce(_obs_sym(am_sym, y0), ops_map)
+                    and phi_a == _sym_reduce(("op", phi_name, (am_sym,)), ops_map)
+                ):
+                    body_i = bvar(ar_i - 1 - m)
+                    break
+
+            if body_i is None:
+                # Inner induction on b via T.rec.{0}
+                a_map_mb = {k: v + 1 for k, v in a_var_map.items()}
+                obs_a_mb = _sym_to_ast(obs_a, schema, a_map_mb)
+                phi_a_mb = _sym_to_ast(phi_a, schema, a_map_mb)
+                m_b = lam(
+                    T,
+                    arrow(
+                        apps(const(EQ_NAME, [1]), T, obs_a_mb, _obs_ast(bvar(0))),
+                        apps(const(EQ_NAME, [1]), T, phi_a_mb, app(const(phi_name), bvar(0))),
+                    ),
+                    name="b",
+                )
+
+                inner_branches: list[Term] = []
+                inner_ok = True
+                for j, ar_j in enumerate(schema.arity_sig):
+                    b_term: SymTerm = ("ctor", j, tuple(("var", f"b{n}") for n in range(ar_j)))
+                    obs_b = _sym_reduce(_obs_sym(b_term, y0), ops_map)
+                    phi_b = _sym_reduce(("op", phi_name, (b_term,)), ops_map)
+
+                    # Shortcut 2: transparent constructor on b
+                    inner_body_j: Term | None = None
+                    for n in range(ar_j):
+                        bn_sym: SymTerm = ("var", f"b{n}")
+                        if (
+                            obs_b == _sym_reduce(_obs_sym(bn_sym, y0), ops_map)
+                            and phi_b == _sym_reduce(("op", phi_name, (bn_sym,)), ops_map)
+                        ):
+                            inner_body_j = bvar(ar_j - 1 - n)
+                            break
+
+                    if inner_body_j is None:
+                        # Introduce h : Eq T obs_a obs_b at depth 2*ar_i + 2*ar_j + 1
+                        var_map_no_h: dict[str, int] = {}
+                        for m in range(ar_i):
+                            var_map_no_h[f"a{m}"] = 2 * ar_j + 2 * ar_i - 1 - m
+                        for n in range(ar_j):
+                            var_map_no_h[f"b{n}"] = 2 * ar_j - 1 - n
+
+                        var_map_h = {k: v + 1 for k, v in var_map_no_h.items()}
+                        ih_a_bvars = {m: 1 + 2 * ar_j + ar_i - 1 - m for m in range(ar_i)}
+                        b_bvars = {n: 1 + 2 * ar_j - 1 - n for n in range(ar_j)}
+
+                        def _to_ast_h(sym_t: SymTerm) -> Term:
+                            return _sym_to_ast(sym_t, schema, var_map_h)
+
+                        def _solve_sub(
+                            cur_l: SymTerm,
+                            cur_r: SymTerm,
+                            cur_h: Term,
+                            tgt_l: SymTerm,
+                            tgt_r: SymTerm,
+                            depth: int = 0,
+                        ) -> Term | None:
+                            if depth > 6:
+                                return None
+                            if tgt_l == tgt_r:
+                                return apps(const(EQ_REFL_NAME, [1]), T, _to_ast_h(tgt_l))
+
+                            # Disjoint or matching constructors in hypothesis
+                            if cur_l[0] == "ctor" and cur_r[0] == "ctor":
+                                if cur_l[1] != cur_r[1]:
+                                    tgt_prop = apps(
+                                        const(EQ_NAME, [1]), T, _to_ast_h(tgt_l), _to_ast_h(tgt_r)
+                                    )
+                                    return _build_ctor_disjoint_proof(
+                                        schema, cur_l[1], _to_ast_h(cur_l), _to_ast_h(cur_r), cur_h, tgt_prop
+                                    )
+                                c_id = cur_l[1]
+                                l_args = cur_l[2]
+                                r_args = cur_r[2]
+                                if len(l_args) == 1:
+                                    h0 = _build_ctor_proj_proof(
+                                        schema, c_id, 0, _to_ast_h(cur_l), _to_ast_h(cur_r), cur_h
+                                    )
+                                    if h0 is not None:
+                                        res = _solve_sub(l_args[0], r_args[0], h0, tgt_l, tgt_r, depth + 1)
+                                        if res is not None:
+                                            return res
+                                elif len(l_args) == 2:
+                                    h0 = _build_ctor_proj_proof(
+                                        schema, c_id, 0, _to_ast_h(cur_l), _to_ast_h(cur_r), cur_h
+                                    )
+                                    h1 = _build_ctor_proj_proof(
+                                        schema, c_id, 1, _to_ast_h(cur_l), _to_ast_h(cur_r), cur_h
+                                    )
+                                    if (
+                                        h0 is not None
+                                        and h1 is not None
+                                        and tgt_l[0] == "ctor"
+                                        and tgt_r[0] == "ctor"
+                                        and tgt_l[1] == tgt_r[1]
+                                        and len(tgt_l[2]) == 2
+                                    ):
+                                        p0 = _solve_sub(
+                                            l_args[0], r_args[0], h0, tgt_l[2][0], tgt_r[2][0], depth + 1
+                                        )
+                                        p1 = _solve_sub(
+                                            l_args[1], r_args[1], h1, tgt_l[2][1], tgt_r[2][1], depth + 1
+                                        )
+                                        if p0 is not None and p1 is not None:
+                                            return apps(
+                                                const(CONGR_ARG2_NAME, [1, 1, 1]),
+                                                T,
+                                                T,
+                                                T,
+                                                const(schema.ctor_names[tgt_l[1]]),
+                                                _to_ast_h(tgt_l[2][0]),
+                                                _to_ast_h(tgt_r[2][0]),
+                                                _to_ast_h(tgt_l[2][1]),
+                                                _to_ast_h(tgt_r[2][1]),
+                                                p0,
+                                                p1,
+                                            )
+                                    if h0 is not None:
+                                        r0 = _solve_sub(l_args[0], r_args[0], h0, tgt_l, tgt_r, depth + 1)
+                                        if r0 is not None:
+                                            return r0
+                                    if h1 is not None:
+                                        r1 = _solve_sub(l_args[1], r_args[1], h1, tgt_l, tgt_r, depth + 1)
+                                        if r1 is not None:
+                                            return r1
+
+                            # Direct match with outer IH: cur_l == obs(a_m), cur_r == obs(b_n)
+                            for m in range(ar_i):
+                                am_s: SymTerm = ("var", f"a{m}")
+                                if cur_l == _sym_reduce(_obs_sym(am_s, y0), ops_map):
+                                    for n in range(ar_j):
+                                        bn_s: SymTerm = ("var", f"b{n}")
+                                        if cur_r == _sym_reduce(_obs_sym(bn_s, y0), ops_map):
+                                            phi_am = _sym_reduce(("op", phi_name, (am_s,)), ops_map)
+                                            phi_bn = _sym_reduce(("op", phi_name, (bn_s,)), ops_map)
+                                            if tgt_l == phi_am and tgt_r == phi_bn:
+                                                return apps(bvar(ih_a_bvars[m]), bvar(b_bvars[n]), cur_h)
+
+                            # Direct variable equality match: cur_l == tgt_l and cur_r == tgt_r
+                            if cur_l == tgt_l and cur_r == tgt_r:
+                                return cur_h
+                            # Apply phi congruence if tgt_l == phi(cur_l) and tgt_r == phi(cur_r)
+                            if (
+                                tgt_l == _sym_reduce(("op", phi_name, (cur_l,)), ops_map)
+                                and tgt_r == _sym_reduce(("op", phi_name, (cur_r,)), ops_map)
+                            ):
+                                return apps(
+                                    const(CONGR_ARG_NAME, [1, 1]),
+                                    T,
+                                    T,
+                                    const(phi_name),
+                                    _to_ast_h(cur_l),
+                                    _to_ast_h(cur_r),
+                                    cur_h,
+                                )
+
+                            # Peel matching unary constructor on target
+                            if (
+                                tgt_l[0] == "ctor"
+                                and tgt_r[0] == "ctor"
+                                and tgt_l[1] == tgt_r[1]
+                                and len(tgt_l[2]) == 1
+                            ):
+                                sub = _solve_sub(cur_l, cur_r, cur_h, tgt_l[2][0], tgt_r[2][0], depth + 1)
+                                if sub is not None:
+                                    return apps(
+                                        const(CONGR_ARG_NAME, [1, 1]),
+                                        T,
+                                        T,
+                                        const(schema.ctor_names[tgt_l[1]]),
+                                        _to_ast_h(tgt_l[2][0]),
+                                        _to_ast_h(tgt_r[2][0]),
+                                        sub,
+                                    )
+                            return None
+
+                        h_body = _solve_sub(obs_a, obs_b, bvar(0), phi_a, phi_b)
+                        if h_body is None:
+                            inner_ok = False
+                            break
+                        h_ty = apps(
+                            const(EQ_NAME, [1]),
+                            T,
+                            _sym_to_ast(obs_a, schema, var_map_no_h),
+                            _sym_to_ast(obs_b, schema, var_map_no_h),
+                        )
+                        inner_body_j = lam(h_ty, h_body, name="h")
+
+                    # Wrap inner_body_j in ar_j IH binders (M_b b_n) then ar_j arg binders (b_n : T)
+                    br_j = inner_body_j
+                    for n in range(ar_j - 1, -1, -1):
+                        # At this binder position, b_0..b_{ar_j-1} and ih_b_0..ih_b_{n-1} are in scope
+                        # M_b shifted by (ar_j + n) to account for b_0..b_{ar_j-1} and ih_0..ih_{n-1}
+                        # Actually b_n is at index (ar_j - 1 - n) + n = ar_j - 1!
+                        mb_shifted = shift_bvars(m_b, ar_j + n, 0)
+                        ih_ty_n = app(mb_shifted, bvar(ar_j - 1))
+                        br_j = lam(ih_ty_n, br_j, name=f"ih_b{n}")
+                    for n in range(ar_j - 1, -1, -1):
+                        br_j = lam(T, br_j, name=f"b{n}")
+                    inner_branches.append(br_j)
+
+                if not inner_ok:
+                    outer_ok = False
+                    break
+                body_i = apps(const(f"{schema.name}.rec", [0]), m_b, *inner_branches)
+
+            # Wrap body_i in ar_i IH binders (M_a a_m) then ar_i arg binders (a_m : T)
+            br_i = body_i
+            for m in range(ar_i - 1, -1, -1):
+                # m_a is closed; a_m is at index (ar_i - 1 - m) + m = ar_i - 1
+                ih_ty_m = app(m_a, bvar(ar_i - 1))
+                br_i = lam(ih_ty_m, br_i, name=f"ih_a{m}")
+            for m in range(ar_i - 1, -1, -1):
+                br_i = lam(T, br_i, name=f"a{m}")
+            outer_branches.append(br_i)
+
+        if not outer_ok:
+            continue
+
+        # Closed proof of ∀ (a b : T), Eq T (obs a) (obs b) -> Eq T (phi a) (phi b)
+        p_proof = apps(const(f"{schema.name}.rec", [0]), m_a, *outer_branches)
+
+        # Final proof: fun (a b : T) (h : ∀ y, Eq T (f a y) (f b y)) => p_proof a b (h y0_ast)
+        final_body = apps(p_proof, bvar(2), bvar(1), app(bvar(0), y0_ast))
+        final_proof = lam(T, lam(T, lam(obs_hyp_goal, final_body, name="h"), name="b"), name="a")
+        return goal_ast, final_proof, y0
+
+    return None
+
+
 def formalize_and_prove_concept(
     client: KernelClient,
     db: KnowledgeDB,
@@ -534,6 +991,28 @@ def formalize_and_prove_concept(
                 method="direct_congruence_from_factorization",
                 decl_ast_size=ast_size(cong_goal) + ast_size(cong_pf),
             )
+
+        # 2b. Reverse-Direction Observational Equivalence (zero-axiom F1 biconditional)
+        rev_res = prove_reverse_observational_equivalence(schema, op, phi_op, partition)
+        if rev_res is not None:
+            rev_goal, rev_pf, _probe_sym = rev_res
+            rev_name = f"MG.Concept.RevEquiv_{concept_id:04d}"
+            res_rev = client.check_decl(prove_decl(rev_name, rev_goal, rev_pf), commit=True)
+            if res_rev.get("ok") and not res_rev.get("used_axioms"):
+                db.record_declaration(
+                    "theorem", rev_name, rev_goal, value_ast=rev_pf, used_axioms=[], origin="abstraction"
+                )
+                laws["rev_equiv"] = ConceptLaw(
+                    kind="rev_equiv",
+                    name=rev_name,
+                    num_vars=2,
+                    goal_ast=rev_goal,
+                    proof_ast=rev_pf,
+                    lhs_sym=None,
+                    rhs_sym=None,
+                    method="double_induction_ctor_inj_disj",
+                    decl_ast_size=ast_size(rev_goal) + ast_size(rev_pf),
+                )
 
     # 3. Idempotence & Image Reduction / Invariance Laws
     _try_prove_eq_law("idem", "Idem", 1, ("op", phi_name, (phi_v0,)), phi_v0)
@@ -942,6 +1421,166 @@ def generate_heldout_equations(
     return out
 
 
+# ---------------------------------------------------------------------------
+# 5b. Transitive Dependency-Closure MDL Accounting (v4.1 Fix 1 — §2.4)
+# ---------------------------------------------------------------------------
+
+
+def _collect_ast_consts(node: Term | None) -> set[str]:
+    """Collect all constant names referenced in a Term AST (handles both ``tag`` and ``kind``)."""
+    if node is None:
+        return set()
+    found: set[str] = set()
+
+    def _walk(cur: Any) -> None:
+        if not isinstance(cur, Mapping):
+            return
+        tag = cur.get("tag") or cur.get("kind")
+        if tag == "const":
+            name = cur.get("name")
+            if isinstance(name, str):
+                found.add(name)
+        elif tag == "app":
+            _walk(cur.get("fn"))
+            _walk(cur.get("arg"))
+        elif tag in ("lam", "forall"):
+            _walk(cur.get("binderType"))
+            _walk(cur.get("body"))
+        elif tag == "let":
+            _walk(cur.get("type"))
+            _walk(cur.get("val"))
+            _walk(cur.get("body"))
+
+    _walk(node)
+    return found
+
+
+def build_decl_lookup(db: KnowledgeDB) -> dict[str, tuple[Term, Term | None]]:
+    """Build a ``name -> (type_ast, value_ast)`` lookup dictionary from ``KnowledgeDB``."""
+    lookup: dict[str, tuple[Term, Term | None]] = {}
+    for rec in db.list_declarations():
+        name = rec.get("name")
+        if isinstance(name, str) and rec.get("type_ast") is not None:
+            lookup[name] = (rec["type_ast"], rec.get("value_ast"))
+    return lookup
+
+
+def build_shared_base_names(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    db: KnowledgeDB | None = None,
+) -> frozenset[str]:
+    """Build the set of shared base constants excluded identically from BOTH baseline
+    and concept dependency-closure MDL:
+      - F1 foundation constants & foundation equality helpers (``origin == 'foundation'``)
+      - Target inductive type ``T``, its recursor ``T.rec``, and its constructors
+      - Target binary operation ``op.name``
+    """
+    shared: set[str] = {
+        schema.name,
+        f"{schema.name}.rec",
+        *schema.ctor_names,
+        op.name,
+        EQ_NAME,
+        EQ_REFL_NAME,
+        EQ_REC_NAME,
+        EQ_SYMM_NAME,
+        EQ_TRANS_NAME,
+        CONGR_ARG_NAME,
+        CONGR_ARG2_NAME,
+        "MG.F1.True",
+        "MG.F1.True.intro",
+        "MG.F1.True.rec",
+        "MG.F1.False",
+        "MG.F1.False.rec",
+        "MG.F1.And",
+        "MG.F1.And.intro",
+        "MG.F1.And.rec",
+        "MG.F1.Or",
+        "MG.F1.Or.inl",
+        "MG.F1.Or.inr",
+        "MG.F1.Or.rec",
+        "MG.F1.Not",
+        "MG.F1.Exists",
+        "MG.F1.Exists.intro",
+        "MG.F1.Exists.rec",
+    }
+    if db is not None:
+        for rec in db.list_declarations():
+            if rec.get("origin") == "foundation" and isinstance(rec.get("name"), str):
+                shared.add(rec["name"])
+    return frozenset(shared)
+
+
+def compute_transitive_dep_closure_mdl(
+    proof_decls: Sequence[tuple[Term, Term] | Mapping[str, Any]],
+    all_decls_by_name: Mapping[str, tuple[Term, Term | None] | Mapping[str, Any]],
+    shared_base_names: AbstractSet[str],
+) -> dict[str, Any]:
+    """Compute exact transitive dependency-closure AST MDL for a set of proof declarations.
+
+    Traverses every ``const`` reference inside each proof declaration's type and value,
+    and recursively inside every referenced declaration's type and value, computing the
+    exact deduplicated transitive dependency closure ``Dep*(P) \\ shared_base_names``.
+
+    Sums ``ast_size(type) + ast_size(value)`` for every proof declaration in ``proof_decls``
+    plus every deduplicated declaration in ``Dep*(P) \\ shared_base_names``.
+    """
+    proofs_ast = 0
+    worklist: list[str] = []
+    self_names: set[str] = set()
+
+    for item in proof_decls:
+        if isinstance(item, Mapping):
+            t_ast = item["type_ast"]
+            v_ast = item.get("value_ast")
+            nm = item.get("name")
+            if isinstance(nm, str):
+                self_names.add(nm)
+        else:
+            t_ast, v_ast = item
+        proofs_ast += ast_size(t_ast) + (ast_size(v_ast) if v_ast is not None else 0)
+        for cname in _collect_ast_consts(t_ast) | _collect_ast_consts(v_ast):
+            worklist.append(cname)
+
+    visited: set[str] = set()
+    dep_closure_names: list[str] = []
+    dep_closure_ast = 0
+
+    while worklist:
+        cname = worklist.pop()
+        if (
+            cname in visited
+            or cname in self_names
+            or cname in shared_base_names
+            or cname.startswith("MG.F1.")
+        ):
+            continue
+        visited.add(cname)
+        entry = all_decls_by_name.get(cname)
+        if entry is None:
+            continue
+        if isinstance(entry, Mapping):
+            d_type = entry["type_ast"]
+            d_val = entry.get("value_ast")
+        else:
+            d_type, d_val = entry
+        dep_closure_names.append(cname)
+        dep_closure_ast += ast_size(d_type) + (ast_size(d_val) if d_val is not None else 0)
+        for ref in _collect_ast_consts(d_type) | _collect_ast_consts(d_val):
+            if ref not in visited:
+                worklist.append(ref)
+
+    dep_closure_names.sort()
+    return {
+        "proofs_ast": proofs_ast,
+        "dep_closure_ast": dep_closure_ast,
+        "total_mdl_ast": proofs_ast + dep_closure_ast,
+        "dep_closure_names": dep_closure_names,
+        "num_deps": len(dep_closure_names),
+    }
+
+
 def evaluate_concept_utility(
     client: KernelClient,
     db: KnowledgeDB,
@@ -994,6 +1633,12 @@ def evaluate_concept_utility(
     baseline_total_ast = 0
     concept_total_ast_on_baseline_set = 0
     concept_total_ast_on_concept_set = 0
+
+    # Proof declaration lists for exact transitive dependency-closure MDL (v4.1 §2.4)
+    baseline_proof_decls: list[tuple[Term, Term]] = []
+    concept_fallback_proof_decls: list[tuple[Term, Term]] = []
+    ind_shared_proof_decls: list[tuple[Term, Term]] = []
+    concept_shared_ind_proof_decls: list[tuple[Term, Term]] = []
 
     per_eq_details: list[dict[str, Any]] = []
 
@@ -1064,20 +1709,26 @@ def evaluate_concept_utility(
             cond_concept_plus_ind += 1
 
         # MDL accounting
-        if ok_a and sz_a is not None and ok_c and sz_c is not None:
+        if ok_a and sz_a is not None and pf_a is not None and ok_c and sz_c is not None and pf_c is not None:
             shared_vs_ind_count += 1
             ind_proof_ast_on_shared += sz_a
             concept_proof_ast_on_shared_ind += sz_c
+            ind_shared_proof_decls.append((eq.goal_ast, pf_a))
+            concept_shared_ind_proof_decls.append((eq.goal_ast, pf_c))
 
-        if ok_b and sz_b is not None:
+        if ok_b and sz_b is not None and pf_b is not None:
             baseline_total_ast += goal_sz + sz_b
-            if ok_c and sz_c is not None:
+            baseline_proof_decls.append((eq.goal_ast, pf_b))
+            if ok_c and sz_c is not None and pf_c is not None:
                 compressed_count += 1
                 baseline_proof_ast_on_shared += sz_b
                 concept_proof_ast_on_shared += sz_c
                 concept_total_ast_on_baseline_set += goal_sz + min(sz_b, sz_c)
+                chosen_pf = pf_c if sz_c <= sz_b else pf_b
+                concept_fallback_proof_decls.append((eq.goal_ast, chosen_pf))
             else:
                 concept_total_ast_on_baseline_set += goal_sz + sz_b
+                concept_fallback_proof_decls.append((eq.goal_ast, pf_b))
 
         if ok_c and sz_c is not None:
             concept_total_ast_on_concept_set += goal_sz + sz_c
@@ -1098,13 +1749,41 @@ def evaluate_concept_utility(
             }
         )
 
+    # Exact Transitive Dependency-Closure MDL (v4.1 Fix 1 — §2.4)
+    all_decls_lookup = build_decl_lookup(db)
+    shared_base = build_shared_base_names(schema, op, db)
+    baseline_dep_mdl = compute_transitive_dep_closure_mdl(
+        baseline_proof_decls, all_decls_lookup, shared_base
+    )
+    concept_fallback_dep_mdl = compute_transitive_dep_closure_mdl(
+        concept_fallback_proof_decls, all_decls_lookup, shared_base
+    )
+    ind_shared_dep_mdl = compute_transitive_dep_closure_mdl(
+        ind_shared_proof_decls, all_decls_lookup, shared_base
+    )
+    concept_shared_ind_dep_mdl = compute_transitive_dep_closure_mdl(
+        concept_shared_ind_proof_decls, all_decls_lookup, shared_base
+    )
+
+    # Sanity invariant: if ConceptOnly proves 0 equations, Concept+Fallback CANNOT beat baseline MDL
+    if cond_concept_only == 0:
+        assert concept_fallback_dep_mdl["total_mdl_ast"] >= baseline_dep_mdl["total_mdl_ast"], (
+            f"MDL sanity invariant violated: concept_fallback={concept_fallback_dep_mdl['total_mdl_ast']} "
+            f"< baseline={baseline_dep_mdl['total_mdl_ast']} when cond_concept_only == 0"
+        )
+
     n_eqs = len(heldout_eqs)
     gross_savings_vs_ind_only = ind_proof_ast_on_shared - concept_proof_ast_on_shared_ind
     gross_proof_savings = baseline_proof_ast_on_shared - concept_proof_ast_on_shared
-    baseline_lib_with_lemmas_ast = baseline_lemmas_overhead_ast + baseline_total_ast
-    concept_lib_total_on_baseline = concept.overhead_ast_size + concept_total_ast_on_baseline_set
+    baseline_lib_with_lemmas_ast = baseline_dep_mdl["total_mdl_ast"]
+    concept_lib_total_on_baseline = concept_fallback_dep_mdl["total_mdl_ast"]
     net_mdl_delta = baseline_lib_with_lemmas_ast - concept_lib_total_on_baseline
-    net_mdl_delta_no_base_overhead = baseline_total_ast - concept_lib_total_on_baseline
+    net_mdl_delta_vs_ind_shared = (
+        ind_shared_dep_mdl["total_mdl_ast"] - concept_shared_ind_dep_mdl["total_mdl_ast"]
+    )
+    net_mdl_delta_no_base_overhead = baseline_total_ast - (
+        concept.overhead_ast_size + concept_total_ast_on_baseline_set
+    )
     mdl_ratio = (
         round(concept_lib_total_on_baseline / baseline_lib_with_lemmas_ast, 4)
         if baseline_lib_with_lemmas_ast > 0
@@ -1157,6 +1836,11 @@ def evaluate_concept_utility(
         "net_mdl_delta_ast": net_mdl_delta,
         "net_mdl_delta_no_base_overhead_ast": net_mdl_delta_no_base_overhead,
         "mdl_ratio": mdl_ratio,
+        "dep_closure_baseline": baseline_dep_mdl,
+        "dep_closure_concept_fallback": concept_fallback_dep_mdl,
+        "dep_closure_ind_shared": ind_shared_dep_mdl,
+        "dep_closure_concept_shared_ind": concept_shared_ind_dep_mdl,
+        "net_mdl_delta_vs_ind_shared_ast": net_mdl_delta_vs_ind_shared,
         "next_eval_thm_id": next_id,
         "equations": per_eq_details,
     }

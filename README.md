@@ -4,8 +4,8 @@
 
 Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mathlib`）・事前学習済みモデル・分野固有の法則テンプレートを与えず、`prelude` のみの最小依存型理論カーネル（`Foundation-0` / `Foundation-1`）の上で、**演算合成・自動補題発見と一般化・横断的抽象理論形成・未見構造への転移・外発的 Lean 受理信号のみによる探索順序学習**が成立する条件とその限界を検証する実験基盤です。
 
-- **統合論文ドラフト (v4.0)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
-- **v3.3 → v4.0 実装ロードマップ・スナップショット**: [docs/PLAN_v4_ROADMAP.md](docs/PLAN_v4_ROADMAP.md) / [docs/snapshots/v4_0_2026-12-14/](docs/snapshots/v4_0_2026-12-14/)
+- **統合論文ドラフト (v4.1 — Rigor & Unbiased Edition)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
+- **v3.3 → v4.1 ロードマップ・スナップショット**: [docs/PLAN_v4_ROADMAP.md](docs/PLAN_v4_ROADMAP.md) / [docs/snapshots/v4_0_2026-12-14/](docs/snapshots/v4_0_2026-12-14/) / [docs/snapshots/v4_1_2026-12-14/](docs/snapshots/v4_1_2026-12-14/)
 - **最新実験統合レポート (v3 / v3.1)**: [docs/REPORT_OVERNIGHT_v3.md](docs/REPORT_OVERNIGHT_v3.md)
 - **厳格探索仕様・知識境界**: [docs/PLAN_STRICT_DISCOVERY.md](docs/PLAN_STRICT_DISCOVERY.md) / [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md)
 - **初期設計仕様 (v0.1)**: [docs/DESIGN_v0.1.md](docs/DESIGN_v0.1.md)
@@ -56,8 +56,8 @@ cd ..
 ### 2. コアテストの実行
 
 ```powershell
-# 無限帰納型 Reality-C・非還元性監査・CEGAR・v4.0 概念発明/Prop関係/ベースラインテスト
-uv run pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py tests/test_concept_invention.py tests/test_v40_prop_and_ishom.py tests/test_v40_baselines.py -q
+# 無限帰納型 Reality-C・非還元性監査・CEGAR・v4.0/v4.1 全検証テスト
+uv run pytest tests/test_strict_discovery.py tests/test_infinite_inductive.py tests/test_overnight_v3_components.py tests/test_concept_invention.py tests/test_v40_prop_and_ishom.py tests/test_v40_baselines.py tests/test_v41_general_prop.py tests/test_v41_higher_order.py -q
 ```
 
 ### 3. 主要実験の再現コマンド
