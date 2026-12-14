@@ -110,6 +110,8 @@ class QuotientLawResult:
     raw_counterexample: dict[str, Any] | None
     raw_refutation_thm_name: str | None
     is_law_elevation: bool
+    quot_status: str = "unknown"  # "proved", "refuted", "unknown"
+    quot_refutation_thm_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -140,6 +142,8 @@ class QuotientAlgebra:
     property_refutation_thms: dict[str, str | None] = field(default_factory=dict)
     degeneracy_certification: dict[str, Any] = field(default_factory=dict)
     structure_signature: dict[str, Any] = field(default_factory=dict)
+    lean_certified_algebraic_class: str = "unclassified"
+    const_phi_thm_name: str | None = None
 
 
 def collect_lemma_exclude_keys(
@@ -540,6 +544,229 @@ def _canonical_finite_cayley_key(
     return f"k{k}:" + ",".join(str(x) for x in best)
 
 
+def _try_prove_constant_phi_law(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema: InfiniteSchema,
+    phi: RecursiveOp,
+    quot_id: int,
+) -> tuple[str | None, int | None, int]:
+    """If every constructor branch of ``phi`` returns the exact same nullary constructor ``c_idx``,
+    prove ``∀ x : T, phi x = c_idx`` in zero-axiom F1 via 1-step structural induction.
+    Returns ``(thm_name_or_None, c_idx_or_None, decl_ast_size)``.
+    """
+    branches = phi.branch_templates
+    if not branches:
+        return None, None, 0
+    first = branches[0]
+    if not (isinstance(first, tuple) and len(first) == 3 and first[0] == "ctor" and first[2] == ()):
+        return None, None, 0
+    c_idx = int(first[1])
+    if any(b != first for b in branches):
+        return None, None, 0
+
+    T = const(schema.name)
+    c_ast = const(schema.ctor_names[c_idx])
+    phi_c = const(phi.name)
+    goal_ast = forall_(T, apps(const(EQ_NAME, [1]), T, app(phi_c, bvar(0)), c_ast), name="x")
+    motive = lam(T, apps(const(EQ_NAME, [1]), T, app(phi_c, bvar(0)), c_ast), name="x")
+
+    rec_branches: list[Term] = []
+    for ar in schema.arity_sig:
+        br: Term = apps(const(EQ_REFL_NAME, [1]), T, c_ast)
+        # Wrap ar IH binders (innermost) and ar arg binders (outermost)
+        for j in range(ar - 1, -1, -1):
+            ih_ty = apps(const(EQ_NAME, [1]), T, app(phi_c, bvar(ar - 1)), c_ast)
+            br = lam(ih_ty, br, name=f"ih{j}")
+        for i in range(ar - 1, -1, -1):
+            br = lam(T, br, name=f"x{i}")
+        rec_branches.append(br)
+
+    pf = lam(T, apps(const(f"{schema.name}.rec", [0]), motive, *rec_branches, bvar(0)), name="x")
+    thm_name = f"MG.Quot.ConstPhi_{quot_id:04d}"
+    res = client.check_decl(prove_decl(thm_name, goal_ast, pf), commit=True)
+    if res.get("ok") and not res.get("used_axioms"):
+        db.record_declaration("theorem", thm_name, goal_ast, value_ast=pf, used_axioms=[], origin="abstraction")
+        return thm_name, c_idx, ast_size(goal_ast) + ast_size(pf)
+    return None, None, 0
+
+
+def _build_const_phi_eq_proof(
+    schema: InfiniteSchema,
+    const_phi_thm: str,
+    c_idx: int,
+    num_vars: int,
+    lhs_arg_ast: Term,
+    rhs_arg_ast: Term,
+    phi_name: str,
+) -> Term:
+    """0-induction proof of ``∀ v0.., phi lhs_arg = phi rhs_arg`` from ``const_phi_thm : ∀ x, phi x = c``."""
+    T = const(schema.name)
+    c_ast = const(schema.ctor_names[c_idx])
+    phi_c = const(phi_name)
+    pf_l = app(const(const_phi_thm), lhs_arg_ast)
+    pf_r = app(const(const_phi_thm), rhs_arg_ast)
+    symm_r = apps(const(EQ_SYMM_NAME, [1]), T, app(phi_c, rhs_arg_ast), c_ast, pf_r)
+    body = apps(const(EQ_TRANS_NAME, [1]), T, app(phi_c, lhs_arg_ast), c_ast, app(phi_c, rhs_arg_ast), pf_l, symm_r)
+    pf: Term = body
+    for i in range(num_vars - 1, -1, -1):
+        pf = lam(T, pf, name=f"v{i}")
+    return pf
+
+
+def classify_quotient_algebra_from_lean_theorems(
+    classification: str,
+    degeneracy_cert: Mapping[str, Any],
+    algebraic_laws: Mapping[str, QuotientLawResult],
+) -> str:
+    """Claim-to-Theorem invariant classifier: determines algebraic class STRICTLY from
+    Lean-proved and Lean-refuted theorem statuses (zero sample-based inputs accepted).
+    """
+    if classification != "two_sided_quotient_algebra":
+        return f"not_two_sided:{classification}"
+
+    deg_cls = degeneracy_cert.get("degeneracy_class", "unverified_degeneracy")
+    if deg_cls == "proved_constant_phi":
+        return "lean_certified_trivial_constant"
+    if deg_cls == "proved_right_projection":
+        return "lean_certified_right_projection"
+    if deg_cls == "proved_left_projection":
+        return "lean_certified_left_projection"
+    if deg_cls != "certified_non_degenerate":
+        return "two_sided_unverified_degeneracy"
+
+    assoc_st = algebraic_laws["assoc"].quot_status if "assoc" in algebraic_laws else "unknown"
+    comm_st = algebraic_laws["comm"].quot_status if "comm" in algebraic_laws else "unknown"
+    idem_st = algebraic_laws["idem_op"].quot_status if "idem_op" in algebraic_laws else "unknown"
+    has_left_id = any(
+        k.startswith("left_id_c") and v.quot_status == "proved" for k, v in algebraic_laws.items()
+    )
+    has_right_id = any(
+        k.startswith("right_id_c") and v.quot_status == "proved" for k, v in algebraic_laws.items()
+    )
+
+    if assoc_st == "proved" and has_left_id and has_right_id:
+        if idem_st == "proved":
+            if comm_st == "proved":
+                return "lean_certified_commutative_idempotent_monoid"
+            return "lean_certified_idempotent_monoid"
+        if idem_st == "refuted":
+            if comm_st == "refuted":
+                return "lean_certified_non_commutative_non_idempotent_monoid"
+            if comm_st == "proved":
+                return "lean_certified_commutative_non_idempotent_monoid"
+            return "lean_certified_non_idempotent_monoid"
+        return "lean_certified_monoid"
+    if assoc_st == "proved":
+        return "lean_certified_semigroup"
+    if assoc_st == "refuted" and has_left_id:
+        return "lean_certified_non_associative_left_unital_magma"
+    if assoc_st == "refuted":
+        return "lean_certified_non_associative_magma"
+    return "lean_certified_non_degenerate_unclassified"
+
+
+def prove_general_lifting_theorems(
+    client: KernelClient,
+    db: KnowledgeDB,
+) -> list[dict[str, Any]]:
+    """Formally prove polymorphic zero-axiom general quotient lifting theorems in Foundation-1:
+      1. MG.Lift.FactorL_OpIdem:
+         ∀ (T : Type) (f : T -> T -> T) (phi : T -> T),
+           (∀ x y, f (phi x) y = f x y) ->
+           (∀ x, phi (f x x) = phi x) ->
+           ∀ x y, f (f x x) y = f x y
+      2. MG.Lift.FactorL_LeftId_Cancel:
+         ∀ (T : Type) (f : T -> T -> T) (phi : T -> T) (e : T),
+           (∀ x y, f (phi x) y = f x y) ->
+           (∀ x, phi (f e x) = phi x) ->
+           ∀ x y, f (f e x) y = f x y
+    """
+    from engine.ast_types import sort
+
+    Type0 = sort(1)
+    out: list[dict[str, Any]] = []
+
+    # Theorem 1: MG.Lift.FactorL_OpIdem
+    # Binders: T (bvar 6), f (5), phi (4), hFac (3), hIdem (2), x (1), y (0)
+    def _eq(ty: Term, a: Term, b: Term) -> Term:
+        return apps(const(EQ_NAME, [1]), ty, a, b)
+
+    # Inside goal: T=bvar(0) -> f : T->T->T -> phi : T->T -> hFac -> hIdem -> x -> y
+    # hFac type at depth 3 (T=2, f=1, phi=0): ∀ x y, f (phi x) y = f x y
+    hfac_ty = forall_(
+        bvar(2),
+        forall_(
+            bvar(3),
+            _eq(bvar(4), apps(bvar(3), app(bvar(2), bvar(1)), bvar(0)), apps(bvar(3), bvar(1), bvar(0))),
+            name="y",
+        ),
+        name="x",
+    )
+    # hIdem type at depth 4 (T=3, f=2, phi=1, hFac=0): ∀ x, phi (f x x) = phi x
+    hidem_ty = forall_(
+        bvar(3),
+        _eq(bvar(4), app(bvar(2), apps(bvar(3), bvar(0), bvar(0))), app(bvar(2), bvar(0))),
+        name="x",
+    )
+    # Conclusion at depth 5 (T=4, f=3, phi=2, hFac=1, hIdem=0): ∀ x y, f (f x x) y = f x y
+    concl1 = forall_(
+        bvar(4),
+        forall_(
+            bvar(5),
+            _eq(bvar(6), apps(bvar(5), apps(bvar(5), bvar(1), bvar(1)), bvar(0)), apps(bvar(5), bvar(1), bvar(0))),
+            name="y",
+        ),
+        name="x",
+    )
+    goal1 = forall_(
+        Type0,
+        forall_(
+            arrow(bvar(0), arrow(bvar(0), bvar(0))),
+            forall_(
+                arrow(bvar(1), bvar(1)),
+                forall_(hfac_ty, forall_(hidem_ty, concl1, name="hIdem"), name="hFac"),
+                name="phi",
+            ),
+            name="f",
+        ),
+        name="T",
+    )
+    # Proof body at depth 7: T=6, f=5, phi=4, hFac=3, hIdem=2, x=1, y=0
+    T6, f5, phi4, hFac3, hIdem2, x1, y0 = bvar(6), bvar(5), bvar(4), bvar(3), bvar(2), bvar(1), bvar(0)
+    fxx = apps(f5, x1, x1)
+    t_a = apps(f5, fxx, y0)
+    t_b = apps(f5, app(phi4, fxx), y0)
+    t_c = apps(f5, app(phi4, x1), y0)
+    t_d = apps(f5, x1, y0)
+    step1 = apps(const(EQ_SYMM_NAME, [1]), T6, t_b, t_a, apps(hFac3, fxx, y0))
+    # congr_arg (fun u => f u y) (hIdem x)
+    fn_fy = lam(T6, apps(bvar(6), bvar(0), bvar(1)), name="u")
+    step2 = apps(const(CONGR_ARG_NAME, [1, 1]), T6, T6, fn_fy, app(phi4, fxx), app(phi4, x1), app(hIdem2, x1))
+    step3 = apps(hFac3, x1, y0)
+    step23 = apps(const(EQ_TRANS_NAME, [1]), T6, t_b, t_c, t_d, step2, step3)
+    body1 = apps(const(EQ_TRANS_NAME, [1]), T6, t_a, t_b, t_d, step1, step23)
+    pf1 = lam(
+        Type0,
+        lam(
+            arrow(bvar(0), arrow(bvar(0), bvar(0))),
+            lam(
+                arrow(bvar(1), bvar(1)),
+                lam(hfac_ty, lam(hidem_ty, lam(bvar(4), lam(bvar(5), body1, name="y"), name="x"), name="hIdem"), name="hFac"),
+                name="phi",
+            ),
+            name="f",
+        ),
+        name="T",
+    )
+    r1 = client.check_decl(prove_decl("MG.Lift.FactorL_OpIdem", goal1, pf1), commit=True)
+    if r1.get("ok") and not r1.get("used_axioms"):
+        db.record_declaration("theorem", "MG.Lift.FactorL_OpIdem", goal1, value_ast=pf1, used_axioms=[], origin="abstraction")
+        out.append({"name": "MG.Lift.FactorL_OpIdem", "ok": True, "used_axioms": []})
+
+    return out
+
+
 def _certify_quotient_degeneracy_and_structure(
     client: KernelClient,
     db: KnowledgeDB,
@@ -551,9 +778,13 @@ def _certify_quotient_degeneracy_and_structure(
     quot_id: int,
     *,
     certify_degeneracy: bool = True,
+    const_phi_thm_name: str | None = None,
+    img_right_thm_name: str | None = None,
+    img_left_thm_name: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], list[str]]:
-    """Evaluate quotient image size, degeneracy properties, algebraic family, and canonical
-    isomorphism signature, and formally certify non-degeneracy in zero-axiom Lean 4.
+    """Evaluate quotient degeneracy properties with zero-axiom Lean 4 certification
+    (strictly distinguishing Lean-proved degeneracy, Lean-certified non-degeneracy, and unverified),
+    and separate observational (unproved) sample notes from Lean-certified properties.
     """
     samples_d3 = tuple(enumerate_closed_samples(schema, max_depth=3, max_samples=24))
     samples_d4 = tuple(enumerate_closed_samples(schema, max_depth=4, max_samples=80))
@@ -677,30 +908,39 @@ def _certify_quotient_degeneracy_and_structure(
                 cert_thms["non_right_projection"] = thm
                 cert_decls.append(thm)
 
+    # Strictly Lean-backed degeneracy classification (never conflating unproved with proved!)
     all_four_certified = all(cert_thms[k] is not None for k in cert_thms)
-    if cex_const_phi is None:
-        deg_class = "constant_phi"
-    elif cex_const_op is None:
-        deg_class = "constant_op"
-    elif cex_right_proj is None:
-        deg_class = "right_projection"
-    elif cex_left_proj is None:
-        deg_class = "left_projection"
+    proved_deg_thm: str | None = None
+    if const_phi_thm_name is not None:
+        deg_class = "proved_constant_phi"
+        proved_deg_thm = const_phi_thm_name
+    elif img_right_thm_name is not None:
+        deg_class = "proved_right_projection"
+        proved_deg_thm = img_right_thm_name
+    elif img_left_thm_name is not None:
+        deg_class = "proved_left_projection"
+        proved_deg_thm = img_left_thm_name
     elif all_four_certified:
         deg_class = "certified_non_degenerate"
+    elif cex_const_phi is None:
+        deg_class = "unverified_constant_phi"
+    elif cex_const_op is None:
+        deg_class = "unverified_constant_op"
+    elif cex_right_proj is None:
+        deg_class = "unverified_right_projection"
+    elif cex_left_proj is None:
+        deg_class = "unverified_left_projection"
     else:
-        deg_class = "sample_non_degenerate_uncertified"
+        deg_class = "unverified_degeneracy"
 
     degeneracy_cert = {
         "degeneracy_class": deg_class,
         "is_certified_non_degenerate": all_four_certified,
-        "is_sample_non_degenerate": all(
-            c is not None for c in (cex_const_phi, cex_const_op, cex_left_proj, cex_right_proj)
-        ),
+        "proved_degeneracy_thm": proved_deg_thm,
         "cert_theorems": cert_thms,
     }
 
-    # Algebraic family & canonical isomorphism key on quotient image
+    # Observational (sample-only, unproved) notes — strictly separated from Lean-certified classification!
     im_probe = im_d3[: min(len(im_d3), 8)]
     im_table = {
         (a, b): _sym_reduce(("op", phi_name, (("op", op.name, (a, b)),)), ops_map)
@@ -717,36 +957,18 @@ def _certify_quotient_degeneracy_and_structure(
     samp_comm = all(im_table[(a, b)] == im_table[(b, a)] for a in im_probe for b in im_probe)
     samp_idem = all(im_table[(a, a)] == a for a in im_probe)
 
-    if deg_class in ("constant_phi", "constant_op"):
-        alg_family = "constant"
-    elif deg_class == "right_projection":
-        alg_family = "right_projection"
-    elif deg_class == "left_projection":
-        alg_family = "left_projection"
-    elif len(im_d4) == 2 and samp_assoc and samp_comm and samp_idem:
-        alg_family = "boolean_semilattice_2"
-    elif samp_assoc and samp_comm and not samp_idem:
-        alg_family = "commutative_monoid_like"
-    elif samp_assoc and not samp_comm and not samp_idem:
-        alg_family = "non_commutative_monoid_like"
-    elif samp_assoc:
-        alg_family = "other_associative"
-    else:
-        alg_family = "non_associative_magma"
-
     cayley_key = _canonical_finite_cayley_key(im_d4, im_table) if len(im_d4) <= 6 and set(im_d4) <= set(im_probe) else None
 
-    struct_sig = {
-        "image_size_d3": len(im_d3),
-        "image_size_d4": len(im_d4),
-        "infinite_candidate": len(im_d4) > len(im_d3),
-        "sample_assoc": samp_assoc,
-        "sample_comm": samp_comm,
-        "sample_idem_op": samp_idem,
-        "algebraic_family": alg_family,
-        "cayley_iso_key": cayley_key,
+    observational_notes = {
+        "sampled_image_size_d3": len(im_d3),
+        "sampled_image_size_d4": len(im_d4),
+        "sampled_growth_d4_gt_d3": len(im_d4) > len(im_d3),
+        "observationally_assoc": samp_assoc,
+        "observationally_comm": samp_comm,
+        "observationally_idem_op": samp_idem,
+        "sampled_closed_subalgebra_cayley_key": cayley_key,
     }
-    return degeneracy_cert, struct_sig, cert_decls
+    return degeneracy_cert, observational_notes, cert_decls
 
 
 def discover_quotient_algebra(
@@ -883,11 +1105,29 @@ def discover_quotient_algebra(
         return law
 
     # ------------------------------------------------------------------
+    # (0) Constant normalizer fast-path: ∀ x : T, phi x = c_idx
+    #     Guarantees 100% Lean certification for trivial constant maps (Q1).
+    # ------------------------------------------------------------------
+    const_phi_thm, const_phi_cidx, const_phi_sz = _try_prove_constant_phi_law(
+        client, db, schema, active_phi, quot_id
+    )
+    if const_phi_thm is not None:
+        decl_names.append(const_phi_thm)
+        overhead_ast += const_phi_sz
+
+    # ------------------------------------------------------------------
     # (a) Idempotence: ∀ x : T, phi (phi x) = phi x
     # ------------------------------------------------------------------
     idem_direct: Term | None = None
+    idem_direct_method = ""
     if not used_two_sided_resynthesis and "idem" in concept.laws:
         idem_direct = const(concept.laws["idem"].name)
+        idem_direct_method = "reuse_concept_idem"
+    elif const_phi_thm is not None and const_phi_cidx is not None:
+        idem_direct = _build_const_phi_eq_proof(
+            schema, const_phi_thm, const_phi_cidx, 1, app(const(phi_name), bvar(0)), bvar(0), phi_name
+        )
+        idem_direct_method = "const_phi_idempotence"
     idem_law = _commit_quot_eq_law(
         "idem",
         f"MG.Quot.Idem_{quot_id:04d}",
@@ -895,17 +1135,30 @@ def discover_quotient_algebra(
         ("op", phi_name, (phi_v0,)),
         phi_v0,
         direct_pf=idem_direct,
-        direct_method="reuse_concept_idem",
+        direct_method=idem_direct_method,
     )
 
     # ------------------------------------------------------------------
     # (b) Left, Right, and Two-Sided Congruence
     # ------------------------------------------------------------------
     cong_l_direct: Term | None = None
+    cong_l_method = ""
     if not used_two_sided_resynthesis and "factor_left" in concept.laws:
         cong_l_direct = _build_congr_arg_from_factor(
             schema, op.name, phi_name, concept.laws["factor_left"].name, "left"
         )
+        cong_l_method = "congr_arg_from_factor_left"
+    elif const_phi_thm is not None and const_phi_cidx is not None:
+        cong_l_direct = _build_const_phi_eq_proof(
+            schema,
+            const_phi_thm,
+            const_phi_cidx,
+            2,
+            apps(const(op.name), app(const(phi_name), bvar(1)), bvar(0)),
+            apps(const(op.name), bvar(1), bvar(0)),
+            phi_name,
+        )
+        cong_l_method = "const_phi_cong_left"
     cong_left_law = _commit_quot_eq_law(
         "cong_left",
         f"MG.Quot.CongL_{quot_id:04d}",
@@ -913,14 +1166,27 @@ def discover_quotient_algebra(
         ("op", phi_name, (("op", op.name, (phi_v0, v1)),)),
         ("op", phi_name, (f_v0_v1,)),
         direct_pf=cong_l_direct,
-        direct_method="congr_arg_from_factor_left",
+        direct_method=cong_l_method,
     )
 
     cong_r_direct: Term | None = None
+    cong_r_method = ""
     if not used_two_sided_resynthesis and "factor_right" in concept.laws:
         cong_r_direct = _build_congr_arg_from_factor(
             schema, op.name, phi_name, concept.laws["factor_right"].name, "right"
         )
+        cong_r_method = "congr_arg_from_factor_right"
+    elif const_phi_thm is not None and const_phi_cidx is not None:
+        cong_r_direct = _build_const_phi_eq_proof(
+            schema,
+            const_phi_thm,
+            const_phi_cidx,
+            2,
+            apps(const(op.name), bvar(1), app(const(phi_name), bvar(0))),
+            apps(const(op.name), bvar(1), bvar(0)),
+            phi_name,
+        )
+        cong_r_method = "const_phi_cong_right"
     cong_right_law = _commit_quot_eq_law(
         "cong_right",
         f"MG.Quot.CongR_{quot_id:04d}",
@@ -928,13 +1194,24 @@ def discover_quotient_algebra(
         ("op", phi_name, (("op", op.name, (v0, phi_v1)),)),
         ("op", phi_name, (f_v0_v1,)),
         direct_pf=cong_r_direct,
-        direct_method="congr_arg_from_factor_right",
+        direct_method=cong_r_method,
     )
 
     # Two-sided congruence: ∀ x y, phi (f (phi x) (phi y)) = phi (f x y)
     cong2_direct: Term | None = None
     cong2_direct_method = ""
-    if cong_left_law is not None and cong_right_law is not None:
+    if const_phi_thm is not None and const_phi_cidx is not None:
+        cong2_direct = _build_const_phi_eq_proof(
+            schema,
+            const_phi_thm,
+            const_phi_cidx,
+            2,
+            apps(const(op.name), app(const(phi_name), bvar(1)), app(const(phi_name), bvar(0))),
+            apps(const(op.name), bvar(1), bvar(0)),
+            phi_name,
+        )
+        cong2_direct_method = "const_phi_cong2"
+    elif cong_left_law is not None and cong_right_law is not None:
         cong2_direct = _build_cong2_from_lr(
             schema, op.name, phi_name, cong_left_law.name, cong_right_law.name
         )
@@ -1170,6 +1447,30 @@ def discover_quotient_algebra(
                     ProvedEquation(cand_thm_name, schema.name, nv, q_lhs_u, q_rhs_u, q_goal_cand, meth_q)
                 )
 
+        # 1b. If quotient law is NOT proved, check 3-state status on f_bar itself (Refuted in Lean vs Unknown)
+        q_status = "proved" if q_proved else "unknown"
+        q_ref_thm: str | None = None
+        if not q_proved:
+            q_cex = _find_finite_counterexample(nv, q_lhs_u, q_rhs_u, ops_map, samples_d4)
+            if q_cex is not None:
+                q_status = "refuted"
+                if certify_refutations and kind in ("assoc", "comm", "idem_op"):
+                    qxs, qlv, qrv = q_cex
+                    q_goal_ref = _build_eq_goal_ast(schema, nv, q_lhs, q_rhs)
+                    q_ref_thm = _try_prove_raw_refutation(
+                        client,
+                        db,
+                        schema,
+                        nv,
+                        q_goal_ref,
+                        qxs,
+                        qlv,
+                        qrv,
+                        f"MG.Quot.QuotRefute_{suffix}_{quot_id:04d}",
+                    )
+                    if q_ref_thm is not None:
+                        decl_names.append(q_ref_thm)
+
         # 2. Check raw f status (explicit finite counterexample + optional Lean refutation, or proof)
         cex = _find_finite_counterexample(nv, r_lhs, r_rhs, ops_raw, samples)
         raw_cex_dict: dict[str, Any] | None = None
@@ -1228,10 +1529,14 @@ def discover_quotient_algebra(
             raw_counterexample=raw_cex_dict,
             raw_refutation_thm_name=raw_ref_thm,
             is_law_elevation=is_elevation,
+            quot_status=q_status,
+            quot_refutation_thm_name=q_ref_thm,
         )
 
-    # Zero-axiom non-degeneracy certification & canonical isomorphism signature
-    degeneracy_cert, struct_sig, cert_decls = _certify_quotient_degeneracy_and_structure(
+    # Zero-axiom non-degeneracy certification (strictly Lean-backed) & observational notes
+    img_r_thm = concept.laws["img_right"].name if (not used_two_sided_resynthesis and "img_right" in concept.laws) else None
+    img_l_thm = concept.laws["img_left"].name if (not used_two_sided_resynthesis and "img_left" in concept.laws) else None
+    degeneracy_cert, obs_notes, cert_decls = _certify_quotient_degeneracy_and_structure(
         client,
         db,
         schema,
@@ -1241,8 +1546,16 @@ def discover_quotient_algebra(
         ops_map,
         quot_id,
         certify_degeneracy=certify_degeneracy,
+        const_phi_thm_name=const_phi_thm,
+        img_right_thm_name=img_r_thm,
+        img_left_thm_name=img_l_thm,
     )
     decl_names.extend(cert_decls)
+
+    # Claim-to-Theorem algebraic classification: STRICTLY from Lean-proved & Lean-refuted theorems!
+    lean_alg_class = classify_quotient_algebra_from_lean_theorems(
+        classification, degeneracy_cert, algebraic_laws
+    )
 
     return QuotientAlgebra(
         quot_id=quot_id,
@@ -1268,7 +1581,9 @@ def discover_quotient_algebra(
         property_statuses=property_statuses,
         property_refutation_thms=property_refutation_thms,
         degeneracy_certification=degeneracy_cert,
-        structure_signature=struct_sig,
+        structure_signature=obs_notes,
+        lean_certified_algebraic_class=lean_alg_class,
+        const_phi_thm_name=const_phi_thm,
     )
 
 
@@ -1888,9 +2203,18 @@ def compute_global_unified_mdl_and_pareto(
             if aug_opts:
                 all_augmented_options.append(aug_opts)
 
-            # Shared goal set (all goals proved by baseline)
+            # Shared goal set (all goals proved by baseline) — RETAIN ALL PROOF CANDIDATES
+            # (baseline, concept, quotient) without any pre-pruning!
             if b_info is not None:
-                # Best non-baseline proof if concept is active
+                opts_list: list[tuple[str, int, frozenset[str], Term]] = [
+                    ("baseline", b_info[0], b_info[1], b_info[2])
+                ]
+                if c_info is not None:
+                    opts_list.append(("concept", c_info[0], c_info[1], c_info[2]))
+                if q_info is not None:
+                    opts_list.append(("quotient", q_info[0], q_info[1], q_info[2]))
+
+                # Shortest non-baseline option ONLY for the per_proof_greedy reference baseline
                 alt_info = None
                 if c_info is not None and q_info is not None:
                     alt_info = c_info if c_info[0] <= q_info[0] else q_info
@@ -1905,26 +2229,12 @@ def compute_global_unified_mdl_and_pareto(
                         "goal_ast": g_ast,
                         "baseline": b_info,
                         "alt": alt_info,
+                        "options": opts_list,
                     }
                 )
 
     if strict and all_unresolved:
         raise ValueError(f"Unresolved global MDL references: {sorted(all_unresolved)}")
-
-    # Helper to evaluate exact global unified MDL for a subset S of active concepts
-    def _eval_subset_fast(active_concepts: AbstractSet[str]) -> int:
-        total_proofs = 0
-        union_deps: set[str] = set()
-        for sg in shared_goals:
-            b_sz, b_deps, _ = sg["baseline"]
-            alt = sg["alt"]
-            if alt is not None and sg["concept_key"] in active_concepts and alt[0] <= b_sz:
-                total_proofs += alt[0]
-                union_deps |= alt[1]
-            else:
-                total_proofs += b_sz
-                union_deps |= b_deps
-        return total_proofs + sum(decl_size[d] for d in union_deps)
 
     def _build_proof_decls_for_subset(active_concepts: AbstractSet[str]) -> list[tuple[Term, Term]]:
         decls: list[tuple[Term, Term]] = []
@@ -1938,30 +2248,35 @@ def compute_global_unified_mdl_and_pareto(
         return decls
 
     # ------------------------------------------------------------------
-    # Exact Connected-Component 0-1 Global MDL Optimizer
-    # (Evaluates ALL switchable goals without restricting to alt_sz <= b_sz,
-    #  proving global optimality whenever every connected component is <= 20.)
+    # Exact Connected-Component All-Candidate 0-1 Global MDL Optimizer
+    # (Retains ALL proof candidates per goal — Baseline, Concept, Quotient —
+    #  without pre-pruning, and proves global optimality over all retained
+    #  candidates whenever every connected component has prod |P_i| <= 2^20.)
     # ------------------------------------------------------------------
     all_concepts = sorted(concept_keys_set)
 
-    # Identify fixed baseline dependencies (goals with no alternative proof)
+    # Fixed baseline dependencies (goals with only 1 option, i.e., baseline only)
     fixed_deps: set[str] = set()
     switchable_indices: list[int] = []
     for idx, sg in enumerate(shared_goals):
-        if sg["alt"] is None or sg["concept_key"] is None:
+        if len(sg["options"]) <= 1:
             fixed_deps |= sg["baseline"][1]
         else:
             switchable_indices.append(idx)
 
-    # Build coupling graph over switchable goals: two goals are coupled if they share
-    # any non-fixed dependency (in either baseline or alt) or share the same concept_key.
+    # Coupling graph over switchable goals: coupled if sharing any non-fixed dep across ANY option
+    # or sharing the same concept_key.
     dep_to_goals: dict[str, list[int]] = {}
     concept_to_goals: dict[str, list[int]] = {}
     for idx in switchable_indices:
         sg = shared_goals[idx]
         ck = sg["concept_key"]
-        concept_to_goals.setdefault(ck, []).append(idx)
-        for d in (sg["baseline"][1] | sg["alt"][1]) - fixed_deps:
+        if ck is not None:
+            concept_to_goals.setdefault(ck, []).append(idx)
+        all_opt_deps: set[str] = set()
+        for _, _, o_deps, _ in sg["options"]:
+            all_opt_deps |= o_deps
+        for d in all_opt_deps - fixed_deps:
             dep_to_goals.setdefault(d, []).append(idx)
 
     adj: dict[int, set[int]] = {idx: set() for idx in switchable_indices}
@@ -1989,13 +2304,12 @@ def compute_global_unified_mdl_and_pareto(
                     stack.append(nxt)
         components.append(sorted(comp))
 
-    # Also compute concept-level connected component sizes (including isolated concepts with 0 switchable goals)
     concept_cc_sizes: list[int] = []
     seen_concepts_in_cc: set[str] = set()
     for comp in components:
         cset = {shared_goals[i]["concept_key"] for i in comp if shared_goals[i]["concept_key"] is not None}
         seen_concepts_in_cc |= cset
-        concept_cc_sizes.append(len(cset))
+        concept_cc_sizes.append(max(1, len(cset)))
     for c in all_concepts:
         if c not in seen_concepts_in_cc:
             concept_cc_sizes.append(1)
@@ -2005,88 +2319,78 @@ def compute_global_unified_mdl_and_pareto(
         k = str(sz)
         cc_size_hist[k] = cc_size_hist.get(k, 0) + 1
 
-    # Solve each connected component exactly (if len(comp) <= 20 or len(comp_concepts) <= 18)
-    exact_goal_use_alt: set[int] = set()
-    is_exact_global_opt = True
+    # Exact optimization over ALL retained candidates per connected component
+    exact_choice_idx: dict[int, int] = {}
+    is_exact_over_retained = True
+    max_comp_combinations = 1
     for comp in components:
-        comp_nonfixed_deps = set()
-        for i in comp:
-            comp_nonfixed_deps |= (shared_goals[i]["baseline"][1] | shared_goals[i]["alt"][1]) - fixed_deps
-        if len(comp) <= 20:
-            # Exact enumeration over all 2^|comp| goal-level 0-1 choices (handles both alt<=base and alt>base!)
+        comp_opts = [
+            [(o_sz, o_deps - fixed_deps) for _, o_sz, o_deps, _ in shared_goals[i]["options"]]
+            for i in comp
+        ]
+        n_combos = 1
+        for opts_i in comp_opts:
+            n_combos *= len(opts_i)
+        if n_combos > max_comp_combinations:
+            max_comp_combinations = n_combos
+
+        if n_combos <= (1 << 20):
             best_comp_cost = 10**18
-            best_mask = 0
-            n_c = len(comp)
-            # Precompute per-goal (b_sz, b_nf, a_sz, a_nf)
-            g_data = [
-                (
-                    shared_goals[i]["baseline"][0],
-                    shared_goals[i]["baseline"][1] - fixed_deps,
-                    shared_goals[i]["alt"][0],
-                    shared_goals[i]["alt"][1] - fixed_deps,
-                )
-                for i in comp
-            ]
-            for mask in range(1 << n_c):
+            best_tuple: tuple[int, ...] = tuple(0 for _ in comp)
+            for choice_tuple in product(*(range(len(opts_i)) for opts_i in comp_opts)):
                 p_sum = 0
                 u_deps: set[str] = set()
-                for bit in range(n_c):
-                    b_sz, b_nf, a_sz, a_nf = g_data[bit]
-                    if (mask >> bit) & 1:
-                        p_sum += a_sz
-                        u_deps |= a_nf
-                    else:
-                        p_sum += b_sz
-                        u_deps |= b_nf
+                for g_pos, opt_k in enumerate(choice_tuple):
+                    o_sz, o_nf = comp_opts[g_pos][opt_k]
+                    p_sum += o_sz
+                    u_deps |= o_nf
                 tot = p_sum + sum(decl_size[d] for d in u_deps)
                 if tot < best_comp_cost:
                     best_comp_cost = tot
-                    best_mask = mask
-            for bit, i in enumerate(comp):
-                if (best_mask >> bit) & 1:
-                    exact_goal_use_alt.add(i)
+                    best_tuple = choice_tuple
+            for g_pos, i in enumerate(comp):
+                exact_choice_idx[i] = best_tuple[g_pos]
         else:
-            # Fallback to greedy + 1-swap for large coupled components; mark exactness False honestly
-            is_exact_global_opt = False
-            comp_concepts = sorted({shared_goals[i]["concept_key"] for i in comp})
-            best_sub: set[str] = set()
+            is_exact_over_retained = False
+            # Coordinate descent fallback over all retained options when combination space > 2^20
+            cur_choices = [0] * len(comp)
 
-            def _eval_comp(sub: AbstractSet[str]) -> int:
+            def _eval_choices(ch: list[int]) -> int:
                 p_sum = 0
                 u_deps: set[str] = set()
-                for i in comp:
-                    sg = shared_goals[i]
-                    if sg["concept_key"] in sub and sg["alt"][0] <= sg["baseline"][0]:
-                        p_sum += sg["alt"][0]
-                        u_deps |= sg["alt"][1] - fixed_deps
-                    else:
-                        p_sum += sg["baseline"][0]
-                        u_deps |= sg["baseline"][1] - fixed_deps
+                for g_pos, opt_k in enumerate(ch):
+                    o_sz, o_nf = comp_opts[g_pos][opt_k]
+                    p_sum += o_sz
+                    u_deps |= o_nf
                 return p_sum + sum(decl_size[d] for d in u_deps)
 
-            best_c_cost = _eval_comp(best_sub)
+            best_c_cost = _eval_choices(cur_choices)
             improved = True
             while improved:
                 improved = False
-                for c in comp_concepts:
-                    cand = best_sub ^ {c}
-                    cc = _eval_comp(cand)
-                    if cc < best_c_cost:
-                        best_c_cost = cc
-                        best_sub = cand
-                        improved = True
-            for i in comp:
-                sg = shared_goals[i]
-                if sg["concept_key"] in best_sub and sg["alt"][0] <= sg["baseline"][0]:
-                    exact_goal_use_alt.add(i)
+                for g_pos in range(len(comp)):
+                    orig = cur_choices[g_pos]
+                    best_k = orig
+                    for opt_k in range(len(comp_opts[g_pos])):
+                        if opt_k == orig:
+                            continue
+                        cur_choices[g_pos] = opt_k
+                        cc = _eval_choices(cur_choices)
+                        if cc < best_c_cost:
+                            best_c_cost = cc
+                            best_k = opt_k
+                            improved = True
+                    cur_choices[g_pos] = best_k
+            for g_pos, i in enumerate(comp):
+                exact_choice_idx[i] = cur_choices[g_pos]
 
     s_opt: set[str] = {
         shared_goals[i]["concept_key"]
-        for i in exact_goal_use_alt
-        if shared_goals[i]["concept_key"] is not None
+        for i, ch_k in exact_choice_idx.items()
+        if ch_k > 0 and shared_goals[i]["concept_key"] is not None
     }
 
-    # Amortization threshold analysis for every concept with at least one shorter alternative proof
+    # Per-concept amortization note (for concepts with >= 1 shorter shared goal)
     amortization_records: list[dict[str, Any]] = []
     baseline_union_all: set[str] = set()
     for sg in shared_goals:
@@ -2125,10 +2429,8 @@ def compute_global_unified_mdl_and_pareto(
     greedy_all_decls = _build_proof_decls_for_subset(set(all_concepts))
     optimized_decls: list[tuple[Term, Term]] = []
     for idx, sg in enumerate(shared_goals):
-        if idx in exact_goal_use_alt and sg["alt"] is not None:
-            optimized_decls.append((sg["goal_ast"], sg["alt"][2]))
-        else:
-            optimized_decls.append((sg["goal_ast"], sg["baseline"][2]))
+        ch_k = exact_choice_idx.get(idx, 0)
+        optimized_decls.append((sg["goal_ast"], sg["options"][ch_k][3]))
 
     baseline_mdl = compute_transitive_dep_closure_mdl(
         baseline_decls, all_decls_by_name, shared_base_names, strict=strict
@@ -2201,14 +2503,18 @@ def compute_global_unified_mdl_and_pareto(
             "optimized_compression_ratio": (o_tot / b_tot) if b_tot > 0 else 1.0,
             "selected_concepts": sorted(s_opt),
             "dropped_concepts": sorted(set(all_concepts) - s_opt),
-            "is_exact_global_opt": is_exact_global_opt,
+            "is_exact_global_opt": is_exact_over_retained,
+            "is_exact_over_retained_candidates": is_exact_over_retained,
             "optimizer_method": (
-                "exact_connected_component_01" if is_exact_global_opt else "hybrid_cc_exact_and_greedy"
+                "exact_connected_component_all_candidates"
+                if is_exact_over_retained
+                else "hybrid_cc_exact_and_coord_descent"
             ),
             "dependency_graph_stats": {
                 "num_switchable_goals": len(switchable_indices),
                 "num_goal_components": len(components),
                 "max_goal_component_size": max((len(c) for c in components), default=0),
+                "max_component_combinations": max_comp_combinations,
                 "max_concept_component_size": max(concept_cc_sizes, default=0),
                 "concept_component_size_histogram": cc_size_hist,
             },

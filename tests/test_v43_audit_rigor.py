@@ -68,7 +68,8 @@ def test_exact_01_mdl_beats_greedy_on_shared_dependency_pair() -> None:
     report = compute_global_unified_mdl_and_pareto(op_records, decls, shared, strict=True)
     sg = report["shared_goal_closure_mdl"]
     assert sg["is_exact_global_opt"] is True
-    assert sg["optimizer_method"] == "exact_connected_component_01"
+    assert sg["is_exact_over_retained_candidates"] is True
+    assert sg["optimizer_method"] == "exact_connected_component_all_candidates"
     assert sg["selected_concepts"] == ["c1", "c2"]
     assert sg["optimized_delta_ast"] == 2
     assert sg["dependency_graph_stats"]["max_concept_component_size"] == 2
@@ -128,7 +129,8 @@ def test_zero_leak_heldout_and_certified_non_degenerate_bintree_quotient(tmp_pat
         assert qa.degeneracy_certification["degeneracy_class"] == "certified_non_degenerate"
         for k, thm in qa.degeneracy_certification["cert_theorems"].items():
             assert thm is not None, f"Missing Lean non-degeneracy certificate: {k}"
-        assert qa.structure_signature["algebraic_family"] == "commutative_monoid_like"
+        assert qa.lean_certified_algebraic_class == "lean_certified_non_idempotent_monoid"
+        assert qa.structure_signature["observationally_comm"] is True
 
         # Independent Lean 4 CLI verification of all committed declarations (including CertNon* theorems)
         exp = client.export_lean()
