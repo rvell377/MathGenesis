@@ -2,13 +2,13 @@
 
 **Lean 4.24.0 + Python による、数学ライブラリ非依存（Library-Free）の自律的代数理論形成・構造間転移フレームワーク**
 
-Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mathlib`）・事前学習済みモデル・分野固有の法則テンプレートを与えず、`prelude` のみの最小依存型理論カーネル（`Foundation-0` / `Foundation-1`）の上で、**演算合成・自動補題発見と一般化・横断的抽象理論形成・未見構造への転移・外発的 Lean 受理信号のみによる探索順序学習**が成立する条件とその限界を検証する実験基盤です。
+Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mathlib`）・事前学習済みモデルを与えず、`prelude` のみの最小依存型理論カーネル（`Foundation-0` / `Foundation-1`）の上で、**帰納的データ型と演算の合成・商代数構造の自動発見と無公理形式認証（非退化性・3状態分類・同型性）・厳密 0-1 MDL と抽象化の限界実証**を行う実験基盤です。
 
-- **統合論文ドラフト (v4.2 — Quotient Discovery & High-Power Falsification Edition)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
-- **v3.3 → v4.2 ロードマップ・スナップショット**: [docs/PLAN_v4_ROADMAP.md](docs/PLAN_v4_ROADMAP.md) / [docs/snapshots/v4_0_2026-12-14/](docs/snapshots/v4_0_2026-12-14/) / [docs/snapshots/v4_1_2026-12-14/](docs/snapshots/v4_1_2026-12-14/) / [docs/snapshots/v4_2_2026-12-14/](docs/snapshots/v4_2_2026-12-14/)
+- **統合論文ドラフト (v4.3 — Audit-Rigorous Quotient Certification & Exact MDL Edition)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
+- **v4.2 外部監査対応・診断記録**: [docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md](docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md)
+- **スナップショット**: [docs/snapshots/v4_3_2026-12-14/](docs/snapshots/v4_3_2026-12-14/) / [docs/snapshots/v4_2_2026-12-14/](docs/snapshots/v4_2_2026-12-14/) / [docs/snapshots/v4_1_2026-12-14/](docs/snapshots/v4_1_2026-12-14/)
 - **最新実験統合レポート (v3 / v3.1)**: [docs/REPORT_OVERNIGHT_v3.md](docs/REPORT_OVERNIGHT_v3.md)
 - **厳格探索仕様・知識境界**: [docs/PLAN_STRICT_DISCOVERY.md](docs/PLAN_STRICT_DISCOVERY.md) / [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md)
-- **初期設計仕様 (v0.1)**: [docs/DESIGN_v0.1.md](docs/DESIGN_v0.1.md)
 
 ---
 
@@ -24,15 +24,15 @@ Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mat
 
 ---
 
-## 主要な実証結果（v4.2 反映）
+## 主要な実証結果（v4.3 監査厳密化反映）
 
 | 実験トラック | 検証内容 | 主な定量結果（全条件：`used_axioms == []`・偽受理 `0`・独立 `lean` CLI `100% PASS`） |
 |---|---|---|
-| **v4.2 商代数構造の自律発見・法則昇格・グローバル統一MDL** | `36`スキーマ・`355`二項演算で冪等性・両側合同性・商演算 $\bar{f}(x,y):=\phi(f(x,y))$・法則昇格・`unresolved_refs=0` グローバルMDLを検証 | **`98`件の真の両側商代数**（左合同のみ`72`・非冪等`135`）と **`164`件の真の両側商代数法則昇格（結合律昇格`14/14`件すべてここ）**＋非商射影昇格`177`件（計`341`件、全件に公理ゼロLean生演算反証付き）。条件付き商持ち上げ証明 `89/89` vs ベースライン帰納法 `31/89`。Global Set-Cover MDLは既存解の純粋圧縮で `+0 AST`（`204,684` AST）である一方、**無バイアス Paretoフロンティアでは証明可能定理数を `1,286 → 1,357 (+71件)` へ拡張**。 |
-| **v4.2 ゼロ特化汎用 `Prop` (Depth-2) & 動的テレスコープ高階反単一化** | `(0,1)` Nat-add特化分岐と固定5引数テーブルを完全撤去（静的テスト強制）し、`12`スキーマ Depth-2 `Prop`・`8`スキーマ異種140定理で検証 | スキーマ非依存の汎用反対称性証明器が `(0,1)/(0,1,1)/(0,1,1,1)/(0,2)` で半順序 **`8`件** を証明、Depth-2 で **`+79`件** の新規Lean定義関係を発見。動的テレスコープ反単一化がアリティ **`[3,4,5,7]`** の **`10`述語**・**`6`汎用合成定理**・**`38`件の1ステップ具体合成**（`480` Lean宣言）を自律発見。 |
-| **v4.2 `D1–D4` 目標指向型抽象証明 & 20順列 $K=1..100$ 損益分岐点** | `210`独立未見目標（`1.5s`統一予算）で `A/B/C/E/D1/D2/D3/D4` 比較＋`100`未見スキーマの`20`ランダム順列分布＆非オラクル基礎公理監査 | `D1`（固定カタログ）`0/210 (0%)` → **`D2`（目標指向型抽象書換）`17/210 (8.1%)`**（両側McNemar $p=1.53\times 10^{-5}$）→ **`D3/D4` `89/210 (42.4%)`**（`E: 31.4%`を有意に上回る $p=2.38\times 10^{-7}$、一方 `B: 42.4%` に対し `(0,0)` で未超過）。転移マージナル／共通基礎総時間の損益分岐点は **`median K*=47.0` (IQR `[44.0, 51.25]`, 20/20交差)**。また、自動補助補題探索を省いたナイーブな非オラクル誘導直接帰納は完全バンドル一致 `0` 件（難公理には補助補題が必須という誠実な負の知見）。 |
-| **v4.2 Level-3 異種3文法 (`n=60`) vs `QuickSpec-2-Faithful`** | `G1_left_rec` / `G2_right_rec` / `G3_nested_accum`（末尾再帰）の`60`スキーマ・`1,160`保持等式を総時間`20.0s`統一で直接比較（`180/180` CLI `PASS`） | 背景理論枝刈り（`5,165`件枝刈り）を備えた `QuickSpec_2_Faithful` が **`702/1,160 (60.52%)`**、`MG_v3_Gen` / `MG_v4_Concept` が **`701/1,160 (60.43%)`**（`0W-1L-59T`, $p=1.0$）。汎用等式証明率は互角であり、MathGenesisの差別化点が**3文法横断での構造的概念・商代数の自律発明（`18`概念・`341`法則昇格）**にあることを高検出力で実証。 |
-| **Appendix A/B (Track 2 CEGAR/BFS & Track 3 1,100世界階層統計)** | 有限グラフCEGAR vs 厳密BFS＋`1,100`独立世界の2段階階層ブートストラップ＋Holm–Bonferroni補正 | 厳密BFSは`100%`解くが、`BFS_Cached`でLean証明時間`-49%〜-54%`・MDL`-41%〜-52%`。Track 3は `MLP/Linear > Random/Static`（Holm $p=0.0020$）が頑健に有意な一方、`MLP vs Linear`（Holm $p=0.107$）・`MPNN vs Random`（Holm $p=0.369$）は**不確定（inconclusive）**。 |
+| **v4.3 商代数構造の厳密 3 状態認証・非退化認証・ゼロリーク Clean 評価・Exact 0-1 MDL** | `36`スキーマ・`355`二項演算（**全`9,051`宣言＝ライブラリ`7,708`＋全評価証明`1,343`を独立`lean` CLI `100% PASS`**）。`exclude_keys`によるデータリーク完全排除、条件付き問題分離、連結成分分解 Exact 0-1 MDL | 厳密 3 状態分類で **`98`件の両側商代数**（`one_sided_proved_other_unknown` `70`・`left_congruence_only` `2`・Lean反証済み非冪等 `76`・`unproved_unknown` `59`）。4 つの無公理 Lean 非退化定理で **`82/98 (83.7%)` を形式認証非退化**と証明（右射影 `16`・定数/左射影 `0`）、4 構造族（可換モノイド `15`・自由モノイド型 `1`・2 元ブール半束 `7`・非結合マグマ `59`；有限ユニーク Cayley 同型類 `4`）・非退化両側 Law Elevation **`116`件**（うち真の非退化結合律昇格 `1` 件；右射影由来 `13` 件を明確分離）。ゼロリーク Clean held-out (`2,951` 問) は `1,040 → 1,059 (+19; 非退化 +3)`（条件付き lifted は分離報告 `89/89` vs `31/89`）。**Exact 0-1 Global MDL (`is_exact_global_opt=True`)** で **`0/305` 概念 (`152,146` AST, `+0`) が大域最適**（償却閾値 `M >= 6–7` 共有目標）。 |
+| **v4.3 無公理同型ケーススタディ (`BinTree / ~_phi ≅ (Nat, +, 0)`)** | 非結合二分木演算 `MG.Op.0403` の自律商代数と自然数加法モノイドの同型性を `F1` (`used_axioms == []`) で形式証明 | 5 つの同型・準同型定理（`toNat_fromNat`, `fromNat_toNat`, `toNat_phi`, `toNat_hom`, `fromNat_hom`）＋非退化 4 定理＋非結合反証＋商結合律を **`3.78s`・独立 `lean` CLI `PASS`** で完全証明。 |
+| **v4.3 公平設計 `Q0–Q4` 商発見アブレーション** | `12`スキーマ・`115`演算・`933` Clean held-out・同一構文空間＆同一 `1,000` 候補予算（`5/5` CLI `PASS`） | 弱合同直接探索（`Q2` ランダム **`46`** 非退化商/`5` 族/`3` `assoc` 昇格、`Q3` 直接列挙 **`38`**/`42` 非退化昇格/`44.9s`）が行動分割誘導（`Q4`: **`35`**/`4` 族/`40` 昇格/`50.2s`）より**商多様性で優位**な一方、Clean held-out 書換増分では **`Q4` (`375/933, +19`)** が `Q2 (+2)`・`Q3 (+4)`・`Q0/Q1 (+0)` を **4.75×–9.5× 上回るトレードオフ**を実証。全条件で Exact 0-1 MDL は `45,586` AST (`0` 概念)。 |
+| **v4.2 抽象転移 (`D1–D4`) & `QuickSpec`-inspired 比較** | `210`独立未見目標（`1.5s`予算）＋`60`スキーマ異種 3 文法（`1,160`等式、`20.0s`統一予算） | `D2` (`8.1%`) は `D1` (`0%`) を改善（$p=1.53\times 10^{-5}$）する一方、`D3/D4` (`42.4%`) は `B` (`42.4%`) に対し `(0,0)` で未超過（実行時間 `+16.9%` 増）。`QuickSpec`-inspired baseline (`60.52%`) と `MG_v4_Concept` (`60.43%`) は汎用等式証明率で差なし（$p=1.0$）。 |
+| **Appendix A/B (Track 2 CEGAR/BFS & Track 3 1,100 世界階層統計)** | 有限グラフ CEGAR vs 厳密 BFS＋`1,100`独立世界の 2 段階階層ブートストラップ＋Holm–Bonferroni 補正 | 厳密 BFS は `100%` 解くが `BFS_Cached` で Lean 証明時間 `-49%〜-54%`・MDL `-41%〜-52%`。Track 3 は `MLP/Linear > Random/Static`（Holm $p=0.0020$）が有意な一方、`MLP vs Linear`（$p=0.107$）・`MPNN vs Random`（$p=0.369$）は不確定。 |
 
 ---
 
@@ -60,18 +60,17 @@ uv run pytest tests/ -q
 ### 3. 主要実験の再現コマンド
 
 ```powershell
-# 1) 有限厳格ベースライン（F1 / F0 対照）
+# 1) v4.3 厳密 3 状態・非退化認証・ゼロリーク Clean 評価・Exact 0-1 MDL（36 スキーマ）
+uv run python experiments/run_v43_quotient_and_mdl.py --max-schemas 36 --out-dir runs/v43_quotient_and_mdl --time-budget-sec 1200
+
+# 2) v4.3 無公理同型ケーススタディ (BinTree / ~_phi ≅ (Nat, +, 0))
+uv run python experiments/run_v43_case_study_iso.py --out-dir runs/v43_case_study_iso
+
+# 3) v4.3 公平設計 Q0–Q4 商発見アブレーション（12 スキーマ・5 条件）
+uv run python experiments/run_v43_q0_q4_ablation.py --max-schemas 12 --max-candidates 1000 --out-dir runs/v43_q0_q4_ablation
+
+# 4) 有限厳格ベースライン（F1 / F0 対照）
 uv run python experiments/run_strict.py --foundation F1 --seed 0
-uv run python experiments/run_strict.py --foundation F0 --seed 0
-
-# 2) 無限帰納型 Reality-C（R0 / R1 / R2 アブレーション＋2演算複合理論＋未見無限型転送）
-uv run python experiments/run_reality_c_infinite.py --ablation --out-dir runs/repro_reality_c
-
-# 3) BFS 非依存・予算付き CEGAR 対照現実比較（Reality-A / B / D）
-uv run python experiments/run_contrasting_realities.py --seeds-per-reality 10 --num-states 12 --step-budget 5 --out-dir runs/repro_cegar
-
-# 4) 夜間統合スイート v3 全 5 トラック（チェックポイント対応・約 2.7 時間）
-uv run python experiments/run_overnight_v3.py --out-dir runs/repro_overnight_v3 --max-wall-minutes 420
 ```
 
 ---

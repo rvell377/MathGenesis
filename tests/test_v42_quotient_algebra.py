@@ -149,7 +149,10 @@ def test_two_sided_partition_and_normalizer_synthesis(tmp_path: Path) -> None:
                     assert qa.classification in (
                         "two_sided_quotient_algebra",
                         "left_congruence_only",
-                        "non_idempotent_normalizer",
+                        "right_congruence_only",
+                        "one_sided_proved_other_unknown",
+                        "refuted_non_idempotent",
+                        "unproved_unknown",
                     )
                     found_quot = True
                     break

@@ -1,0 +1,269 @@
+prelude
+import Foundations.F1
+-- Exported from MathGenesis (Foundation-1)
+
+theorem MG.H.eq_symm.{u} : (∀ (x0 : (Sort u)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : (@MG.F1.Eq.{u} x0 x1 x2)), (@MG.F1.Eq.{u} x0 x2 x1))))) :=
+  (fun (x0 : (Sort u)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : (@MG.F1.Eq.{u} x0 x1 x2)) => (@MG.F1.Eq.rec.{0, u} x0 x1 (fun (x4 : x0) => (fun (x5 : (@MG.F1.Eq.{u} x0 x1 x4)) => (@MG.F1.Eq.{u} x0 x4 x1))) (@MG.F1.Eq.refl.{u} x0 x1) x2 x3)))))
+
+theorem MG.H.eq_trans.{u} : (∀ (x0 : (Sort u)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@MG.F1.Eq.{u} x0 x1 x2)), (∀ (x5 : (@MG.F1.Eq.{u} x0 x2 x3)), (@MG.F1.Eq.{u} x0 x1 x3))))))) :=
+  (fun (x0 : (Sort u)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@MG.F1.Eq.{u} x0 x1 x2)) => (fun (x5 : (@MG.F1.Eq.{u} x0 x2 x3)) => (@MG.F1.Eq.rec.{0, u} x0 x2 (fun (x6 : x0) => (fun (x7 : (@MG.F1.Eq.{u} x0 x2 x6)) => (@MG.F1.Eq.{u} x0 x1 x6))) x4 x3 x5)))))))
+
+theorem MG.H.congr_arg.{u, v} : (∀ (x0 : (Sort u)), (∀ (x1 : (Sort v)), (∀ (x2 : (∀ (x2 : x0), x1)), (∀ (x3 : x0), (∀ (x4 : x0), (∀ (x5 : (@MG.F1.Eq.{u} x0 x3 x4)), (@MG.F1.Eq.{v} x1 (x2 x3) (x2 x4)))))))) :=
+  (fun (x0 : (Sort u)) => (fun (x1 : (Sort v)) => (fun (x2 : (∀ (x2 : x0), x1)) => (fun (x3 : x0) => (fun (x4 : x0) => (fun (x5 : (@MG.F1.Eq.{u} x0 x3 x4)) => (@MG.F1.Eq.rec.{0, u} x0 x3 (fun (x6 : x0) => (fun (x7 : (@MG.F1.Eq.{u} x0 x3 x6)) => (@MG.F1.Eq.{v} x1 (x2 x3) (x2 x6)))) (@MG.F1.Eq.refl.{v} x1 (x2 x3)) x4 x5)))))))
+
+theorem MG.H.congr_arg2.{u, v, w} : (∀ (x0 : (Sort u)), (∀ (x1 : (Sort v)), (∀ (x2 : (Sort w)), (∀ (x3 : (∀ (x3 : x0), (∀ (x4 : x1), x2))), (∀ (x4 : x0), (∀ (x5 : x0), (∀ (x6 : x1), (∀ (x7 : x1), (∀ (x8 : (@MG.F1.Eq.{u} x0 x4 x5)), (∀ (x9 : (@MG.F1.Eq.{v} x1 x6 x7)), (@MG.F1.Eq.{w} x2 (x3 x4 x6) (x3 x5 x7)))))))))))) :=
+  (fun (x0 : (Sort u)) => (fun (x1 : (Sort v)) => (fun (x2 : (Sort w)) => (fun (x3 : (∀ (x3 : x0), (∀ (x4 : x1), x2))) => (fun (x4 : x0) => (fun (x5 : x0) => (fun (x6 : x1) => (fun (x7 : x1) => (fun (x8 : (@MG.F1.Eq.{u} x0 x4 x5)) => (fun (x9 : (@MG.F1.Eq.{v} x1 x6 x7)) => (@MG.H.eq_trans.{w} x2 (x3 x4 x6) (x3 x5 x6) (x3 x5 x7) (@MG.H.congr_arg.{u, w} x0 x2 (fun (x10 : x0) => (x3 x10 x6)) x4 x5 x8) (@MG.H.congr_arg.{v, w} x1 x2 (x3 x5) x6 x7 x9))))))))))))
+
+inductive MG.Nat : (Sort 1) where
+  | c0 : @MG.Nat
+  | c1 : (∀ (x0 : @MG.Nat), @MG.Nat)
+
+inductive MG.BinTree : (Sort 1) where
+  | c0 : @MG.BinTree
+  | c1 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree))
+
+noncomputable def MG.Nat.add : (∀ (x0 : @MG.Nat), (∀ (x1 : @MG.Nat), @MG.Nat)) :=
+  (fun (x0 : @MG.Nat) => (fun (x1 : @MG.Nat) => (@MG.Nat.rec.{1} (fun (x2 : @MG.Nat) => @MG.Nat) x1 (fun (x2 : @MG.Nat) => (fun (x3 : @MG.Nat) => (@MG.Nat.c1 x3))) x0)))
+
+noncomputable def MG.Op.«0001» : (∀ (x0 : @MG.BinTree), @MG.BinTree) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x1 : @MG.BinTree) => @MG.BinTree) @MG.BinTree.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (@MG.BinTree.c1 x3 x3))))) x0))
+
+noncomputable def MG.Op.«0002» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 x4))))) x0)))
+
+noncomputable def MG.Op.«0003» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 x5))))) x0)))
+
+noncomputable def MG.Op.«0004» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 x1))))) x0)))
+
+noncomputable def MG.Op.«0005» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 x2))))) x0)))
+
+noncomputable def MG.Op.«0006» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 x3))))) x0)))
+
+noncomputable def MG.Op.«0007» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x4 @MG.BinTree.c0))))) x0)))
+
+noncomputable def MG.Op.«0008» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x5 x4))))) x0)))
+
+noncomputable def MG.Op.«0009» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) x1 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x5 x5))))) x0)))
+
+theorem MG.VT.«0001» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» x0)) (@MG.Op.«0001» x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» x1)) (@MG.Op.«0001» x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» x1)) (@MG.Op.«0001» x1))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» x2)) (@MG.Op.«0001» x2))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0001» (@MG.Op.«0001» x1)) (@MG.Op.«0001» x1) (@MG.Op.«0001» (@MG.Op.«0001» x1)) (@MG.Op.«0001» x1) x3 x3))))) x0))
+
+theorem MG.VT.«0002» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0))) (@MG.Op.«0001» x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0))) (@MG.Op.«0001» (@MG.Op.«0001» x0)) (@MG.Op.«0001» x0) (@MG.VT.«0001» (@MG.Op.«0001» x0)) (@MG.VT.«0001» x0)))
+
+theorem MG.VT.«0003» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0)))) (@MG.Op.«0001» x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0)))) (@MG.Op.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0))) (@MG.Op.«0001» x0) (@MG.VT.«0001» (@MG.Op.«0001» (@MG.Op.«0001» x0))) (@MG.VT.«0002» x0)))
+
+theorem MG.VT.«0004» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x1 x0) x0) (@MG.Op.«0002» x1 (@MG.Op.«0002» x0 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x2 x0) x0) (@MG.Op.«0002» x2 (@MG.Op.«0002» x0 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0002» x0 x0)) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x2 x0) x0) (@MG.Op.«0002» x2 (@MG.Op.«0002» x0 x0)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x3 x0) x0) (@MG.Op.«0002» x3 (@MG.Op.«0002» x0 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0002» (@MG.Op.«0002» x2 x0) x0) (@MG.Op.«0002» x2 (@MG.Op.«0002» x0 x0)) (@MG.Op.«0002» (@MG.Op.«0002» x2 x0) x0) (@MG.Op.«0002» x2 (@MG.Op.«0002» x0 x0)) x4 x4))))) x1)))
+
+theorem MG.VT.«0005» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x1 x0) x0) (@MG.Op.«0003» x1 (@MG.Op.«0003» x0 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x2 x0) x0) (@MG.Op.«0003» x2 (@MG.Op.«0003» x0 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0003» x0 x0)) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x2 x0) x0) (@MG.Op.«0003» x2 (@MG.Op.«0003» x0 x0)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x3 x0) x0) (@MG.Op.«0003» x3 (@MG.Op.«0003» x0 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0003» (@MG.Op.«0003» x2 x0) x0) (@MG.Op.«0003» x2 (@MG.Op.«0003» x0 x0)) (@MG.Op.«0003» (@MG.Op.«0003» x3 x0) x0) (@MG.Op.«0003» x3 (@MG.Op.«0003» x0 x0)) x4 x5))))) x1)))
+
+theorem MG.VT.«0006» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 x1) x1) (@MG.Op.«0003» x0 (@MG.Op.«0003» x1 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0005» x1 x0)))
+
+theorem MG.VT.«0007» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x2 x1) x0) (@MG.Op.«0003» x2 (@MG.Op.«0003» x1 x0)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x3 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x3 x1) x0) (@MG.Op.«0003» x3 (@MG.Op.«0003» x1 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0003» x1 x0)) (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x3 x1) x0) (@MG.Op.«0003» x3 (@MG.Op.«0003» x1 x0)))) => (fun (x6 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x4 x1) x0) (@MG.Op.«0003» x4 (@MG.Op.«0003» x1 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0003» (@MG.Op.«0003» x3 x1) x0) (@MG.Op.«0003» x3 (@MG.Op.«0003» x1 x0)) (@MG.Op.«0003» (@MG.Op.«0003» x4 x1) x0) (@MG.Op.«0003» x4 (@MG.Op.«0003» x1 x0)) x5 x6))))) x2))))
+
+theorem MG.VT.«0008» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x2 x0) x1) (@MG.Op.«0003» x2 (@MG.Op.«0003» x0 x1)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0007» x1 x0 x2))))
+
+theorem MG.VT.«0009» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x1 x2) x0) (@MG.Op.«0003» x1 (@MG.Op.«0003» x2 x0)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0007» x0 x2 x1))))
+
+theorem MG.VT.«0010» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x1 x0) x2) (@MG.Op.«0003» x1 (@MG.Op.«0003» x0 x2)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0007» x2 x0 x1))))
+
+theorem MG.VT.«0011» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 x2) x1) (@MG.Op.«0003» x0 (@MG.Op.«0003» x2 x1)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0007» x1 x2 x0))))
+
+theorem MG.VT.«0012» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x1 x0) x0) (@MG.Op.«0006» x1 (@MG.Op.«0006» x0 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x2 x0) x0) (@MG.Op.«0006» x2 (@MG.Op.«0006» x0 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0006» x0 x0)) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x2 x0) x0) (@MG.Op.«0006» x2 (@MG.Op.«0006» x0 x0)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x3 x0) x0) (@MG.Op.«0006» x3 (@MG.Op.«0006» x0 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0006» (@MG.Op.«0006» x2 x0) x0) (@MG.Op.«0006» x2 (@MG.Op.«0006» x0 x0)) x3 x3 x4 (@MG.F1.Eq.refl.{1} @MG.BinTree x3)))))) x1)))
+
+theorem MG.VT.«0013» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 x1) x1) (@MG.Op.«0006» x0 (@MG.Op.«0006» x1 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0012» x1 x0)))
+
+theorem MG.VT.«0014» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x2 x1) x0) (@MG.Op.«0006» x2 (@MG.Op.«0006» x1 x0)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x3 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x3 x1) x0) (@MG.Op.«0006» x3 (@MG.Op.«0006» x1 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0006» x1 x0)) (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x3 x1) x0) (@MG.Op.«0006» x3 (@MG.Op.«0006» x1 x0)))) => (fun (x6 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x4 x1) x0) (@MG.Op.«0006» x4 (@MG.Op.«0006» x1 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0006» (@MG.Op.«0006» x3 x1) x0) (@MG.Op.«0006» x3 (@MG.Op.«0006» x1 x0)) x4 x4 x5 (@MG.F1.Eq.refl.{1} @MG.BinTree x4)))))) x2))))
+
+theorem MG.VT.«0015» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x2 x0) x1) (@MG.Op.«0006» x2 (@MG.Op.«0006» x0 x1)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0014» x1 x0 x2))))
+
+theorem MG.VT.«0016» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x1 x2) x0) (@MG.Op.«0006» x1 (@MG.Op.«0006» x2 x0)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0014» x0 x2 x1))))
+
+theorem MG.VT.«0017» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x1 x0) x2) (@MG.Op.«0006» x1 (@MG.Op.«0006» x0 x2)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0014» x2 x0 x1))))
+
+theorem MG.VT.«0018» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 x2) x1) (@MG.Op.«0006» x0 (@MG.Op.«0006» x2 x1)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.VT.«0014» x1 x2 x0))))
+
+theorem MG.VT.«0019» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x1 x0) x0) (@MG.Op.«0007» x1 (@MG.Op.«0007» x0 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x2 x0) x0) (@MG.Op.«0007» x2 (@MG.Op.«0007» x0 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0007» x0 x0)) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x2 x0) x0) (@MG.Op.«0007» x2 (@MG.Op.«0007» x0 x0)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x3 x0) x0) (@MG.Op.«0007» x3 (@MG.Op.«0007» x0 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0007» (@MG.Op.«0007» x2 x0) x0) (@MG.Op.«0007» x2 (@MG.Op.«0007» x0 x0)) @MG.BinTree.c0 @MG.BinTree.c0 x4 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x1)))
+
+theorem MG.VT.«0020» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0009» (@MG.Op.«0009» x1 x0) x0) (@MG.Op.«0009» x1 (@MG.Op.«0009» x0 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0009» (@MG.Op.«0009» x2 x0) x0) (@MG.Op.«0009» x2 (@MG.Op.«0009» x0 x0)))) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0009» x0 x0)) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0009» (@MG.Op.«0009» x2 x0) x0) (@MG.Op.«0009» x2 (@MG.Op.«0009» x0 x0)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0009» (@MG.Op.«0009» x3 x0) x0) (@MG.Op.«0009» x3 (@MG.Op.«0009» x0 x0)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0009» (@MG.Op.«0009» x3 x0) x0) (@MG.Op.«0009» x3 (@MG.Op.«0009» x0 x0)) (@MG.Op.«0009» (@MG.Op.«0009» x3 x0) x0) (@MG.Op.«0009» x3 (@MG.Op.«0009» x0 x0)) x5 x5))))) x1)))
+
+theorem MG.VLem.BinTree_0001 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0002» x0 @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0002» x0 @MG.BinTree.c0) (@MG.Op.«0002» x0 @MG.BinTree.c0) (@MG.VT.«0004» @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0002» x0 @MG.BinTree.c0))))
+
+theorem MG.VLem.BinTree_0002 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) x0) (@MG.Op.«0003» x0 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) x0) (@MG.Op.«0003» x0 x0) (@MG.Op.«0003» x0 x0) (@MG.VT.«0007» x0 @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0003» x0 x0))))
+
+theorem MG.VLem.BinTree_0003 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0003» x0 @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0003» x0 @MG.BinTree.c0) (@MG.Op.«0003» x0 @MG.BinTree.c0) (@MG.VT.«0005» @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0003» x0 @MG.BinTree.c0))))
+
+theorem MG.VLem.BinTree_0004 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) x1) (@MG.Op.«0003» x0 x1)))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 @MG.BinTree.c0) x1) (@MG.Op.«0003» x0 x1) (@MG.Op.«0003» x0 x1) (@MG.VT.«0007» x1 @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0003» x0 x1)))))
+
+theorem MG.VLem.BinTree_0005 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x0 @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x1 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x1 @MG.BinTree.c0))) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x1 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x1 @MG.BinTree.c0))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x2 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x2 @MG.BinTree.c0))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0004» (@MG.Op.«0004» x1 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x1 @MG.BinTree.c0) @MG.BinTree.c0 @MG.BinTree.c0 x3 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x0))
+
+theorem MG.VLem.BinTree_0006 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 @MG.BinTree.c0) (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x0 @MG.BinTree.c0) (@MG.VLem.BinTree_0005 x0)))
+
+theorem MG.VLem.BinTree_0007 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 x1) (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) x1)))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x2 x1) (@MG.Op.«0004» (@MG.Op.«0004» x2 @MG.BinTree.c0) x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree x1) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x2 x1) (@MG.Op.«0004» (@MG.Op.«0004» x2 @MG.BinTree.c0) x1))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x3 x1) (@MG.Op.«0004» (@MG.Op.«0004» x3 @MG.BinTree.c0) x1))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0004» x2 x1) (@MG.Op.«0004» (@MG.Op.«0004» x2 @MG.BinTree.c0) x1) x1 x1 x4 (@MG.F1.Eq.refl.{1} @MG.BinTree x1)))))) x0)))
+
+theorem MG.VLem.BinTree_0008 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) x1) (@MG.Op.«0004» x0 x1)))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Op.«0004» x0 x1) (@MG.Op.«0004» (@MG.Op.«0004» x0 @MG.BinTree.c0) x1) (@MG.VLem.BinTree_0007 x0 x1))))
+
+theorem MG.VLem.BinTree_0009 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) x0) (@MG.Op.«0006» x0 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) x0) (@MG.Op.«0006» x0 x0) (@MG.Op.«0006» x0 x0) (@MG.VT.«0014» x0 @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0006» x0 x0))))
+
+theorem MG.VLem.BinTree_0010 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0006» x0 @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0006» x0 @MG.BinTree.c0) (@MG.Op.«0006» x0 @MG.BinTree.c0) (@MG.VT.«0012» @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0006» x0 @MG.BinTree.c0))))
+
+theorem MG.VLem.BinTree_0011 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) x1) (@MG.Op.«0006» x0 x1)))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 @MG.BinTree.c0) x1) (@MG.Op.«0006» x0 x1) (@MG.Op.«0006» x0 x1) (@MG.VT.«0014» x1 @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0006» x0 x1)))))
+
+theorem MG.VLem.BinTree_0012 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0007» x0 @MG.BinTree.c0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0007» x0 @MG.BinTree.c0) (@MG.Op.«0007» x0 @MG.BinTree.c0) (@MG.VT.«0019» @MG.BinTree.c0 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Op.«0007» x0 @MG.BinTree.c0))))
+
+theorem MG.VT.«0021» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0002» (@MG.Op.«0002» x0 x0) x0) (@MG.Op.«0002» x0 (@MG.Op.«0002» x0 x0)))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.VT.«0004» x0 x0))
+
+theorem MG.VT.«0022» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 x0) x0) (@MG.Op.«0003» x0 (@MG.Op.«0003» x0 x0)))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.VT.«0005» x0 x0))
+
+theorem MG.VT.«0023» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x1 x1) x0) (@MG.Op.«0003» x1 (@MG.Op.«0003» x1 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0007» x0 x1 x1)))
+
+theorem MG.VT.«0024» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x1 x0) x1) (@MG.Op.«0003» x1 (@MG.Op.«0003» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0007» x1 x0 x1)))
+
+theorem MG.VT.«0025» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 x1) x0) (@MG.Op.«0003» x0 (@MG.Op.«0003» x1 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0007» x0 x1 x0)))
+
+theorem MG.VT.«0026» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0003» (@MG.Op.«0003» x0 x0) x1) (@MG.Op.«0003» x0 (@MG.Op.«0003» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0007» x1 x0 x0)))
+
+theorem MG.VT.«0027» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 x0) x0) (@MG.Op.«0006» x0 (@MG.Op.«0006» x0 x0)))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.VT.«0012» x0 x0))
+
+theorem MG.VT.«0028» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x1 x1) x0) (@MG.Op.«0006» x1 (@MG.Op.«0006» x1 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0014» x0 x1 x1)))
+
+theorem MG.VT.«0029» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x1 x0) x1) (@MG.Op.«0006» x1 (@MG.Op.«0006» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0014» x1 x0 x1)))
+
+theorem MG.VT.«0030» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 x1) x0) (@MG.Op.«0006» x0 (@MG.Op.«0006» x1 x0))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0014» x0 x1 x0)))
+
+theorem MG.VT.«0031» : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0006» (@MG.Op.«0006» x0 x0) x1) (@MG.Op.«0006» x0 (@MG.Op.«0006» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.VT.«0014» x1 x0 x0)))
+
+theorem MG.VT.«0032» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0007» (@MG.Op.«0007» x0 x0) x0) (@MG.Op.«0007» x0 (@MG.Op.«0007» x0 x0)))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.VT.«0019» x0 x0))
+
+theorem MG.VT.«0033» : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0009» (@MG.Op.«0009» x0 x0) x0) (@MG.Op.«0009» x0 (@MG.Op.«0009» x0 x0)))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.VT.«0020» x0 x0))
+
+noncomputable def MG.Concept.Phi_0001 : (∀ (x0 : @MG.BinTree), @MG.BinTree) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x1 : @MG.BinTree) => @MG.BinTree) @MG.BinTree.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (@MG.BinTree.c1 x3 @MG.BinTree.c0))))) x0))
+
+noncomputable def MG.Rel.Ker_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (Sort 0))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))))
+
+theorem MG.Concept.FactorL_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x1) (@MG.Op.«0004» x0 x1)))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x2) x1) (@MG.Op.«0004» x2 x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree x1) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x2) x1) (@MG.Op.«0004» x2 x1))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x3) x1) (@MG.Op.«0004» x3 x1))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x2) x1) (@MG.Op.«0004» x2 x1) x1 x1 x4 (@MG.F1.Eq.refl.{1} @MG.BinTree x1)))))) x0)))
+
+theorem MG.Concept.CongL_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (∀ (x3 : (@MG.Rel.Ker_0001 x0 x1)), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 x2) (@MG.Op.«0004» x1 x2)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.Rel.Ker_0001 x0 x1)) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0004» x0 x2) (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x2) (@MG.Op.«0004» x1 x2) (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x2) (@MG.Op.«0004» x0 x2) (@MG.Concept.FactorL_0001 x0 x2)) (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x2) (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2) (@MG.Op.«0004» x1 x2) (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x4 : @MG.BinTree) => (@MG.Op.«0004» x4 x2)) (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1) x3) (@MG.Concept.FactorL_0001 x1 x2)))))))
+
+theorem MG.Concept.RevEquiv_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 x2) (@MG.Op.«0004» x1 x2)))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 x2) (@MG.Op.«0004» x1 x2)))) => (@MG.BinTree.rec.{0} (fun (x3 : @MG.BinTree) => (∀ (x4 : @MG.BinTree), (∀ (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x3 @MG.BinTree.c0) (@MG.Op.«0004» x4 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x3) (@MG.Concept.Phi_0001 x4))))) (@MG.BinTree.rec.{0} (fun (x3 : @MG.BinTree) => (∀ (x4 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Op.«0004» x3 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Concept.Phi_0001 x3)))) (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 @MG.BinTree.c0)) => (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)) (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : ((fun (x5 : @MG.BinTree) => (∀ (x6 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Op.«0004» x5 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Concept.Phi_0001 x5)))) x3)) => (fun (x6 : ((fun (x6 : @MG.BinTree) => (∀ (x7 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Op.«0004» x6 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.Concept.Phi_0001 x6)))) x4)) => (fun (x7 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0))) => (@MG.F1.False.rec.{0} (fun (x8 : @MG.F1.False) => (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 (@MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) @MG.BinTree.c0))) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree @MG.BinTree.c0 (fun (x8 : @MG.BinTree) => (fun (x9 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 x8)) => ((fun (x10 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x11 : @MG.BinTree) => (Sort 0)) @MG.F1.True (fun (x11 : @MG.BinTree) => (fun (x12 : @MG.BinTree) => (fun (x13 : (Sort 0)) => (fun (x14 : (Sort 0)) => @MG.F1.False)))) x10)) x8))) @MG.F1.True.intro (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) x7)))))))) (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : ((fun (x5 : @MG.BinTree) => (∀ (x6 : @MG.BinTree), (∀ (x7 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x5 @MG.BinTree.c0) (@MG.Op.«0004» x6 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x5) (@MG.Concept.Phi_0001 x6))))) x3)) => (fun (x6 : ((fun (x6 : @MG.BinTree) => (∀ (x7 : @MG.BinTree), (∀ (x8 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x6 @MG.BinTree.c0) (@MG.Op.«0004» x7 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x6) (@MG.Concept.Phi_0001 x7))))) x4)) => (@MG.BinTree.rec.{0} (fun (x7 : @MG.BinTree) => (∀ (x8 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x7 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) @MG.BinTree.c0) (@MG.Concept.Phi_0001 x7)))) (fun (x7 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) @MG.BinTree.c0)) => (@MG.F1.False.rec.{0} (fun (x8 : @MG.F1.False) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) @MG.BinTree.c0) @MG.BinTree.c0)) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (fun (x8 : @MG.BinTree) => (fun (x9 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) x8)) => ((fun (x10 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x11 : @MG.BinTree) => (Sort 0)) @MG.F1.False (fun (x11 : @MG.BinTree) => (fun (x12 : @MG.BinTree) => (fun (x13 : (Sort 0)) => (fun (x14 : (Sort 0)) => @MG.F1.True)))) x10)) x8))) @MG.F1.True.intro @MG.BinTree.c0 x7))) (fun (x7 : @MG.BinTree) => (fun (x8 : @MG.BinTree) => (fun (x9 : ((fun (x9 : @MG.BinTree) => (∀ (x10 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x9 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) @MG.BinTree.c0) (@MG.Concept.Phi_0001 x9)))) x7)) => (fun (x10 : ((fun (x10 : @MG.BinTree) => (∀ (x11 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.Op.«0004» x10 @MG.BinTree.c0))), (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) @MG.BinTree.c0) (@MG.Concept.Phi_0001 x10)))) x8)) => (fun (x11 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.BinTree.c1 (@MG.Op.«0004» x7 @MG.BinTree.c0) @MG.BinTree.c0))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Concept.Phi_0001 x3) (@MG.Concept.Phi_0001 x7) @MG.BinTree.c0 @MG.BinTree.c0 (x5 x7 (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x12 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x13 : @MG.BinTree) => @MG.BinTree) @MG.BinTree.c0 (fun (x13 : @MG.BinTree) => (fun (x14 : @MG.BinTree) => (fun (x15 : @MG.BinTree) => (fun (x16 : @MG.BinTree) => x13)))) x12)) (@MG.BinTree.c1 (@MG.Op.«0004» x3 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.BinTree.c1 (@MG.Op.«0004» x7 @MG.BinTree.c0) @MG.BinTree.c0) x11)) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))))))))) x0 x1 (x2 @MG.BinTree.c0)))))
+
+theorem MG.Concept.Idem_0001 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x0)) (@MG.Concept.Phi_0001 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x1)) (@MG.Concept.Phi_0001 x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x1)) (@MG.Concept.Phi_0001 x1))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x2)) (@MG.Concept.Phi_0001 x2))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x1)) (@MG.Concept.Phi_0001 x1) @MG.BinTree.c0 @MG.BinTree.c0 x3 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x0))
+
+theorem MG.Quot.Idem_0001 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 x0)) (@MG.Concept.Phi_0001 x0))) :=
+  @MG.Concept.Idem_0001
+
+theorem MG.Quot.CongL_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x1)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree @MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) x1) (@MG.Op.«0004» x0 x1) (@MG.Concept.FactorL_0001 x0 x1))))
+
+theorem MG.Quot.CongR_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 x1)))) (@MG.Concept.Idem_0001 x1) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 x1)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 x1)))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 x1)) @MG.BinTree.c0 @MG.BinTree.c0 x4 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x0)))
+
+theorem MG.Quot.Cong2_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 (@MG.Concept.Phi_0001 x1))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 x1)) (@MG.Quot.CongL_0001 x0 (@MG.Concept.Phi_0001 x1)) (@MG.Quot.CongR_0001 x0 x1))))
+
+noncomputable def MG.Quot.Op_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), @MG.BinTree)) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.Concept.Phi_0001 (@MG.Op.«0004» x0 x1))))
+
+theorem MG.Quot.Assoc_0001 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 (@MG.Quot.Op_0001 x0 x1) x2) (@MG.Quot.Op_0001 x0 (@MG.Quot.Op_0001 x1 x2)))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x3 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 x1)) x2)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2)))))) (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2)) (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2))) (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2))) (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2))) (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2)) (@MG.Concept.Idem_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2))) (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree @MG.Concept.Phi_0001 (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 x1) x2)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2)) (@MG.Quot.CongL_0001 x1 x2))) (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 x1)) x2)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2)))))) => (fun (x6 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 (@MG.Op.«0004» x4 x1)) x2)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x4 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2)))))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Concept.Phi_0001 (@MG.Op.«0004» (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 x1)) x2)) (@MG.Concept.Phi_0001 (@MG.Op.«0004» x3 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 x2)))) @MG.BinTree.c0 @MG.BinTree.c0 x5 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x0))))
+
+theorem MG.Quot.RawRefute_Assoc_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x0 x1) x2) (@MG.Op.«0004» x0 (@MG.Op.«0004» x1 x2))))))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» (@MG.Op.«0004» x0 x1) x2) (@MG.Op.«0004» x0 (@MG.Op.«0004» x1 x2))))))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree @MG.BinTree.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.True (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.False)))) x3)) x1))) @MG.F1.True.intro (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) @MG.BinTree.c0 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => x3)))) x1)) (@MG.BinTree.c1 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) @MG.BinTree.c0) (@MG.BinTree.c1 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0)) (x0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) @MG.BinTree.c0)))))
+
+theorem MG.Quot.LeftIdC0_0001 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 @MG.BinTree.c0 x0) (@MG.Concept.Phi_0001 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» @MG.BinTree.c0 x0)) (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0)) (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x0) (@MG.F1.Eq.refl.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0)))))
+
+theorem MG.Quot.RightIdC0_0001 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 @MG.BinTree.c0) (@MG.Concept.Phi_0001 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 @MG.BinTree.c0)) (@MG.Concept.Phi_0001 x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 @MG.BinTree.c0)) (@MG.Concept.Phi_0001 x1))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 (@MG.Op.«0004» x2 @MG.BinTree.c0)) (@MG.Concept.Phi_0001 x2))) => (@MG.H.congr_arg2.{1, 1, 1} @MG.BinTree @MG.BinTree @MG.BinTree @MG.BinTree.c1 (@MG.Concept.Phi_0001 (@MG.Op.«0004» x1 @MG.BinTree.c0)) (@MG.Concept.Phi_0001 x1) @MG.BinTree.c0 @MG.BinTree.c0 x3 (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0)))))) x0))
+
+theorem MG.Quot.RawRefute_RightIdC0_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 @MG.BinTree.c0) x0))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Op.«0004» x0 @MG.BinTree.c0) x0))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree @MG.BinTree.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.True (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.False)))) x3)) x1))) @MG.F1.True.intro (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x2 : @MG.BinTree) => @MG.BinTree) @MG.BinTree.c0 (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => x3)))) x1)) (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (@MG.BinTree.c1 @MG.BinTree.c0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0)) (x0 (@MG.BinTree.c1 @MG.BinTree.c0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0)))))))
+
+theorem MG.Quot.CertNonConstPhi_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Concept.Phi_0001 x0) (@MG.Concept.Phi_0001 x1))))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree @MG.BinTree.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree @MG.BinTree.c0 x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.True (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.False)))) x3)) x1))) @MG.F1.True.intro (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (x0 @MG.BinTree.c0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0)))))
+
+theorem MG.Quot.CertNonConstOp_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (∀ (x3 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Quot.Op_0001 x2 x3))))))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (∀ (x2 : @MG.BinTree), (∀ (x3 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Quot.Op_0001 x2 x3))))))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.False (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.True)))) x3)) x1))) @MG.F1.True.intro @MG.BinTree.c0 (x0 @MG.BinTree.c0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) @MG.BinTree.c0 @MG.BinTree.c0))))
+
+theorem MG.Quot.CertNonLeftProj_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Concept.Phi_0001 x0))))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Concept.Phi_0001 x0))))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.False (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.True)))) x3)) x1))) @MG.F1.True.intro @MG.BinTree.c0 (x0 @MG.BinTree.c0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0)))))
+
+theorem MG.Quot.CertNonRightProj_0001 : (∀ (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Concept.Phi_0001 x1))))), @MG.F1.False) :=
+  (fun (x0 : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Quot.Op_0001 x0 x1) (@MG.Concept.Phi_0001 x1))))) => (@MG.F1.False.rec.{0} (fun (x1 : @MG.F1.False) => @MG.F1.False) (@MG.F1.Eq.rec.{0, 1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) x1)) => ((fun (x3 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x4 : @MG.BinTree) => (Sort 0)) @MG.F1.False (fun (x4 : @MG.BinTree) => (fun (x5 : @MG.BinTree) => (fun (x6 : (Sort 0)) => (fun (x7 : (Sort 0)) => @MG.F1.True)))) x3)) x1))) @MG.F1.True.intro @MG.BinTree.c0 (x0 (@MG.BinTree.c1 @MG.BinTree.c0 @MG.BinTree.c0) @MG.BinTree.c0))))
+
+noncomputable def MG.Iso.toNat : (∀ (x0 : @MG.BinTree), @MG.Nat) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{1} (fun (x1 : @MG.BinTree) => @MG.Nat) @MG.Nat.c0 (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.Nat) => (fun (x4 : @MG.Nat) => (@MG.Nat.c1 x3))))) x0))
+
+noncomputable def MG.Iso.fromNat : (∀ (x0 : @MG.Nat), @MG.BinTree) :=
+  (fun (x0 : @MG.Nat) => (@MG.Nat.rec.{1} (fun (x1 : @MG.Nat) => @MG.BinTree) @MG.BinTree.c0 (fun (x1 : @MG.Nat) => (fun (x2 : @MG.BinTree) => (@MG.BinTree.c1 x2 @MG.BinTree.c0))) x0))
+
+theorem MG.Iso.toNat_fromNat : (∀ (x0 : @MG.Nat), (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Iso.fromNat x0)) x0)) :=
+  (fun (x0 : @MG.Nat) => (@MG.Nat.rec.{0} (fun (x1 : @MG.Nat) => (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Iso.fromNat x1)) x1)) (@MG.F1.Eq.refl.{1} @MG.Nat @MG.Nat.c0) (fun (x1 : @MG.Nat) => (fun (x2 : (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Iso.fromNat x1)) x1)) => (@MG.H.congr_arg.{1, 1} @MG.Nat @MG.Nat @MG.Nat.c1 (@MG.Iso.toNat (@MG.Iso.fromNat x1)) x1 x2))) x0))
+
+theorem MG.Iso.fromNat_toNat : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Iso.toNat x0)) (@MG.Concept.Phi_0001 x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Iso.toNat x1)) (@MG.Concept.Phi_0001 x1))) (@MG.F1.Eq.refl.{1} @MG.BinTree @MG.BinTree.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Iso.toNat x1)) (@MG.Concept.Phi_0001 x1))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Iso.toNat x2)) (@MG.Concept.Phi_0001 x2))) => (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x5 : @MG.BinTree) => (@MG.BinTree.c1 x5 @MG.BinTree.c0)) (@MG.Iso.fromNat (@MG.Iso.toNat x1)) (@MG.Concept.Phi_0001 x1) x3))))) x0))
+
+theorem MG.Iso.toNat_phi : (∀ (x0 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Concept.Phi_0001 x0)) (@MG.Iso.toNat x0))) :=
+  (fun (x0 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x1 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Concept.Phi_0001 x1)) (@MG.Iso.toNat x1))) (@MG.F1.Eq.refl.{1} @MG.Nat @MG.Nat.c0) (fun (x1 : @MG.BinTree) => (fun (x2 : @MG.BinTree) => (fun (x3 : (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Concept.Phi_0001 x1)) (@MG.Iso.toNat x1))) => (fun (x4 : (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Concept.Phi_0001 x2)) (@MG.Iso.toNat x2))) => (@MG.H.congr_arg.{1, 1} @MG.Nat @MG.Nat @MG.Nat.c1 (@MG.Iso.toNat (@MG.Concept.Phi_0001 x1)) (@MG.Iso.toNat x1) x3))))) x0))
+
+theorem MG.Iso.toNat_hom : (∀ (x0 : @MG.BinTree), (∀ (x1 : @MG.BinTree), (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Quot.Op_0001 x0 x1)) (@MG.Nat.add (@MG.Iso.toNat x0) (@MG.Iso.toNat x1))))) :=
+  (fun (x0 : @MG.BinTree) => (fun (x1 : @MG.BinTree) => (@MG.BinTree.rec.{0} (fun (x2 : @MG.BinTree) => (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Quot.Op_0001 x2 x1)) (@MG.Nat.add (@MG.Iso.toNat x2) (@MG.Iso.toNat x1)))) (@MG.Iso.toNat_phi x1) (fun (x2 : @MG.BinTree) => (fun (x3 : @MG.BinTree) => (fun (x4 : (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Quot.Op_0001 x2 x1)) (@MG.Nat.add (@MG.Iso.toNat x2) (@MG.Iso.toNat x1)))) => (fun (x5 : (@MG.F1.Eq.{1} @MG.Nat (@MG.Iso.toNat (@MG.Quot.Op_0001 x3 x1)) (@MG.Nat.add (@MG.Iso.toNat x3) (@MG.Iso.toNat x1)))) => (@MG.H.congr_arg.{1, 1} @MG.Nat @MG.Nat @MG.Nat.c1 (@MG.Iso.toNat (@MG.Quot.Op_0001 x2 x1)) (@MG.Nat.add (@MG.Iso.toNat x2) (@MG.Iso.toNat x1)) x4))))) x0)))
+
+theorem MG.Iso.fromNat_hom : (∀ (x0 : @MG.Nat), (∀ (x1 : @MG.Nat), (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Nat.add x0 x1)) (@MG.Quot.Op_0001 (@MG.Iso.fromNat x0) (@MG.Iso.fromNat x1))))) :=
+  (fun (x0 : @MG.Nat) => (fun (x1 : @MG.Nat) => (@MG.Nat.rec.{0} (fun (x2 : @MG.Nat) => (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Nat.add x2 x1)) (@MG.Quot.Op_0001 (@MG.Iso.fromNat x2) (@MG.Iso.fromNat x1)))) (@MG.H.eq_trans.{1} @MG.BinTree (@MG.Iso.fromNat x1) (@MG.Iso.fromNat (@MG.Iso.toNat (@MG.Iso.fromNat x1))) (@MG.Concept.Phi_0001 (@MG.Iso.fromNat x1)) (@MG.H.eq_symm.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Iso.toNat (@MG.Iso.fromNat x1))) (@MG.Iso.fromNat x1) (@MG.H.congr_arg.{1, 1} @MG.Nat @MG.BinTree @MG.Iso.fromNat (@MG.Iso.toNat (@MG.Iso.fromNat x1)) x1 (@MG.Iso.toNat_fromNat x1))) (@MG.Iso.fromNat_toNat (@MG.Iso.fromNat x1))) (fun (x2 : @MG.Nat) => (fun (x3 : (@MG.F1.Eq.{1} @MG.BinTree (@MG.Iso.fromNat (@MG.Nat.add x2 x1)) (@MG.Quot.Op_0001 (@MG.Iso.fromNat x2) (@MG.Iso.fromNat x1)))) => (@MG.H.congr_arg.{1, 1} @MG.BinTree @MG.BinTree (fun (x4 : @MG.BinTree) => (@MG.BinTree.c1 x4 @MG.BinTree.c0)) (@MG.Iso.fromNat (@MG.Nat.add x2 x1)) (@MG.Quot.Op_0001 (@MG.Iso.fromNat x2) (@MG.Iso.fromNat x1)) x3))) x0)))

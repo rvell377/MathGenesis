@@ -1,0 +1,54 @@
+{
+  "case_study": "BinTree (0,2) Op.0403 / Phi_left_spine Quotient Monoid \u2245 (Nat, +, 0)",
+  "raw_op_name": "MG.Op.0004",
+  "phi_name": "MG.Concept.Phi_0001",
+  "f_bar_name": "MG.Quot.Op_0001",
+  "classification": "two_sided_quotient_algebra",
+  "elevated_laws": [
+    "assoc",
+    "right_id_c0"
+  ],
+  "degeneracy_certification": {
+    "degeneracy_class": "certified_non_degenerate",
+    "is_certified_non_degenerate": true,
+    "is_sample_non_degenerate": true,
+    "cert_theorems": {
+      "non_constant_phi": "MG.Quot.CertNonConstPhi_0001",
+      "non_constant_op": "MG.Quot.CertNonConstOp_0001",
+      "non_left_projection": "MG.Quot.CertNonLeftProj_0001",
+      "non_right_projection": "MG.Quot.CertNonRightProj_0001"
+    }
+  },
+  "raw_non_assoc_refutation": "MG.Quot.RawRefute_Assoc_0001",
+  "quot_assoc_theorem": "MG.Quot.Assoc_0001",
+  "isomorphism_theorems": [
+    {
+      "name": "MG.Iso.toNat_fromNat",
+      "description": "\u2200 n : Nat, toNat (fromNat n) = n (surjectivity / right inverse)",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.Iso.fromNat_toNat",
+      "description": "\u2200 t : BinTree, fromNat (toNat t) = phi t (bijection on quotient Im(phi))",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.Iso.toNat_phi",
+      "description": "\u2200 t : BinTree, toNat (phi t) = toNat t (well-defined on quotient)",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.Iso.toNat_hom",
+      "description": "\u2200 x y : BinTree, toNat (f_bar x y) = add (toNat x) (toNat y) (monoid homomorphism)",
+      "used_axioms": []
+    },
+    {
+      "name": "MG.Iso.fromNat_hom",
+      "description": "\u2200 m n : Nat, fromNat (add m n) = f_bar (fromNat m) (fromNat n) (inverse monoid homomorphism)",
+      "used_axioms": []
+    }
+  ],
+  "lean_cli_verified": true,
+  "lean_cli_output": "ok",
+  "elapsed_sec": 3.781
+}

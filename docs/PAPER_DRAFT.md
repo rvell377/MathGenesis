@@ -1,44 +1,42 @@
-# MathGenesis: Autonomous Quotient Algebra Discovery, Zero-Shortcut Concept Formation, and the Empirical Limits of Abstraction in a Library-Free Lean 4 Environment
+# MathGenesis: Automated Discovery and Zero-Axiom Certification of Quotient Structures, and the Empirical Limits of Abstraction in Library-Free Lean 4
 
-**Technical Research Paper / Preprint (v4.2 — Quotient Discovery & High-Power Falsification Edition)**  
-Date: 2026-12-14 | Suites: `overnight_v3` + `v3.2`–`v4.1` + `v4.2` Flagship Suite
+**Technical Research Paper / Preprint (v4.3 — Audit-Rigorous Quotient Certification & Exact MDL Edition)**  
+Date: 2026-12-14 | Suites: `v4.3` Audit-Rigorous Suite + `v4.2` Transfer/Cross-Grammar Suites + `v3.2`–`v4.1`
 
 ---
 
 ## Abstract
 
-To what extent can a formal reasoning system synthesize inductive types and recursive operations, invent quotient algebraic structures, enumerate relational properties, abstract variable-arity polymorphic predicates, and transfer abstract theories to unseen types **without access to human mathematical libraries (`Init`/`Std`/`Mathlib`), named algebraic law templates, domain-specific prover shortcuts, or pretrained language models**? We present **Project MathGenesis (v4.2)**, a library-free Lean 4.24.0 (`prelude`-only `Foundation-0`/`Foundation-1`, zero axioms) + Python exploration platform enforcing strict one-way evaluation isolation.
+To what extent can a formal exploration system synthesize inductive datatypes and recursive operations, discover quotient algebraic structures, and certify their non-degeneracy and algebraic properties **without access to human mathematical libraries (`Init`/`Std`/`Mathlib`) or pretrained language models**—and when does abstraction actually improve theorem proving or proof compression? We present **Project MathGenesis (v4.3)**, a library-free Lean 4.24.0 (`prelude`-only `Foundation-0`/`Foundation-1`, `used_axioms == []`) + Python exploration framework with strict one-way evaluation isolation and explicit disclosure of all human-supplied search grammars and verification probes.
 
-Across our v4.2 flagship suite (100% of committed declarations audited with `used_axioms == []`, `false_accepted == 0`, and `100.0%` separate-process `lean` CLI re-verification across all v4.2 exports), we establish four core results—pairing genuine mathematical concept-formation breakthroughs with rigorous negative findings:
+Following a zero-base external methodological audit of v4.2, v4.3 eliminates data leakage in held-out equations, strictly separates independent held-out evaluation from conditional quotient-lifted goals, replaces greedy MDL heuristics with an **exact connected-component 0-1 global MDL optimizer**, enforces a logically sound **3-state (`Proved`/`Refuted`/`Unknown`)** classification with zero-axiom Lean refutations, certifies non-degeneracy in Lean 4, and commits **100% of evaluation proofs** into the standalone `.lean` export verified by the external `lean` CLI. Across our v4.3 flagship suites (zero axioms `used_axioms == []`, `false_accepted == 0`, `100.0%` independent `lean` CLI pass across all `9,051` committed library + evaluation declarations), we establish four core results:
 
-1. **Autonomous Quotient Algebra Discovery & Law Elevation (`36` schemas, `355` binary ops, `305` quotients, `unresolved_refs = 0`)**: Beyond proving full bidirectional observational equivalence ($\phi(a)=\phi(b) \iff \forall y, f(a,y)=f(b,y)$, `47/47` in v4.1), MathGenesis v4.2 autonomously tests idempotence ($\phi(\phi(x))=\phi(x)$), two-sided congruence ($\phi(f(\phi(x),\phi(y)))=\phi(f(x,y))$), and projected operations $\bar{f}(x,y):=\phi(f(x,y))$ in zero-axiom `F1`. Across `305` discovered concepts, **`98`** form verified **two-sided quotient algebras** (`72` left-congruence-only, `135` non-idempotent) and yield **`164` true two-sided quotient Law Elevations** (plus `177` elevations on left-only/non-idempotent projected ops, `341` total)—every single one backed by *both* a zero-axiom Lean 4 proof on $\bar{f}$ and a zero-axiom Lean 4 refutation theorem on raw $f$—including **`14/14` associativity elevations exclusively within true two-sided quotient algebras** (raw $f$ provably non-associative $\to$ quotient $\bar{f}$ provably associative). On conditional goals generated from elevated $\bar{f}$ laws, induction-free quotient lifting proves `89/89` (`56` true quotient, `33` non-idempotent) vs. `31/89 (34.8%)` by baseline induction. Under exact global unified transitive-closure MDL ($L(\bigcup_i \mathrm{Dep}^*(P_i))$, `5,780` decls), Global Set-Cover optimization confirms **`+0` AST** pure compression on already-solvable baseline goals (`204,684` AST), while Concepts+Quotients expand the **unbiased Pareto provability frontier** from **`1,286 → 1,357` theorems (`+71` net new theorems)**.
-2. **Eliminating All Domain Shortcuts (`Prop` Depth-2 & Dynamic-Signature Dependent Telescope Anti-Unification)**: Removing v4.1's hidden `(0,1)` Nat-add antisymmetry branch yields a schema-agnostic algebraic antisymmetry prover verified across `(0,1)`, `(0,1,1)`, `(0,1,1,1)`, and `(0,2)`. Extending the general `Prop` grammar to Depth-2 (`exists_and`, `forall_imp`) across `12` schemas (`796` survivors) discovers **`+79` depth-2-only Lean-defined relations** (though adding `+0` new partial orders [`8 → 8`] and `+0` equivalences [`15 → 15`] under per-schema quotas). Removing v4.1's fixed 5-argument `(A,B,f,g,h)` binder table via dependent-telescope anti-unification over `140` heterogeneous concrete theorems (`8` schemas) autonomously abstracts **`10` polymorphic predicates** spanning inferred arities **`[3, 4, 5, 7]`** (single-type endomorphisms, unary/binary homomorphisms, relation-preserving monotone maps, and 2-op structure homomorphisms) with **`6` verified generic composition theorems** and **`38` 1-step instantiations** (`480` Lean decls).
-3. **Goal-Directed Abstract Proving (`D1`–`D4`) & 20-Permutation Break-Even Distribution (`210` Independent Targets, $K=1..100$)**: Replacing fixed-catalog lookup (`D1: 0/210 = 0.0%`) with goal-directed abstract rewriting (`D2`) rescues pure abstract proving to **`17/210 (8.1%)`** (exact two-sided McNemar $p = 1.53 \times 10^{-5}$), while hybrid/unified provers (`D3`, `D4`) achieve **`89/210 (42.4%)`**, significantly outperforming concrete bounded rewriting (`E: 66/210 = 31.4%`, $p = 2.38 \times 10^{-7}$) while adding `+0` over concrete induction+lemmas (`B: 89/210 = 42.4%`, $p=1.0$, as all `17` `D2`-solved targets were already solved by `B`). Across **`20` random schema permutations** of $K=1..100$ unseen schemas, marginal and shared-base end-to-end break-even occurs in `100%` of orderings at **`median K* = 47.0` (IQR `[44.0, 51.25]`, range `[39, 57]`)**. Crucially, testing **true non-oracle** bundle-guided direct induction (`0.475s`/schema vs. `5.128s`, `1,067/2,484` axioms proved) matches **`0` complete bundles**, demonstrating empirically that concrete auto-lemma discovery cannot simply be bypassed when certifying abstract theory axioms.
-4. **High-Power Level-3 Cross-Grammar Benchmark vs. `QuickSpec-2-Faithful` (`60` Schemas, `3` Distinct Grammars)**: Across `60` schemas spanning `G1_left_rec`, `G2_right_rec`, and `G3_nested_accum` (tail-recursive accumulators) under matched `20.0s` total wall-clock budgets (`1,160` held-out equations, `180/180` CLI `PASS`), a faithful QuickSpec-2 baseline with background-theory equational pruning (`5,165` laws pruned) achieves **`702/1,160 (60.52%)`**, matching `MG_v3_Gen` and `MG_v4_Concept` (`701/1,160 = 60.43%`, `0W–1L–59T`, exact two-sided sign-test $p = 1.0$). Diagnostic breakdown shows `17/58` non-empty schemas hit `0/20` across all three systems (shared arity-3 `congr_arg3` bottleneck) and `9/12` concept-bearing schemas were already at `20/20` or `0/20` ceilings, isolating **autonomous quotient/concept discovery across grammars** (`18` zero-axiom concepts across `G1`/`G2`/`G3`, `164` true two-sided quotient Law Elevations) as MathGenesis's true differentiation.
-
-Secondary tracks—finite-world budgeted CEGAR vs. exact BFS (Appendix A) and a 1,100-world two-level hierarchical bootstrap + Holm–Bonferroni re-analysis of exogenous task-order learning (Appendix B, confirming `MLP/Linear > Random/Static` at Holm $p=0.002$ while finding `MLP vs Linear` [Holm $p=0.107$] and `MPNN vs Random` [Holm $p=0.369$] inconclusive)—are consolidated into Appendices to preserve a sharp focus on formal concept formation and abstraction.
+1. **Zero-Axiom Certified Non-Degenerate Quotient Algebras & Algebraic Classification (`36` schemas, `355` binary ops, `305` concepts)**: Under strict 3-state classification, **`98`** concepts form proved **two-sided quotient algebras** (`70` one-sided-proved/other-unknown, `2` Lean-refuted left-congruence-only, `76` Lean-refuted non-idempotent, `59` unproved/unknown). Zero-axiom Lean 4 non-degeneracy certification (`CertNonConstPhi`, `CertNonConstOp`, `CertNonLeftProj`, `CertNonRightProj`) proves that **`82 / 98 (83.7%)`** are **formally certified non-degenerate** (and `16` are right-projection degenerate; `0` constant or left-projection). Grouping by algebraic structure reveals four families—**`15`** commutative monoids (`(Nat, +)`-like), **`1`** non-commutative free-monoid-like quotient, **`7`** 2-element Boolean semilattices, and **`59`** non-associative magmas (`4` unique finite Cayley isomorphism classes for $|\mathrm{Im}(\phi)| \le 6$). Certified non-degenerate two-sided quotients yield **`116` Law Elevations** (plus `48` on right-projection quotients and `205` on non-two-sided projections; `369/369` backed by zero-axiom Lean raw-$f$ refutations). Crucially, **`13/14` associativity elevations come from right-projection degeneracy**, leaving **`1` true non-degenerate associativity elevation**: a non-associative binary-tree operation (`MG.T004`, `MG.Op.0403`) whose autonomous quotient normalizer extracts left-spine depth.
+2. **Formal Zero-Axiom Isomorphism Case Study (`BinTree / ~_phi ≅ (Nat, +, 0)`)**: For that non-associative binary-tree operation, we formally prove in zero-axiom `Foundation-1` (`5` isomorphism/homomorphism theorems + `4` non-degeneracy certificates + raw non-associativity refutation + quotient associativity, independent `lean` CLI `PASS`) that the autonomously discovered infinite quotient algebra is isomorphic as a monoid to $(\mathbb{N}, +, 0)$.
+3. **Fair `Q0–Q4` Quotient Discovery Ablation (`12` schemas, `115` ops, `933` zero-leakage Clean held-out equations, `5/5` CLI `PASS`)**: Under identical recursor normalizer syntax spaces and matched candidate budgets (`1,000`/op, requiring non-identity and non-constant maps), direct weak-congruence search (`Q2` random: **`46`** certified non-degenerate quotients, `5` families, `3` `assoc` elevations; `Q3` direct enumeration: **`38`**, `5` families, `42` non-degenerate elevations, `44.9s`) discovers *more* diverse quotient structures than observational behavioral partition guidance (`Q4`: **`35`**, `4` families, `40` elevations, `50.2s`), because `Q4` requires stronger raw left-factoring (`FactorL`). Conversely, on zero-leakage Clean held-out proving over raw $f$, `Q4` achieves **`375/933 (+19)`** vs. `Q2` **`358/933 (+2)`**, `Q3` **`360/933 (+4)`**, and `Q0`/`Q1` **`356/933 (+0)`**—exposing a fundamental trade-off between **structural quotient diversity** and **raw-operation equational rewriting utility**.
+4. **Exact 0-1 Global MDL & Empirical Limits of Abstraction**: On strictly separated, zero-leakage Clean held-out equations (`2,951` eqs across `36` schemas), Concepts+Quotients provide only a small raw-operation recall gain (**`1,040 → 1,059`, `+19` eqs [`+0.64 pp`]; `+3` [`+0.10 pp`] from certified non-degenerate quotients**), while conditional quotient-lifted goals are reported separately (`89/89` vs. `31/89`). Because the concept dependency coupling graph decomposes into isolated components (max concept component size `1`, max goal component size `10`), **exact connected-component 0-1 optimization proves global optimality (`is_exact_global_opt = True`)**: keeping **`0/305` concepts (`152,146` AST, `+0` compression)** is globally optimal on short equational banks, with amortization analysis showing `6–7` shared shortened goals per concept are required to break even on dependency overhead (`402–418` AST). Together with `D3/D4` vs. concrete induction+lemmas (`B`: `89/210` vs. `89/210`, `+16.9%` time) and parity with a `QuickSpec`-inspired baseline (`702` vs. `701 / 1,160`), our results rigorously bound where abstraction pays off in library-free formal discovery.
 
 ---
 
 ## 1. Introduction & Research Questions
 
-Modern automated theorem provers powered by large human libraries (`Mathlib`, `Isabelle/AFP`) and pretrained LLMs achieve strong performance on human benchmarks, yet leave open a foundational scientific question: **under a human-designed general verification and search calculus—without predefined mathematical libraries, named algebraic law templates, domain-specific prover shortcuts, or pretrained weights—can a formal system autonomously invent mathematically meaningful concepts (such as quotient algebras, order relations, and variable-arity polymorphic predicates), and when does abstraction genuinely pay off?**
+Automated theorem provers powered by large human libraries (`Mathlib`, `Isabelle/AFP`) and pretrained LLMs achieve strong benchmark scores, yet leave open two foundational scientific questions: **(1) in a strictly library-free formal kernel without pretrained weights, can an automated explorer synthesize inductive datatypes and operations, discover non-degenerate quotient algebraic structures, and formally certify them with zero axioms?** and **(2) under leak-free evaluation and exact optimization, what are the true empirical limits of abstraction on equational proving and proof compression?**
 
-Answering this rigorously requires avoiding two methodological pitfalls:
-1. **Conflating Library-Free with Assumption-Free**: Any discovery engine embeds inductive biases in its kernel, term grammar, enumeration order, and proof rules. Scientific rigor requires *disclosing* every human-supplied mechanism (§2.2) and *eliminating* hidden domain shortcuts (such as Nat-specific branches or fixed-arity predicate templates).
-2. **Selection Bias & Unpowered Claims**: Evaluating abstractions only on targets they already solve (`P(E | D)`), omitting transitive lemma dependencies in MDL, or testing weak baselines on small schema counts inflates perceived gains.
+Answering these questions honestly requires avoiding two common methodological pitfalls:
+1. **Overclaiming Autonomy**: Library-free does *not* mean assumption-free. MathGenesis uses human-designed recursion grammars, observational partition and congruence pipelines, and—for algebraic law verification—an explicit probe table of standard algebraic laws (`assoc`, `comm`, `idem_op`, left/right identity, left/right absorber) in the tradition of schema/template-based explorers (IsaScheme, RoughSpec). We explicitly disclose every human-supplied mechanism (§2.2).
+2. **Evaluation Bias & Unproved Optimality**: Mixing conditional goals generated from discovered laws into held-out benchmarks, omitting lemma deduplication (`exclude_keys`), conflating unproved properties with refutations, or claiming global optimality from greedy heuristics distorts scientific conclusions. Version 4.3 corrects all of these systematically.
 
-We organize MathGenesis v4.2 around four falsifiable questions:
-- **RQ1 (Quotient Concept Formation)**: Can a library-free explorer autonomously discover observational normalizers $\phi$, prove two-sided congruence, construct induced quotient operations $\bar{f}$, and discover **Law Elevations** where $\bar{f}$ satisfies strictly stronger algebraic laws than raw $f$—and how do those concepts affect exact global MDL vs. the Pareto provability frontier?
-- **RQ2 (Zero-Shortcut Generalization)**: When all hidden domain shortcuts (Nat-add antisymmetry branches, fixed 5-arg predicate binder shapes) are deleted, can generic algebraic provers, Depth-2 `Prop` grammars, and dependent-telescope anti-unifiers still discover partial orders, non-symmetric preorders, and variable-arity polymorphic composition theorems?
-- **RQ3 (True Utility & Cost of Abstraction)**: When fixed-catalog transfer (`D1`) is upgraded to goal-directed abstract proving (`D2`, `D3`, `D4`) on independent unseen targets under matched wall-clock budgets, what is the true performance hierarchy—and what is the multi-order break-even distribution $K^*$ when base-axiom proving is accelerated?
-- **RQ4 (Level-3 Cross-Grammar Generalization vs. Faithful Baselines)**: Across genuinely distinct recursion grammars (`G1_left_rec`, `G2_right_rec`, `G3_nested_accum`) and high sample size (`n=60`), where does MathGenesis outperform or merely match a faithful QuickSpec-2 baseline with background-theory pruning?
+We organize MathGenesis v4.3 around four falsifiable research questions:
+- **RQ1 (Certified Non-Degenerate Quotient Discovery)**: Across synthesized inductive types and multi-grammar binary operations, how many discovered normalizers form **formally certified non-degenerate** two-sided quotient algebras (excluding constant and projection degeneracies), what isomorphism classes and algebraic families emerge, and how often does non-degenerate Law Elevation occur?
+- **RQ2 (Role of Observational Partitioning — `Q0–Q4`)**: Under matched syntax spaces and candidate budgets, how does behavioral partition guidance (`Q4`) compare against trivial normalizers (`Q1`), random normalizer sampling (`Q2`), and direct idempotent+congruence enumeration (`Q3`) across quotient diversity, non-degenerate law elevation, and Clean held-out proving?
+- **RQ3 (Exact Global MDL & Amortization Limits)**: When evaluated strictly on zero-leakage Clean held-out equations with **exact 0-1 global optimization**, do discovered quotient concepts compress proofs—and if not, what exact amortization threshold governs compression?
+- **RQ4 (Limits of Abstract Transfer & Cross-Grammar Equational Proving)**: How do goal-directed abstract provers (`D1–D4`) compare against concrete induction+lemmas (`B`), and how does MathGenesis compare against a `QuickSpec`-inspired background-pruning baseline across `60` multi-grammar schemas?
 
 ---
 
-## 2. Architecture, Isolation & v4.2 Explicit Prior Disclosure
+## 2. Architecture, Isolation & Explicit Prior Disclosure
 
-We explicitly reject the claim of "zero priors." Our verifiable claim is **library-free formal exploration without predefined mathematical libraries, named algebraic law templates, or domain-specific prover shortcuts**.
+We explicitly reject claims of "zero priors" or "template-free law discovery." Our verifiable claim is **library-free, zero-axiom Lean 4 (`prelude`-only) formal exploration with zero pretrained weights, explicit disclosure of all search/probe grammars, and 100% independent `lean` CLI verification of both library and evaluation proofs**.
 
 ### 2.1 Three-Layer Knowledge Isolation
 
@@ -46,8 +44,8 @@ We explicitly reject the claim of "zero priors." Our verifiable claim is **libra
 flowchart LR
     subgraph Engine["Exploration & Synthesis Layer (Python)"]
         SYN["Multi-Grammar Typed Term & Op Synthesizer"]
-        PRO["Generic Ind / Quotient / Algebraic Prover"]
-        HO["Dynamic Telescope Anti-Unifier & Abstract Prover (D1-D4)"]
+        PRO["Generic Ind / Quotient / Refutation Prover"]
+        MDL["Exact Connected-Component 0-1 MDL Optimizer"]
         DB[("SQLite KnowledgeDB + JSONL")]
     end
 
@@ -59,270 +57,214 @@ flowchart LR
     end
 
     subgraph Offline["Isolated Offline Audit (Zero Feedback)"]
-        CLI["Separate lean CLI Re-verification"]
-        EVL["evaluator/ (4-State Bidirectional Entailment & ETP)"]
+        CLI["Separate lean CLI (Library + Eval Proofs)"]
+        EVL["evaluator/ (4-State Bidirectional Entailment)"]
     end
 
     Engine <-->|"Core AST JSON"| RPC
     RPC --> AST --> ENV --> AUD
     Engine <--> DB
-    DB -.->|"One-way Export"| CLI
+    DB -.->|"One-way Full Export"| CLI
     DB -.->|"Read-only SQLite"| EVL
 ```
 
-1. **Environment Isolation**: `Foundation-0` (`F0`) is an empty `prelude` environment (pure CIC). `Foundation-1` (`F1`) adds only minimal constructive logical inductives (`MG.F1.Eq`, `True`, `False`, `And`, `Or`, `Not`, `Exists`) and kernel-checked equality helpers (`eq_symm`, `eq_trans`, `congr_arg`, `congr_arg2`), tagged `origin=foundation` and excluded from discovery counts. Zero `Init`/`Std`/`Mathlib`, zero `Nat`/`Quotient` axioms.
+1. **Environment Isolation**: `Foundation-0` (`F0`) is an empty `prelude` environment (pure CIC). `Foundation-1` (`F1`) adds only minimal constructive logical inductives (`MG.F1.Eq`, `True`, `False`, `And`, `Or`, `Not`, `Exists`) and kernel-checked equality helpers (`eq_symm`, `eq_trans`, `congr_arg`, `congr_arg2`), excluded from discovery counts. Zero `Init`/`Std`/`Mathlib`, zero `Nat`/`Quotient` axioms.
 2. **Syntactic Restriction**: The kernel accepts only de Bruijn Core Term AST JSON; `axiom`, `sorry`, `import`, `partial`, `unsafe`, macros, and tactics do not exist in the protocol.
-3. **Post-Hoc Audit & One-Way Evaluation**: Every committed declaration is checked for `used_axioms == []`, and standalone `prelude` `.lean` exports are re-verified in a separate `lean` CLI process. Offline evaluators (`evaluator/`) operate strictly read-only with zero feedback into search.
+3. **Full-Population Post-Hoc Audit**: Every committed declaration—including in v4.3 **all committed Clean held-out and conditional evaluation proofs** (`1,343` eval proofs + `7,708` library decls = `9,051` decls in §4.1)—is checked for `used_axioms == []` and exported to standalone `prelude` `.lean` files verified by a separate `lean` CLI process.
 
-### 2.2 Explicit Prior & Search-Grammar Disclosure (Refreshed for v4.2)
+### 2.2 Explicit Prior, Search-Grammar & Probe Disclosure
 
-Table 1 enumerates every human-supplied mechanism vs. autonomously discovered output in v4.2 (explicitly noting v4.2 removals of prior shortcuts):
-
-| Component | Human-Supplied Mechanism / Inductive Bias | Autonomously Discovered / Verified in v4.2 |
+| Component | Human-Supplied Mechanism / Inductive Bias | Autonomously Discovered / Certified Output |
 |---|---|---|
-| Inductive types | Constructor arity tuples `(0,1)`, `(0,2)`, etc. (`Sort 1` inductives) | Concrete type declarations (`MG.Type.*`) |
-| Recursive ops | 3 distinct `T.rec.{1}` grammars: `G1_left_rec`, `G2_right_rec`, `G3_nested_accum` (higher-order motive `fun _ => T -> T`) | Specific non-trivial recursive definitions (`MG.Op.*`) |
-| Equational proofs & lemmas | Structural induction (`T.rec.{0}`), β/ι-reduction, congruence, impasse subgoal extraction + Boyer-Moore common-subterm generalization | Concrete Lean Core AST proofs (`MG.VT.*`) & auxiliary lemmas (`MG.VLem.*`) |
-| Quotient concepts | Behavioral partition detection, bounded recursive normalizer search (`<=8,000` cands), idempotence/congruence/quotient-op verification pipeline | Normalizers `phi` (`MG.Concept.*`), `98` two-sided quotient algebras (`MG.Quot.*`), `341` Lean-refuted Law Elevations, `89/89` lifted proofs |
-| `Prop` relations & orders | General bottom-up `Prop` enumerator (Depth-1 & Depth-2: `Eq`, `Exists`, `forall`, `Not`, `And`, `exists_and`, `forall_imp`); **schema-agnostic** algebraic antisymmetry prover (**`(0,1)` Nat-add hardcode deleted in v4.2**) | `796` observationally distinct relations (`+79` depth-2-only), `8` partial orders across `(0,1)/(0,1,1)/(0,1,1,1)/(0,2)`, `10–11` non-symmetric preorders (`NotSymm_*`), `15` equivalences |
-| Higher-order predicates | Dependent-telescope Plotkin anti-unification over `KnowledgeDB` types (**fixed 5-arg `(A,B,f,g,h)` role table deleted in v4.2**); arity-agnostic BFS composition search | `10` variable-arity polymorphic predicates (`arities [3, 4, 5, 7]`), `6` generic composition theorems (`single_carrier` & `two_carrier`), `38` 1-step instantiations |
-| Abstract theories & proving | Structural `TheoryBundler`, `D1` catalog lookup, `D2` goal-directed abstract BFS rewriting, `D3`/`D4` hybrid/unified budget-matched provers | Abstract bundles (`MG.Theory.*`), internal theorems (`MG.TThm.*`), compiled abstract proof chains, multi-order break-even curves |
-| Existentials | Abstracting nullary constructors in proved `∀ x, P(c, x)` via `Exists.intro` | Formalized existential witnesses (`MG.VEx.*`) — *not* novel witness synthesis |
+| Inductive types | Constructor arity tuples `(0,1)`, `(0,2)`, etc. (`Sort 1` inductives) | Concrete type declarations (`MG.T*`) |
+| Recursive ops | `T.rec.{1}` grammars: `left_rec`, `shallow_case`, `nested_rec`, `G2_right_rec`, `G3_nested_accum` | Non-trivial recursive definitions (`MG.Op.*`) |
+| Equational proofs & lemmas | Structural induction (`T.rec.{0}`), β/ι-reduction, congruence, impasse subgoal extraction + generalization | Concrete Lean proofs (`MG.VT.*`) & auxiliary lemmas (`MG.VLem.*`) |
+| Quotient discovery | Behavioral partition detection (`detect_behavioral_partition`) or direct `Q2`/`Q3` search over bounded `T.rec.{1}` normalizer space (`_candidate_phi_branch_options`); 3-state verification + Lean refutation pipeline | Normalizers `phi` (`MG.Concept.Phi_*`), `98` two-sided quotients (`82` Lean-certified non-degenerate), `MG.Quot.Op_*`, Lean refutation & non-degeneracy certificates |
+| Algebraic law probes | **Explicit verification probe table (`law_specs`)**: `assoc`, `comm`, `idem_op`, `left/right_id_c*`, `left/right_absorb_c*` (analogous to IsaScheme/RoughSpec templates) | Proved quotient laws (`MG.Quot.*`), zero-axiom raw-$f$ refutations (`MG.Quot.RawRefute_*`), Law Elevation events |
+| `Prop` relations & HO predicates (Secondary) | Depth-1/2 `Prop` enumerator + schema-agnostic algebraic antisymmetry sufficient conditions (no `(0,1)` Nat hardcode); dependent-telescope Plotkin anti-unification over specialized morphism pools | `796` observationally distinct relations, `8` partial orders, `10` variable-arity predicates (`[3,4,5,7]`), `6` composition theorems |
+| Abstract theories (`D1–D4`) | Structural `TheoryBundler`, `D1` lookup, `D2` abstract BFS rewrite, `D3`/`D4` hybrid provers | Abstract bundles (`MG.Theory.*`), multi-order break-even sensitivity analysis |
 
-*Remaining Autonomy Boundary*: While v4.2 removes all domain-specific prover shortcuts and fixed predicate binder templates, the meta-level discovery algorithms themselves (behavioral partition detection, Plotkin anti-unification, composition goal meta-schema) remain human-designed (Level 4 autonomy; inventing new concept-formation rules themselves—Level 5—remains open).
+*Autonomy Boundary*: MathGenesis operates at the level of **automated structure discovery and formal certification within human-designed meta-algorithms** (synthesizing concrete normalizers, proving congruence/non-degeneracy/laws). It does *not* invent the abstract concept of "quotient algebra" itself or autonomously formulate new concept-formation rules.
 
 ---
 
-## 3. Core v4.2 Methodology
+## 3. Core v4.3 Methodology
 
-### 3.1 Autonomous Quotient Algebra Discovery, Law Elevation & Global Unified MDL
-Implemented in [engine/quotient_algebra.py](../engine/quotient_algebra.py) and [engine/concept_invention.py](../engine/concept_invention.py):
-- **Quotient Formalization Pipeline**: Given a synthesized binary op $f : T \to T \to T$ and minimal behavioral normalizer $\phi : T \to T$ (whose full bidirectional equivalence $\phi(a)=\phi(b) \iff \forall y, f(a,y)=f(b,y)$ was proved `47/47` in v4.1), v4.2 attempts zero-axiom `F1` proofs of:
-  1. **Idempotence** (`MG.Quot.Idem_*`): $\forall x,\ \phi(\phi(x)) = \phi(x)$, identifying $\mathrm{Im}(\phi) = \mathrm{Fix}(\phi) \cong T/{\sim}$.
-  2. **Two-Sided Congruence** (`MG.Quot.Cong2_*`): $\forall x\,y,\ \phi(f(\phi(x), \phi(y))) = \phi(f(x, y))$ (with fallback synthesis of a two-sided normalizer $\phi_{\leftrightarrow}$ if one-sided $\phi$ fails right congruence). Every concept is strictly classified into `two_sided_quotient_algebra`, `left_congruence_only`, or `non_idempotent_normalizer`.
-  3. **Induced Quotient Operation & Law Elevation**: Defines $\bar{f}(x, y) := \phi(f(x, y))$ (`MG.Quot.Op_*`), tests algebraic laws (`assoc`, `comm`, `idem_op`, `left_id_c*`, `right_id_c*`, `left_absorb_c*`, `right_absorb_c*`) on $\bar{f}$, and compares against raw $f$. A **Law Elevation** is recorded *only* when $\bar{f}$ has a zero-axiom Lean proof of the law AND raw $f$ has an explicit finite counterexample formalized as a zero-axiom Lean refutation theorem (`MG.Quot.RawRefute_*`).
-  4. **Quotient-Lifted Proving**: Lifts proved $\bar{f}$ laws + $\phi$ congruence to prove $\phi(\mathrm{lhs}) = \phi(\mathrm{rhs})$ and raw $f(\mathrm{lhs}, z) = f(\mathrm{rhs}, z)$ goals with **zero structural induction**.
-- **Exact Global Unified MDL & Set-Cover Optimizer**: Fixing v4.1's per-op summing and silent unresolved-ref skips, `compute_transitive_dep_closure_mdl(..., strict=True)` asserts `unresolved_refs == 0`. `compute_global_unified_mdl_and_pareto` computes the exact global union $L(\bigcup_i \mathrm{Dep}^*(P_i))$ across all ops (never double-counting shared lemmas), runs greedy + 1-swap Set-Cover subset selection over concepts, and reports three transparent metrics: (i) shared-goal global union closure AST, (ii) full constructed library AST, and (iii) the **Pareto frontier** (theorems proved vs. fixed global AST budget).
+### 3.1 Zero-Axiom Quotient Certification: 3-State Classification & Non-Degeneracy
+Implemented in [engine/quotient_algebra.py](../engine/quotient_algebra.py):
+- **Quotient Realization Without `Quot` Axioms**: A normalizer $\phi : T \to T$ satisfying idempotence $\forall x, \phi(\phi(x)) = \phi(x)$ and two-sided congruence $\forall x\,y, \phi(f(\phi(x), \phi(y))) = \phi(f(x, y))$ defines a canonical representative system for the congruence $x \sim_\phi y \iff \phi(x) = \phi(y)$ with induced quotient operation $\bar{f}(x, y) := \phi(f(x, y))$, requiring zero quotient axioms.
+- **Logically Sound 3-State Classification (`Proved` / `Refuted` / `Unknown`)**: Never conflates failure to prove with falsity ($\neg\text{Proved}(P) \not\Rightarrow \text{Proved}(\neg P)$). For each of `idem`, `cong_left`, `cong_right`, and `cong2`, failure to prove triggers finite counterexample search (depth $\le 4$); if a counterexample is found, the property is marked `refuted` and certified via a zero-axiom Lean negation theorem (`MG.Quot.Refute_* : P -> MG.F1.False`); otherwise it is marked `unknown`. Concepts are classified into `two_sided_quotient_algebra`, `left_congruence_only`, `right_congruence_only`, `one_sided_proved_other_unknown`, `refuted_non_idempotent`, or `unproved_unknown`.
+- **Zero-Axiom Non-Degeneracy Certification**: Every quotient is tested against four degeneracy hypotheses—constant $\phi$ ($\forall x\,y, \phi(x)=\phi(y)$), constant $\bar{f}$ ($\forall x\,y\,z\,w, \bar{f}(x,y)=\bar{f}(z,w)$), left projection ($\forall x\,y, \bar{f}(x,y)=\phi(x)$), and right projection ($\forall x\,y, \bar{f}(x,y)=\phi(y)$). A quotient is labeled **`certified_non_degenerate`** *only* when all four negations are formally proved in Lean 4 with `used_axioms == []` (`CertNonConstPhi_*`, `CertNonConstOp_*`, `CertNonLeftProj_*`, `CertNonRightProj_*`).
+- **Canonical Isomorphism Signatures**: Finite quotients ($|\mathrm{Im}(\phi)| \le 6$) are deduplicated up to bijection via canonical lexicographically minimal Cayley tables (`cayley_iso_key`), while infinite/larger quotients are grouped by algebraic family (`commutative_monoid_like`, `non_commutative_monoid_like`, `boolean_semilattice_2`, `non_associative_magma`).
+- **v4.3 `nested_rec` Bug Fix**: Fixes a v4.2 bug where `discover_quotient_algebra` omitted auxiliary base unary ops (`uop`) from `ops_map` for `nested_rec` operations.
 
-### 3.2 Zero-Shortcut Generic Algebraic Prover & Depth-2 `Prop` Grammar
-Implemented in [engine/prop_relations.py](../engine/prop_relations.py):
-- **Generic Antisymmetry Prover**: Deletes all `arity_sig == (0, 1)` and `branch_templates` hardcodes (enforced by static AST audit in [tests/test_v42_prop_generic.py](../tests/test_v42_prop_generic.py)). For any existential order $R(x,y) \iff \exists z, f(x,z)=y$ on *any* schema, it automatically proves four generic zero-axiom lemmas—associativity, right identity $e$, generic left cancellation (via `T.rec.{0}` + arbitrary-arity path projectors via `T.rec.{1}`), and generic zero-sum-free ($f(a,b)=e \to a=e$ via `T.rec.{0}` constructor disjointness)—and combines them into a single schema-agnostic antisymmetry proof term.
-- **Depth-2 `Prop` Combinators**: Extends bottom-up formula enumeration (`grammar_depth=2`) with capture-free relational composition / joinability (`exists_and`: $\exists w, P(x,w) \land Q(w,y)$) and universal-implication specialization preorders (`forall_imp`: $\forall w, P(x,w) \to P(y,w)$), with full finite-sample deduplication and zero-axiom Lean formalization.
-
-### 3.3 Dynamic-Signature Dependent Telescope Anti-Unification
-Implemented in [engine/dynamic_ho_predicates.py](../engine/dynamic_ho_predicates.py):
-- Deletes v4.1's fixed 5-argument `(A, B, f, g, h)` role mapping (enforced by static audit in [tests/test_v42_dynamic_ho.py](../tests/test_v42_dynamic_ho.py)).
-- Given any heterogeneous pool of concrete Lean theorems, performs Plotkin anti-unification over theorem bodies AND fixed-point recursive anti-unification over the Lean types of generalized constants queried from `KnowledgeDB`, emitting dependency-ordered dependent telescopes deduplicated up to alpha-equivalence.
-- Synthesizes generic polymorphic composition proofs for both **two-carrier** predicates ($P\ A\ B\ s_A\ s_B\ h \to P\ B\ C\ s_B\ s_C\ k \to P\ A\ C\ s_A\ s_C\ (k \circ h)$) and **single-carrier** endomorphism predicates ($P\ A\ s\ h \to P\ A\ s\ k \to P\ A\ s\ (k \circ h)$) via arity-agnostic equational BFS, implication chaining, and `MG.F1.And` elimination/introduction.
-
-### 3.4 Goal-Directed Abstract Provers (`D1`–`D4`) & Level-3 Cross-Grammar `QuickSpec-2-Faithful`
-Implemented in [engine/abstract_prover.py](../engine/abstract_prover.py) and [engine/level3_grammars.py](../engine/level3_grammars.py):
-- **`D1`–`D4`**: Upgrades `D1` (fixed catalog lookup) to **`D2`** (lifts concrete goal to matched abstract theory, runs bounded bidirectional equational BFS over abstract axioms + abstract theorems, compiles the multi-step rewrite chain into a zero-axiom Lean 4 proof term), **`D3`** (transfers matched abstract theorems into the concrete lemma pool and runs `B` under the exact same wall-clock budget), and **`D4`** (dynamically allocates budget across `D1` $\to$ `D2` $\to$ `D3`).
-- **Level-3 Evaluation Taxonomy**: Distinguishes Level-1 (standard schemas), Level-2 (hash-seeded schemas within the same left-recursive grammar), and **Level-3 (genuinely distinct recursion grammars)**: `G1_left_rec`, `G2_right_rec` (recursion on 2nd arg), and `G3_nested_accum` (tail-recursive accumulators using higher-order motive `fun _ => T -> T` and generalized-motive induction).
-- **`QuickSpec-2-Faithful`**: Bottom-up size-ordered conjecture generator with a `BackgroundTheoryNormalizer` (oriented + ordered-symmetric rewrite rules and congruence-closure pruning of redundant equations) evaluated under **matched TOTAL wall-clock budgets** (discovery + concept invention + held-out proving combined).
+### 3.2 Zero-Leakage Evaluation & Exact Connected-Component 0-1 Global MDL
+- **Zero-Leakage Held-Out Filtering**: `collect_lemma_exclude_keys(baseline_lemmas)` extracts normalized equation keys (both orientations `lhs = rhs` and `rhs = lhs`) from all discovered `MG.VLem.*` and `MG.VT.*` theorems and passes them as `exclude_keys` to `generate_heldout_equations`. (A retrospective audit of v4.2 showed `657 / 3,015 = 21.79%` of v4.2 held-out equations overlapped with `baseline_lemmas`, accounting for `52.35%` of v4.2's baseline solves.)
+- **Strict Separation of Conditional Goals**: Goals generated from elevated quotient laws (`generate_quotient_lifted_goals`) are evaluated and reported in a strictly separate section and **never** added to Clean held-out counts or global MDL.
+- **Exact Connected-Component 0-1 Global MDL Optimizer**: Rather than greedy/1-swap heuristics, `compute_global_unified_mdl_and_pareto` identifies fixed baseline dependencies, builds the undirected coupling graph over all switchable Clean shared goals (without restricting to `alt_size <= baseline_size`), decomposes it into connected components, and solves every component of size $\le 20$ by **exact 0-1 enumeration** (`is_exact_global_opt = True`). Unit tests ([tests/test_v43_audit_rigor.py](../tests/test_v43_audit_rigor.py)) explicitly verify this solver finds the global optimum on the 2-concept shared-dependency counterexample where greedy fails. We also compute per-concept **amortization thresholds** $M^* = \lceil \Delta_{\text{dep}} / \bar{s}_{\text{proof}} \rceil$.
 
 ---
 
 ## 4. Experimental Results
 
-All v4.2 experiments ran on Lean `4.24.0` + Python `3.12` (Windows Native, Ryzen 9 7940HS, 32 GB RAM) with **`used_axioms == []`**, **`false_accepted == 0`**, and **`100.0%` independent `lean` CLI pass** on all exported Lean files. All snapshots are archived in [docs/snapshots/v4_2_2026-12-14/](snapshots/v4_2_2026-12-14/).
+All v4.3 experiments ran on Lean `4.24.0` + Python `3.12` (Windows Native, Ryzen 9 7940HS, 32 GB RAM) with `used_axioms == []`, `false_accepted == 0`, and `100.0%` independent `lean` CLI pass. All snapshots are archived in [docs/snapshots/v4_3_2026-12-14/](snapshots/v4_3_2026-12-14/).
 
-### 4.1 Autonomous Quotient Algebra Discovery, Law Elevation & Global Unified MDL (`36` Schemas)
-Executed in [experiments/run_v42_quotient_and_mdl.py](../experiments/run_v42_quotient_and_mdl.py) across `36` schemas (`6` standard + `30` fresh, `355` binary ops, `674.89s`, `lean_cli_verified = True`, `unresolved_refs = 0`; [quotient_mdl_report.md](snapshots/v4_2_2026-12-14/quotient_mdl_report.md)):
+### 4.1 Audit-Rigorous Quotient Certification, Clean Held-Out & Exact 0-1 MDL (`36` Schemas)
+Executed in [experiments/run_v43_quotient_and_mdl.py](../experiments/run_v43_quotient_and_mdl.py) (`36` schemas: `6` standard + `30` fresh; `355` binary ops: `211` `left_rec`, `72` `shallow_case`, `72` `nested_rec`; `1,014.22s`; **`9,051` committed declarations including all `1,343` evaluation proofs**, `lean_cli_verified = True`; [quotient_mdl_v43_report.md](snapshots/v4_3_2026-12-14/quotient_mdl_v43_report.md)):
 
-| Quotient Metric / Law Kind | Count | Verification Status |
-|---|---:|---|
-| Binary ops evaluated / Concepts discovered | 355 / 305 | Zero-axiom `F1`, CLI `PASS` |
-| **`two_sided_quotient_algebra`** (idem + two-sided cong.) | **98** | `MG.Quot.Idem_*` + `MG.Quot.Cong2_*` |
-| `left_congruence_only` / `non_idempotent_normalizer` | 72 / 135 | Strict structural classification |
-| **Total Law Elevation events** ($\bar{f}$ proved, raw $f$ refuted) | **341** | **341/341** zero-axiom Lean raw refutations |
-| — **In true `two_sided_quotient_algebra`** | **164** | **Includes all `14/14` associativity elevations** |
-| — In `left_congruence_only` / `non_idempotent_normalizer` projected ops | 41 / 136 | Non-quotient projected-op elevations (`177`) |
-| — Breakdown by law kind (`assoc` / `idem_op` / `right_id` / `right_absorb`) | 14 / 53 / 89 / 185 | `right_id`: `36+26+15+8+4`; `right_absorb`: `104+48+24+5+4` |
-| **Conditional lifted goals** (generated from elevated $\bar{f}$ laws) | **89 / 89 (100.0%)** | vs. **`31 / 89 (34.8%)`** baseline ind (`56` true quot. / `33` non-idem) |
+#### 4.1.1 Strict 3-State Classification & Property-Level Lean Refutations
+| Classification | Count | Property | Proved | Refuted (Lean Certified) | Unknown |
+|---|---:|---|---:|---:|---:|
+| **`two_sided_quotient_algebra`** | **98** | `idem` | 190 | 76 (**76**) | 39 |
+| `one_sided_proved_other_unknown` | 70 | `cong_left` | 158 | 45 (**45**) | 102 |
+| `left_congruence_only` | 2 | `cong_right` | 144 | 80 (**80**) | 81 |
+| `refuted_non_idempotent` | 76 | `cong2` | 98 | 80 (**80**) | 127 |
+| `unproved_unknown` | 59 | | | | |
 
-**Exact Global Unified MDL & Pareto Frontier (`5,780` deduplicated Lean declarations, `unresolved_refs = 0`)**:
+Every single refuted property (`76/76` `idem`, `45/45` `cong_left`, `80/80` `cong_right`, `80/80` `cong2`) is backed by a zero-axiom Lean 4 refutation theorem, while `59` concepts with no proof and no counterexample are transparently reported as `unproved_unknown` (never mislabeled non-idempotent).
 
-| Strategy | Shared-Goal Proofs AST | Global Dep Closure AST | Total Shared-Goal MDL AST | Delta vs. Baseline | Max Theorems Proved (Pareto) |
-|---|---:|---:|---:|---:|---:|
-| Baseline (Concrete Lemmas + Ind) | 98,932 | 105,752 | **204,684** | 0 (`1.000×`) | 1,286 (`204,684` AST) |
-| Per-Proof Greedy Concept (All 305) | 98,648 | 106,514 | 205,162 | -478 (`1.002×`) | — |
-| **Global Set-Cover Optimized** | 98,932 | 105,752 | **204,684** | **+0** (`0/305` kept) | — |
-| **Concepts + Quotients (Full Frontier)** | — | — | — | — | **1,357 (`+71` new thms; `226,774` AST)** |
-
-*Full constructed library AST*: `563,476` library-only (`662,408` with proofs).  
-**Key Scientific Conclusion**: Under exact global transitive-closure MDL with zero unresolved references, quotient concepts do *not* compress proofs of already-baseline-solvable goals (`+0` AST optimal). Their genuine mathematical value is **algebraic law elevation** (`164` verified elevations on true two-sided quotient algebras including all `14/14` non-associative $\to$ associative quotients, plus `177` on projected normalizer ops) and **expanding the unbiased Pareto provability frontier** (`1,286 → 1,357`, `+71` net new held-out goals; while conditional lifted goals reach `89/89` vs. `31/89`).
-
-*(For continuity with v4.1: on `12` schemas / `89` ops / `1,258` equations, `47/47` concepts proved full bidirectional equivalence and `Concept+Fallback` improved solve rate from `680/1,258 = 54.1%` to `722/1,258 = 57.4%`, `+42` eqs; [v41_concept_rigor_report.md](snapshots/v4_1_2026-12-14/v41_concept_rigor_report.md).)*
-
----
-
-### 4.2 Zero-Shortcut Generic `Prop` Depth-2 Ablation & Dynamic-Signature Higher-Order Predicates
-
-#### 4.2.1 Generic Algebraic Antisymmetry & Depth-1 vs. Depth-2 `Prop` Ablation (`12` Schemas)
-Executed in [experiments/run_v42_prop_depth2.py](../experiments/run_v42_prop_depth2.py) (`12` schemas including `(0,1)`, `(0,1,1)`, `(0,1,1,1)`, `(0,2)`, `(0,1,2)`, `(0,2,2)`, `274.19s`, CLI `PASS` on both arms, `used_axioms == []`; [prop_depth2_report.md](snapshots/v4_2_2026-12-14/prop_depth2_report.md)):
-
-| Metric | Depth-1 | Depth-2 | Delta |
-|---|---:|---:|---:|
-| Candidates enumerated | 3,837 | 4,259 | +422 |
-| Observationally distinct survivors | 717 | **796** | **+79** |
-| Lean-defined relations (quota-capped/schema) | 427 | 432 | +5 |
-| **New depth-2-only Lean-defined relations** | 0 | **79** | **+79** |
-| Partial orders (`antisymm`, zero Nat hardcodes) | 8 | 8 | +0 |
-| Non-symmetric preorders (`NotSymm_*` proved) | 11 | 10 | -1 |
-| Equivalences | 15 | 15 | +0 |
-| Wall-clock time (s) | 141.58 | 132.57 | -9.01 |
-
-Unit tests ([tests/test_v42_prop_generic.py](../tests/test_v42_prop_generic.py)) statically enforce zero `(0,1)` / `branch_templates` hardcodes and verify the exact same schema-agnostic antisymmetry prover across `(0,1)` Nat-add, `(0,1,1)` binary-string prefix order, `(0,1,1,1)` ternary-string prefix order, and `(0,2)` binary-tree right-spine grafting. Depth-2 adds `79` new Lean-defined relations (`exists_and` joinability/composition and `forall_imp` specialization preorders) at negligible runtime overhead, but adds **`+0` new partial orders (`8 → 8`) and `+0` new equivalences (`15 → 15`)** while per-schema definition quotas slightly reduce non-symmetric preorders (`11 → 10`)—an honest yield/quality trade-off where many depth-2 survivors are image-restricted or specialization preorders rather than new partial orders.
-
-#### 4.2.2 Dynamic-Signature Dependent Telescope Anti-Unification (`8` Schemas)
-Executed in [experiments/run_v42_dynamic_ho.py](../experiments/run_v42_dynamic_ho.py) (`8` schemas, `140` heterogeneous concrete theorems, `480` Lean decls, `10.39s`, `zero_axioms = True`, `lean_cli_verified = True`; [dynamic_ho_report.md](snapshots/v4_2_2026-12-14/dynamic_ho_report.md)):
-
-| Predicate | Inferred Arity | Carriers | Inferred Dependent Telescope | Instances | Comp. Proved | Comp. Mode | 1-Step Insts |
-|---|---:|---:|---|---:|---|---|---:|
-| `MG.DynPred.P_0003` | **3** | 1 | `(T0 : Type) (v0 : T0 -> T0) (v1 : T0 -> T0 -> T0)` | 20 | **True** | `single_carrier` | 10 |
-| `MG.DynPred.P_0004` | **3** | 1 | `(T0 : Type) (v0 : T0 -> T0) (v1 : T0 -> T0)` | 20 | **True** | `single_carrier` | 10 |
-| `MG.DynPred.P_0005` | **5** | 2 | `(T0 T1 : Type) (v0 : T0->T0->Prop) (v1 : T1->T1->Prop) (v2 : T0->T1)` | 11 | **True** | `two_carrier` | 9 |
-| `MG.DynPred.P_0006` | **5** | 2 | `(T0 T1 : Type) (v0 : T0->T0->T0) (v1 : T1->T1->T1) (v2 : T0->T1)` | 11 | **True** | `two_carrier` | 9 |
-| `MG.DynPred.P_0007` | **5** | 2 | `(T0 T1 : Type) (v0 : T0->T0) (v1 : T1->T1) (v2 : T0->T1)` | 10 | **True** | `two_carrier` | 0 |
-| `MG.DynPred.P_0008` | **7** | 2 | `(T0 T1 : Type) (v0 : T0->T0) (v1 : T1->T1) (v2 : T0->T0->T0) (v3 : T1->T1->T1) (v4 : T0->T1)` | 8 | **True** | `two_carrier` | 0 |
-| `P_0001/02/09/10` | **4** | 2 | Single-side preservation shapes (e.g., `(T0 T1) (v0 : T0->T0->T0) (v1 : T0->T1)`) | 60 | False | `None` | 0 |
-
-From one mixed pool (`71` binary cross-type, `10` unary hom, `20` unary endo, `20` binary endo, `11` relation monotone maps, `8` two-op homs), a single signature-agnostic anti-unifier autonomously recovers **`10` predicates across arities `[3, 4, 5, 7]`** and synthesizes **`6` generic polymorphic composition theorems** + **`38` 1-step composed theorems** (including relation-preserving monotone map composition `P_0005` and 7-binder 2-op structure homomorphism composition `P_0008`).
-
----
-
-### 4.3 Goal-Directed Abstract Proving (`D1`–`D4`) & 20-Permutation Break-Even Distribution
-Executed in [experiments/run_v42_d1_d4_transfer.py](../experiments/run_v42_d1_d4_transfer.py) (`906.23s`, `cli_verified = True`, `used_axioms == []`, `false_accepted = 0`; [d1_d4_transfer_report.md](snapshots/v4_2_2026-12-14/d1_d4_transfer_report.md)):
-
-#### 4.3.1 Part 1: 8-Condition Unbiased Independent Transfer (`210` Targets, `12` Unseen Schemas, `1.5s` Matched Budget)
-
-| Condition | Solved | Solve Rate | Wall Time (s) | Mean Proof AST Nodes |
+#### 4.1.2 Zero-Axiom Non-Degeneracy, Isomorphism Classes & Law Elevation
+| Quotient / Law Elevation Metric | Certified Non-Degenerate Two-Sided | Right-Projection Two-Sided | Non-Two-Sided Projected | Total |
 |---|---:|---:|---:|---:|
-| `A` (Induction only) | 40 / 210 | 19.0% | 0.97 | 185.7 |
-| `B` (Induction + concrete lemmas) | **89 / 210** | **42.4%** | 13.79 | 121.4 |
-| `C` (Local concrete rewrite) | 72 / 210 | 34.3% | 5.41 | 98.1 |
-| `E` (Concrete bounded rewrite) | 66 / 210 | 31.4% | 2.78 | 91.0 |
-| `D1` (Fixed abstract catalog lookup, v4.1) | 0 / 210 | 0.0% | 0.02 | — |
-| **`D2` (Goal-directed abstract BFS rewrite)** | **17 / 210** | **8.1%** | 1.57 | 124.4 |
-| **`D3` (Transferred thms + concrete lemmas + ind)** | **89 / 210** | **42.4%** | 14.74 | 121.4 |
-| **`D4` (Dynamic unified: `D1 → D2 → D3`)** | **89 / 210** | **42.4%** | 16.12 | 125.9 |
+| Two-sided quotient algebras (`98` total; `0` constant / `0` left-proj) | **82 (83.7%)** | 16 (16.3%) | — | 98 |
+| Algebraic families (`comm_monoid` / `free_monoid` / `bool_semilattice` / `non_assoc_magma`) | **15 / 1 / 7 / 59** (`4` unique finite Cayley iso classes) | 16 (`right_proj`) | — | — |
+| **Law Elevation events** (`369/369` Lean raw-$f$ refutations) | **116** | 48 | 205 | 369 |
+| **Associativity (`assoc`) Law Elevations** | **1** (`MG.T004`, `Op.0403`) | 13 | 0 | 14 |
 
-*Exact Two-Sided McNemar & 2,000-Resample Paired Bootstrap 95% CIs* (`D4` breakdown: `D1=0, D2=17, D3=72, none=121`):
-- **`D2 vs D1`** (`17` vs `0`, discordant `(17, 0)`): **`+8.10 pp [+4.76, +11.90]`**, exact two-sided McNemar **$p = 2^{-16} \approx 1.53 \times 10^{-5}$**.
-- **`D4 vs E`** (`89` vs `66`, discordant `(23, 0)`): **`+10.95 pp [+7.14, +15.24]`**, exact two-sided McNemar **$p = 2^{-22} \approx 2.38 \times 10^{-7}$**.
-- **`D2 vs E`** (`17` vs `66`, discordant `(1, 50)`): **`-23.33 pp [-29.05, -17.62]`**, exact two-sided McNemar **$p = 52 \cdot 2^{-50} \approx 4.62 \times 10^{-14}$**.
-- **`D3 vs B` & `D4 vs B`** (`89` vs `89`, discordant `(0, 0)`): `+0.00 pp`, $p = 1.0$.
+**Generator Grammar Bias Analysis (Explaining Law Skew & `two_sided_resynthesis == 0`)**: Across all `355` binary operations, **`352 / 355 (99.2%)`** possess a left-identity base constructor $f(c_i, y) = y$ (and `8 / 355 = 2.3%` a left-absorber). This directly explains two phenomena flagged by external audit:
+1. **Why `two_sided_resynthesis_count == 0`**: A full funnel trace of all `305` concepts showed `174` passed two-sided congruence on samples while `131/131` entering `detect_two_sided_behavioral_partition` failed `triggered` (`k = n` discrete partition). Because every one of those `131` ops has a left identity $c_0$, raw term equality $f(c_0, a) = f(c_0, b) \iff a = b$ forces any raw two-sided observational partition to be the identity relation.
+2. **Why `right_absorb` and `right_id` dominate Law Elevations**: Because left-recursive grammars fix left-argument base behavior to identity/projection, quotienting the left spine frequently turns right-side constants into right identities or right absorbers on $\bar{f}$.
 
-**Interpretation**: Replacing fixed-catalog lookup (`D1 = 0%`) with goal-directed abstract rewriting (`D2`) yields a statistically significant rescue (`0% → 8.1%`, $p = 1.53 \times 10^{-5}$), proving 17 unseen complex goals purely via compiled multi-step abstract rewrite chains in Lean 4 (note: v4.1's `0 vs 40` McNemar p-value is corrected to exact two-sided $2^{-39} \approx 1.82 \times 10^{-12}$). Crucially, however, **all `17` `D2`-solved targets were a strict subset of `B`'s `89` solved targets** (`D3/D4 vs B` discordant `(0, 0)`), because many unseen concrete operations did not match the 6 small training bundles; `D3`/`D4` integrate abstract and concrete proving without regressing relative to `B`, but do not yet expand total recall beyond `B`.
+#### 4.1.3 Strictly Separated Clean Held-Out, Conditional Lifted Goals & Exact 0-1 Global MDL
+| Evaluation Bank | Metric | Baseline | Augmented (Concept+Quotient) | Net Gain / Delta |
+|---|---|---:|---:|---|
+| **Clean Zero-Leakage Held-Out** (`2,951` eqs) | Proved equations | 1,040 (35.24%) | **1,059 (35.89%)** | **`+19` (`+0.64 pp`)**: `+3` cert. non-deg. two-sided (`+0.10 pp`), `+16` right-proj. |
+| **Conditional Lifted Goals** (separate, `89` eqs) | Proved equations | 31 / 89 (34.8%) | **89 / 89 (100.0%)** | `+58` (measures lifting utility on elevated laws, *not* unbiased recall) |
+| **Exact 0-1 Global MDL** (`1,040` Clean shared goals) | Total AST (`unresolved=0`) | **152,146** (proofs `108,902`, deps `43,244`) | Greedy: `152,682` (`-536`)<br>**Exact 0-1 Opt: `152,146`** | **`+0` AST (`0/305` concepts kept)**, **`is_exact_global_opt = True`** |
 
-#### 4.3.2 Part 2: 20-Permutation $K = 1 \dots 100$ Break-Even Distribution & Non-Oracle Base-Axiom Audit
-Across `K = 100` distinct unseen schemas (`D: 428` proved, `E: 416` proved; theory formation `5.02s`) evaluated over **`20` random schema-order permutations**:
-- **Marginal & Shared-Base End-to-End Break-Even $K^*$**: **`100.0%` (`20/20`)** of orderings cross at **`median K* = 47.0`**, **IQR `[44.0, 51.25]`**, range `[39, 57]` (confirming v4.1's single-order `K=44` sits at the 25th percentile).
-- **Honest Negative Finding on Bypassing the `97%` Base-Axiom Bottleneck**: Testing **true non-oracle** bundle-guided direct induction (zero access to `u_all_thms`; screening all `6` bundles against all compatible op tuples and charging declaration, op synthesis, screening, and all failed+succeeded induction checks) runs in `0.475s`/schema vs. `5.128s` (`10.79×` faster, `1,067/2,484` candidate axioms proved), **yet matches `0` complete bundles**! Because harder bundle axioms (e.g., associativity, left-commutativity) require auxiliary impasse auto-lemmas (`MG.VLem.*`) produced during concrete exploration, naive non-oracle skipping of base discovery fails to certify complete abstract instances—confirming that accelerating *lemma-assisted* base-axiom verification remains the primary open systems bottleneck.
+- **Exact Optimality Proof & Amortization Threshold**: In the dependency coupling graph, the maximum concept component size is `1` and maximum goal component size is `10`, so exact 0-1 enumeration proves global optimality with zero heuristic gap. Only `2` concepts shorten any shared Clean goal: `concept_0006` (`2` goals, `-66.0` AST/goal vs. `+402` AST overhead $\implies$ requires **$M^* \ge 7$** shared goals to amortize) and `concept_0079` (`2` goals, `-76.0` AST/goal vs. `+418` AST overhead $\implies$ requires **$M^* \ge 6$** shared goals). Thus, **short equational banks mathematically cannot amortize quotient definition overhead**, and quotient concepts provide negligible raw-operation recall (`+0.10 pp` non-degenerate). Their value lies in **algebraic structure recovery and classification on the quotient space**, not raw-$f$ equational proving.
 
 ---
 
-### 4.4 High-Power Level-3 Cross-Grammar Benchmark vs. `QuickSpec-2-Faithful` (`60` Schemas)
-Executed in [experiments/run_v42_level3_quickspec.py](../experiments/run_v42_level3_quickspec.py) across **`60` schemas** (`20` `G1_left_rec`, `20` `G2_right_rec`, `20` `G3_nested_accum`; `1,160` held-out equations; matched `20.0s` **total** wall-clock budget per schema per method; `180/180` independent Lean CLI `PASS`, `used_axioms == []`; [level3_quickspec_report.md](snapshots/v4_2_2026-12-14/level3_quickspec_report.md)):
+### 4.2 Formal Case Study: Infinite Quotient Monoid `BinTree / ~_phi ≅ (Nat, +, 0)`
+Executed in [experiments/run_v43_case_study_iso.py](../experiments/run_v43_case_study_iso.py) (`3.78s`, `used_axioms == []`, independent `lean` CLI `PASS`; [bintree_quotient_iso_nat.lean](snapshots/v4_3_2026-12-14/bintree_quotient_iso_nat.lean)):
 
-| System | Overall Held-Out (`1,160` eqs) | `G1_left_rec` (`360`) | `G2_right_rec` (`400`) | `G3_nested_accum` (`400`) | Discovery Thms | Concepts | BG-Pruned | Mean Wall (s) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`QuickSpec_2_Faithful`** | **702 / 1,160 (60.52%)** | 212 (58.89%) | 280 (70.00%) | 210 (52.50%) | 1,991 | 0 | 5,165 | 6.08 |
-| `MG_v3_Gen` | 701 / 1,160 (60.43%) | 211 (58.61%) | 280 (70.00%) | 210 (52.50%) | 2,132 | 0 | 4,860 | 6.46 |
-| `MG_v4_Concept` | 701 / 1,160 (60.43%) | 211 (58.61%) | 280 (70.00%) | 210 (52.50%) | **2,159** | **18** (`7/5/6`) | 4,888 | 6.62 |
+On the binary-tree type `MG.BinTree` (`c0 = Leaf`, `c1 = Node l r`), MathGenesis synthesizes the non-associative operation
+$$f(\text{Leaf}, y) = y, \qquad f(\text{Node } l\ r, y) = \text{Node } (f(l, y))\ y$$
+(formally refuted as non-associative in Lean via `MG.Quot.RawRefute_Assoc_0001`). MathGenesis autonomously synthesizes the left-spine normalizer
+$$\phi(\text{Leaf}) = \text{Leaf}, \qquad \phi(\text{Node } l\ r) = \text{Node } (\phi\, l)\ \text{Leaf},$$
+proves idempotence, two-sided congruence, all four non-degeneracy certificates (`CertNonConstPhi`, `CertNonConstOp`, `CertNonLeftProj`, `CertNonRightProj`), and quotient associativity (`MG.Quot.Assoc_0001`) + right identity (`Leaf`) on $\bar{f}(x,y) := \phi(f(x,y))$. Defining explicit maps $\mathrm{toNat} : \mathrm{BinTree} \to \mathrm{Nat}$ (left-spine length) and $\mathrm{fromNat} : \mathrm{Nat} \to \mathrm{BinTree}$ (left-leaning comb), we formally certify in zero-axiom `F1`:
+1. `MG.Iso.toNat_fromNat`: $\forall n : \mathrm{Nat},\ \mathrm{toNat}(\mathrm{fromNat}(n)) = n$ (surjectivity / right inverse)
+2. `MG.Iso.fromNat_toNat`: $\forall t : \mathrm{BinTree},\ \mathrm{fromNat}(\mathrm{toNat}(t)) = \phi(t)$ (bijection onto quotient normal forms $\mathrm{Im}(\phi)$)
+3. `MG.Iso.toNat_phi`: $\forall t : \mathrm{BinTree},\ \mathrm{toNat}(\phi(t)) = \mathrm{toNat}(t)$ (well-definedness on $\mathrm{BinTree}/{\sim_\phi}$)
+4. `MG.Iso.toNat_hom`: $\forall x\,y : \mathrm{BinTree},\ \mathrm{toNat}(\bar{f}(x, y)) = \mathrm{add}(\mathrm{toNat}(x), \mathrm{toNat}(y))$ (monoid homomorphism)
+5. `MG.Iso.fromNat_hom`: $\forall m\,n : \mathrm{Nat},\ \mathrm{fromNat}(\mathrm{add}(m, n)) = \bar{f}(\mathrm{fromNat}(m), \mathrm{fromNat}(n))$ (inverse monoid homomorphism)
 
-- **Overall Pairwise (`MG_v4_Concept` vs. `QuickSpec_2_Faithful`)**: **`0W–1L–59T`**, mean diff `-0.0008 [-0.0025, +0.0000]`, exact two-sided sign-test **$p = 1.0000$**, Wilcoxon $p = 0.3173$.
-- **Diagnostic Breakdown & Scientific Takeaway**: Across the `60` schemas, `2` (`fresh_G1_04 (0,3)`, `fresh_G1_05 (0,3,3)`) yielded `0` held-out eqs and `17/58` non-empty schemas hit `0/20` across all three systems (shared arity-3 `congr_arg3` bottleneck). Among the `12` schemas where `MG_v4_Concept` formalized concepts (`18` total), `5/12` were already at `20/20` ceiling under `MG_v3_Gen` and `4/12` were at `0/20`, explaining `MG_v4_Concept` vs. `MG_v3_Gen` parity (`701 vs. 701`, `0W–0L–60T`). Once QuickSpec-2's genuine background-theory equational pruning (`5,165` redundant equations pruned) is faithfully implemented under matched total budgets at high power (`n=60`, 3 distinct grammars), `QuickSpec_2_Faithful` matches MathGenesis on generic held-out equational solving. MathGenesis's distinct contribution is **not** beating QuickSpec-2 on generic equational proving, but **autonomously inventing structural concepts across all 3 grammars** (`7` on `G1`, `5` on `G2`, `6` on tail-recursive `G3_nested_accum`) that yield verified quotient algebras and Law Elevations (§4.1).
+This provides a complete, zero-axiom formal witness that MathGenesis recovers a non-degenerate infinite quotient monoid isomorphic to $(\mathbb{N}, +, 0)$ from a non-associative binary-tree operation.
 
 ---
 
-### 4.5 Prior Core Findings Retained (Track 1 Ablation & Track 5 Bidirectional Entailment)
-- **Track 1 6-Condition Ablation (`v3.2`, `250` proposals, `100%` CLI `PASS`)**: `R0` `0%` $\to$ `R1` (ind) `63 (25.2%)` $\to$ `R1b` (+reuse) `75 (30.0%)` $\to$ `R2a` (+subgoal) `85 (34.0%)` $\to$ **`R2b` (+generalization) `179 (71.6%)`** (`+41` auto-lemmas = `220` total, cutting induction attempts `-26.9%` `1,134 → 829` and wall time `12.06s → 10.25s`) $\to$ `R2c` (+abstraction) `179 (71.6%)`. Generalization drives exploration yield; abstraction is orthogonal.
-- **Track 5 Bidirectional 4-State Entailment & Cross-Grammar Variety Spectrum (`v3.3`/`v4.0`, `636` 1-op theories, `0` undetermined, `0` eval errors)**: `5/6 (83.3%)` `Reality-C R2` theories are strictly weaker (`entailed_by_ref_only`) than `Semilattice`, directly explained by **`100.0%` (`28/28`) variable-set preservation** vs. `77.1%` in Stage 1 finite tables (`30/53 = 56.6%` unique incomparable; cluster-bootstrap 95% CI `[23.7%, 31.4%]`). Under `non_recursive_case` (`v4.0`), `8/8` bundles collapse strictly to `Semilattice/UnaryIdempotent`, confirming grammar class strongly shapes recovered varieties.
+### 4.3 Fair `Q0–Q4` Quotient Discovery Ablation (`12` Schemas, `115` Ops)
+Executed in [experiments/run_v43_q0_q4_ablation.py](../experiments/run_v43_q0_q4_ablation.py) across `12` schemas (`6` standard + `6` fresh; `115` binary ops; `933` zero-leakage Clean held-out equations; matched recursor syntax space `_candidate_phi_branch_options`, matched `1,000` candidates/op budget, requiring non-identity and non-constant maps for `Q2`/`Q3`; `5/5` independent Lean CLI `PASS`; [q0_q4_ablation_report.md](snapshots/v4_3_2026-12-14/q0_q4_ablation_report.md)):
+
+| Cond | Strategy | Two-Sided | **Cert. Non-Deg** | RProj/Const | Families (Finite Iso) | Non-Deg Elev (`Assoc`) | Clean Held-Out (+Gain) | Exact 0-1 MDL (`GlobalOpt`) | Search Time | CLI |
+|---|---|---:|---:|---:|---|---:|---|---:|---:|:---:|
+| `Q0` | No quotient (baseline) | 0 | **0** | 0 | 0 (0) | 0 (0) | 356 / 933 (+0) | 45,586 (`True`) | 0.0s | `PASS` |
+| `Q1` | Trivial constant `c0` | 0 | **0** | 0 | 0 (0) | 0 (0) | 356 / 933 (+0) | 45,586 (`True`) | 72.2s | `PASS` |
+| **`Q2`** | **Random normalizer** | **60** | **46** | 14 | **5 (9)** | 37 (**3**) | 358 / 933 (+2) | 45,586 (`True`) | 51.8s | `PASS` |
+| **`Q3`** | **Direct idem+cong2 enum** | 55 | **38** | 17 | **5 (3)** | **42** (1) | 360 / 933 (+4) | 45,586 (`True`) | **44.9s** | `PASS` |
+| **`Q4`** | **MG behavioral partition** | 43 | **35** | 8 | 4 (2) | 40 (1) | **375 / 933 (+19)** | 45,586 (`True`) | 50.2s | `PASS` |
+
+**Key Scientific Finding (Structural Diversity vs. Raw-Equation Rewriting Trade-Off)**:
+- When `Q2` and `Q3` are given the *same* non-constant recursor space and directly test weak two-sided congruence $\phi(f(\phi(x), \phi(y))) = \phi(f(x, y))$, they discover **more** certified non-degenerate quotients (`Q2`: `46`, `5` families, `9` finite isomorphism classes, `3` non-degenerate `assoc` elevations; `Q3`: `38`, `42` non-degenerate elevations, fastest `44.9s`) than observational partition guidance (`Q4`: `35`).
+- Why? `Q4`'s behavioral partition demands raw left-factoring $f(\phi(x), y) = f(x, y)$ (`FactorL`), a strictly stronger condition than quotient congruence. That stronger condition prunes away quotients that do not factor raw $f$, explaining why `Q4` finds fewer quotients—yet simultaneously gives `Q4` **4.75×–9.5× higher Clean held-out rewriting gains (`+19` vs. `+4`/`+2`)** on raw $f$!
+- Across all five conditions, exact 0-1 global MDL remains identically **`45,586` AST (`0` concepts selected, `is_exact_global_opt = True`)**.
+
+---
+
+### 4.4 Empirical Limits of Abstract Transfer (`D1–D4`) & Cross-Grammar Equational Proving (`QuickSpec`-Inspired Baseline)
+
+#### 4.4.1 Goal-Directed Abstract Proving (`D1`–`D4`) & Order-Sensitivity Break-Even (`v4.2`)
+From [experiments/run_v42_d1_d4_transfer.py](../experiments/run_v42_d1_d4_transfer.py) (`210` independent unseen targets, `12` unseen schemas, `1.5s` matched budget, CLI `PASS`):
+- `A` (Induction only): `40/210 (19.0%)`, `0.97s` | **`B` (Induction + concrete lemmas)**: **`89/210 (42.4%)`**, `13.79s`, `121.4` AST
+- `C` (Local concrete rewrite): `72/210 (34.3%)` | `E` (Concrete bounded rewrite): `66/210 (31.4%)`, `2.78s`
+- `D1` (Fixed abstract catalog): `0/210 (0.0%)` | `D2` (Goal-directed abstract BFS): `17/210 (8.1%)` (`D2 vs D1` McNemar $p = 1.53 \times 10^{-5}$)
+- `D3` / `D4` (Hybrid/unified): **`89/210 (42.4%)`**, `14.74s` / `16.12s` (`125.9` AST) — identical solved set to `B` (`(0,0)` discordant, $p=1.0$), with **`+16.9%` wall-time overhead and `+3.7%` AST overhead**.
+- **Conclusion**: Against concrete induction+lemmas (`B`), **abstract theory transfer does not establish a general proving advantage**. Across `20` random orderings (order-sensitivity permutations of the same `100` unseen schemas; note that shared-base end-to-end and marginal break-even are algebraically identical under shared base costs), `D` vs. `E` marginal transfer cost crosses at `median K* = 47.0` (IQR `[44.0, 51.25]`), while true non-oracle skipping of concrete auto-lemma discovery matches `0` complete bundles.
+
+#### 4.4.2 Level-3 Cross-Grammar Benchmark vs. `QuickSpec`-Inspired Baseline (`60` Schemas, `v4.2`)
+From [experiments/run_v42_level3_quickspec.py](../experiments/run_v42_level3_quickspec.py) (`60` schemas across `G1_left_rec`, `G2_right_rec`, `G3_nested_accum`; `1,160` held-out eqs; `20.0s` matched total budget; `180/180` CLI `PASS`):
+- Our in-house **`QuickSpec`-inspired baseline** (bottom-up size-ordered enumeration with background-theory equational pruning, `5,165` laws pruned) solves **`702 / 1,160 (60.52%)`** (`6.08s` mean), compared to `MG_v3_Gen` **`701 / 1,160 (60.43%)`** (`6.46s`) and `MG_v4_Concept` **`701 / 1,160 (60.43%)`** (`6.62s`; `0W–1L–59T`, sign-test $p=1.0$ — noting that $p=1.0$ indicates no detected difference rather than formal equivalence, and `17/58` non-empty schemas hit `0/20` floors while `9/12` concept schemas sat at `20/20` or `0/20` ceilings).
+- **Conclusion**: MathGenesis does *not* outperform `QuickSpec`-style equational exploration on generic equational solving; its differentiation lies exclusively in **zero-axiom quotient algebra discovery and certification** (§4.1–§4.3).
+
+#### 4.4.3 Secondary Modules Retained with Explicit Caveats
+- **Generic `Prop` Depth-2 & Antisymmetry (`12` schemas, `v4.2`)**: Removing `(0,1)` Nat-add hardcodes yields a schema-agnostic algebraic antisymmetry prover verified across `(0,1)`, `(0,1,1)`, `(0,1,1,1)`, and `(0,2)` (`8` partial orders; note that the algebraic sufficient conditions—associativity, right identity, left cancellation, zero-sum-free—remain human-supplied). Depth-2 adds `+79` observationally distinct Lean-defined relations (`717 → 796`) but `+0` new partial orders (`8 → 8`).
+- **Dynamic-Signature Telescope Anti-Unification (`8` schemas, `v4.2`)**: Abstracts `10` variable-arity predicates (`arities [3,4,5,7]`) and `6` generic composition theorems from `140` heterogeneous concrete theorems. *Caveat*: the `140`-theorem input pool was generated by dedicated morphism/monotone-map discoverers rather than an undifferentiated general theorem pool, so this demonstrates typed telescope inference rather than autonomous discovery of the concept of homomorphism from noise.
+- **Track 1 Ablation (`v3.2`) & Track 5 Bidirectional Entailment (`v3.3`/`v4.0`)**: Boyer-Moore generalization drives equational exploration yield (`R1: 25.2% → R2b: 71.6%`), while grammar class strongly constrains recovered varieties (`100%` var-set preservation in `Reality-C`).
 
 ---
 
 ## 5. Discussion: Falsification Summary & Limitations
 
-### 5.1 Updated Null-Hypothesis Verdicts (v4.2)
+### 5.1 Revised Null-Hypothesis Verdicts (v4.3)
 
-| Null Hypothesis | Empirical Verdict in v4.2 |
+| Null Hypothesis | Rigorous Verdict in v4.3 |
 |---|---|
-| **H0-1** (Abstract theories add nothing over concrete lemmas) | **Refuted for true two-sided quotient Law Elevation (`164` true quotient elevations incl. `14/14` `assoc`, `+71` unbiased Pareto theorems) and goal-directed `D2 vs D1` (`8.1%` vs. `0%`, $p=1.53 \times 10^{-5}$)**; **not rejected** for `D3/D4 vs B` solve rate (`42.4%` vs. `42.4%`, `(0,0)`, $p=1.0$) or pure shared-goal MDL compression (`+0` AST). |
-| **H0-2** (Variety spectrum is a grammar artifact) | **Supported**: `100%` var-set preservation drives `Semilattice` entailment in `Reality-C`, and `non_recursive_case` collapses `8/8` to `Semilattice/UnaryIdempotent`. |
-| **H0-3** (Neural networks are unnecessary for task ordering) | **Not rejected under rigorous 2-level hierarchical bootstrap + Holm–Bonferroni** across `1,100` unique worlds (Appendix B: `MLP vs Linear` Holm $p=0.107$, `MPNN vs Random` Holm $p=0.369$ — inconclusive). |
-| **H0-4** (Non-reducible Stage 1 theories are known algebra) | **Reframed** via 4-state bidirectional entailment (`30/53` unique Stage 1 incomparable with 7 reference varieties; concrete models include $C_2$ and simple non-associative magmas). |
-| **H0-5** (Concept discovery is only hardcoded templates) | **Substantially refuted** at Level 4: zero Nat-add hardcodes (`8` partial orders across 4+ arity families), zero fixed 5-arg HO binder shapes (`10` predicates across arities `[3,4,5,7]`, `6` generic composition proofs), `98` two-sided quotient algebras with `341` Law Elevations. **Open** at Level 5 (inventing concept-formation meta-rules themselves). |
-| **H0-6** (Abstraction worsens total cost) | **Empirically resolved**: marginal & shared-base end-to-end transfer crosses at **`median K* = 47.0` (IQR `[44.0, 51.25]`, `20/20` permutations)**, while naive non-oracle skipping of concrete auto-lemma discovery matches `0` complete bundles—confirming that accelerating lemma-assisted base-axiom verification remains the dominant end-to-end bottleneck. |
+| **H0-1** (Abstraction adds nothing over concrete lemmas) | **Not rejected for general equational proving or short-bank MDL**: `D3/D4` ties `B` (`89/210`, `+16.9%` time), exact 0-1 global MDL selects `0/305` concepts (`+0` AST), and Clean held-out gain from non-degenerate quotients is `+3/2,951 (+0.10 pp)`. **Refuted specifically for quotient structure recovery**: `82` Lean-certified non-degenerate two-sided quotients (`116` Law Elevations, including `BinTree / ~ ≅ (Nat, +, 0)`) and conditional quotient lifting (`89/89` vs. `31/89`). |
+| **H0-2** (Variety & law spectrum is a grammar artifact) | **Strongly supported**: `99.2% (352/355)` of synthesized binary ops have a left identity, directly driving right-identity/right-absorber elevation skew and raw two-sided partition collapse. |
+| **H0-3** (Neural networks are unnecessary for finite-world task ordering) | **Not rejected** under 2-level hierarchical bootstrap + Holm–Bonferroni across `1,100` worlds (Appendix B: `MLP vs Linear` Holm $p=0.107$, `MPNN vs Random` Holm $p=0.369$ — inconclusive). |
+| **H0-4** (Non-reducible Stage 1 theories are known algebra) | **Reframed** via 4-state bidirectional entailment (`30/53` unique Stage 1 incomparable with 7 reference varieties). |
+| **H0-5** (Concept discovery is only hardcoded templates) | **Partially refuted**: MathGenesis autonomously synthesizes concrete normalizers and certifies `82` non-degenerate quotients without library/Nat hardcodes; **not refuted** at the meta-rule level (algebraic law probes `law_specs` and quotient/anti-unification pipelines remain human-designed). |
+| **H0-6** (Abstraction worsens total cost) | **Nuanced / not generally refuted**: Order-sensitivity `D` vs. `E` crosses at `median K* = 47.0` under shared base costs, but `D4` is `+16.9%` slower than `B` on `210` targets, exact 0-1 MDL keeps `0` concepts until `M >= 6–7` shared goals, and naive non-oracle skipping of base lemmas matches `0` bundles. |
 
 ### 5.2 Key Limitations
-1. **No Pure AST Compression on Already-Solvable Goals**: Even globally optimal Set-Cover selection keeps `0/305` concepts on already-baseline-solvable goals (`+0` AST); concept overhead only pays off via Law Elevation and Pareto coverage expansion (`+71` new theorems).
-2. **Parity with `QuickSpec-2-Faithful` on Generic Equational Solving**: On generic held-out equations across 3 grammars (`n=60`), faithful QuickSpec-2 pruning matches MathGenesis (`60.52%` vs. `60.43%`).
-3. **Finite-Sample Deduplication in `Prop` Enumeration**: Observational deduplication over finite samples cannot guarantee carrier-wide semantic distinctness; reported survivor counts (`796`) are observationally distinct candidates.
-4. **Level-5 Meta-Rule Autonomy**: Inventing *new* concept-formation schemes (beyond behavioral quotients, `Prop` enumeration, and Plotkin anti-unification) remains future work.
+1. **Human-Designed Meta-Algorithms & Law Probes**: The quotient discovery pipeline, algebraic law probe table (`law_specs`), and antisymmetry sufficient conditions are human-designed. Inventing new concept-formation rules autonomously remains open.
+2. **Rarity of Structural Law Elevation**: Only `1 / 355` ops achieved a certified non-degenerate `assoc` elevation (while `13` came from right-projection degeneracy), reflecting the strong left-identity bias (`99.2%`) of current op grammars.
+3. **No Short-Bank MDL Compression**: Exact 0-1 global optimization proves `0/305` concepts compress Clean shared goals (`152,146` AST) because `2` shortened goals per concept cannot amortize `~400` AST of concept overhead (threshold `M >= 6–7`).
+4. **In-House Baseline & Dedicated HO Inputs**: Our `QuickSpec`-inspired baseline is a faithful reimplementation inside Lean rather than external Haskell QuickSpec 2, and dynamic HO anti-unification (§4.4.3) was tested on morphism-enriched theorem pools.
 
 ---
 
 ## 6. Related Work
 
-- **AM / Eurisko** (Lenat, 1977; 1983) & **HR** (Colton et al., 1999; 2002): Pioneered automated concept and theory formation using heuristic production rules and interestingness measures; MathGenesis enforces a library-free Lean 4 `prelude` kernel with zero intrinsic interestingness proxies and zero axioms.
-- **IsaCoSy / IsaScheme** (Johansson et al., 2010; Montano-Rivas et al., 2012) & **QuickSpec / HipSpec / Hipster** (Claessen et al., 2013; Johansson et al., 2014; Smallbone et al., 2017): Established observational conjecture generation and inductive theory exploration. We directly benchmark a faithful QuickSpec-2 pruning baseline across `60` schemas and `3` recursion grammars (§4.4), isolating autonomous quotient algebra discovery and dynamic higher-order anti-unification as MathGenesis's orthogonal contributions.
-- **DreamCoder** (Ellis et al., 2020): Wake-sleep MDL library learning; our exact global unified transitive-closure MDL audit (§4.1) demonstrates that strict Lean proof-term compression diverges from coverage expansion on small equational banks.
-- **Equational Theories Project** (Tao et al., 2025), **Intrinsic-Motivation Formal Discovery** (Poesia et al., 2024; Tsoukalas et al., 2025), **`egg`** (Willsey et al., 2021), & **LLM Provers** (Yang et al., 2023; Xin et al., 2024): Complementary formal-discovery and proof-automation lines; MathGenesis targets the strictly library-free, zero-pretrained-weights regime.
+- **Automated Concept Formation — AM (Lenat, 1977) & HR (Colton et al., 1999; 2002)**: Pioneered automated concept formation and conjecture making (HR generated 20 OEIS integer sequences and rediscovered abelian groups, centers, and normal subgroups using finite data tables, OTTER, and MACE, while noting quotient groups and cosets as difficult extensions). MathGenesis differs by operating over **infinite inductive types** in a **library-free Lean 4 `prelude` kernel** to synthesize recursive normalizers $\phi$ and formally certify congruence, non-degeneracy, and monoid isomorphisms with zero axioms.
+- **Inductive Theory Exploration — IsaCoSy (Johansson et al., 2010), IsaScheme (Montano-Rivas et al., 2012), QuickSpec / HipSpec / Hipster (Claessen et al., 2013; Johansson et al., 2014; Smallbone et al., 2017), TheSy (Singher & Itzhaky, 2021), RoughSpec, & Lemmanaid (2024)**: Established observational conjecture generation, e-graph/SyGuE exploration, and schema/template-guided law discovery over inductive types. MathGenesis's `law_specs` verification probes follow the IsaScheme/RoughSpec template lineage; its orthogonal contribution is **synthesizing new quotient normalizers $\phi$ and formally certifying quotient operations and Law Elevations** rather than only enumerating equations over existing functions.
+- **Quotient Infrastructure in Proof Assistants**: Isabelle's `quotient_package` / `lift_definition`, Lean's `Quot` axioms, and Coq Setoids / QITs assist humans in lifting definitions over user-specified equivalences; MathGenesis automates the *discovery* of normalizers and avoids quotient axioms via idempotent canonical representatives.
+- **Library Learning & Proof Compression — DreamCoder (Ellis et al., 2021), Stitch (Bowers et al., 2023), Babble (Cao et al., 2023), & 2025–2026 Lean 4 Compression Studies (`LeanLean`, `DreamProver`, `VeriBase`)**: Prior work has documented corpus overfitting, negative abstractions, and "compression debt" in LLM/Mathlib proof corpora. MathGenesis complements this literature with a **zero-LLM, library-free, exact 0-1 global MDL audit** proving zero compression on small equational banks and deriving explicit per-concept amortization thresholds (`6–7` goals).
 
 ---
 
 ## 7. Reproducibility & Artifact Checklist
 
-- **Environment**: Lean `v4.24.0` ([lean-toolchain](../lean_backend/lean-toolchain)), Python `3.12` via `uv` ([pyproject.toml](../pyproject.toml)), Ubuntu CI in [.github/workflows/ci.yml](../.github/workflows/ci.yml).
-- **v4.2 Snapshots**: [docs/snapshots/v4_2_2026-12-14/](snapshots/v4_2_2026-12-14/) (`quotient_mdl_*`, `d1_d4_transfer_*`, `level3_quickspec_*`, `prop_depth2_*`, `dynamic_ho_*`, `track3_hierarchical_*`). Prior snapshots preserved in `docs/snapshots/v4_1_2026-12-14/`, `v4_0_2026-12-14/`, `audit_v32_2026-12-13/`, `overnight_v3_2026-12-13/`.
-- **Automated Tests**: `uv run pytest tests/ -q` (`81` tests across all v3–v4.2 suites, including static zero-hardcode audits).
+- **Environment**: Lean `v4.24.0` ([lean-toolchain](../lean_backend/lean-toolchain)), Python `3.12` via `uv` ([pyproject.toml](../pyproject.toml)), CI in [.github/workflows/ci.yml](../.github/workflows/ci.yml).
+- **v4.3 Snapshots & Standalone Verified Lean Artifacts**: [docs/snapshots/v4_3_2026-12-14/](snapshots/v4_3_2026-12-14/) (`quotient_mdl_v43_*`, `q0_q4_ablation_*`, `case_study_iso_summary.json`, `bintree_quotient_iso_nat.lean`). Prior snapshots preserved in `v4_2_2026-12-14/`, `v4_1_2026-12-14/`, `v4_0_2026-12-14/`.
+- **Automated Tests**: `uv run pytest tests/ -q` (includes v4.3 exact 0-1 MDL counterexample test, zero-leakage `exclude_keys` audit, and zero-axiom Lean non-degeneracy certification tests).
 
 ---
 
 ## 8. Conclusion
 
-Project MathGenesis v4.2 demonstrates that a strictly library-free, zero-axiom Lean 4.24.0 explorer—with all hidden domain shortcuts removed—can autonomously discover **`98` two-sided quotient algebras**, **`164` true two-sided quotient Law Elevations** (including all `14/14` non-associative $\to$ associative quotients, plus `177` projected-op elevations), **`79` depth-2 `Prop` relations**, and **`10` variable-arity polymorphic predicates (`arities [3,4,5,7]`) with `6` generic composition proofs**. Equally importantly, our high-power falsification suites clarify the exact empirical boundaries of abstraction: quotient concepts expand the unbiased Pareto provability frontier (`+71` theorems) rather than compressing already-easy proofs (`+0` global Set-Cover AST); goal-directed abstract rewriting rescues `D1` (`0% → 8.1%`) while `D3/D4` do not yet exceed `B` (`42.4%`, `(0,0)`) and honest 20-permutation break-even occurs at `median K* = 47.0` (with naive non-oracle skipping of concrete auto-lemma discovery matching `0` bundles); and a faithful QuickSpec-2 baseline matches MathGenesis on generic held-out equational solving across 60 multi-grammar schemas (`60.52%` vs. `60.43%`), pinpointing structural concept formation as MathGenesis's true scientific niche.
+Project MathGenesis v4.3 demonstrates what can—and cannot—be rigorously established in a library-free, zero-axiom Lean 4 exploration environment once evaluation leakage, conditional goal mixing, greedy MDL approximations, and unproved-vs-refuted conflations are eliminated. On the positive side, MathGenesis autonomously discovers and formally certifies **`82` non-degenerate two-sided quotient algebras** across `4` algebraic families (`4` unique finite Cayley isomorphism classes), including a complete zero-axiom formal proof of an infinite quotient monoid isomorphism **`BinTree / ~_phi ≅ (Nat, +, 0)`** lifted from a provably non-associative binary-tree operation; and our fair `Q0–Q4` ablation uncovers a sharp trade-off between weak-congruence search (`Q2`/`Q3`: higher quotient diversity) and behavioral-partition search (`Q4`: `4.75×–9.5×` higher raw-operation rewriting gains). On the negative side, exact 0-1 global MDL proves **`0/305` concepts** compress short Clean held-out banks (`M >= 6–7` amortization threshold), non-degenerate quotients add only `+3/2,951 (+0.10 pp)` on raw held-out proving, `D3/D4` do not outperform concrete induction+lemmas (`B`), and a `QuickSpec`-inspired baseline matches MathGenesis on generic equational solving—clarifying that the genuine scientific value of automated quotient discovery lies in **algebraic structure recovery and formal certification**, not short-horizon equational proof compression.
 
 ---
 
 ## Appendix A: Secondary Track 2 — Finite-World Budgeted CEGAR & Exact BFS Baseline
-
-In `Reality-B` finite transition worlds (`35` unique worlds across `14` state-by-budget cells, `260/260` CLI `PASS`, [run_audit_track2_matrix.py](../experiments/run_audit_track2_matrix.py)), invariant reuse (`C2` vs. `C1`) yields `58W–0L–72T` with gains up to `+23.75 pt` (`16st`, budget `5–6`) and `+22.50 pt` (`24st`, budget `8`). Because finite-graph reachability is solvable in $O(n+m)$ via standard BFS, [run_v40_track2_bfs_baseline.py](../experiments/run_v40_track2_bfs_baseline.py) (`210/210` CLI `PASS`) benchmarks `BFS_Direct` and `BFS_Cached` including full zero-axiom Lean `F1` proof-term generation: exact BFS solves `100.0%` of worlds, while cross-task invariant caching (`BFS_Cached`) still cuts end-to-end Lean proof-generation time by **`49%–54%`** (`469.4ms → 239.0ms` at 24 states) and proof MDL by **`41%–52%`** (`9,750 → 4,947` AST).
+In `Reality-B` finite transition worlds (`35` unique worlds, `260/260` CLI `PASS`), invariant reuse (`C2` vs. `C1`) yields `58W–0L–72T` with gains up to `+23.75 pt`. Exact BFS solves `100.0%` of worlds, while cross-task invariant caching (`BFS_Cached`, `210/210` CLI `PASS`) cuts end-to-end Lean proof-generation time by `49%–54%` and proof MDL by `41%–52%`.
 
 ## Appendix B: Secondary Track 3 — Two-Level Hierarchical Bootstrap Re-Analysis (`1,100` Unique Worlds)
-
-To properly account for model-seed clustering across `10` training seeds $\times$ `110` unique unseen `Reality-B` worlds/seed (`1,100` unique worlds, `250/250` CLI `PASS`) and family-wise error across all `10` pairwise comparisons, [experiments/run_v42_track3_hierarchical_stats.py](../experiments/run_v42_track3_hierarchical_stats.py) ([track3_hierarchical_report.md](snapshots/v4_2_2026-12-14/track3_hierarchical_report.md)) runs a **10,000-iteration 2-level hierarchical bootstrap (Level 1: seeds; Level 2: paired worlds within seed)** with **Holm–Bonferroni FWER adjustment** ($\alpha = 0.05$):
-
-| Pooled 1,100-World Comparison | Mean Diff | Hierarchical 95% CI | Unadj. $p$ | Holm–Bonferroni $p$ | Verdict (Never Calling Non-Sig. a "Tie") |
-|---|---:|---|---:|---:|---|
-| `MLP vs Random` | +3.64 pt | `[+2.86, +4.46]` | 0.0002 | **0.0020** | Significant (`MLP > Random`) |
-| `Linear vs Random` | +3.20 pt | `[+2.42, +4.03]` | 0.0002 | **0.0020** | Significant (`Linear > Random`) |
-| `MLP vs Static` | +1.95 pt | `[+1.45, +2.52]` | 0.0002 | **0.0020** | Significant (`MLP > Static`) |
-| `Linear vs Static` | +1.52 pt | `[+1.01, +2.08]` | 0.0002 | **0.0020** | Significant (`Linear > Static`) |
-| `Static vs Random` | +1.69 pt | `[+0.89, +2.50]` | 0.0002 | **0.0020** | Significant (`Static > Random`) |
-| `MLP vs Linear` | +0.44 pt | `[+0.06, +0.82]` | 0.0214 | **0.1070** | **Inconclusive** (not significant; not equivalence) |
-| `MPNN vs Random` | +1.86 pt | `[-0.38, +3.69]` | 0.0922 | **0.3688** | **Inconclusive** (not significant; not equivalence) |
-
-At `16st_b5` (`500` worlds), `MLP vs Linear` (`+0.63 pt`, hierarchical 95% CI `[-0.03, +1.30]`, unadj. $p=0.0626$, Holm $p=0.3130$) is likewise **inconclusive** once seed clustering and multiple comparisons are properly controlled. Thus, exogenous Lean feedback robustly outperforms `Random` and `Static` heuristics (`Holm p = 0.0020`), while a linear model suffices and neural-network necessity (`H0-3`) is **not rejected**.
+Across `10` seeds $\times$ `110` unique unseen `Reality-B` worlds (`1,100` worlds, `250/250` CLI `PASS`, 10,000-iteration 2-level hierarchical bootstrap + Holm–Bonferroni $\alpha = 0.05$): `MLP/Linear > Random/Static` are significant (Holm $p = 0.0020$), whereas `MLP vs Linear` (`+0.44 pt`, Holm $p = 0.1070$) and `MPNN vs Random` (`+1.09 pt`, Holm $p = 0.3690$) are **inconclusive**.
 
 ---
 
 ## References
-
-- Claessen, K., Smallbone, N., & Hughes, J. (2013). QuickSpec: Guessing formal specifications using testing. *TAP 2010 / JFP*.
-- Colton, S., Bundy, A., & Walsh, T. (1999). Automatic concept formation in pure mathematics. *IJCAI 1999*, 786–791.
-- Colton, S. (2002). *Automated Theory Formation in Pure Mathematics*. Springer.
-- Ellis, K., et al. (2020). DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning. *PLDI 2021*.
-- Johansson, M., Dixon, L., & Bundy, A. (2010). Conjecture synthesis for inductive theories (IsaCoSy). *JAR*, 47(3), 251–289.
-- Johansson, M., Rosén, D., Smallbone, N., & Claessen, K. (2014). Hipster: Integrating theory exploration in a proof assistant. *CICM 2014*, 108–122.
-- Lenat, D. B. (1977; 1983). Automated theory formation in mathematics (*IJCAI 1977*) / EURISKO (*AIJ*, 21).
-- Montano-Rivas, O., et al. (2012). Scheme-based theorem discovery and concept invention (IsaScheme). *ESA*, 39(2), 1637–1646.
-- Poesia, G., Broman, D., Haber, N., & Goodman, N. D. (2024). Learning formal mathematics from intrinsic motivation. *NeurIPS 2024 (Oral)*.
-- Smallbone, N., Johansson, M., Claessen, K., & Algehed, M. (2017). Quick specifications for the busy programmer (QuickSpec 2). *JFP*, 27, e18.
-- Tao, T., et al. (2025). The Equational Theories Project. *arXiv:2512.07087*.
-- Tsoukalas, G., et al. (2025). Learning interestingness in automated mathematical theory formation. *NeurIPS 2025*.
-- Willsey, M., et al. (2021). egg: Fast and extensible equality saturation. *POPL 2021*.
-- Xin, H., et al. (2024). DeepSeek-Prover. *arXiv:2405.14333*.
-- Yang, K., et al. (2023). LeanDojo. *NeurIPS 2023*.
+- Bowers, M., et al. (2023). Top-Down Synthesis for Library Learning (*Stitch*). *POPL 2023*.
+- Cao, D., et al. (2023). *Babble*: Learning Better Abstractions with E-Graphs and Anti-Unification. *POPL 2023*.
+- Claessen, K., Johansson, M., Rosén, D., & Smallbone, N. (2013). Automating Inductive Proofs Using Theory Exploration (*HipSpec*). *CADE-24*.
+- Colton, S. (2002). *Automated Theory Formation in Pure Mathematics* (*HR*). Springer.
+- Ellis, K., et al. (2021). *DreamCoder*: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning. *PLDI 2021*.
+- Johansson, M., Dixon, L., & Bundy, A. (2010). Conjecture Synthesis for Inductive Theories (*IsaCoSy*). *JAR* 47(3).
+- Johansson, M., Rosén, D., Smallbone, N., & Claessen, K. (2014). *Hipster*: Integrating Theory Exploration in a Proof Assistant. *CICM 2014*.
+- Lenat, D. B. (1977). Automated Theory Formation in Mathematics (*AM*). *IJCAI 1977*.
+- Montano-Rivas, O., McCasland, R., Dixon, L., & Bundy, A. (2012). Scheme-Based Theorem Discovery and Concept Invention (*IsaScheme*). *Expert Systems with Applications* 39(2).
+- Singher, E., & Itzhaky, S. (2021). Theory Exploration Powered by Deductive Synthesis (*TheSy*). *CAV 2021*.
+- Smallbone, N., Johansson, M., Claessen, K., & Algehed, M. (2017). *QuickSpec* 2: Quick Specifications for Functional Programs. *JFP* 27.
