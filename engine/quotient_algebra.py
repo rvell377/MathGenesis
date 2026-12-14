@@ -110,8 +110,9 @@ class QuotientLawResult:
     raw_counterexample: dict[str, Any] | None
     raw_refutation_thm_name: str | None
     is_law_elevation: bool
-    quot_status: str = "unknown"  # "proved", "refuted", "unknown"
+    quot_status: str = "unknown"  # "proved", "refuted" (ONLY if Lean-certified), "unknown"
     quot_refutation_thm_name: str | None = None
+    quot_observational_counterexample: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -140,6 +141,7 @@ class QuotientAlgebra:
     overhead_ast_size: int
     property_statuses: dict[str, str] = field(default_factory=dict)
     property_refutation_thms: dict[str, str | None] = field(default_factory=dict)
+    property_observational_counterexamples: dict[str, dict[str, Any] | None] = field(default_factory=dict)
     degeneracy_certification: dict[str, Any] = field(default_factory=dict)
     structure_signature: dict[str, Any] = field(default_factory=dict)
     lean_certified_algebraic_class: str = "unclassified"
@@ -635,33 +637,46 @@ def classify_quotient_algebra_from_lean_theorems(
     if deg_cls != "certified_non_degenerate":
         return "two_sided_unverified_degeneracy"
 
-    assoc_st = algebraic_laws["assoc"].quot_status if "assoc" in algebraic_laws else "unknown"
-    comm_st = algebraic_laws["comm"].quot_status if "comm" in algebraic_laws else "unknown"
-    idem_st = algebraic_laws["idem_op"].quot_status if "idem_op" in algebraic_laws else "unknown"
+    def _law_proved(k: str) -> bool:
+        lw = algebraic_laws.get(k)
+        return bool(lw is not None and lw.quot_status == "proved" and lw.quot_thm_name)
+
+    def _law_refuted(k: str) -> bool:
+        lw = algebraic_laws.get(k)
+        return bool(lw is not None and lw.quot_status == "refuted" and lw.quot_refutation_thm_name)
+
+    assoc_proved = _law_proved("assoc")
+    assoc_refuted = _law_refuted("assoc")
+    comm_proved = _law_proved("comm")
+    comm_refuted = _law_refuted("comm")
+    idem_proved = _law_proved("idem_op")
+    idem_refuted = _law_refuted("idem_op")
     has_left_id = any(
-        k.startswith("left_id_c") and v.quot_status == "proved" for k, v in algebraic_laws.items()
+        k.startswith("left_id_c") and v.quot_status == "proved" and bool(v.quot_thm_name)
+        for k, v in algebraic_laws.items()
     )
     has_right_id = any(
-        k.startswith("right_id_c") and v.quot_status == "proved" for k, v in algebraic_laws.items()
+        k.startswith("right_id_c") and v.quot_status == "proved" and bool(v.quot_thm_name)
+        for k, v in algebraic_laws.items()
     )
 
-    if assoc_st == "proved" and has_left_id and has_right_id:
-        if idem_st == "proved":
-            if comm_st == "proved":
+    if assoc_proved and has_left_id and has_right_id:
+        if idem_proved:
+            if comm_proved:
                 return "lean_certified_commutative_idempotent_monoid"
             return "lean_certified_idempotent_monoid"
-        if idem_st == "refuted":
-            if comm_st == "refuted":
+        if idem_refuted:
+            if comm_refuted:
                 return "lean_certified_non_commutative_non_idempotent_monoid"
-            if comm_st == "proved":
+            if comm_proved:
                 return "lean_certified_commutative_non_idempotent_monoid"
             return "lean_certified_non_idempotent_monoid"
         return "lean_certified_monoid"
-    if assoc_st == "proved":
+    if assoc_proved:
         return "lean_certified_semigroup"
-    if assoc_st == "refuted" and has_left_id:
+    if assoc_refuted and has_left_id:
         return "lean_certified_non_associative_left_unital_magma"
-    if assoc_st == "refuted":
+    if assoc_refuted:
         return "lean_certified_non_associative_magma"
     return "lean_certified_non_degenerate_unclassified"
 
@@ -853,12 +868,27 @@ def _certify_quotient_degeneracy_and_structure(
         if cex_right_proj is not None:
             break
 
+    # 5th non-degeneracy check (v4.5): non-identity phi (¬ ∀ x, phi x = x),
+    # guaranteeing ~_phi is strictly coarser than equality when combined with idempotence.
+    cex_id_phi: tuple[tuple[SymTerm], SymTerm, SymTerm] | None = None
+    for a in probe:
+        if phi_vals[a] != a:
+            cex_id_phi = ((a,), phi_vals[a], a)
+            break
+    if cex_id_phi is None:
+        for a in samples_d4:
+            va = _sym_reduce(("op", phi_name, (a,)), ops_map)
+            if va != a:
+                cex_id_phi = ((a,), va, a)
+                break
+
     cert_decls: list[str] = []
     cert_thms: dict[str, str | None] = {
         "non_constant_phi": None,
         "non_constant_op": None,
         "non_left_projection": None,
         "non_right_projection": None,
+        "non_identity_phi": None,
     }
     v0: SymTerm = ("var", "v0")
     v1: SymTerm = ("var", "v1")
@@ -907,9 +937,18 @@ def _certify_quotient_degeneracy_and_structure(
             if thm is not None:
                 cert_thms["non_right_projection"] = thm
                 cert_decls.append(thm)
+        if cex_id_phi is not None:
+            xs1, lv, rv = cex_id_phi
+            goal = _build_eq_goal_ast(schema, 1, ("op", phi_name, (v0,)), v0)
+            thm = _try_prove_raw_refutation(
+                client, db, schema, 1, goal, xs1, lv, rv, f"MG.Quot.CertNonIdentityPhi_{quot_id:04d}"
+            )
+            if thm is not None:
+                cert_thms["non_identity_phi"] = thm
+                cert_decls.append(thm)
 
     # Strictly Lean-backed degeneracy classification (never conflating unproved with proved!)
-    all_four_certified = all(cert_thms[k] is not None for k in cert_thms)
+    all_five_certified = all(cert_thms[k] is not None for k in cert_thms)
     proved_deg_thm: str | None = None
     if const_phi_thm_name is not None:
         deg_class = "proved_constant_phi"
@@ -920,10 +959,12 @@ def _certify_quotient_degeneracy_and_structure(
     elif img_left_thm_name is not None:
         deg_class = "proved_left_projection"
         proved_deg_thm = img_left_thm_name
-    elif all_four_certified:
+    elif all_five_certified:
         deg_class = "certified_non_degenerate"
     elif cex_const_phi is None:
         deg_class = "unverified_constant_phi"
+    elif cex_id_phi is None:
+        deg_class = "unverified_identity_phi"
     elif cex_const_op is None:
         deg_class = "unverified_constant_op"
     elif cex_right_proj is None:
@@ -935,7 +976,7 @@ def _certify_quotient_degeneracy_and_structure(
 
     degeneracy_cert = {
         "degeneracy_class": deg_class,
-        "is_certified_non_degenerate": all_four_certified,
+        "is_certified_non_degenerate": all_five_certified,
         "proved_degeneracy_thm": proved_deg_thm,
         "cert_theorems": cert_thms,
     }
@@ -1247,27 +1288,34 @@ def discover_quotient_algebra(
     ]
     property_statuses: dict[str, str] = {}
     property_refutation_thms: dict[str, str | None] = {}
+    property_obs_cex: dict[str, dict[str, Any] | None] = {}
     for pkey, psuf, pnv, plhs, prhs, plaw in prop_specs:
         if plaw is not None:
             property_statuses[pkey] = "proved"
             property_refutation_thms[pkey] = None
+            property_obs_cex[pkey] = None
         else:
             cex = _find_finite_counterexample(pnv, plhs, prhs, ops_map, samples_d4)
+            ref_thm: str | None = None
+            obs_cex_dict: dict[str, Any] | None = None
             if cex is not None:
-                property_statuses[pkey] = "refuted"
-                ref_thm = None
+                xs, lv, rv = cex
+                obs_cex_dict = {
+                    "assignment": [str(a) for a in xs],
+                    "lhs_val": str(lv),
+                    "rhs_val": str(rv),
+                }
                 if certify_refutations:
-                    xs, lv, rv = cex
                     pgoal = _build_eq_goal_ast(schema, pnv, plhs, prhs)
                     ref_thm = _try_prove_raw_refutation(
                         client, db, schema, pnv, pgoal, xs, lv, rv, f"MG.Quot.Refute_{psuf}_{quot_id:04d}"
                     )
                     if ref_thm is not None:
                         decl_names.append(ref_thm)
-                property_refutation_thms[pkey] = ref_thm
-            else:
-                property_statuses[pkey] = "unknown"
-                property_refutation_thms[pkey] = None
+            # Claim-to-Theorem invariant (v4.5): mark "refuted" ONLY when a Lean refutation theorem succeeded.
+            property_statuses[pkey] = "refuted" if ref_thm is not None else "unknown"
+            property_refutation_thms[pkey] = ref_thm
+            property_obs_cex[pkey] = obs_cex_dict
 
     # Logically sound 6-way classification (never conflates Unproved with Refuted, distinguishes L vs R)
     if property_statuses["idem"] == "proved" and property_statuses["cong2"] == "proved":
@@ -1450,12 +1498,17 @@ def discover_quotient_algebra(
         # 1b. If quotient law is NOT proved, check 3-state status on f_bar itself (Refuted in Lean vs Unknown)
         q_status = "proved" if q_proved else "unknown"
         q_ref_thm: str | None = None
+        q_obs_cex_dict: dict[str, Any] | None = None
         if not q_proved:
             q_cex = _find_finite_counterexample(nv, q_lhs_u, q_rhs_u, ops_map, samples_d4)
             if q_cex is not None:
-                q_status = "refuted"
+                qxs, qlv, qrv = q_cex
+                q_obs_cex_dict = {
+                    "assignment": [str(a) for a in qxs],
+                    "lhs_val": str(qlv),
+                    "rhs_val": str(qrv),
+                }
                 if certify_refutations and kind in ("assoc", "comm", "idem_op"):
-                    qxs, qlv, qrv = q_cex
                     q_goal_ref = _build_eq_goal_ast(schema, nv, q_lhs, q_rhs)
                     q_ref_thm = _try_prove_raw_refutation(
                         client,
@@ -1469,6 +1522,7 @@ def discover_quotient_algebra(
                         f"MG.Quot.QuotRefute_{suffix}_{quot_id:04d}",
                     )
                     if q_ref_thm is not None:
+                        q_status = "refuted"
                         decl_names.append(q_ref_thm)
 
         # 2. Check raw f status (explicit finite counterexample + optional Lean refutation, or proof)
@@ -1513,7 +1567,8 @@ def discover_quotient_algebra(
                 raw_ok = bool(res_r.get("ok") and not res_r.get("used_axioms"))
             raw_status = "proved" if raw_ok else "unproved_no_cex"
 
-        is_elevation = bool(q_proved and raw_status == "refuted_finite_counterexample")
+        # Claim-to-Theorem invariant (v4.5): require a committed Lean refutation theorem on raw f.
+        is_elevation = bool(q_proved and raw_ref_thm is not None)
         if is_elevation:
             elevated_kinds.append(kind)
 
@@ -1531,6 +1586,7 @@ def discover_quotient_algebra(
             is_law_elevation=is_elevation,
             quot_status=q_status,
             quot_refutation_thm_name=q_ref_thm,
+            quot_observational_counterexample=q_obs_cex_dict,
         )
 
     # Zero-axiom non-degeneracy certification (strictly Lean-backed) & observational notes
@@ -1580,6 +1636,7 @@ def discover_quotient_algebra(
         overhead_ast_size=overhead_ast,
         property_statuses=property_statuses,
         property_refutation_thms=property_refutation_thms,
+        property_observational_counterexamples=property_obs_cex,
         degeneracy_certification=degeneracy_cert,
         structure_signature=obs_notes,
         lean_certified_algebraic_class=lean_alg_class,

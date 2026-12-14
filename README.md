@@ -4,9 +4,9 @@
 
 Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mathlib`）・事前学習済みモデルを与えず、`prelude` のみの最小依存型理論カーネル（`Foundation-0` / `Foundation-1`）の上で、**帰納的データ型と演算の合成・商代数構造の自動発見と無公理形式認証（非退化性・3状態分類・同型性）・厳密 0-1 MDL と抽象化の限界実証**を行う実験基盤です。
 
-- **統合論文ドラフト (v4.4 — Claim-to-Theorem Lean Certification, Factorial Ablation & All-Candidate Exact MDL Edition)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
-- **v4.4 外部監査対応・設計記録**: [docs/AUDIT_v44_PLAN.md](docs/AUDIT_v44_PLAN.md)（v4.3 記録: [docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md](docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md)）
-- **スナップショット**: [docs/snapshots/v4_4_2026-12-14/](docs/snapshots/v4_4_2026-12-14/) / [docs/snapshots/v4_3_2026-12-14/](docs/snapshots/v4_3_2026-12-14/) / [docs/snapshots/v4_2_2026-12-14/](docs/snapshots/v4_2_2026-12-14/)
+- **統合論文ドラフト (v4.5 — Hardened Claim-to-Theorem Certification, Causal Attribution & Verifiable Artifact Edition)**: [docs/PAPER_DRAFT.md](docs/PAPER_DRAFT.md)
+- **v4.5 外部監査対応・設計記録**: [docs/AUDIT_v45_PLAN.md](docs/AUDIT_v45_PLAN.md)（v4.4: [docs/AUDIT_v44_PLAN.md](docs/AUDIT_v44_PLAN.md) / v4.3: [docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md](docs/AUDIT_RESPONSE_AND_DIAGNOSTIC_PLAN_v43.md)）
+- **スナップショット（1対1証明書マニフェスト & `.lean.gz` 同梱）**: [docs/snapshots/v4_5_2026-12-14/](docs/snapshots/v4_5_2026-12-14/) / [docs/snapshots/v4_4_2026-12-14/](docs/snapshots/v4_4_2026-12-14/) / [docs/snapshots/v4_3_2026-12-14/](docs/snapshots/v4_3_2026-12-14/)
 - **最新実験統合レポート (v3 / v3.1)**: [docs/REPORT_OVERNIGHT_v3.md](docs/REPORT_OVERNIGHT_v3.md)
 - **厳格探索仕様・知識境界**: [docs/PLAN_STRICT_DISCOVERY.md](docs/PLAN_STRICT_DISCOVERY.md) / [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md)
 
@@ -24,12 +24,12 @@ Project MathGenesis は、既存の数学ライブラリ（`Init` / `Std` / `Mat
 
 ---
 
-## 主要な実証結果（v4.4 Claim-to-Theorem Lean 認証・2×2+1 要因実験反映）
+## 主要な実証結果（v4.5 厳密 Claim-to-Theorem・5条件非退化・因果分離・公開マニフェスト反映）
 
 | 実験トラック | 検証内容 | 主な定量結果（全条件：`used_axioms == []`・偽受理 `0`・独立 `lean` CLI `100% PASS`） |
 |---|---|---|
-| **v4.4 Claim-to-Theorem 商代数認証・層化統計・All-Candidate Exact 0-1 MDL** | `36`スキーマ・`355`二項演算（**全`9,700`宣言＝ライブラリ`8,357`＋全評価証明`1,343`＋多相一般持ち上げ定理 `MG.Lift.FactorL_OpIdem` を独立`lean` CLI `100% PASS`**）。サンプル入力ゼロの Lean 定理のみ代数分類、10,000回 Cluster Bootstrap 95% CI、LOGO 感度分析、全候補保持 Exact 0-1 MDL | 厳密 3 状態分類で **`98`件の両側商代数**（`82/98` が Lean 認証非退化、`16/98` が `ImgR` による Lean 認証右射影）。サンプル入力ゼロの Lean 定理分類で、非退化 82 件を **Lean 認証モノイド `23` 件**（非冪等 `15`・冪等 `7`・非可換非冪等 `1`）、**Lean 反証済み非結合左単位マグマ `54` 件**、未分類非退化 `5` 件に厳密分類（観測的可換 `22` 件・閉部分代数表 `4` 類は未証明メモとして分離）。重複除去 Clean held-out (`2,951` 問) は `1,040 → 1,059 (+19; +0.64 pp, Cluster Bootstrap 95% CI [0.03, 1.49]; 非退化 +3, CI [0.00, 0.27])`。**All-Candidate Exact 0-1 MDL (`is_exact_over_retained_candidates=True`, 最大 59,049 通り)** で **`0/305` 概念 (`152,146` AST, vs Greedy `152,682`)** が保持候補上の厳密最適。 |
-| **v4.4 2×2+1 要因 `Q0–Q4` 商発見アブレーション** | `12`スキーマ・`115`演算・7条件（`Q0`, `Q1`, `Q2_weak/factor` 5シード, `Q3_weak/factor`, `Q4`）・失敗時リトライ＆統一候補/時間計測（**全`15/15` runs 独立`lean` CLI `PASS`**） | **`Q1` 定数写像が `115/115` 両側商 (`115/115` `proved_constant_phi`, `0/115` 非退化)** で理論期待値と 100% 一致。左因子化要求を追加した `Q2_factor (+2.0 ± 0.0, 非退化 +0.0)`・`Q3_factor (+2, 非退化 +0)` でも `Q4` (`+19`, 非退化 `+3` / 右射影 `+16`, 最速 `319.0s`) の Clean held-out 利得は再現できず、全4比較で Cluster Bootstrap 95% CI 下限が $> 0$。一方、商発見数では `Q3_factor` (`61` 非退化商・`68` 昇格) が `Q4` (`35`・`40`) を大きく上回る ($p < 0.0001$) トレードオフを実証。 |
+| **v4.5 厳密 Claim-to-Theorem 商認証・4条件因果分離・All-Candidate Exact AST コスト** | `36`スキーマ・`355`二項演算（**全`10,005`宣言を独立`lean` CLI `100% PASS`**）。Lean 定理名必須ガード・5条件非退化 (`CertNonIdentityPhi` 含む)・`B`/`B+C`/`B+Q`/`B+C+Q` 分離・1対1マニフェスト (`2,301` 行) & `v45_quotient_export.lean.gz` (`321 KiB`) 公開 | **`98`件の両側商インスタンス**のうち **`82/98` が5条件すべて無公理 Lean 認証非退化**（Lean 認証モノイド `23` 件・Lean 反証済み非結合左単位マグマ `54` 件・未分類 `5` 件）、`16/98` が `ImgR` による Lean 認証右射影。Clean held-out (`2,951` 問): **`B=1,040` / `B+C=1,056 (+16)` / `B+Q=1,059 (+19)` / `B+C+Q=1,059`**（非退化商由来 `+3` は 3/3 = 100% が Quotient 単独でのみ証明；スキーマ単位ペア置換検定 $p_\text{perm}=0.1296$ 全利得 / $0.5075$ 非退化）。**All-Candidate Exact 0-1 AST コスト (`is_exact_over_retained_candidates=True`)** で **`0/305` 概念 (`152,146` AST, vs Greedy `152,682`)** が厳密最適。 |
+| **v4.5 `2×2` 要因 (`{Random, Enum} × {weak, factor}`) + 参照3条件 (`Q0, Q1, Q4`)** | `12`スキーマ・`115`演算・全`15/15` runs 独立`lean` CLI `PASS`・5条件非退化・`Q4` 再走査時間 (`1.015s`) 計測分離・スキーマ単位ペア置換検定 & 2段階階層ブートストラップ | **`Q1` が `115/115` 両側商 (`115/115` `proved_constant_phi`, `0/115` 非退化)**。非退化商発見数では `Q3_factor` (`61`, $p_\text{perm}=0.0041$)・`Q2_factor` (`60.4 ± 0.9`, $p_\text{perm}=0.0021$, 階層 95% CI `[-41.4, -11.8]`) が `Q4` (`35`) を有意に上回る。一方、Clean 利得件数では `Q4` (`+19`, 非退化 `+3`, 最速探索 `59.6s`) が `Q2_factor`/`Q3_factor` (`+2`, 非退化 `+0`) を上回る（階層 95% CI `[+2.0, +37.0]`、ペア置換 $p_\text{perm}=0.1174$–$0.1287$）。 |
 | **v4.3 事後無公理同型ケーススタディ (`BinTree / ~_phi ≅ (Nat, +, 0)`) & 多相持ち上げ定理** | 自律発見された非結合二分木商 (`MG.Op.0403`) に対し、ケーススタディ専用写像・証明で $(\mathbb{N}, +, 0)$ との同型性を `F1` 認証＋多相 `MG.Lift.FactorL_OpIdem` を無公理証明 | 5 つの同型・準同型定理＋非退化 4 定理＋非結合反証＋商結合律を **`3.78s`・独立 `lean` CLI `PASS`** で完全証明（同型写像・証明構成はケーススタディ専用コードであることを明記）。`MG.Lift.FactorL_OpIdem` が非退化 Clean 利得 `+3` の一般法則を形式化。 |
 | **v4.2 抽象転移 (`D1–D4`) & `QuickSpec`-inspired 比較** | `210`独立未見目標（`1.5s`予算）＋`60`スキーマ異種 3 文法（`1,160`等式、`20.0s`統一予算） | `D2` (`8.1%`) は `D1` (`0%`) を改善（$p=1.53\times 10^{-5}$）する一方、`D3/D4` (`42.4%`) は `B` (`42.4%`) に対し `(0,0)` で未超過（実行時間 `+16.9%` 増）。`QuickSpec`-inspired baseline (`60.52%`) と `MG_v4_Concept` (`60.43%`) は汎用等式証明率で差なし（$p=1.0$）。 |
 | **Appendix A/B (Track 2 CEGAR/BFS & Track 3 1,100 世界階層統計)** | 有限グラフ CEGAR vs 厳密 BFS＋`1,100`独立世界の 2 段階階層ブートストラップ＋Holm–Bonferroni 補正 | 厳密 BFS は `100%` 解くが `BFS_Cached` で Lean 証明時間 `-49%〜-54%`・MDL `-41%〜-52%`。Track 3 は `MLP/Linear > Random/Static`（Holm $p=0.0020$）が有意な一方、`MLP vs Linear`（$p=0.107$）・`MPNN vs Random`（$p=0.369$）は不確定。 |
@@ -60,11 +60,11 @@ uv run pytest tests/ -q
 ### 3. 主要実験の再現コマンド
 
 ```powershell
-# 1) v4.4 Claim-to-Theorem 商代数認証・層化統計・All-Candidate Exact 0-1 MDL（36 スキーマ）
-uv run python experiments/run_v44_quotient_and_mdl.py --max-schemas 36 --out-dir runs/v44_quotient_and_mdl --time-budget-sec 1400
+# 1) v4.5 厳密 Claim-to-Theorem 商認証・因果分離・1対1マニフェスト（36 スキーマ）
+uv run python experiments/run_v45_quotient_and_mdl.py --max-schemas 36 --out-dir runs/v45_quotient_and_mdl --time-budget-sec 1500
 
-# 2) v4.4 2×2+1 要因 Q0–Q4 商発見アブレーション（12 スキーマ・7 条件・5 シード）
-uv run python experiments/run_v44_q0_q4_factorial.py --schemas 12 --seeds 4401,4402,4403,4404,4405 --workers 3 --out-dir runs/v44_q0_q4_factorial
+# 2) v4.5 2×2 要因 + 参照3条件 Q0–Q4 比較実験（12 スキーマ・7 条件・5 シード）
+uv run python experiments/run_v45_q0_q4_factorial.py --schemas 12 --seeds 4401,4402,4403,4404,4405 --workers 3 --out-dir runs/v45_q0_q4_factorial
 
 # 3) v4.3 事後無公理同型ケーススタディ (BinTree / ~_phi ≅ (Nat, +, 0))
 uv run python experiments/run_v43_case_study_iso.py --out-dir runs/v43_case_study_iso

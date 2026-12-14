@@ -5,7 +5,7 @@
    with 0% non-degenerate, verified by independent Lean 4 CLI.
 3. Polymorphic general lifting theorem MG.Lift.FactorL_OpIdem proved in zero-axiom Foundation-1
    and verified by independent Lean 4 CLI.
-4. Claim-to-Theorem algebraic classifier relies strictly on Lean-proved/refuted statuses.
+(Note: Dedicated Claim-to-Theorem negative-guard & CertNonIdentityPhi tests live in tests/test_v45_audit_rigor.py.)
 """
 from __future__ import annotations
 
