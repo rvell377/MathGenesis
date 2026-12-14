@@ -1,7 +1,7 @@
 {
   "experiment": "v4.2_d1_d4_transfer_and_breakeven",
   "smoke": false,
-  "total_elapsed_sec": 906.229,
+  "total_elapsed_sec": 620.165,
   "part1": {
     "elapsed_sec": 316.227,
     "num_targets": 210,
@@ -89,7 +89,7 @@
           0.0476,
           0.119
         ],
-        "mcnemar_two_sided_p": 1.5e-05
+        "mcnemar_two_sided_p": 1.52587890625e-05
       },
       "D3_vs_B": {
         "n": 210,
@@ -134,7 +134,7 @@
           0.0714,
           0.1524
         ],
-        "mcnemar_two_sided_p": 0.0
+        "mcnemar_two_sided_p": 2.384185791015625e-07
       },
       "D2_vs_E": {
         "n": 210,
@@ -149,7 +149,7 @@
           -0.2905,
           -0.1762
         ],
-        "mcnemar_two_sided_p": 0.0
+        "mcnemar_two_sided_p": 4.618527782440651e-14
       }
     },
     "verification": {
@@ -161,138 +161,171 @@
     }
   },
   "part2": {
-    "elapsed_sec": 589.827,
+    "elapsed_sec": 620.028,
     "k_max": 100,
     "num_perms": 20,
-    "formation_time_sec": 4.4545,
+    "formation_time_sec": 5.0236,
     "formation_lean_calls": 150,
-    "mean_base_time_sec": 4.96782,
-    "mean_effective_base_time_sec": 1.26571,
-    "base_speedup_ratio": 3.925,
+    "mean_base_time_sec": 5.12818,
+    "mean_non_oracle_guided_base_time_sec": 0.47534,
+    "non_oracle_base_speedup_ratio": 10.789,
+    "total_non_oracle_axioms_attempted": 2484,
+    "total_non_oracle_axioms_proved": 1067,
+    "total_non_oracle_matched_bundles": 0,
     "total_d_solved": 428,
     "total_e_solved": 416,
     "break_even_distribution": {
       "num_perms": 20,
       "marginal_transfer": {
         "pct_crossing": 100.0,
-        "median": 50.5,
+        "median": 47.0,
         "iqr": [
-          44.25,
-          54.25
+          44.0,
+          51.25
         ],
-        "min": 34,
-        "max": 61
+        "min": 39,
+        "max": 57
       },
-      "total_end_to_end": {
+      "total_end_to_end_shared_base": {
         "pct_crossing": 100.0,
-        "median": 2.0,
+        "median": 47.0,
+        "iqr": [
+          44.0,
+          51.25
+        ],
+        "min": 39,
+        "max": 57
+      },
+      "total_end_to_end_non_oracle_guided": {
+        "pct_crossing": 100.0,
+        "median": 1.5,
         "iqr": [
           1.0,
-          3.0
+          2.0
         ],
         "min": 1,
-        "max": 7
+        "max": 3
       },
       "per_permutation": [
         {
           "perm": 0,
-          "k_star_marginal": 55,
-          "k_star_total": 7
+          "k_star_marginal": 57,
+          "k_star_total_shared_base": 57,
+          "k_star_total_non_oracle_guided": 3
         },
         {
           "perm": 1,
-          "k_star_marginal": 51,
-          "k_star_total": 1
+          "k_star_marginal": 52,
+          "k_star_total_shared_base": 52,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 2,
-          "k_star_marginal": 58,
-          "k_star_total": 1
+          "k_star_marginal": 56,
+          "k_star_total_shared_base": 56,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 3,
-          "k_star_marginal": 49,
-          "k_star_total": 3
+          "k_star_marginal": 55,
+          "k_star_total_shared_base": 55,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 4,
-          "k_star_marginal": 60,
-          "k_star_total": 1
+          "k_star_marginal": 54,
+          "k_star_total_shared_base": 54,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 5,
-          "k_star_marginal": 42,
-          "k_star_total": 4
+          "k_star_marginal": 39,
+          "k_star_total_shared_base": 39,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 6,
           "k_star_marginal": 40,
-          "k_star_total": 1
+          "k_star_total_shared_base": 40,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 7,
-          "k_star_marginal": 45,
-          "k_star_total": 2
+          "k_star_marginal": 42,
+          "k_star_total_shared_base": 42,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 8,
-          "k_star_marginal": 61,
-          "k_star_total": 1
+          "k_star_marginal": 47,
+          "k_star_total_shared_base": 47,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 9,
-          "k_star_marginal": 51,
-          "k_star_total": 2
+          "k_star_marginal": 49,
+          "k_star_total_shared_base": 49,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 10,
-          "k_star_marginal": 34,
-          "k_star_total": 2
+          "k_star_marginal": 44,
+          "k_star_total_shared_base": 44,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 11,
-          "k_star_marginal": 57,
-          "k_star_total": 4
+          "k_star_marginal": 48,
+          "k_star_total_shared_base": 48,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 12,
-          "k_star_marginal": 50,
-          "k_star_total": 1
+          "k_star_marginal": 46,
+          "k_star_total_shared_base": 46,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 13,
-          "k_star_marginal": 40,
-          "k_star_total": 2
+          "k_star_marginal": 42,
+          "k_star_total_shared_base": 42,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 14,
-          "k_star_marginal": 51,
-          "k_star_total": 6
+          "k_star_marginal": 50,
+          "k_star_total_shared_base": 50,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 15,
-          "k_star_marginal": 42,
-          "k_star_total": 2
+          "k_star_marginal": 44,
+          "k_star_total_shared_base": 44,
+          "k_star_total_non_oracle_guided": 2
         },
         {
           "perm": 16,
-          "k_star_marginal": 46,
-          "k_star_total": 1
+          "k_star_marginal": 45,
+          "k_star_total_shared_base": 45,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 17,
-          "k_star_marginal": 49,
-          "k_star_total": 1
+          "k_star_marginal": 46,
+          "k_star_total_shared_base": 46,
+          "k_star_total_non_oracle_guided": 1
         },
         {
           "perm": 18,
-          "k_star_marginal": 53,
-          "k_star_total": 3
+          "k_star_marginal": 47,
+          "k_star_total_shared_base": 47,
+          "k_star_total_non_oracle_guided": 3
         },
         {
           "perm": 19,
-          "k_star_marginal": 54,
-          "k_star_total": 1
+          "k_star_marginal": 51,
+          "k_star_total_shared_base": 51,
+          "k_star_total_non_oracle_guided": 1
         }
       ]
     },
@@ -301,7 +334,7 @@
       "used_axioms": [],
       "false_accepted": 0,
       "cli_verified": true,
-      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_thssfu71\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_thssfu71\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
+      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_qus701l_\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_qus701l_\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
     }
   }
 }

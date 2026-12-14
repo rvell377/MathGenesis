@@ -17,8 +17,11 @@
 | `two_sided_quotient_algebra` | 98 |
 
 - **Two-sided resyntheses (`phi_bi`)**: 0
-- **Total Law Elevation events** (raw `f` refuted, quotient `f_bar` proved): **341** (with 341 zero-axiom Lean raw refutations)
-- **Quotient-lifted goals proved**: 89 / 89 (baseline induction solved 31 / 89)
+- **Total Law Elevation events** (raw `f` refuted, projected `f_bar` proved): **341** (with 341 zero-axiom Lean raw refutations)
+  - **True Two-Sided Quotient Algebra (`two_sided_quotient_algebra`)**: **164** (including **14/14** associativity elevations)
+  - Left-congruence-only projected ops (`left_congruence_only`): 41
+  - Non-idempotent normalizer projected ops (`non_idempotent_normalizer`): 136
+- **Conditional quotient-lifted goals proved** (generated from elevated `f_bar` laws; unbiased coverage is Pareto below): 89 / 89 (baseline induction solved 31 / 89; true two-sided quotient: 56, non-idempotent: 33)
 
 ### Law Elevation Breakdown by Law Kind
 | Law Kind | Elevation Count |

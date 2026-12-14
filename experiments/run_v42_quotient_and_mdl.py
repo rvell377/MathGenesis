@@ -224,14 +224,35 @@ def _write_markdown_report(summary: dict[str, Any], out_path: Path) -> None:
     for cls_name, cnt in sorted(qa["classifications"].items()):
         lines.append(f"| `{cls_name}` | {cnt} |")
 
+    # Strict classification breakdown of Law Elevations & conditional lifted goals
+    elev_by_cls: Counter[str] = Counter()
+    assoc_by_cls: Counter[str] = Counter()
+    lifted_by_cls: Counter[str] = Counter()
+    for sc in summary.get("schemas", []):
+        for op_r in sc.get("ops", []):
+            cls = op_r.get("quotient_classification")
+            if not cls:
+                continue
+            els = op_r.get("elevated_laws", [])
+            elev_by_cls[cls] += len(els)
+            if "assoc" in els:
+                assoc_by_cls[cls] += 1
+            lifted_by_cls[cls] += int(op_r.get("quotient_lifted_proved", 0))
+
     lines.extend(
         [
             "",
             f"- **Two-sided resyntheses (`phi_bi`)**: {qa['two_sided_resynthesis_count']}",
-            f"- **Total Law Elevation events** (raw `f` refuted, quotient `f_bar` proved): "
+            f"- **Total Law Elevation events** (raw `f` refuted, projected `f_bar` proved): "
             f"**{qa['total_law_elevations']}** (with {qa['raw_lean_refutations']} zero-axiom Lean raw refutations)",
-            f"- **Quotient-lifted goals proved**: {qa['quotient_lifted_proved']} / {qa['quotient_lifted_total']} "
-            f"(baseline induction solved {qa['quotient_lifted_baseline_proved']} / {qa['quotient_lifted_total']})",
+            f"  - **True Two-Sided Quotient Algebra (`two_sided_quotient_algebra`)**: **{elev_by_cls['two_sided_quotient_algebra']}** "
+            f"(including **{assoc_by_cls['two_sided_quotient_algebra']}/{qa['elevated_laws_by_kind'].get('assoc', 0)}** associativity elevations)",
+            f"  - Left-congruence-only projected ops (`left_congruence_only`): {elev_by_cls['left_congruence_only']}",
+            f"  - Non-idempotent normalizer projected ops (`non_idempotent_normalizer`): {elev_by_cls['non_idempotent_normalizer']}",
+            f"- **Conditional quotient-lifted goals proved** (generated from elevated `f_bar` laws; unbiased coverage is Pareto below): "
+            f"{qa['quotient_lifted_proved']} / {qa['quotient_lifted_total']} "
+            f"(baseline induction solved {qa['quotient_lifted_baseline_proved']} / {qa['quotient_lifted_total']}; "
+            f"true two-sided quotient: {lifted_by_cls['two_sided_quotient_algebra']}, non-idempotent: {lifted_by_cls['non_idempotent_normalizer']})",
             "",
             "### Law Elevation Breakdown by Law Kind",
             "| Law Kind | Elevation Count |",

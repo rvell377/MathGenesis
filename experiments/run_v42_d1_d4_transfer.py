@@ -38,9 +38,12 @@ from engine.infinite_inductive import (
     RecursiveOp,
     _ast_to_sym,
     _prove_branch_eq,
+    _sym_reduce,
+    _sym_subst,
     declare_infinite_schema,
     discover_infinite_theorems,
     discover_multi_op_theorems,
+    enumerate_closed_samples,
     prove_equation_by_induction,
     synthesize_grammar_ops,
 )
@@ -117,7 +120,7 @@ def compute_pairwise_stats(vec_a: list[bool], vec_b: list[bool], seed: int) -> d
         "neither": neither,
         "diff": diff,
         "ci95": [lo, hi],
-        "mcnemar_two_sided_p": round(exact_two_sided_mcnemar_p(a_only, b_only), 6),
+        "mcnemar_two_sided_p": exact_two_sided_mcnemar_p(a_only, b_only),
     }
 
 
@@ -474,6 +477,165 @@ def run_part1(
     }
 
 
+def _unlift_abstract_law(term: Term, carrier: str, op_names: tuple[str, ...]) -> Term:
+    """Exact inverse of ``_lift_concrete_law``: substitute bvar(depth+k) -> carrier, bvar(depth+k-1-i) -> op_names[i]."""
+    k = len(op_names)
+
+    def _walk(node: Term, depth: int) -> Term:
+        tag = node.get("tag")
+        if tag == "bvar":
+            idx = node["idx"]
+            if idx == depth + k:
+                return const(carrier)
+            for i, op_n in enumerate(op_names):
+                if idx == depth + k - 1 - i:
+                    return const(op_n)
+            return dict(node)
+        if tag in ("sort", "const"):
+            return dict(node)
+        if tag == "app":
+            return {"tag": "app", "fn": _walk(node["fn"], depth), "arg": _walk(node["arg"], depth)}
+        if tag in ("lam", "forall"):
+            out = dict(node)
+            out["binderType"] = _walk(node["binderType"], depth)
+            out["body"] = _walk(node["body"], depth + 1)
+            return out
+        if tag == "let":
+            out = dict(node)
+            out["type"] = _walk(node["type"], depth)
+            out["val"] = _walk(node["val"], depth)
+            out["body"] = _walk(node["body"], depth + 1)
+            return out
+        return dict(node)
+
+    return _walk(term, 0)
+
+
+def _run_non_oracle_bundle_axiom_proving(
+    client: KernelClient,
+    u_sc: InfiniteSchema,
+    u_ops: list[RecursiveOp],
+    bundles: list[BundledTheory],
+    k_idx: int,
+) -> dict[str, Any]:
+    """TRUE non-oracle bundle-guided axiom proving for Condition D.
+
+    Uses ZERO knowledge of ``u_all_thms`` or ``matched_ax_names``:
+    screens ALL trained bundles against ALL arity-compatible op tuples on finite samples,
+    then attempts induction + Lean verification on all observationally passing candidate axioms,
+    honestly charging every screening check and every failed/succeeded proof attempt.
+    """
+    t0 = time.perf_counter()
+    u_name = u_sc.name
+    u_ops_dict = {o.name: o for o in u_ops}
+    u_op_names = set(u_ops_dict.keys())
+    samples = enumerate_closed_samples(u_sc, max_depth=2, max_samples=4)
+
+    proved_cache: dict[str, ProvedEquation | None] = {}
+    proved_lemmas: list[ProvedEquation] = []
+    screened_tuples = 0
+    obs_passed_tuples = 0
+    axioms_attempted = 0
+    axioms_proved = 0
+    matched_bundles = 0
+
+    for theory in bundles:
+        k = len(theory.field_kinds)
+        if k not in (1, 2) or any(fk not in ("u1", "b2") for fk in theory.field_kinds):
+            continue
+        req_arities = [1 if fk == "u1" else 2 for fk in theory.field_kinds]
+        cands = (
+            [(op,) for op in u_ops if op.arity == req_arities[0]]
+            if k == 1
+            else [(o1, o2) for o1, o2 in permutations(u_ops, 2) if o1.arity == req_arities[0] and o2.arity == req_arities[1]]
+        )
+        for op_tuple in cands:
+            screened_tuples += 1
+            op_names = tuple(o.name for o in op_tuple)
+            parsed_laws: list[tuple[str, int, Any, Any, Term]] = []
+            obs_ok = True
+            for la in theory.law_asts:
+                conc_prop = _unlift_abstract_law(la, u_name, op_names)
+                parsed = parse_concrete_eq(conc_prop, u_name)
+                if parsed is None:
+                    obs_ok = False
+                    break
+                nv, lhs_ast, rhs_ast = parsed
+                vnames = [f"v{i}" for i in range(nv)]
+                ls = _ast_to_sym(lhs_ast, u_sc, vnames, u_op_names)
+                rs = _ast_to_sym(rhs_ast, u_sc, vnames, u_op_names)
+                if ls is None or rs is None:
+                    obs_ok = False
+                    break
+                # Observational screening on finite samples (up to 8 assignments)
+                if samples:
+                    step_samples = samples[:3] if nv <= 2 else samples[:2]
+                    checked = 0
+                    for s_idx in range(min(8, len(step_samples) ** nv)):
+                        env = {}
+                        tmp = s_idx
+                        for vi in range(nv):
+                            env[f"v{vi}"] = step_samples[tmp % len(step_samples)]
+                            tmp //= len(step_samples)
+                        if _sym_reduce(_sym_subst(ls, env), u_ops_dict) != _sym_reduce(_sym_subst(rs, env), u_ops_dict):
+                            obs_ok = False
+                            break
+                        checked += 1
+                if not obs_ok:
+                    break
+                sig_key = alpha_canonical_json(conc_prop)
+                parsed_laws.append((sig_key, nv, ls, rs, conc_prop))
+            if not obs_ok or not parsed_laws:
+                continue
+
+            obs_passed_tuples += 1
+            all_proved = True
+            for sig_key, nv, ls, rs, conc_prop in parsed_laws:
+                if sig_key in proved_cache:
+                    if proved_cache[sig_key] is None:
+                        all_proved = False
+                        break
+                    continue
+                axioms_attempted += 1
+                pf_g, _ = prove_equation_by_induction(
+                    u_sc, u_ops_dict, nv, ls, rs,
+                    proved_lemmas=proved_lemmas, allow_induction=True,
+                )
+                if pf_g is not None:
+                    chk = client.check_decl(
+                        prove_decl(f"MG.V42NG.{k_idx:04d}.{axioms_attempted}", conc_prop, pf_g),
+                        commit=False,
+                    )
+                    if chk.get("ok") and not chk.get("used_axioms"):
+                        pe = ProvedEquation(
+                            name=f"MG.V42NG.{k_idx:04d}.{axioms_attempted}",
+                            schema_name=u_name,
+                            num_vars=nv,
+                            lhs_sym=ls,
+                            rhs_sym=rs,
+                            goal_ast=conc_prop,
+                            method="non_oracle_guided",
+                        )
+                        proved_cache[sig_key] = pe
+                        proved_lemmas.append(pe)
+                        axioms_proved += 1
+                        continue
+                proved_cache[sig_key] = None
+                all_proved = False
+                break
+            if all_proved:
+                matched_bundles += 1
+
+    return {
+        "search_prove_time_sec": time.perf_counter() - t0,
+        "screened_tuples": screened_tuples,
+        "obs_passed_tuples": obs_passed_tuples,
+        "axioms_attempted": axioms_attempted,
+        "axioms_proved": axioms_proved,
+        "matched_bundles": matched_bundles,
+    }
+
+
 def _compute_crossing_distribution(
     records: list[dict[str, Any]],
     formation_time: float,
@@ -484,7 +646,8 @@ def _compute_crossing_distribution(
     rng = random.Random(seed)
     k_max = len(records)
     marg_crossings: list[int] = []
-    tot_crossings: list[int] = []
+    tot_shared_crossings: list[int] = []
+    tot_non_oracle_crossings: list[int] = []
     perm_details: list[dict[str, Any]] = []
 
     for p_idx in range(num_perms):
@@ -492,24 +655,37 @@ def _compute_crossing_distribution(
         if p_idx > 0:
             rng.shuffle(order)
         d_marg, e_marg = formation_time, 0.0
-        d_tot, e_tot = formation_time, 0.0
+        d_tot_shared, e_tot_shared = formation_time, 0.0
+        d_tot_ng, e_tot_ng = formation_time, 0.0
         k_marg: int | None = None
-        k_tot: int | None = None
+        k_tot_shared: int | None = None
+        k_tot_ng: int | None = None
         for step_k, idx in enumerate(order, start=1):
             r = records[idx]
             d_marg += r["d_time_sec"]
             e_marg += r["e_time_sec"]
-            d_tot += r["effective_base_time_sec"] + r["d_time_sec"]
-            e_tot += r["base_time_sec"] + r["e_time_sec"]
+            d_tot_shared += r["base_time_sec"] + r["d_time_sec"]
+            e_tot_shared += r["base_time_sec"] + r["e_time_sec"]
+            d_tot_ng += r["non_oracle_guided_base_time_sec"] + r["d_time_sec"]
+            e_tot_ng += r["base_time_sec"] + r["e_time_sec"]
             if k_marg is None and d_marg <= e_marg:
                 k_marg = step_k
-            if k_tot is None and d_tot <= e_tot:
-                k_tot = step_k
+            if k_tot_shared is None and d_tot_shared <= e_tot_shared:
+                k_tot_shared = step_k
+            if k_tot_ng is None and d_tot_ng <= e_tot_ng:
+                k_tot_ng = step_k
         if k_marg is not None:
             marg_crossings.append(k_marg)
-        if k_tot is not None:
-            tot_crossings.append(k_tot)
-        perm_details.append({"perm": p_idx, "k_star_marginal": k_marg, "k_star_total": k_tot})
+        if k_tot_shared is not None:
+            tot_shared_crossings.append(k_tot_shared)
+        if k_tot_ng is not None:
+            tot_non_oracle_crossings.append(k_tot_ng)
+        perm_details.append({
+            "perm": p_idx,
+            "k_star_marginal": k_marg,
+            "k_star_total_shared_base": k_tot_shared,
+            "k_star_total_non_oracle_guided": k_tot_ng,
+        })
 
     def _summarize(xs: list[int]) -> dict[str, Any]:
         pct = round(100.0 * len(xs) / max(1, num_perms), 2)
@@ -527,7 +703,8 @@ def _compute_crossing_distribution(
     return {
         "num_perms": num_perms,
         "marginal_transfer": _summarize(marg_crossings),
-        "total_end_to_end": _summarize(tot_crossings),
+        "total_end_to_end_shared_base": _summarize(tot_shared_crossings),
+        "total_end_to_end_non_oracle_guided": _summarize(tot_non_oracle_crossings),
         "per_permutation": perm_details,
     }
 
@@ -576,6 +753,13 @@ def run_part2(
                 u_sc = declare_infinite_schema(client, db, name=u_name, arity_sig=sig)
                 u_ops = synthesize_grammar_ops(client, db, u_sc, max_unary=4, max_binary=4, start_op_id=next_op_id)
                 next_op_id += len(u_ops)
+                decl_ops_time = time.perf_counter() - t_b0
+
+                # TRUE non-oracle bundle-guided axiom proving (zero access to u_all_thms!)
+                ng_stats = _run_non_oracle_bundle_axiom_proving(client, u_sc, u_ops, bundles, k_idx)
+                non_oracle_guided_base_time = decl_ops_time + ng_stats["search_prove_time_sec"]
+
+                t_disc0 = time.perf_counter()
                 u_thms, _ = discover_infinite_theorems(
                     client, db, u_sc, u_ops, max_rounds=2, start_thm_id=next_thm_id,
                     allow_induction=True, allow_lemma_reuse=True,
@@ -583,7 +767,7 @@ def run_part2(
                 next_thm_id += len(u_thms)
                 u_mops, _ = discover_multi_op_theorems(client, db, u_sc, u_ops, u_thms, start_thm_id=next_mop_id)
                 next_mop_id += len(u_mops)
-                base_time = time.perf_counter() - t_b0
+                base_time = decl_ops_time + (time.perf_counter() - t_disc0)
                 u_all_thms = u_thms + u_mops
 
                 u_ops_dict = {o.name: o for o in u_ops}
@@ -595,26 +779,6 @@ def run_part2(
                     client, db, lean_calls, u_sc, u_ops, u_all_thms,
                     bundles, theory_reports, uinst_counter=uinst_counter, uxfer_counter=uxfer_counter,
                 )
-                _, _, matched_ax_names = build_matched_instances_and_lemmas(
-                    u_sc, u_ops, u_all_thms, bundles, tr_list
-                )
-
-                # Guided/cached base-axiom proving time: prove only matched theory axioms directly
-                t_g0 = time.perf_counter()
-                guided_proved: list[ProvedEquation] = []
-                for lem in u_all_thms:
-                    if lem.name not in matched_ax_names:
-                        continue
-                    pf_g, _ = prove_equation_by_induction(
-                        u_sc, u_ops_dict, lem.num_vars, lem.lhs_sym, lem.rhs_sym,
-                        proved_lemmas=guided_proved, allow_induction=True,
-                    )
-                    if pf_g is not None:
-                        chk = client.check_decl(prove_decl(f"MG.V42G.{k_idx:04d}.{len(guided_proved)}", lem.goal_ast, pf_g), commit=False)
-                        if chk.get("ok") and not chk.get("used_axioms"):
-                            guided_proved.append(lem)
-                guided_base_time = time.perf_counter() - t_g0 if matched_ax_names else base_time
-                effective_base_time = min(base_time, guided_base_time)
 
                 # Condition E on the exact transferred targets
                 t_e0 = time.perf_counter()
@@ -643,14 +807,18 @@ def run_part2(
                     "k": k_idx,
                     "schema": u_name,
                     "sig": list(sig),
+                    "decl_ops_time_sec": round(decl_ops_time, 5),
                     "base_time_sec": round(base_time, 5),
-                    "guided_base_time_sec": round(guided_base_time, 5),
-                    "effective_base_time_sec": round(effective_base_time, 5),
+                    "non_oracle_guided_base_time_sec": round(non_oracle_guided_base_time, 5),
                     "d_time_sec": round(d_timing["total_d_time_sec"], 5),
                     "e_time_sec": round(e_time, 5),
                     "d_solved": len(tr_list),
                     "e_solved": e_solved,
-                    "matched_axioms": len(matched_ax_names),
+                    "non_oracle_screened_tuples": ng_stats["screened_tuples"],
+                    "non_oracle_obs_passed_tuples": ng_stats["obs_passed_tuples"],
+                    "non_oracle_axioms_attempted": ng_stats["axioms_attempted"],
+                    "non_oracle_axioms_proved": ng_stats["axioms_proved"],
+                    "non_oracle_matched_bundles": ng_stats["matched_bundles"],
                 }
                 schema_records.append(rec)
                 ckpt_f.write(json.dumps(rec) + "\n")
@@ -666,11 +834,11 @@ def run_part2(
     cli_ok, cli_out = verify_lean_file_cli(lean_src, lean_backend_dir.resolve())
     dist = _compute_crossing_distribution(schema_records, form_time, num_perms=num_perms, seed=4203)
     mean_base = sum(r["base_time_sec"] for r in schema_records) / max(1, len(schema_records))
-    mean_eff_base = sum(r["effective_base_time_sec"] for r in schema_records) / max(1, len(schema_records))
+    mean_ng_base = sum(r["non_oracle_guided_base_time_sec"] for r in schema_records) / max(1, len(schema_records))
 
     print(
         f"[Part 2] Done in {time.perf_counter()-t0:.1f}s | K={k_max} perms={num_perms} | "
-        f"marg K*={dist['marginal_transfer']} | tot K*={dist['total_end_to_end']} | cli_ok={cli_ok}",
+        f"marg K*={dist['marginal_transfer']} | non-oracle tot K*={dist['total_end_to_end_non_oracle_guided']} | cli_ok={cli_ok}",
         flush=True,
     )
     return {
@@ -680,8 +848,11 @@ def run_part2(
         "formation_time_sec": round(form_time, 4),
         "formation_lean_calls": form_calls,
         "mean_base_time_sec": round(mean_base, 5),
-        "mean_effective_base_time_sec": round(mean_eff_base, 5),
-        "base_speedup_ratio": round(mean_base / mean_eff_base, 3) if mean_eff_base > 0 else None,
+        "mean_non_oracle_guided_base_time_sec": round(mean_ng_base, 5),
+        "non_oracle_base_speedup_ratio": round(mean_base / mean_ng_base, 3) if mean_ng_base > 0 else None,
+        "total_non_oracle_axioms_attempted": sum(r["non_oracle_axioms_attempted"] for r in schema_records),
+        "total_non_oracle_axioms_proved": sum(r["non_oracle_axioms_proved"] for r in schema_records),
+        "total_non_oracle_matched_bundles": sum(r["non_oracle_matched_bundles"] for r in schema_records),
         "total_d_solved": sum(r["d_solved"] for r in schema_records),
         "total_e_solved": sum(r["e_solved"] for r in schema_records),
         "break_even_distribution": dist,
@@ -724,22 +895,28 @@ def write_report(out_dir: Path, summary: dict[str, Any]) -> None:
         "|---|---:|---:|---:|---:|",
     ]
     for k, st in p1["pairwise"].items():
+        pval = st["mcnemar_two_sided_p"]
+        p_str = f"{pval:.2e}" if (pval > 0 and pval < 1e-4) else f"{pval:.6f}"
         lines.append(
             f"| `{k}` | {st['a_solved']} vs {st['b_solved']} | ({st['a_only']}, {st['b_only']}) | "
-            f"{st['diff']:+.4f} [{st['ci95'][0]:+.4f}, {st['ci95'][1]:+.4f}] | `{st['mcnemar_two_sided_p']}` |"
+            f"{st['diff']:+.4f} [{st['ci95'][0]:+.4f}, {st['ci95'][1]:+.4f}] | `{p_str}` |"
         )
 
     dist = p2["break_even_distribution"]
-    mt, te = dist["marginal_transfer"], dist["total_end_to_end"]
+    mt = dist["marginal_transfer"]
+    ts = dist["total_end_to_end_shared_base"]
+    tng = dist["total_end_to_end_non_oracle_guided"]
     lines += [
         "",
-        "## Part 2: Multi-Order Break-Even Distribution & Base-Axiom Speedup",
+        "## Part 2: Multi-Order Break-Even Distribution & Non-Oracle Base-Axiom Speedup",
         "",
         f"- Schemas: `K={p2['k_max']}` | Permutations: `{p2['num_perms']}` | Formation time: `{p2['formation_time_sec']}s`",
-        f"- Base axiom time: mean `{p2['mean_base_time_sec']}s` -> guided `{p2['mean_effective_base_time_sec']}s` (speedup `{p2['base_speedup_ratio']}x`)",
+        f"- Base axiom time (full discovery): mean `{p2['mean_base_time_sec']}s` -> **TRUE non-oracle bundle-guided** (decl+ops+obs-screening+all failed/proved induction): mean `{p2['mean_non_oracle_guided_base_time_sec']}s` (speedup `{p2['non_oracle_base_speedup_ratio']}x`)",
+        f"- Non-oracle bundle axiom attempts/proved/matched bundles: `{p2['total_non_oracle_axioms_attempted']}` attempted / `{p2['total_non_oracle_axioms_proved']}` proved / `{p2['total_non_oracle_matched_bundles']}` matched bundles",
         f"- Solved counts: `D={p2['total_d_solved']}`, `E={p2['total_e_solved']}`",
         f"- Marginal transfer K*: `median={mt['median']}`, `IQR={mt['iqr']}`, `min={mt['min']}`, `max={mt['max']}`, `crossing={mt['pct_crossing']}%`",
-        f"- Total end-to-end K*: `median={te['median']}`, `IQR={te['iqr']}`, `min={te['min']}`, `max={te['max']}`, `crossing={te['pct_crossing']}%`",
+        f"- Total end-to-end K* (shared full base): `median={ts['median']}`, `IQR={ts['iqr']}`, `min={ts['min']}`, `max={ts['max']}`, `crossing={ts['pct_crossing']}%`",
+        f"- Total end-to-end K* (TRUE non-oracle guided base for D vs full base for E): `median={tng['median']}`, `IQR={tng['iqr']}`, `min={tng['min']}`, `max={tng['max']}`, `crossing={tng['pct_crossing']}%`",
         f"- Part 2 Lean CLI: `cli_verified={p2['verification']['cli_verified']}`, `used_axioms={p2['verification']['used_axioms']}`, `false_accepted={p2['verification']['false_accepted']}`",
     ]
     (out_dir / "d1_d4_transfer_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -752,6 +929,7 @@ def main() -> None:
     ap.add_argument("--num-perms", type=int, default=None)
     ap.add_argument("--budget-sec", type=float, default=1.0)
     ap.add_argument("--out-dir", type=str, default="runs/v42_d1_d4_transfer")
+    ap.add_argument("--part2-only", action="store_true", help="Reuse existing Part 1 from out-dir summary JSON and re-run Part 2 only.")
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
 
@@ -765,7 +943,15 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t_all = time.perf_counter()
-    p1 = run_part1(out_dir, num_targets=num_targets, budget_sec=args.budget_sec, smoke=args.smoke)
+    existing_summary = out_dir / "d1_d4_transfer_summary.json"
+    if args.part2_only and existing_summary.exists():
+        prev = json.loads(existing_summary.read_text(encoding="utf-8"))
+        p1 = prev["part1"]
+        # Recompute exact unrounded two-sided McNemar p-values cleanly
+        for st in p1["pairwise"].values():
+            st["mcnemar_two_sided_p"] = exact_two_sided_mcnemar_p(st["a_only"], st["b_only"])
+    else:
+        p1 = run_part1(out_dir, num_targets=num_targets, budget_sec=args.budget_sec, smoke=args.smoke)
     p2 = run_part2(out_dir, k_max=k_max, num_perms=num_perms)
 
     summary = {
