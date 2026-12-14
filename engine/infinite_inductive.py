@@ -155,18 +155,27 @@ def _sym_subst(term: SymTerm, env: dict[str, SymTerm]) -> SymTerm:
     raise ValueError(f"Unknown SymTerm tag: {tag}")
 
 
-def _sym_reduce(term: SymTerm, ops: dict[str, RecursiveOp], *, fuel: int = 64) -> SymTerm:
+def _sym_reduce(
+    term: SymTerm,
+    ops: dict[str, RecursiveOp],
+    *,
+    fuel: int = 64,
+    _budget: list[int] | None = None,
+) -> SymTerm:
     """Generic β/ι normalizer for symbolic terms using only each op's ``T.rec`` branches."""
-    if fuel <= 0:
+    if _budget is None:
+        _budget = [4096]
+    if fuel <= 0 or _budget[0] <= 0:
         return term
+    _budget[0] -= 1
     tag = term[0]
     if tag == "var":
         return term
     if tag == "ctor":
-        return ("ctor", term[1], tuple(_sym_reduce(a, ops, fuel=fuel - 1) for a in term[2]))
+        return ("ctor", term[1], tuple(_sym_reduce(a, ops, fuel=fuel - 1, _budget=_budget) for a in term[2]))
     if tag == "op":
         op_name = term[1]
-        args = tuple(_sym_reduce(a, ops, fuel=fuel - 1) for a in term[2])
+        args = tuple(_sym_reduce(a, ops, fuel=fuel - 1, _budget=_budget) for a in term[2])
         op = ops.get(op_name)
         if op is None:
             return ("op", op_name, args)
@@ -181,9 +190,9 @@ def _sym_reduce(term: SymTerm, ops: dict[str, RecursiveOp], *, fuel: int = 64) -
             for i, ca in enumerate(c_args):
                 env[f"x{i}"] = ca
                 ih_call: SymTerm = ("op", op_name, (ca,) if op.arity == 1 else (ca, args[1]))
-                env[f"ih{i}"] = _sym_reduce(ih_call, ops, fuel=fuel - 1)
+                env[f"ih{i}"] = _sym_reduce(ih_call, ops, fuel=fuel - 1, _budget=_budget)
             body = _sym_subst(op.branch_templates[c_idx], env)
-            return _sym_reduce(body, ops, fuel=fuel - 1)
+            return _sym_reduce(body, ops, fuel=fuel - 1, _budget=_budget)
         return ("op", op_name, args)
     raise ValueError(f"Unknown SymTerm tag: {tag}")
 

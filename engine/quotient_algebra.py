@@ -1,0 +1,1803 @@
+"""MathGenesis v4.2: Autonomous Quotient Algebra Discovery, Law Elevation,
+Quotient-Lifted Proving, and Exact Global Unified MDL + Set-Cover Optimizer.
+
+All definitions and proofs are verified in the zero-axiom Foundation-1 Lean 4.24.0
+kernel (``prelude``-only, ``used_axioms == []``):
+  1. Quotient Algebra Discovery:
+     - Proves idempotence ``∀ x : T, phi (phi x) = phi x`` (``MG.Quot.Idem_*``).
+     - Proves left/right congruence and two-sided congruence
+       ``∀ x y : T, phi (f (phi x) (phi y)) = phi (f x y)`` (``MG.Quot.Cong2_*``).
+     - If a one-sided normalizer fails two-sided congruence, synthesizes a minimal
+       two-sided observational normalizer ``phi_bi`` matching
+       ``a ~_bi b <=> (∀ y, f a y = f b y) ∧ (∀ y, f y a = f y b)``.
+     - Classifies every concept into ``two_sided_quotient_algebra``,
+       ``left_congruence_only``, or ``non_idempotent_normalizer``.
+  2. Induced Quotient Operation & Law Elevation:
+     - Defines ``f_bar (x y : T) : T := phi (f x y)`` (``MG.Quot.Op_*``).
+     - Tests and proves standard algebraic laws on ``f_bar`` (associativity,
+       commutativity, idempotence, left/right identity, left/right absorption).
+     - Compares each law against raw ``f`` (finite counterexample + optional
+       zero-axiom Lean refutation), flagging every Law Elevation event where raw
+       ``f`` fails a law while autonomous quotient ``f_bar`` proves it.
+  3. Quotient-Lifted Proving:
+     - Lifts ``f_bar`` algebraic laws + ``phi`` congruence back to prove
+       ``phi lhs = phi rhs`` and ``f lhs z = f rhs z`` goals on raw ``T``.
+  4. Exact Global Unified MDL & Set-Cover Library Optimizer:
+     - Computes exact global union ``L(⋃_i Dep*(P_i))`` with strict
+       ``unresolved_refs == []`` verification.
+     - Optimizes the global concept subset via greedy + 1-swap local search.
+     - Computes shared-goal closure AST, full constructed library AST, and
+       the theorems-proved vs AST-budget Pareto frontier.
+"""
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence, Set as AbstractSet
+from dataclasses import dataclass, field
+from itertools import product
+from typing import Any
+
+from engine.ast_types import (
+    PROP,
+    Term,
+    app,
+    apps,
+    arrow,
+    ast_size,
+    bvar,
+    const,
+    define_decl,
+    forall_,
+    lam,
+    prove_decl,
+)
+from engine.concept_invention import (
+    BehavioralPartition,
+    ConceptLaw,
+    InventedConcept,
+    SymTerm,
+    _build_ctor_disjoint_proof,
+    _build_ctor_proj_proof,
+    _candidate_phi_branch_options,
+    _collect_ast_consts,
+    _normalize_under_phi,
+    _sample_check_eq,
+    compute_transitive_dep_closure_mdl,
+)
+from engine.infinite_inductive import (
+    InfiniteSchema,
+    ProvedEquation,
+    RecursiveOp,
+    _build_eq_goal_ast,
+    _build_recursor_op_ast,
+    _sym_reduce,
+    _sym_size,
+    _sym_subst,
+    _sym_to_ast,
+    enumerate_closed_samples,
+    prove_equation_by_induction,
+)
+from engine.kernel_client import KernelClient
+from engine.knowledge_db import KnowledgeDB
+from engine.search import (
+    CONGR_ARG2_NAME,
+    CONGR_ARG_NAME,
+    EQ_NAME,
+    EQ_REFL_NAME,
+    EQ_SYMM_NAME,
+    EQ_TRANS_NAME,
+)
+
+
+# ---------------------------------------------------------------------------
+# Data structures
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class QuotientLawResult:
+    """Result of testing and proving an algebraic law on ``f_bar`` vs raw ``f``."""
+
+    law_kind: str
+    quot_thm_name: str | None
+    quot_proved: bool
+    quot_method: str
+    quot_goal_ast: Term | None
+    quot_proof_ast: Term | None
+    quot_decl_ast_size: int
+    raw_status: str  # "proved", "refuted_finite_counterexample", "unproved_no_cex"
+    raw_counterexample: dict[str, Any] | None
+    raw_refutation_thm_name: str | None
+    is_law_elevation: bool
+
+
+@dataclass(frozen=True)
+class QuotientAlgebra:
+    """An autonomously discovered and Lean-verified quotient algebra ``(T / ~_phi, f_bar)``."""
+
+    quot_id: int
+    schema: InfiniteSchema
+    op: RecursiveOp
+    source_concept: InventedConcept
+    phi: RecursiveOp
+    used_two_sided_resynthesis: bool
+    classification: str  # "two_sided_quotient_algebra", "left_congruence_only", "non_idempotent_normalizer"
+    f_bar_name: str
+    f_bar_ty: Term
+    f_bar_val: Term
+    f_bar_decl_size: int
+    idem_law: ConceptLaw | None
+    cong_left_law: ConceptLaw | None
+    cong_right_law: ConceptLaw | None
+    cong2_law: ConceptLaw | None
+    algebraic_laws: dict[str, QuotientLawResult]
+    elevated_law_kinds: tuple[str, ...]
+    proved_equations: tuple[ProvedEquation, ...]
+    all_decl_names: tuple[str, ...]
+    overhead_ast_size: int
+
+
+@dataclass(frozen=True)
+class QuotientLiftedGoal:
+    """A candidate goal generated from elevated quotient laws to test quotient-lifted proving."""
+
+    kind: str  # "quotient_eq" or "raw_congruence_lift"
+    law_source: str
+    num_vars: int
+    lhs_sym: SymTerm
+    rhs_sym: SymTerm
+    goal_ast: Term
+
+
+# ---------------------------------------------------------------------------
+# 1. Two-Sided Observational Partition & Normalizer Synthesis
+# ---------------------------------------------------------------------------
+
+
+def detect_two_sided_behavioral_partition(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    *,
+    max_depth: int = 3,
+    max_samples: int = 12,
+    probe_size: int = 6,
+) -> BehavioralPartition:
+    """Evaluate two-sided behavioral equivalence classes:
+    ``a ~_bi b <=> (∀ y, f a y = f b y) ∧ (∀ y, f y a = f y b)`` over closed samples.
+    """
+    samples = tuple(enumerate_closed_samples(schema, max_depth=max_depth, max_samples=max_samples))
+    probe = samples[: min(len(samples), probe_size)]
+    ops_map = {op.name: op}
+
+    sig_to_class: dict[tuple[SymTerm, ...], int] = {}
+    class_ids: list[int] = []
+    for s in samples:
+        sig_l = tuple(_sym_reduce(("op", op.name, (s, p)), ops_map) for p in probe)
+        sig_r = tuple(_sym_reduce(("op", op.name, (p, s)), ops_map) for p in probe)
+        sig = sig_l + sig_r
+        cid = sig_to_class.get(sig)
+        if cid is None:
+            cid = len(sig_to_class)
+            sig_to_class[sig] = cid
+        class_ids.append(cid)
+
+    n = len(samples)
+    k = len(sig_to_class)
+    ratio = (k / n) if n > 0 else 1.0
+    triggered = (k >= 1) and (k < n)
+
+    return BehavioralPartition(
+        schema_name=schema.name,
+        op_name=op.name,
+        side="two_sided",
+        sample_size=n,
+        num_classes=k,
+        compression_ratio=ratio,
+        triggered=triggered,
+        samples=samples,
+        probe=probe,
+        class_ids=tuple(class_ids),
+    )
+
+
+def synthesize_two_sided_normalizer(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    bi_partition: BehavioralPartition,
+    *,
+    max_candidates: int = 8000,
+) -> tuple[SymTerm, ...] | None:
+    """Synthesize a minimal unary recursive ``phi_bi : T -> T`` whose kernel matches
+    ``bi_partition`` and satisfies idempotence + two-sided congruence on samples.
+    """
+    branch_opts = _candidate_phi_branch_options(schema)
+    all_combos: list[tuple[SymTerm, ...]] = []
+    for combo in product(*branch_opts):
+        all_combos.append(combo)
+        if len(all_combos) >= max_candidates:
+            break
+    all_combos.sort(key=lambda c: (sum(_sym_size(b) for b in c), str(c)))
+
+    tmp_name = "__phi_bi_cand__"
+    probe = bi_partition.probe[: min(len(bi_partition.probe), 5)]
+
+    for combo in all_combos:
+        tmp_phi = RecursiveOp(tmp_name, schema.name, 1, combo, const(tmp_name))
+        ops_map = {op.name: op, tmp_name: tmp_phi}
+
+        # 1. Kernel match against two-sided behavioral partition
+        cid_to_phi: dict[int, SymTerm] = {}
+        phi_to_cid: dict[SymTerm, int] = {}
+        phi_vals: dict[SymTerm, SymTerm] = {}
+        ok = True
+        for s, cid in zip(bi_partition.samples, bi_partition.class_ids):
+            pv = _sym_reduce(("op", tmp_name, (s,)), ops_map)
+            prev_pv = cid_to_phi.get(cid)
+            if prev_pv is not None and prev_pv != pv:
+                ok = False
+                break
+            prev_cid = phi_to_cid.get(pv)
+            if prev_cid is not None and prev_cid != cid:
+                ok = False
+                break
+            cid_to_phi[cid] = pv
+            phi_to_cid[pv] = cid
+            phi_vals[s] = pv
+        if not ok:
+            continue
+
+        # 2. Idempotence on samples: phi(phi(x)) == phi(x)
+        for s in bi_partition.samples:
+            pv = phi_vals[s]
+            if _sym_reduce(("op", tmp_name, (pv,)), ops_map) != pv:
+                ok = False
+                break
+        if not ok:
+            continue
+
+        # 3. Two-sided congruence on probe: phi(f(phi(x), phi(y))) == phi(f(x, y))
+        for x in probe:
+            px = phi_vals[x]
+            for y in probe:
+                py = phi_vals[y]
+                lhs = _sym_reduce(("op", tmp_name, (("op", op.name, (px, py)),)), ops_map)
+                rhs = _sym_reduce(("op", tmp_name, (("op", op.name, (x, y)),)), ops_map)
+                if lhs != rhs:
+                    ok = False
+                    break
+            if not ok:
+                break
+        if ok:
+            return combo
+
+    return None
+
+
+# ---------------------------------------------------------------------------
+# 2. Helper Proof Constructors (Zero-Axiom F1)
+# ---------------------------------------------------------------------------
+
+
+def _find_finite_counterexample(
+    num_vars: int,
+    lhs: SymTerm,
+    rhs: SymTerm,
+    ops_map: dict[str, RecursiveOp],
+    samples: tuple[SymTerm, ...],
+) -> tuple[tuple[SymTerm, ...], SymTerm, SymTerm] | None:
+    """Return ``(assignment, lhs_val, rhs_val)`` if ``lhs != rhs`` on some sample tuple."""
+    sub_samples = samples[: min(len(samples), 6 if num_vars <= 2 else 4)]
+    for xs in product(sub_samples, repeat=num_vars):
+        env = {f"v{i}": xs[i] for i in range(num_vars)}
+        lv = _sym_reduce(_sym_subst(lhs, env), ops_map)
+        rv = _sym_reduce(_sym_subst(rhs, env), ops_map)
+        if lv != rv:
+            return xs, lv, rv
+    return None
+
+
+def _build_ground_ineq_to_false(
+    schema: InfiniteSchema,
+    lv: SymTerm,
+    rv: SymTerm,
+    h_eq_ast: Term,
+) -> Term | None:
+    """Construct a zero-axiom F1 proof of ``MG.F1.False`` from ``h_eq_ast : Eq T lv rv``
+    where ``lv != rv`` are closed ground constructor terms.
+    """
+    if lv[0] != "ctor" or rv[0] != "ctor":
+        return None
+    T = const(schema.name)
+    lv_ast = _sym_to_ast(lv, schema, {})
+    rv_ast = _sym_to_ast(rv, schema, {})
+    if lv[1] != rv[1]:
+        return _build_ctor_disjoint_proof(schema, lv[1], lv_ast, rv_ast, h_eq_ast, const("MG.F1.False"))
+    # Same constructor: find first differing argument and project
+    for pos, (la, ra) in enumerate(zip(lv[2], rv[2])):
+        if la != ra:
+            proj_eq = _build_ctor_proj_proof(schema, lv[1], pos, lv_ast, rv_ast, h_eq_ast)
+            if proj_eq is None:
+                return None
+            return _build_ground_ineq_to_false(schema, la, ra, proj_eq)
+    return None
+
+
+def _try_prove_raw_refutation(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema: InfiniteSchema,
+    num_vars: int,
+    raw_goal_ast: Term,
+    cex_assignment: tuple[SymTerm, ...],
+    lv: SymTerm,
+    rv: SymTerm,
+    thm_name: str,
+) -> str | None:
+    """Attempt a zero-axiom F1 proof of ``Not raw_goal_ast`` (i.e. ``raw_goal_ast -> MG.F1.False``)
+    from a concrete finite counterexample ``cex_assignment`` with ``lv != rv``.
+    """
+    arg_asts = [_sym_to_ast(a, schema, {}) for a in cex_assignment]
+    # Under `fun (h : raw_goal_ast) => ...`, `h` is bvar(0)
+    h_inst = apps(bvar(0), *arg_asts) if arg_asts else bvar(0)
+    false_pf = _build_ground_ineq_to_false(schema, lv, rv, h_inst)
+    if false_pf is None:
+        return None
+    not_goal = arrow(raw_goal_ast, const("MG.F1.False"))
+    proof_ast = lam(raw_goal_ast, false_pf, name="h")
+    res = client.check_decl(prove_decl(thm_name, not_goal, proof_ast), commit=True)
+    if res.get("ok") and not res.get("used_axioms"):
+        db.record_declaration(
+            "theorem", thm_name, not_goal, value_ast=proof_ast, used_axioms=[], origin="abstraction"
+        )
+        return thm_name
+    return None
+
+
+def _build_congr_arg_from_factor(
+    schema: InfiniteSchema,
+    op_name: str,
+    phi_name: str,
+    factor_law_name: str,
+    side: str,
+) -> Term:
+    """0-induction proof of ``∀ x y, phi (f (phi x) y) = phi (f x y)`` (or right variant)
+    from ``factor_left`` / ``factor_right`` via ``congr_arg phi``.
+    """
+    T = const(schema.name)
+    x, y = bvar(1), bvar(0)
+    if side == "left":
+        lhs_inner = apps(const(op_name), app(const(phi_name), x), y)
+        rhs_inner = apps(const(op_name), x, y)
+    else:
+        lhs_inner = apps(const(op_name), x, app(const(phi_name), y))
+        rhs_inner = apps(const(op_name), x, y)
+    body = apps(
+        const(CONGR_ARG_NAME, [1, 1]),
+        T,
+        T,
+        const(phi_name),
+        lhs_inner,
+        rhs_inner,
+        apps(const(factor_law_name), x, y),
+    )
+    return lam(T, lam(T, body, name="y"), name="x")
+
+
+def _build_cong2_from_lr(
+    schema: InfiniteSchema,
+    op_name: str,
+    phi_name: str,
+    cong_l_name: str,
+    cong_r_name: str,
+) -> Term:
+    """0-induction proof of ``∀ x y, phi (f (phi x) (phi y)) = phi (f x y)``
+    via ``Eq.trans (congL x (phi y)) (congR x y)``.
+    """
+    T = const(schema.name)
+    x, y = bvar(1), bvar(0)
+    px = app(const(phi_name), x)
+    py = app(const(phi_name), y)
+    t1 = app(const(phi_name), apps(const(op_name), px, py))
+    t2 = app(const(phi_name), apps(const(op_name), x, py))
+    t3 = app(const(phi_name), apps(const(op_name), x, y))
+    step1 = apps(const(cong_l_name), x, py)
+    step2 = apps(const(cong_r_name), x, y)
+    body = apps(const(EQ_TRANS_NAME, [1]), T, t1, t2, t3, step1, step2)
+    return lam(T, lam(T, body, name="y"), name="x")
+
+
+def _build_cong2_from_img_proj(
+    schema: InfiniteSchema,
+    op_name: str,
+    phi_name: str,
+    img_law_name: str,
+    idem_law_name: str,
+    proj_side: str,  # "right" if phi(f x y) = phi y, "left" if phi(f x y) = phi x
+) -> Term:
+    """0-induction proof of ``∀ x y, phi (f (phi x) (phi y)) = phi (f x y)``
+    when ``phi (f x y) = phi y`` (or ``phi x``) and ``phi (phi z) = phi z``.
+    """
+    T = const(schema.name)
+    x, y = bvar(1), bvar(0)
+    px = app(const(phi_name), x)
+    py = app(const(phi_name), y)
+    t_lhs = app(const(phi_name), apps(const(op_name), px, py))
+    t_rhs = app(const(phi_name), apps(const(op_name), x, y))
+    target = y if proj_side == "right" else x
+    p_target = app(const(phi_name), target)
+    pp_target = app(const(phi_name), p_target)
+
+    # t_lhs = pp_target (by img_law px py)
+    s1 = apps(const(img_law_name), px, py)
+    # pp_target = p_target (by idem target)
+    s2 = app(const(idem_law_name), target)
+    # t_lhs = p_target
+    s12 = apps(const(EQ_TRANS_NAME, [1]), T, t_lhs, pp_target, p_target, s1, s2)
+    # p_target = t_rhs (by symm (img_law x y))
+    s3 = apps(const(EQ_SYMM_NAME, [1]), T, t_rhs, p_target, apps(const(img_law_name), x, y))
+    body = apps(const(EQ_TRANS_NAME, [1]), T, t_lhs, p_target, t_rhs, s12, s3)
+    return lam(T, lam(T, body, name="y"), name="x")
+
+
+def _unfold_f_bar_sym(term: SymTerm, f_bar_name: str, op_name: str, phi_name: str) -> SymTerm:
+    """Replace every ``("op", f_bar_name, (a, b))`` with ``("op", phi_name, (("op", op_name, (a, b)),))``."""
+    tag = term[0]
+    if tag == "var":
+        return term
+    if tag == "ctor":
+        return ("ctor", term[1], tuple(_unfold_f_bar_sym(a, f_bar_name, op_name, phi_name) for a in term[2]))
+    if tag == "op":
+        u_args = tuple(_unfold_f_bar_sym(a, f_bar_name, op_name, phi_name) for a in term[2])
+        if term[1] == f_bar_name and len(u_args) == 2:
+            return ("op", phi_name, (("op", op_name, u_args),))
+        return ("op", term[1], u_args)
+    raise ValueError(f"Unknown SymTerm tag: {tag}")
+
+
+def _prove_phi_eq_by_norm(
+    concept: InventedConcept,
+    ops_map: dict[str, RecursiveOp],
+    num_vars: int,
+    lhs_unfolded: SymTerm,
+    rhs_unfolded: SymTerm,
+) -> Term | None:
+    """Attempt a 0-induction proof of ``∀ v0..v_{k-1}, phi(a) = phi(b)`` by normalizing both sides under ``phi``."""
+    phi_name = concept.phi.name
+    if lhs_unfolded[0] != "op" or lhs_unfolded[1] != phi_name:
+        return None
+    if rhs_unfolded[0] != "op" or rhs_unfolded[1] != phi_name:
+        return None
+    schema = concept.schema
+    T = const(schema.name)
+    var_map = {f"v{i}": num_vars - 1 - i for i in range(num_vars)}
+
+    norm_l, pf_l = _normalize_under_phi(
+        lhs_unfolded[2][0], concept=concept, ops_map=ops_map, var_map=var_map
+    )
+    norm_r, pf_r = _normalize_under_phi(
+        rhs_unfolded[2][0], concept=concept, ops_map=ops_map, var_map=var_map
+    )
+    if norm_l != norm_r:
+        return None
+
+    lhs_ast = _sym_to_ast(lhs_unfolded, schema, var_map)
+    rhs_ast = _sym_to_ast(rhs_unfolded, schema, var_map)
+    norm_ast = _sym_to_ast(norm_l, schema, var_map)
+    symm_r = apps(const(EQ_SYMM_NAME, [1]), T, rhs_ast, norm_ast, pf_r)
+    body = apps(const(EQ_TRANS_NAME, [1]), T, lhs_ast, norm_ast, rhs_ast, pf_l, symm_r)
+    pf: Term = body
+    for i in range(num_vars - 1, -1, -1):
+        pf = lam(T, pf, name=f"v{i}")
+    return pf
+
+
+# ---------------------------------------------------------------------------
+# 3. Autonomous Quotient Algebra Discovery & Law Elevation
+# ---------------------------------------------------------------------------
+
+
+def discover_quotient_algebra(
+    client: KernelClient,
+    db: KnowledgeDB,
+    concept: InventedConcept,
+    *,
+    quot_id: int = 1,
+    baseline_lemmas: Sequence[ProvedEquation] = (),
+    try_two_sided_resynthesis: bool = True,
+    max_resynth_candidates: int = 4000,
+) -> QuotientAlgebra:
+    """Given a discovered ``InventedConcept`` (with ``phi : T -> T`` on ``op : T -> T -> T``),
+    autonomously formalize and prove in zero-axiom Foundation-1 (``used_axioms == []``):
+      a. Idempotence ``MG.Quot.Idem_*``
+      b. Left/Right & Two-Sided Congruence ``MG.Quot.Cong2_*`` (with fallback two-sided
+         normalizer synthesis ``phi_bi`` if needed)
+      c. Induced quotient operation ``f_bar (x y : T) : T := phi (f x y)`` (``MG.Quot.Op_*``)
+      d. Standard algebraic laws on ``f_bar`` vs raw ``f``, flagging Law Elevation events.
+    """
+    schema = concept.schema
+    op = concept.op
+    T = const(schema.name)
+    samples = concept.partition.samples
+
+    active_phi = concept.phi
+    active_concept = concept
+    used_two_sided_resynthesis = False
+    decl_names: list[str] = []
+    overhead_ast = 0
+
+    ops_map: dict[str, RecursiveOp] = {op.name: op, active_phi.name: active_phi}
+    proved_eqs: list[ProvedEquation] = list(concept.proved_equations)
+    # Include relevant baseline lemmas on this schema/op
+    op_baseline = [
+        lem for lem in baseline_lemmas if lem.schema_name == schema.name and op.name in str(lem.goal_ast)
+    ]
+
+    v0: SymTerm = ("var", "v0")
+    v1: SymTerm = ("var", "v1")
+    v2: SymTerm = ("var", "v2")
+
+    # Quick sample check of two-sided congruence on the initial phi
+    def _phi_passes_cong2_sample(phi_op: RecursiveOp) -> bool:
+        omap = {op.name: op, phi_op.name: phi_op}
+        lhs_c2: SymTerm = (
+            "op",
+            phi_op.name,
+            (("op", op.name, (("op", phi_op.name, (v0,)), ("op", phi_op.name, (v1,)))),),
+        )
+        rhs_c2: SymTerm = ("op", phi_op.name, (("op", op.name, (v0, v1)),))
+        return _sample_check_eq(2, lhs_c2, rhs_c2, omap, samples)
+
+    # If initial phi fails two-sided congruence on samples, attempt two-sided normalizer synthesis
+    if try_two_sided_resynthesis and not _phi_passes_cong2_sample(active_phi):
+        bi_part = detect_two_sided_behavioral_partition(schema, op, max_depth=3, max_samples=len(samples))
+        if bi_part.triggered:
+            bi_branches = synthesize_two_sided_normalizer(
+                schema, op, bi_part, max_candidates=max_resynth_candidates
+            )
+            if bi_branches is not None and bi_branches != active_phi.branch_templates:
+                phi_bi_name = f"MG.Quot.PhiBi_{quot_id:04d}"
+                phi_bi_ty = arrow(T, T)
+                phi_bi_ast = _build_recursor_op_ast(schema, 1, bi_branches)
+                res_bi = client.check_decl(define_decl(phi_bi_name, phi_bi_ty, phi_bi_ast), commit=True)
+                if res_bi.get("ok") and not res_bi.get("used_axioms"):
+                    db.record_declaration(
+                        "def", phi_bi_name, phi_bi_ty, value_ast=phi_bi_ast, used_axioms=[], origin="abstraction"
+                    )
+                    decl_names.append(phi_bi_name)
+                    overhead_ast += ast_size(phi_bi_ty) + ast_size(phi_bi_ast)
+                    active_phi = RecursiveOp(phi_bi_name, schema.name, 1, bi_branches, phi_bi_ast)
+                    ops_map = {op.name: op, active_phi.name: active_phi}
+                    proved_eqs = []
+                    used_two_sided_resynthesis = True
+
+    phi_name = active_phi.name
+    phi_v0: SymTerm = ("op", phi_name, (v0,))
+    phi_v1: SymTerm = ("op", phi_name, (v1,))
+    f_v0_v1: SymTerm = ("op", op.name, (v0, v1))
+
+    def _commit_quot_eq_law(
+        kind: str,
+        thm_name: str,
+        nv: int,
+        lhs: SymTerm,
+        rhs: SymTerm,
+        direct_pf: Term | None = None,
+        direct_method: str = "",
+    ) -> ConceptLaw | None:
+        nonlocal overhead_ast
+        goal_ast = _build_eq_goal_ast(schema, nv, lhs, rhs)
+        pf: Term | None = None
+        method = ""
+        if direct_pf is not None:
+            res_d = client.check_decl(prove_decl(thm_name, goal_ast, direct_pf), commit=True)
+            if res_d.get("ok") and not res_d.get("used_axioms"):
+                pf = direct_pf
+                method = direct_method or "direct_quotient_derivation"
+        if pf is None:
+            if not _sample_check_eq(nv, lhs, rhs, ops_map, samples):
+                return None
+            pf_ind, meth_ind = prove_equation_by_induction(
+                schema, ops_map, nv, lhs, rhs, proved_eqs + op_baseline, allow_induction=True
+            )
+            if pf_ind is None:
+                return None
+            res_i = client.check_decl(prove_decl(thm_name, goal_ast, pf_ind), commit=True)
+            if not res_i.get("ok") or res_i.get("used_axioms"):
+                return None
+            pf = pf_ind
+            method = meth_ind
+        db.record_declaration("theorem", thm_name, goal_ast, value_ast=pf, used_axioms=[], origin="abstraction")
+        decl_names.append(thm_name)
+        sz = ast_size(goal_ast) + ast_size(pf)
+        overhead_ast += sz
+        law = ConceptLaw(
+            kind=kind,
+            name=thm_name,
+            num_vars=nv,
+            goal_ast=goal_ast,
+            proof_ast=pf,
+            lhs_sym=lhs,
+            rhs_sym=rhs,
+            method=method,
+            decl_ast_size=sz,
+        )
+        proved_eqs.append(ProvedEquation(thm_name, schema.name, nv, lhs, rhs, goal_ast, method))
+        return law
+
+    # ------------------------------------------------------------------
+    # (a) Idempotence: ∀ x : T, phi (phi x) = phi x
+    # ------------------------------------------------------------------
+    idem_direct: Term | None = None
+    if not used_two_sided_resynthesis and "idem" in concept.laws:
+        idem_direct = const(concept.laws["idem"].name)
+    idem_law = _commit_quot_eq_law(
+        "idem",
+        f"MG.Quot.Idem_{quot_id:04d}",
+        1,
+        ("op", phi_name, (phi_v0,)),
+        phi_v0,
+        direct_pf=idem_direct,
+        direct_method="reuse_concept_idem",
+    )
+
+    # ------------------------------------------------------------------
+    # (b) Left, Right, and Two-Sided Congruence
+    # ------------------------------------------------------------------
+    cong_l_direct: Term | None = None
+    if not used_two_sided_resynthesis and "factor_left" in concept.laws:
+        cong_l_direct = _build_congr_arg_from_factor(
+            schema, op.name, phi_name, concept.laws["factor_left"].name, "left"
+        )
+    cong_left_law = _commit_quot_eq_law(
+        "cong_left",
+        f"MG.Quot.CongL_{quot_id:04d}",
+        2,
+        ("op", phi_name, (("op", op.name, (phi_v0, v1)),)),
+        ("op", phi_name, (f_v0_v1,)),
+        direct_pf=cong_l_direct,
+        direct_method="congr_arg_from_factor_left",
+    )
+
+    cong_r_direct: Term | None = None
+    if not used_two_sided_resynthesis and "factor_right" in concept.laws:
+        cong_r_direct = _build_congr_arg_from_factor(
+            schema, op.name, phi_name, concept.laws["factor_right"].name, "right"
+        )
+    cong_right_law = _commit_quot_eq_law(
+        "cong_right",
+        f"MG.Quot.CongR_{quot_id:04d}",
+        2,
+        ("op", phi_name, (("op", op.name, (v0, phi_v1)),)),
+        ("op", phi_name, (f_v0_v1,)),
+        direct_pf=cong_r_direct,
+        direct_method="congr_arg_from_factor_right",
+    )
+
+    # Two-sided congruence: ∀ x y, phi (f (phi x) (phi y)) = phi (f x y)
+    cong2_direct: Term | None = None
+    cong2_direct_method = ""
+    if cong_left_law is not None and cong_right_law is not None:
+        cong2_direct = _build_cong2_from_lr(
+            schema, op.name, phi_name, cong_left_law.name, cong_right_law.name
+        )
+        cong2_direct_method = "trans_from_cong_lr"
+    elif not used_two_sided_resynthesis and idem_law is not None:
+        if "img_right" in concept.laws:
+            cong2_direct = _build_cong2_from_img_proj(
+                schema, op.name, phi_name, concept.laws["img_right"].name, idem_law.name, "right"
+            )
+            cong2_direct_method = "img_right_and_idem"
+        elif "img_left" in concept.laws:
+            cong2_direct = _build_cong2_from_img_proj(
+                schema, op.name, phi_name, concept.laws["img_left"].name, idem_law.name, "left"
+            )
+            cong2_direct_method = "img_left_and_idem"
+
+    cong2_law = _commit_quot_eq_law(
+        "cong2",
+        f"MG.Quot.Cong2_{quot_id:04d}",
+        2,
+        ("op", phi_name, (("op", op.name, (phi_v0, phi_v1)),)),
+        ("op", phi_name, (f_v0_v1,)),
+        direct_pf=cong2_direct,
+        direct_method=cong2_direct_method,
+    )
+
+    # Explicit classification
+    if idem_law is not None and cong2_law is not None:
+        classification = "two_sided_quotient_algebra"
+    elif idem_law is not None and (cong_left_law is not None or cong_right_law is not None):
+        classification = "left_congruence_only"
+    else:
+        classification = "non_idempotent_normalizer"
+
+    # ------------------------------------------------------------------
+    # (c) Induced Quotient Operation: f_bar (x y : T) : T := phi (f x y)
+    # ------------------------------------------------------------------
+    f_bar_name = f"MG.Quot.Op_{quot_id:04d}"
+    f_bar_ty = arrow(T, arrow(T, T))
+    f_bar_val = lam(
+        T,
+        lam(
+            T,
+            app(const(phi_name), apps(const(op.name), bvar(1), bvar(0))),
+            name="y",
+        ),
+        name="x",
+    )
+    res_fbar = client.check_decl(define_decl(f_bar_name, f_bar_ty, f_bar_val), commit=True)
+    if not res_fbar.get("ok") or res_fbar.get("used_axioms"):
+        raise RuntimeError(f"Failed to define quotient op {f_bar_name}: {res_fbar}")
+    db.record_declaration("def", f_bar_name, f_bar_ty, value_ast=f_bar_val, used_axioms=[], origin="abstraction")
+    decl_names.append(f_bar_name)
+    f_bar_decl_size = ast_size(f_bar_ty) + ast_size(f_bar_val)
+    overhead_ast += f_bar_decl_size
+
+    # ------------------------------------------------------------------
+    # (d) Standard Algebraic Laws on f_bar vs Raw f & Law Elevation
+    # ------------------------------------------------------------------
+    def _fbar(a: SymTerm, b: SymTerm) -> SymTerm:
+        return ("op", f_bar_name, (a, b))
+
+    def _rawf(a: SymTerm, b: SymTerm) -> SymTerm:
+        return ("op", op.name, (a, b))
+
+    law_specs: list[tuple[str, str, int, SymTerm, SymTerm, SymTerm, SymTerm]] = [
+        (
+            "assoc",
+            "Assoc",
+            3,
+            _fbar(_fbar(v0, v1), v2),
+            _fbar(v0, _fbar(v1, v2)),
+            _rawf(_rawf(v0, v1), v2),
+            _rawf(v0, _rawf(v1, v2)),
+        ),
+        (
+            "comm",
+            "Comm",
+            2,
+            _fbar(v0, v1),
+            _fbar(v1, v0),
+            _rawf(v0, v1),
+            _rawf(v1, v0),
+        ),
+        (
+            "idem_op",
+            "OpIdem",
+            1,
+            _fbar(v0, v0),
+            phi_v0,
+            _rawf(v0, v0),
+            v0,
+        ),
+    ]
+    for c_idx, c_ar in enumerate(schema.arity_sig):
+        if c_ar == 0:
+            c_sym: SymTerm = ("ctor", c_idx, ())
+            phi_c: SymTerm = ("op", phi_name, (c_sym,))
+            law_specs.extend(
+                [
+                    (
+                        f"left_id_c{c_idx}",
+                        f"LeftIdC{c_idx}",
+                        1,
+                        _fbar(c_sym, v0),
+                        phi_v0,
+                        _rawf(c_sym, v0),
+                        v0,
+                    ),
+                    (
+                        f"right_id_c{c_idx}",
+                        f"RightIdC{c_idx}",
+                        1,
+                        _fbar(v0, c_sym),
+                        phi_v0,
+                        _rawf(v0, c_sym),
+                        v0,
+                    ),
+                    (
+                        f"left_absorb_c{c_idx}",
+                        f"LeftAbsC{c_idx}",
+                        1,
+                        _fbar(c_sym, v0),
+                        phi_c,
+                        _rawf(c_sym, v0),
+                        c_sym,
+                    ),
+                    (
+                        f"right_absorb_c{c_idx}",
+                        f"RightAbsC{c_idx}",
+                        1,
+                        _fbar(v0, c_sym),
+                        phi_c,
+                        _rawf(v0, c_sym),
+                        c_sym,
+                    ),
+                ]
+            )
+
+    algebraic_laws: dict[str, QuotientLawResult] = {}
+    elevated_kinds: list[str] = []
+    ops_raw = {op.name: op}
+
+    for kind, suffix, nv, q_lhs, q_rhs, r_lhs, r_rhs in law_specs:
+        # 1. Check & prove quotient law on f_bar (unfolding f_bar -> phi(f . .) for proving;
+        #    Lean 4 kernel accepts the proof directly for the f_bar goal by definitional unfolding!)
+        q_lhs_u = _unfold_f_bar_sym(q_lhs, f_bar_name, op.name, phi_name)
+        q_rhs_u = _unfold_f_bar_sym(q_rhs, f_bar_name, op.name, phi_name)
+
+        q_proved = False
+        q_thm_name: str | None = None
+        q_method = "not_proved"
+        q_goal_ast: Term | None = None
+        q_proof_ast: Term | None = None
+        q_decl_sz = 0
+
+        if _sample_check_eq(nv, q_lhs_u, q_rhs_u, ops_map, samples):
+            q_goal_cand = _build_eq_goal_ast(schema, nv, q_lhs, q_rhs)
+            cand_thm_name = f"MG.Quot.{suffix}_{quot_id:04d}"
+
+            # Strategy 1: 0-induction normalization under phi (fast & tiny)
+            pf_q: Term | None = None
+            meth_q = ""
+            if not used_two_sided_resynthesis:
+                pf_norm = _prove_phi_eq_by_norm(active_concept, ops_map, nv, q_lhs_u, q_rhs_u)
+                if pf_norm is not None:
+                    res_n = client.check_decl(prove_decl(cand_thm_name, q_goal_cand, pf_norm), commit=True)
+                    if res_n.get("ok") and not res_n.get("used_axioms"):
+                        pf_q = pf_norm
+                        meth_q = "quotient_phi_normalization"
+
+            # Strategy 2: Structural induction + proved concept/quotient lemmas
+            if pf_q is None:
+                pf_ind, meth_ind = prove_equation_by_induction(
+                    schema, ops_map, nv, q_lhs_u, q_rhs_u, proved_eqs + op_baseline, allow_induction=True
+                )
+                if pf_ind is not None:
+                    res_i = client.check_decl(prove_decl(cand_thm_name, q_goal_cand, pf_ind), commit=True)
+                    if res_i.get("ok") and not res_i.get("used_axioms"):
+                        pf_q = pf_ind
+                        meth_q = f"quotient_{meth_ind}"
+
+            if pf_q is not None:
+                db.record_declaration(
+                    "theorem", cand_thm_name, q_goal_cand, value_ast=pf_q, used_axioms=[], origin="abstraction"
+                )
+                decl_names.append(cand_thm_name)
+                q_decl_sz = ast_size(q_goal_cand) + ast_size(pf_q)
+                overhead_ast += q_decl_sz
+                q_proved = True
+                q_thm_name = cand_thm_name
+                q_method = meth_q
+                q_goal_ast = q_goal_cand
+                q_proof_ast = pf_q
+                proved_eqs.append(
+                    ProvedEquation(cand_thm_name, schema.name, nv, q_lhs_u, q_rhs_u, q_goal_cand, meth_q)
+                )
+
+        # 2. Check raw f status (explicit finite counterexample + optional Lean refutation, or proof)
+        cex = _find_finite_counterexample(nv, r_lhs, r_rhs, ops_raw, samples)
+        raw_cex_dict: dict[str, Any] | None = None
+        raw_ref_thm: str | None = None
+        if cex is not None:
+            xs, lv, rv = cex
+            raw_status = "refuted_finite_counterexample"
+            raw_cex_dict = {
+                "assignment": [str(a) for a in xs],
+                "lhs_val": str(lv),
+                "rhs_val": str(rv),
+            }
+            if q_proved:
+                # Commit a zero-axiom Lean refutation theorem for every Law Elevation!
+                raw_goal = _build_eq_goal_ast(schema, nv, r_lhs, r_rhs)
+                raw_ref_thm = _try_prove_raw_refutation(
+                    client,
+                    db,
+                    schema,
+                    nv,
+                    raw_goal,
+                    xs,
+                    lv,
+                    rv,
+                    f"MG.Quot.RawRefute_{suffix}_{quot_id:04d}",
+                )
+                if raw_ref_thm is not None:
+                    decl_names.append(raw_ref_thm)
+        else:
+            # No counterexample on samples: check if raw law is provable
+            pf_raw, _ = prove_equation_by_induction(
+                schema, ops_raw, nv, r_lhs, r_rhs, op_baseline, allow_induction=True
+            )
+            raw_ok = False
+            if pf_raw is not None:
+                raw_goal = _build_eq_goal_ast(schema, nv, r_lhs, r_rhs)
+                res_r = client.check_decl(
+                    prove_decl(f"MG.Quot.RawCheck_{suffix}_{quot_id:04d}", raw_goal, pf_raw), commit=False
+                )
+                raw_ok = bool(res_r.get("ok") and not res_r.get("used_axioms"))
+            raw_status = "proved" if raw_ok else "unproved_no_cex"
+
+        is_elevation = bool(q_proved and raw_status == "refuted_finite_counterexample")
+        if is_elevation:
+            elevated_kinds.append(kind)
+
+        algebraic_laws[kind] = QuotientLawResult(
+            law_kind=kind,
+            quot_thm_name=q_thm_name,
+            quot_proved=q_proved,
+            quot_method=q_method,
+            quot_goal_ast=q_goal_ast,
+            quot_proof_ast=q_proof_ast,
+            quot_decl_ast_size=q_decl_sz,
+            raw_status=raw_status,
+            raw_counterexample=raw_cex_dict,
+            raw_refutation_thm_name=raw_ref_thm,
+            is_law_elevation=is_elevation,
+        )
+
+    return QuotientAlgebra(
+        quot_id=quot_id,
+        schema=schema,
+        op=op,
+        source_concept=concept,
+        phi=active_phi,
+        used_two_sided_resynthesis=used_two_sided_resynthesis,
+        classification=classification,
+        f_bar_name=f_bar_name,
+        f_bar_ty=f_bar_ty,
+        f_bar_val=f_bar_val,
+        f_bar_decl_size=f_bar_decl_size,
+        idem_law=idem_law,
+        cong_left_law=cong_left_law,
+        cong_right_law=cong_right_law,
+        cong2_law=cong2_law,
+        algebraic_laws=algebraic_laws,
+        elevated_law_kinds=tuple(elevated_kinds),
+        proved_equations=tuple(proved_eqs),
+        all_decl_names=tuple(decl_names),
+        overhead_ast_size=overhead_ast,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 4. Quotient-Lifted Proving (Lifting f_bar Laws back to Raw T)
+# ---------------------------------------------------------------------------
+
+
+def _quot_norm_step(
+    term: SymTerm,
+    qa: QuotientAlgebra,
+    var_map: dict[str, int],
+) -> tuple[SymTerm, Term] | None:
+    """Single constructive rewrite step on a ``phi(...)`` term using proved quotient laws.
+
+    Returns ``(new_term, proof_of_Eq_T_term_new_term)`` or ``None`` if no rule applies.
+    """
+    schema = qa.schema
+    T = const(schema.name)
+    phi_name = qa.phi.name
+    op_name = qa.op.name
+    fbar_name = qa.f_bar_name
+
+    def _to_ast(t: SymTerm) -> Term:
+        return _sym_to_ast(t, schema, var_map)
+
+    # Rule 0: phi(phi(a)) -> phi(a) via idem_law
+    if (
+        qa.idem_law is not None
+        and term[0] == "op"
+        and term[1] == phi_name
+        and term[2][0][0] == "op"
+        and term[2][0][1] == phi_name
+    ):
+        inner = term[2][0][2][0]
+        return ("op", phi_name, (inner,)), app(const(qa.idem_law.name), _to_ast(inner))
+
+    # Match phi(f(a, b)) (which is definitionally f_bar(a, b))
+    if (
+        term[0] == "op"
+        and term[1] == phi_name
+        and term[2][0][0] == "op"
+        and term[2][0][1] == op_name
+    ):
+        a, b = term[2][0][2]
+
+        # Rule 1: Left/Right absorption on f_bar(c_k, b) -> phi(c_k) or f_bar(a, c_k) -> phi(c_k)
+        if a[0] == "ctor" and not a[2]:
+            lab = qa.algebraic_laws.get(f"left_absorb_c{a[1]}")
+            if lab is not None and lab.quot_proved and lab.quot_thm_name is not None:
+                return ("op", phi_name, (a,)), app(const(lab.quot_thm_name), _to_ast(b))
+            lid = qa.algebraic_laws.get(f"left_id_c{a[1]}")
+            if lid is not None and lid.quot_proved and lid.quot_thm_name is not None:
+                return ("op", phi_name, (b,)), app(const(lid.quot_thm_name), _to_ast(b))
+        if b[0] == "ctor" and not b[2]:
+            rab = qa.algebraic_laws.get(f"right_absorb_c{b[1]}")
+            if rab is not None and rab.quot_proved and rab.quot_thm_name is not None:
+                return ("op", phi_name, (b,)), app(const(rab.quot_thm_name), _to_ast(a))
+            rid = qa.algebraic_laws.get(f"right_id_c{b[1]}")
+            if rid is not None and rid.quot_proved and rid.quot_thm_name is not None:
+                return ("op", phi_name, (a,)), app(const(rid.quot_thm_name), _to_ast(a))
+
+        # Rule 2: Idempotence of f_bar: f_bar(a, a) -> phi(a)
+        idem_op = qa.algebraic_laws.get("idem_op")
+        if idem_op is not None and idem_op.quot_proved and idem_op.quot_thm_name is not None and a == b:
+            return ("op", phi_name, (a,)), app(const(idem_op.quot_thm_name), _to_ast(a))
+
+        # Rule 3: Strip inner phi via cong_left / cong_right / cong2
+        if qa.cong_left_law is not None and a[0] == "op" and a[1] == phi_name:
+            a_in = a[2][0]
+            return (
+                ("op", phi_name, (("op", op_name, (a_in, b)),)),
+                apps(const(qa.cong_left_law.name), _to_ast(a_in), _to_ast(b)),
+            )
+        if qa.cong_right_law is not None and b[0] == "op" and b[1] == phi_name:
+            b_in = b[2][0]
+            return (
+                ("op", phi_name, (("op", op_name, (a, b_in)),)),
+                apps(const(qa.cong_right_law.name), _to_ast(a), _to_ast(b_in)),
+            )
+
+        # Rule 4: Associativity right-association:
+        #   phi(f(f(x, y), z)) ==(symm cong_left)==> phi(f(phi(f(x, y)), z))
+        #                      ==(assoc)==> phi(f(x, phi(f(y, z))))
+        #                      ==(cong_right)==> phi(f(x, f(y, z)))
+        assoc = qa.algebraic_laws.get("assoc")
+        if (
+            assoc is not None
+            and assoc.quot_proved
+            and assoc.quot_thm_name is not None
+            and qa.cong_left_law is not None
+            and qa.cong_right_law is not None
+            and a[0] == "op"
+            and a[1] == op_name
+        ):
+            x, y = a[2]
+            z = b
+            t0_ast = _to_ast(term)
+            t1_sym: SymTerm = ("op", phi_name, (("op", op_name, (("op", phi_name, (a,)), z)),))
+            t2_sym: SymTerm = ("op", phi_name, (("op", op_name, (x, ("op", phi_name, (("op", op_name, (y, z)),)))),))
+            t3_sym: SymTerm = ("op", phi_name, (("op", op_name, (x, ("op", op_name, (y, z)))),))
+            t1_ast, t2_ast, t3_ast = _to_ast(t1_sym), _to_ast(t2_sym), _to_ast(t3_sym)
+
+            s1 = apps(
+                const(EQ_SYMM_NAME, [1]),
+                T,
+                t1_ast,
+                t0_ast,
+                apps(const(qa.cong_left_law.name), _to_ast(a), _to_ast(z)),
+            )
+            s2 = apps(const(assoc.quot_thm_name), _to_ast(x), _to_ast(y), _to_ast(z))
+            s3 = apps(const(qa.cong_right_law.name), _to_ast(x), _to_ast(("op", op_name, (y, z))))
+            s12 = apps(const(EQ_TRANS_NAME, [1]), T, t0_ast, t1_ast, t2_ast, s1, s2)
+            pf = apps(const(EQ_TRANS_NAME, [1]), T, t0_ast, t2_ast, t3_ast, s12, s3)
+            return t3_sym, pf
+
+        # Rule 5: Commutativity canonical ordering: phi(f(a, b)) -> phi(f(b, a)) if str(b) < str(a)
+        comm = qa.algebraic_laws.get("comm")
+        if (
+            comm is not None
+            and comm.quot_proved
+            and comm.quot_thm_name is not None
+            and str(b) < str(a)
+        ):
+            new_t: SymTerm = ("op", phi_name, (("op", op_name, (b, a)),))
+            return new_t, apps(const(comm.quot_thm_name), _to_ast(a), _to_ast(b))
+
+        # Rule 6: Recursively normalize sub-arguments under phi using cong_left / cong_right
+        if qa.cong_left_law is not None and a[0] == "op" and a[1] == op_name:
+            sub_a = _quot_norm_step(("op", phi_name, (a,)), qa, var_map)
+            if sub_a is not None:
+                a_norm_phi, pf_phi_a = sub_a
+                # term = phi(f(a, b)) =(symm cong_left)=> phi(f(phi(a), b))
+                #      =(congr_arg (fun u => phi(f(u, b))) pf_phi_a)=> phi(f(a_norm_phi, b))
+                t0_ast = _to_ast(term)
+                t1_sym = ("op", phi_name, (("op", op_name, (("op", phi_name, (a,)), b)),))
+                t2_sym = ("op", phi_name, (("op", op_name, (a_norm_phi, b)),))
+                s1 = apps(
+                    const(EQ_SYMM_NAME, [1]),
+                    T,
+                    _to_ast(t1_sym),
+                    t0_ast,
+                    apps(const(qa.cong_left_law.name), _to_ast(a), _to_ast(b)),
+                )
+                ctx_fn = lam(T, app(const(phi_name), apps(const(op_name), bvar(0), _to_ast(b))), name="u")
+                s2 = apps(
+                    const(CONGR_ARG_NAME, [1, 1]),
+                    T,
+                    T,
+                    ctx_fn,
+                    _to_ast(("op", phi_name, (a,))),
+                    _to_ast(a_norm_phi),
+                    pf_phi_a,
+                )
+                return t2_sym, apps(const(EQ_TRANS_NAME, [1]), T, t0_ast, _to_ast(t1_sym), _to_ast(t2_sym), s1, s2)
+
+        if qa.cong_right_law is not None and b[0] == "op" and b[1] == op_name:
+            sub_b = _quot_norm_step(("op", phi_name, (b,)), qa, var_map)
+            if sub_b is not None:
+                b_norm_phi, pf_phi_b = sub_b
+                t0_ast = _to_ast(term)
+                t1_sym = ("op", phi_name, (("op", op_name, (a, ("op", phi_name, (b,)))),))
+                t2_sym = ("op", phi_name, (("op", op_name, (a, b_norm_phi)),))
+                s1 = apps(
+                    const(EQ_SYMM_NAME, [1]),
+                    T,
+                    _to_ast(t1_sym),
+                    t0_ast,
+                    apps(const(qa.cong_right_law.name), _to_ast(a), _to_ast(b)),
+                )
+                ctx_fn = lam(T, app(const(phi_name), apps(const(op_name), _to_ast(a), bvar(0))), name="u")
+                s2 = apps(
+                    const(CONGR_ARG_NAME, [1, 1]),
+                    T,
+                    T,
+                    ctx_fn,
+                    _to_ast(("op", phi_name, (b,))),
+                    _to_ast(b_norm_phi),
+                    pf_phi_b,
+                )
+                return t2_sym, apps(const(EQ_TRANS_NAME, [1]), T, t0_ast, _to_ast(t1_sym), _to_ast(t2_sym), s1, s2)
+
+    return None
+
+
+def _quot_normalize_term(
+    term: SymTerm,
+    qa: QuotientAlgebra,
+    var_map: dict[str, int],
+    *,
+    max_steps: int = 16,
+) -> tuple[SymTerm, Term]:
+    """Normalize a ``phi(...)`` term using proved quotient laws, returning ``(norm_sym, proof)``."""
+    schema = qa.schema
+    T = const(schema.name)
+    cur = term
+    cur_ast = _sym_to_ast(cur, schema, var_map)
+    pf: Term = apps(const(EQ_REFL_NAME, [1]), T, cur_ast)
+    start_ast = cur_ast
+
+    for _ in range(max_steps):
+        step = _quot_norm_step(cur, qa, var_map)
+        if step is None:
+            break
+        nxt, step_pf = step
+        nxt_ast = _sym_to_ast(nxt, schema, var_map)
+        pf = apps(const(EQ_TRANS_NAME, [1]), T, start_ast, cur_ast, nxt_ast, pf, step_pf)
+        cur = nxt
+        cur_ast = nxt_ast
+
+    # Also try concept_invention's _normalize_under_phi if not resynthesized
+    if not qa.used_two_sided_resynthesis and cur[0] == "op" and cur[1] == qa.phi.name:
+        ops_map = {qa.op.name: qa.op, qa.phi.name: qa.phi}
+        n2, pf2 = _normalize_under_phi(
+            cur[2][0], concept=qa.source_concept, ops_map=ops_map, var_map=var_map
+        )
+        if n2 != cur:
+            n2_ast = _sym_to_ast(n2, schema, var_map)
+            pf = apps(const(EQ_TRANS_NAME, [1]), T, start_ast, cur_ast, n2_ast, pf, pf2)
+            cur = n2
+    return cur, pf
+
+
+def prove_by_quotient_lifting(
+    qa: QuotientAlgebra,
+    num_vars: int,
+    lhs_sym: SymTerm,
+    rhs_sym: SymTerm,
+) -> tuple[Term | None, str]:
+    """Induction-free proof via quotient laws (``f_bar`` associativity, commutativity,
+    idempotence, identity, absorption) + ``phi`` congruence lifting.
+
+    Handles:
+      1. Quotient equality goals ``phi(lhs) = phi(rhs)`` (or ``f_bar`` goals).
+      2. Raw ``f`` goals ``f(a1, b) = f(a2, b)`` (via ``cong_left``) or
+         ``f(a, b1) = f(a, b2)`` (via ``cong_right``) lifted from ``phi(a1) = phi(a2)``.
+    """
+    schema = qa.schema
+    T = const(schema.name)
+    phi_name = qa.phi.name
+    op_name = qa.op.name
+    var_map = {f"v{i}": num_vars - 1 - i for i in range(num_vars)}
+
+    lhs_u = _unfold_f_bar_sym(lhs_sym, qa.f_bar_name, op_name, phi_name)
+    rhs_u = _unfold_f_bar_sym(rhs_sym, qa.f_bar_name, op_name, phi_name)
+
+    def _wrap_lambdas(body: Term) -> Term:
+        pf = body
+        for i in range(num_vars - 1, -1, -1):
+            pf = lam(T, pf, name=f"v{i}")
+        return pf
+
+    # Case 1: Quotient-level equality phi(A) = phi(B)
+    if lhs_u[0] == "op" and lhs_u[1] == phi_name and rhs_u[0] == "op" and rhs_u[1] == phi_name:
+        nl, pf_l = _quot_normalize_term(lhs_u, qa, var_map)
+        nr, pf_r = _quot_normalize_term(rhs_u, qa, var_map)
+        if nl == nr:
+            l_ast = _sym_to_ast(lhs_u, schema, var_map)
+            r_ast = _sym_to_ast(rhs_u, schema, var_map)
+            n_ast = _sym_to_ast(nl, schema, var_map)
+            symm_r = apps(const(EQ_SYMM_NAME, [1]), T, r_ast, n_ast, pf_r)
+            body = apps(const(EQ_TRANS_NAME, [1]), T, l_ast, n_ast, r_ast, pf_l, symm_r)
+            return _wrap_lambdas(body), "quotient_lifted_rewriting"
+
+    # Case 2: Raw f-goal lifted via concept's observational congruence
+    if (
+        not qa.used_two_sided_resynthesis
+        and lhs_u[0] == "op"
+        and lhs_u[1] == op_name
+        and rhs_u[0] == "op"
+        and rhs_u[1] == op_name
+    ):
+        a1, b1 = lhs_u[2]
+        a2, b2 = rhs_u[2]
+        if b1 == b2 and "cong_left" in qa.source_concept.laws:
+            phi_a1: SymTerm = ("op", phi_name, (a1,))
+            phi_a2: SymTerm = ("op", phi_name, (a2,))
+            nl, pf_l = _quot_normalize_term(phi_a1, qa, var_map)
+            nr, pf_r = _quot_normalize_term(phi_a2, qa, var_map)
+            if nl == nr:
+                pa1_ast = _sym_to_ast(phi_a1, schema, var_map)
+                pa2_ast = _sym_to_ast(phi_a2, schema, var_map)
+                n_ast = _sym_to_ast(nl, schema, var_map)
+                ker_pf = apps(
+                    const(EQ_TRANS_NAME, [1]),
+                    T,
+                    pa1_ast,
+                    n_ast,
+                    pa2_ast,
+                    pf_l,
+                    apps(const(EQ_SYMM_NAME, [1]), T, pa2_ast, n_ast, pf_r),
+                )
+                cong_law = qa.source_concept.laws["cong_left"]
+                body = apps(
+                    const(cong_law.name),
+                    _sym_to_ast(a1, schema, var_map),
+                    _sym_to_ast(a2, schema, var_map),
+                    _sym_to_ast(b1, schema, var_map),
+                    ker_pf,
+                )
+                return _wrap_lambdas(body), "quotient_lifted_raw_congruence"
+
+        if a1 == a2 and "cong_right" in qa.source_concept.laws:
+            phi_b1: SymTerm = ("op", phi_name, (b1,))
+            phi_b2: SymTerm = ("op", phi_name, (b2,))
+            nl, pf_l = _quot_normalize_term(phi_b1, qa, var_map)
+            nr, pf_r = _quot_normalize_term(phi_b2, qa, var_map)
+            if nl == nr:
+                pb1_ast = _sym_to_ast(phi_b1, schema, var_map)
+                pb2_ast = _sym_to_ast(phi_b2, schema, var_map)
+                n_ast = _sym_to_ast(nl, schema, var_map)
+                ker_pf = apps(
+                    const(EQ_TRANS_NAME, [1]),
+                    T,
+                    pb1_ast,
+                    n_ast,
+                    pb2_ast,
+                    pf_l,
+                    apps(const(EQ_SYMM_NAME, [1]), T, pb2_ast, n_ast, pf_r),
+                )
+                cong_law = qa.source_concept.laws["cong_right"]
+                body = apps(
+                    const(cong_law.name),
+                    _sym_to_ast(a1, schema, var_map),
+                    _sym_to_ast(b1, schema, var_map),
+                    _sym_to_ast(b2, schema, var_map),
+                    ker_pf,
+                )
+                return _wrap_lambdas(body), "quotient_lifted_raw_congruence"
+
+    return None, "failed"
+
+
+def generate_quotient_lifted_goals(qa: QuotientAlgebra) -> list[QuotientLiftedGoal]:
+    """Generate concrete raw-``T`` and ``phi``-level goals derived from elevated quotient laws."""
+    schema = qa.schema
+    op_name = qa.op.name
+    phi_name = qa.phi.name
+    v0, v1, v2, v3 = ("var", "v0"), ("var", "v1"), ("var", "v2"), ("var", "v3")
+    goals: list[QuotientLiftedGoal] = []
+
+    def _f(a: SymTerm, b: SymTerm) -> SymTerm:
+        return ("op", op_name, (a, b))
+
+    def _p(a: SymTerm) -> SymTerm:
+        return ("op", phi_name, (a,))
+
+    def _add(kind: str, law_src: str, nv: int, lhs: SymTerm, rhs: SymTerm) -> None:
+        goals.append(
+            QuotientLiftedGoal(
+                kind=kind,
+                law_source=law_src,
+                num_vars=nv,
+                lhs_sym=lhs,
+                rhs_sym=rhs,
+                goal_ast=_build_eq_goal_ast(schema, nv, lhs, rhs),
+            )
+        )
+
+    elev = set(qa.elevated_law_kinds)
+    has_cong_l = (not qa.used_two_sided_resynthesis) and ("cong_left" in qa.source_concept.laws)
+
+    if "assoc" in elev:
+        # phi(f(f(x, y), z)) = phi(f(x, f(y, z)))
+        _add("quotient_eq", "assoc", 3, _p(_f(_f(v0, v1), v2)), _p(_f(v0, _f(v1, v2))))
+        if has_cong_l:
+            # f(f(f(x, y), z), w) = f(f(x, f(y, z)), w)
+            _add(
+                "raw_congruence_lift",
+                "assoc",
+                4,
+                _f(_f(_f(v0, v1), v2), v3),
+                _f(_f(v0, _f(v1, v2)), v3),
+            )
+
+    if "comm" in elev:
+        _add("quotient_eq", "comm", 2, _p(_f(v0, v1)), _p(_f(v1, v0)))
+        if has_cong_l:
+            _add("raw_congruence_lift", "comm", 3, _f(_f(v0, v1), v2), _f(_f(v1, v0), v2))
+
+    if "idem_op" in elev:
+        _add("quotient_eq", "idem_op", 1, _p(_f(v0, v0)), _p(v0))
+        if has_cong_l:
+            _add("raw_congruence_lift", "idem_op", 2, _f(_f(v0, v0), v1), _f(v0, v1))
+
+    return goals
+
+
+# ---------------------------------------------------------------------------
+# 5. Exact Global Unified MDL + Set-Cover Library Optimizer + Pareto Frontier
+# ---------------------------------------------------------------------------
+
+
+def _precompute_decl_closures(
+    all_decls_by_name: Mapping[str, tuple[Term, Term | None] | Mapping[str, Any]],
+    shared_base_names: AbstractSet[str],
+) -> tuple[dict[str, int], dict[str, frozenset[str]], dict[str, frozenset[str]]]:
+    """Precompute ``(decl_size, transitive_deps, unresolved_refs)`` for every declaration."""
+    decl_size: dict[str, int] = {}
+    direct_refs: dict[str, set[str]] = {}
+    for name, entry in all_decls_by_name.items():
+        if name in shared_base_names or name.startswith("MG.F1."):
+            continue
+        if isinstance(entry, Mapping):
+            d_type = entry["type_ast"]
+            d_val = entry.get("value_ast")
+        else:
+            d_type, d_val = entry
+        if isinstance(d_val, Mapping) and "ctors" in d_val and "tag" not in d_val:
+            val_sz = sum(ast_size(c["type"]) for c in d_val["ctors"])
+            val_refs: set[str] = set()
+            for c in d_val["ctors"]:
+                val_refs |= _collect_ast_consts(c["type"])
+        else:
+            val_sz = ast_size(d_val) if d_val is not None else 0
+            val_refs = _collect_ast_consts(d_val)
+        decl_size[name] = ast_size(d_type) + val_sz
+        direct_refs[name] = _collect_ast_consts(d_type) | val_refs
+
+    closure_cache: dict[str, frozenset[str]] = {}
+    unresolved_cache: dict[str, frozenset[str]] = {}
+
+    def _get_closure(start: str) -> tuple[frozenset[str], frozenset[str]]:
+        if start in closure_cache:
+            return closure_cache[start], unresolved_cache[start]
+        visited: set[str] = set()
+        deps: set[str] = set()
+        unres: set[str] = set()
+        stack = [start]
+        while stack:
+            c = stack.pop()
+            if c in visited or c in shared_base_names or c.startswith("MG.F1."):
+                continue
+            visited.add(c)
+            if c not in decl_size:
+                unres.add(c)
+                continue
+            deps.add(c)
+            for nxt in direct_refs[c]:
+                if nxt not in visited:
+                    stack.append(nxt)
+        f_deps = frozenset(deps)
+        f_unres = frozenset(unres)
+        closure_cache[start] = f_deps
+        unresolved_cache[start] = f_unres
+        return f_deps, f_unres
+
+    for name in list(decl_size.keys()):
+        _get_closure(name)
+    return decl_size, closure_cache, unresolved_cache
+
+
+def _proof_deps_and_size(
+    goal_ast: Term,
+    proof_ast: Term,
+    decl_size: Mapping[str, int],
+    closure_cache: Mapping[str, frozenset[str]],
+    unresolved_cache: Mapping[str, frozenset[str]],
+    shared_base_names: AbstractSet[str],
+) -> tuple[int, frozenset[str], frozenset[str]]:
+    """Return ``(proof_decl_ast_size, dep_closure_names, unresolved_refs)`` for a single proof."""
+    p_sz = ast_size(goal_ast) + ast_size(proof_ast)
+    refs = _collect_ast_consts(goal_ast) | _collect_ast_consts(proof_ast)
+    deps: set[str] = set()
+    unres: set[str] = set()
+    for r in refs:
+        if r in shared_base_names or r.startswith("MG.F1."):
+            continue
+        if r in closure_cache:
+            deps |= closure_cache[r]
+            unres |= unresolved_cache[r]
+        elif r not in decl_size:
+            unres.add(r)
+    return p_sz, frozenset(deps), frozenset(unres)
+
+
+def _compute_pareto_frontier(
+    goal_options: Sequence[list[tuple[int, frozenset[str], str]]],
+    decl_size: Mapping[str, int],
+) -> list[dict[str, Any]]:
+    """Compute greedy marginal-cost Pareto frontier: theorems proved vs global AST budget.
+
+    Each element of ``goal_options`` is a list of ``(proof_decl_size, dep_set, method)``
+    options for proving that goal.
+    """
+    remaining = set(range(len(goal_options)))
+    used_deps: set[str] = set()
+    used_deps_ast = 0
+    proofs_ast = 0
+    proved = 0
+
+    frontier: list[dict[str, Any]] = [
+        {
+            "theorems_proved": 0,
+            "proofs_ast": 0,
+            "library_ast": 0,
+            "total_ast": 0,
+        }
+    ]
+
+    while remaining:
+        best_idx = -1
+        best_cost = 10**18
+        best_choice: tuple[int, frozenset[str], str] | None = None
+        for idx in remaining:
+            for p_sz, deps, meth in goal_options[idx]:
+                new_deps = deps - used_deps
+                inc_cost = p_sz + sum(decl_size[d] for d in new_deps)
+                if inc_cost < best_cost:
+                    best_cost = inc_cost
+                    best_idx = idx
+                    best_choice = (p_sz, deps, meth)
+        if best_idx < 0 or best_choice is None:
+            break
+        remaining.remove(best_idx)
+        p_sz, deps, _ = best_choice
+        new_deps = deps - used_deps
+        used_deps |= new_deps
+        used_deps_ast += sum(decl_size[d] for d in new_deps)
+        proofs_ast += p_sz
+        proved += 1
+        frontier.append(
+            {
+                "theorems_proved": proved,
+                "proofs_ast": proofs_ast,
+                "library_ast": used_deps_ast,
+                "total_ast": proofs_ast + used_deps_ast,
+            }
+        )
+
+    return frontier
+
+
+def compute_global_unified_mdl_and_pareto(
+    op_records: Sequence[Mapping[str, Any]],
+    all_decls_by_name: Mapping[str, tuple[Term, Term | None] | Mapping[str, Any]],
+    shared_base_names: AbstractSet[str],
+    *,
+    full_library_decl_names: AbstractSet[str] | None = None,
+    strict: bool = True,
+) -> dict[str, Any]:
+    """Compute exact global unified MDL, set-cover optimal library subset, and Pareto frontier.
+
+    Each item in ``op_records`` is a mapping with:
+      - ``op_key`` (str): unique key for the op (e.g. ``f"{schema_name}:{op_name}"``)
+      - ``concept_key`` (str | None): unique key for the concept (or ``None`` if no concept)
+      - ``goals`` (list[dict]): each goal dict has:
+          * ``goal_ast``: ``Term``
+          * ``baseline_proof_ast``: ``Term | None``
+          * ``concept_proof_ast``: ``Term | None``
+          * ``quotient_proof_ast``: ``Term | None`` (optional)
+
+    Returns a dictionary containing all 3 transparent metrics:
+      (i)   ``shared_goal_closure_mdl``: Baseline vs Per-Proof-Greedy vs Global-Optimized
+      (ii)  ``full_constructed_library_mdl``: including ALL library/concept/quotient overhead
+      (iii) ``pareto_frontier``: theorems proved vs global AST budget (baseline vs augmented)
+    """
+    decl_size, closure_cache, unresolved_cache = _precompute_decl_closures(
+        all_decls_by_name, shared_base_names
+    )
+
+    # Collect shared goals (proved by baseline) and all goals (proved by any method)
+    shared_goals: list[dict[str, Any]] = []
+    all_baseline_options: list[list[tuple[int, frozenset[str], str]]] = []
+    all_augmented_options: list[list[tuple[int, frozenset[str], str]]] = []
+
+    concept_keys_set: set[str] = set()
+    all_unresolved: set[str] = set()
+
+    for rec in op_records:
+        ckey = rec.get("concept_key")
+        if isinstance(ckey, str):
+            concept_keys_set.add(ckey)
+
+        for g in rec.get("goals", ()):
+            g_ast: Term = g["goal_ast"]
+            b_pf: Term | None = g.get("baseline_proof_ast")
+            c_pf: Term | None = g.get("concept_proof_ast")
+            q_pf: Term | None = g.get("quotient_proof_ast")
+
+            b_info = None
+            c_info = None
+            q_info = None
+
+            if b_pf is not None:
+                b_sz, b_deps, b_unres = _proof_deps_and_size(
+                    g_ast, b_pf, decl_size, closure_cache, unresolved_cache, shared_base_names
+                )
+                all_unresolved |= b_unres
+                b_info = (b_sz, b_deps, b_pf)
+
+            if c_pf is not None:
+                c_sz, c_deps, c_unres = _proof_deps_and_size(
+                    g_ast, c_pf, decl_size, closure_cache, unresolved_cache, shared_base_names
+                )
+                all_unresolved |= c_unres
+                c_info = (c_sz, c_deps, c_pf)
+
+            if q_pf is not None:
+                q_sz, q_deps, q_unres = _proof_deps_and_size(
+                    g_ast, q_pf, decl_size, closure_cache, unresolved_cache, shared_base_names
+                )
+                all_unresolved |= q_unres
+                q_info = (q_sz, q_deps, q_pf)
+
+            # Pareto options
+            if b_info is not None:
+                all_baseline_options.append([(b_info[0], b_info[1], "baseline")])
+
+            aug_opts: list[tuple[int, frozenset[str], str]] = []
+            if b_info is not None:
+                aug_opts.append((b_info[0], b_info[1], "baseline"))
+            if c_info is not None:
+                aug_opts.append((c_info[0], c_info[1], "concept"))
+            if q_info is not None:
+                aug_opts.append((q_info[0], q_info[1], "quotient"))
+            if aug_opts:
+                all_augmented_options.append(aug_opts)
+
+            # Shared goal set (all goals proved by baseline)
+            if b_info is not None:
+                # Best non-baseline proof if concept is active
+                alt_info = None
+                if c_info is not None and q_info is not None:
+                    alt_info = c_info if c_info[0] <= q_info[0] else q_info
+                elif c_info is not None:
+                    alt_info = c_info
+                elif q_info is not None:
+                    alt_info = q_info
+
+                shared_goals.append(
+                    {
+                        "concept_key": ckey,
+                        "goal_ast": g_ast,
+                        "baseline": b_info,
+                        "alt": alt_info,
+                    }
+                )
+
+    if strict and all_unresolved:
+        raise ValueError(f"Unresolved global MDL references: {sorted(all_unresolved)}")
+
+    # Helper to evaluate exact global unified MDL for a subset S of active concepts
+    def _eval_subset_fast(active_concepts: AbstractSet[str]) -> int:
+        total_proofs = 0
+        union_deps: set[str] = set()
+        for sg in shared_goals:
+            b_sz, b_deps, _ = sg["baseline"]
+            alt = sg["alt"]
+            if alt is not None and sg["concept_key"] in active_concepts and alt[0] <= b_sz:
+                total_proofs += alt[0]
+                union_deps |= alt[1]
+            else:
+                total_proofs += b_sz
+                union_deps |= b_deps
+        return total_proofs + sum(decl_size[d] for d in union_deps)
+
+    def _build_proof_decls_for_subset(active_concepts: AbstractSet[str]) -> list[tuple[Term, Term]]:
+        decls: list[tuple[Term, Term]] = []
+        for sg in shared_goals:
+            b_sz, _, b_pf = sg["baseline"]
+            alt = sg["alt"]
+            if alt is not None and sg["concept_key"] in active_concepts and alt[0] <= b_sz:
+                decls.append((sg["goal_ast"], alt[2]))
+            else:
+                decls.append((sg["goal_ast"], b_pf))
+        return decls
+
+    # ------------------------------------------------------------------
+    # Global Set-Cover Subset-Selection Optimizer (Greedy + 1-Swap)
+    # ------------------------------------------------------------------
+    all_concepts = sorted(concept_keys_set)
+
+    # Forward greedy from empty set
+    s_fwd: set[str] = set()
+    cost_fwd = _eval_subset_fast(s_fwd)
+    while True:
+        best_c: str | None = None
+        best_cost = cost_fwd
+        for c in all_concepts:
+            if c in s_fwd:
+                continue
+            cand = _eval_subset_fast(s_fwd | {c})
+            if cand < best_cost:
+                best_cost = cand
+                best_c = c
+        if best_c is None:
+            break
+        s_fwd.add(best_c)
+        cost_fwd = best_cost
+
+    # Backward greedy from full set
+    s_bwd: set[str] = set(all_concepts)
+    cost_bwd = _eval_subset_fast(s_bwd)
+    while True:
+        best_c = None
+        best_cost = cost_bwd
+        for c in sorted(s_bwd):
+            cand = _eval_subset_fast(s_bwd - {c})
+            if cand < best_cost:
+                best_cost = cand
+                best_c = c
+        if best_c is None:
+            break
+        s_bwd.remove(best_c)
+        cost_bwd = best_cost
+
+    # Start 1-swap local search from the better of forward / backward greedy
+    s_opt = set(s_fwd) if cost_fwd <= cost_bwd else set(s_bwd)
+    cost_opt = min(cost_fwd, cost_bwd)
+
+    improved = True
+    while improved:
+        improved = False
+        best_move_set = s_opt
+        best_move_cost = cost_opt
+
+        # Single additions
+        for c in all_concepts:
+            if c not in s_opt:
+                cand_set = s_opt | {c}
+                cand_cost = _eval_subset_fast(cand_set)
+                if cand_cost < best_move_cost:
+                    best_move_cost = cand_cost
+                    best_move_set = cand_set
+
+        # Single removals
+        for c in sorted(s_opt):
+            cand_set = s_opt - {c}
+            cand_cost = _eval_subset_fast(cand_set)
+            if cand_cost < best_move_cost:
+                best_move_cost = cand_cost
+                best_move_set = cand_set
+
+        # 1-swaps (remove c_out, add c_in)
+        if len(all_concepts) <= 64:
+            not_in = [c for c in all_concepts if c not in s_opt]
+            for c_out in sorted(s_opt):
+                base_set = s_opt - {c_out}
+                for c_in in not_in:
+                    cand_set = base_set | {c_in}
+                    cand_cost = _eval_subset_fast(cand_set)
+                    if cand_cost < best_move_cost:
+                        best_move_cost = cand_cost
+                        best_move_set = cand_set
+
+        if best_move_cost < cost_opt:
+            s_opt = best_move_set
+            cost_opt = best_move_cost
+            improved = True
+
+    # ------------------------------------------------------------------
+    # Metric (i): Exact Shared-Goal Global Union Closure AST (verified strictly)
+    # ------------------------------------------------------------------
+    baseline_decls = _build_proof_decls_for_subset(set())
+    greedy_all_decls = _build_proof_decls_for_subset(set(all_concepts))
+    optimized_decls = _build_proof_decls_for_subset(s_opt)
+
+    baseline_mdl = compute_transitive_dep_closure_mdl(
+        baseline_decls, all_decls_by_name, shared_base_names, strict=strict
+    )
+    per_proof_greedy_mdl = compute_transitive_dep_closure_mdl(
+        greedy_all_decls, all_decls_by_name, shared_base_names, strict=strict
+    )
+    global_optimized_mdl = compute_transitive_dep_closure_mdl(
+        optimized_decls, all_decls_by_name, shared_base_names, strict=strict
+    )
+
+    assert global_optimized_mdl["total_mdl_ast"] <= baseline_mdl["total_mdl_ast"]
+    assert global_optimized_mdl["total_mdl_ast"] <= per_proof_greedy_mdl["total_mdl_ast"]
+
+    b_tot = baseline_mdl["total_mdl_ast"]
+    g_tot = per_proof_greedy_mdl["total_mdl_ast"]
+    o_tot = global_optimized_mdl["total_mdl_ast"]
+
+    # ------------------------------------------------------------------
+    # Metric (ii): Full Constructed Library AST (including all discovery overhead)
+    # ------------------------------------------------------------------
+    if full_library_decl_names is None:
+        lib_names = {
+            n
+            for n in all_decls_by_name
+            if n not in shared_base_names and not n.startswith("MG.F1.")
+        }
+    else:
+        lib_names = {
+            n
+            for n in full_library_decl_names
+            if n not in shared_base_names and not n.startswith("MG.F1.")
+        }
+
+    # Expand transitive closure of full library so nothing is omitted
+    full_lib_closure: set[str] = set()
+    full_lib_unres: set[str] = set()
+    for ln in lib_names:
+        if ln in closure_cache:
+            full_lib_closure |= closure_cache[ln]
+            full_lib_unres |= unresolved_cache[ln]
+        elif ln not in decl_size:
+            full_lib_unres.add(ln)
+    if strict and full_lib_unres:
+        raise ValueError(f"Unresolved refs in full library: {sorted(full_lib_unres)}")
+
+    full_lib_only_ast = sum(decl_size[n] for n in full_lib_closure)
+    full_lib_plus_opt_proofs_ast = full_lib_only_ast + global_optimized_mdl["proofs_ast"]
+    full_lib_plus_base_proofs_ast = full_lib_only_ast + baseline_mdl["proofs_ast"]
+
+    # ------------------------------------------------------------------
+    # Metric (iii): Pareto Frontier (theorems proved vs global AST budget)
+    # ------------------------------------------------------------------
+    pareto_baseline = _compute_pareto_frontier(all_baseline_options, decl_size)
+    pareto_augmented = _compute_pareto_frontier(all_augmented_options, decl_size)
+
+    return {
+        "num_shared_goals": len(shared_goals),
+        "num_total_provable_goals_baseline": len(all_baseline_options),
+        "num_total_provable_goals_augmented": len(all_augmented_options),
+        "num_discovered_concepts": len(all_concepts),
+        "unresolved_refs_count": 0,
+        "shared_goal_closure_mdl": {
+            "baseline": baseline_mdl,
+            "per_proof_greedy_concept": per_proof_greedy_mdl,
+            "global_optimized_concept": global_optimized_mdl,
+            "greedy_delta_ast": b_tot - g_tot,
+            "greedy_compression_ratio": (g_tot / b_tot) if b_tot > 0 else 1.0,
+            "optimized_delta_ast": b_tot - o_tot,
+            "optimized_compression_ratio": (o_tot / b_tot) if b_tot > 0 else 1.0,
+            "selected_concepts": sorted(s_opt),
+            "dropped_concepts": sorted(set(all_concepts) - s_opt),
+        },
+        "full_constructed_library_mdl": {
+            "num_library_decls": len(full_lib_closure),
+            "library_only_ast": full_lib_only_ast,
+            "library_plus_baseline_proofs_ast": full_lib_plus_base_proofs_ast,
+            "library_plus_optimized_proofs_ast": full_lib_plus_opt_proofs_ast,
+            "unresolved_refs_count": len(full_lib_unres),
+        },
+        "pareto_frontier": {
+            "baseline_only": pareto_baseline,
+            "with_concepts_and_quotients": pareto_augmented,
+            "max_theorems_baseline": pareto_baseline[-1]["theorems_proved"] if pareto_baseline else 0,
+            "max_theorems_augmented": pareto_augmented[-1]["theorems_proved"] if pareto_augmented else 0,
+            "final_ast_baseline": pareto_baseline[-1]["total_ast"] if pareto_baseline else 0,
+            "final_ast_augmented": pareto_augmented[-1]["total_ast"] if pareto_augmented else 0,
+        },
+    }

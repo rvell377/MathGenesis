@@ -1,0 +1,307 @@
+{
+  "experiment": "v4.2_d1_d4_transfer_and_breakeven",
+  "smoke": false,
+  "total_elapsed_sec": 906.229,
+  "part1": {
+    "elapsed_sec": 316.227,
+    "num_targets": 210,
+    "num_unseen_schemas": 12,
+    "budget_sec": 1.5,
+    "num_bundles": 6,
+    "formation_time_sec": 4.4277,
+    "formation_lean_calls": 150,
+    "d_setup_time_sec": 0.2771,
+    "conditions": {
+      "A": {
+        "solved": 40,
+        "total": 210,
+        "rate": 0.1905,
+        "wall_time_sec": 0.9735,
+        "mean_proof_ast_nodes": 185.7
+      },
+      "B": {
+        "solved": 89,
+        "total": 210,
+        "rate": 0.4238,
+        "wall_time_sec": 13.7929,
+        "mean_proof_ast_nodes": 121.4
+      },
+      "C": {
+        "solved": 72,
+        "total": 210,
+        "rate": 0.3429,
+        "wall_time_sec": 5.4147,
+        "mean_proof_ast_nodes": 98.1
+      },
+      "E": {
+        "solved": 66,
+        "total": 210,
+        "rate": 0.3143,
+        "wall_time_sec": 2.7829,
+        "mean_proof_ast_nodes": 91.0
+      },
+      "D1": {
+        "solved": 0,
+        "total": 210,
+        "rate": 0.0,
+        "wall_time_sec": 0.0178,
+        "mean_proof_ast_nodes": null
+      },
+      "D2": {
+        "solved": 17,
+        "total": 210,
+        "rate": 0.081,
+        "wall_time_sec": 1.5705,
+        "mean_proof_ast_nodes": 124.4
+      },
+      "D3": {
+        "solved": 89,
+        "total": 210,
+        "rate": 0.4238,
+        "wall_time_sec": 14.7371,
+        "mean_proof_ast_nodes": 121.4
+      },
+      "D4": {
+        "solved": 89,
+        "total": 210,
+        "rate": 0.4238,
+        "wall_time_sec": 16.1158,
+        "mean_proof_ast_nodes": 125.9
+      }
+    },
+    "d4_strategy_counts": {
+      "D1": 0,
+      "D2": 17,
+      "D3": 72,
+      "none": 121
+    },
+    "pairwise": {
+      "D2_vs_D1": {
+        "n": 210,
+        "a_solved": 17,
+        "b_solved": 0,
+        "both": 0,
+        "a_only": 17,
+        "b_only": 0,
+        "neither": 193,
+        "diff": 0.081,
+        "ci95": [
+          0.0476,
+          0.119
+        ],
+        "mcnemar_two_sided_p": 1.5e-05
+      },
+      "D3_vs_B": {
+        "n": 210,
+        "a_solved": 89,
+        "b_solved": 89,
+        "both": 89,
+        "a_only": 0,
+        "b_only": 0,
+        "neither": 121,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mcnemar_two_sided_p": 1.0
+      },
+      "D4_vs_B": {
+        "n": 210,
+        "a_solved": 89,
+        "b_solved": 89,
+        "both": 89,
+        "a_only": 0,
+        "b_only": 0,
+        "neither": 121,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mcnemar_two_sided_p": 1.0
+      },
+      "D4_vs_E": {
+        "n": 210,
+        "a_solved": 89,
+        "b_solved": 66,
+        "both": 66,
+        "a_only": 23,
+        "b_only": 0,
+        "neither": 121,
+        "diff": 0.1095,
+        "ci95": [
+          0.0714,
+          0.1524
+        ],
+        "mcnemar_two_sided_p": 0.0
+      },
+      "D2_vs_E": {
+        "n": 210,
+        "a_solved": 17,
+        "b_solved": 66,
+        "both": 16,
+        "a_only": 1,
+        "b_only": 50,
+        "neither": 143,
+        "diff": -0.2333,
+        "ci95": [
+          -0.2905,
+          -0.1762
+        ],
+        "mcnemar_two_sided_p": 0.0
+      }
+    },
+    "verification": {
+      "total_decls": 2241,
+      "used_axioms": [],
+      "false_accepted": 0,
+      "cli_verified": true,
+      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_7917xobq\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_7917xobq\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
+    }
+  },
+  "part2": {
+    "elapsed_sec": 589.827,
+    "k_max": 100,
+    "num_perms": 20,
+    "formation_time_sec": 4.4545,
+    "formation_lean_calls": 150,
+    "mean_base_time_sec": 4.96782,
+    "mean_effective_base_time_sec": 1.26571,
+    "base_speedup_ratio": 3.925,
+    "total_d_solved": 428,
+    "total_e_solved": 416,
+    "break_even_distribution": {
+      "num_perms": 20,
+      "marginal_transfer": {
+        "pct_crossing": 100.0,
+        "median": 50.5,
+        "iqr": [
+          44.25,
+          54.25
+        ],
+        "min": 34,
+        "max": 61
+      },
+      "total_end_to_end": {
+        "pct_crossing": 100.0,
+        "median": 2.0,
+        "iqr": [
+          1.0,
+          3.0
+        ],
+        "min": 1,
+        "max": 7
+      },
+      "per_permutation": [
+        {
+          "perm": 0,
+          "k_star_marginal": 55,
+          "k_star_total": 7
+        },
+        {
+          "perm": 1,
+          "k_star_marginal": 51,
+          "k_star_total": 1
+        },
+        {
+          "perm": 2,
+          "k_star_marginal": 58,
+          "k_star_total": 1
+        },
+        {
+          "perm": 3,
+          "k_star_marginal": 49,
+          "k_star_total": 3
+        },
+        {
+          "perm": 4,
+          "k_star_marginal": 60,
+          "k_star_total": 1
+        },
+        {
+          "perm": 5,
+          "k_star_marginal": 42,
+          "k_star_total": 4
+        },
+        {
+          "perm": 6,
+          "k_star_marginal": 40,
+          "k_star_total": 1
+        },
+        {
+          "perm": 7,
+          "k_star_marginal": 45,
+          "k_star_total": 2
+        },
+        {
+          "perm": 8,
+          "k_star_marginal": 61,
+          "k_star_total": 1
+        },
+        {
+          "perm": 9,
+          "k_star_marginal": 51,
+          "k_star_total": 2
+        },
+        {
+          "perm": 10,
+          "k_star_marginal": 34,
+          "k_star_total": 2
+        },
+        {
+          "perm": 11,
+          "k_star_marginal": 57,
+          "k_star_total": 4
+        },
+        {
+          "perm": 12,
+          "k_star_marginal": 50,
+          "k_star_total": 1
+        },
+        {
+          "perm": 13,
+          "k_star_marginal": 40,
+          "k_star_total": 2
+        },
+        {
+          "perm": 14,
+          "k_star_marginal": 51,
+          "k_star_total": 6
+        },
+        {
+          "perm": 15,
+          "k_star_marginal": 42,
+          "k_star_total": 2
+        },
+        {
+          "perm": 16,
+          "k_star_marginal": 46,
+          "k_star_total": 1
+        },
+        {
+          "perm": 17,
+          "k_star_marginal": 49,
+          "k_star_total": 1
+        },
+        {
+          "perm": 18,
+          "k_star_marginal": 53,
+          "k_star_total": 3
+        },
+        {
+          "perm": 19,
+          "k_star_marginal": 54,
+          "k_star_total": 1
+        }
+      ]
+    },
+    "verification": {
+      "total_decls": 9777,
+      "used_axioms": [],
+      "false_accepted": 0,
+      "cli_verified": true,
+      "cli_output": "C:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_thssfu71\\ExportVerify.lean:5:79: warning: unused variable `x3`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\rechu\\AppData\\Local\\Temp\\mathgenesis_verify_thssfu71\\ExportVerify.lean:6:154: warning: unused variable `x5`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nC:\\"
+    }
+  }
+}

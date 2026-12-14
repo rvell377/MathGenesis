@@ -1,0 +1,1073 @@
+{
+  "experiment": "v42_prop_depth2",
+  "mode": "full",
+  "foundation": "F1",
+  "schemas": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ]
+  ],
+  "max_relations_per_schema": 36,
+  "total_elapsed_sec": 274.19,
+  "depth1": {
+    "grammar_depth": 1,
+    "elapsed_sec": 141.58,
+    "total_candidates_enumerated": 3837,
+    "total_non_trivial_survivors": 717,
+    "total_lean_defined_relations": 427,
+    "depth2_candidates_enumerated": 0,
+    "depth2_survivors": 0,
+    "depth2_lean_defined": 0,
+    "classifications": {
+      "other": 284,
+      "symmetric_non_transitive": 14,
+      "transitive": 23,
+      "partial_order": 8,
+      "reflexive": 72,
+      "equivalence": 15,
+      "non_symmetric_preorder": 11
+    },
+    "defined_by_head": {
+      "eq": 235,
+      "exists": 142,
+      "not": 42,
+      "and": 5,
+      "forall": 3
+    },
+    "proved_property_theorems": {
+      "reflexivity": 114,
+      "symmetry": 29,
+      "transitivity": 57,
+      "antisymmetry": 8,
+      "explicit_not_symm_refutations": 356
+    },
+    "total_db_declarations": 1405,
+    "used_axioms": [],
+    "false_accepted": 0,
+    "lean_cli_verified": true,
+    "lean_cli_output": "OK (exit 0)",
+    "lean_file": "runs\\v42_prop_depth2\\v42_prop_depth1.lean",
+    "depth2_highlights": [],
+    "schema_reports": [
+      {
+        "schema_name": "MG.Type.0001",
+        "arity_sig": [
+          0,
+          1
+        ],
+        "num_ops": 2,
+        "num_eq_theorems": 12,
+        "candidates_enumerated": 177,
+        "non_trivial_survivors": 31,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 31,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 21,
+          "symmetric_non_transitive": 3,
+          "transitive": 2,
+          "partial_order": 2,
+          "reflexive": 3
+        },
+        "elapsed_sec": 5.33
+      },
+      {
+        "schema_name": "MG.Type.0002",
+        "arity_sig": [
+          0,
+          1,
+          1
+        ],
+        "num_ops": 5,
+        "num_eq_theorems": 42,
+        "candidates_enumerated": 360,
+        "non_trivial_survivors": 70,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 21,
+          "equivalence": 1,
+          "transitive": 4,
+          "reflexive": 2,
+          "non_symmetric_preorder": 4,
+          "partial_order": 2,
+          "symmetric_non_transitive": 2
+        },
+        "elapsed_sec": 10.89
+      },
+      {
+        "schema_name": "MG.Type.0003",
+        "arity_sig": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "num_ops": 5,
+        "num_eq_theorems": 43,
+        "candidates_enumerated": 360,
+        "non_trivial_survivors": 54,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 21,
+          "equivalence": 1,
+          "transitive": 1,
+          "reflexive": 10,
+          "partial_order": 2,
+          "symmetric_non_transitive": 1
+        },
+        "elapsed_sec": 8.83
+      },
+      {
+        "schema_name": "MG.Type.0004",
+        "arity_sig": [
+          0,
+          0,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 27,
+        "candidates_enumerated": 348,
+        "non_trivial_survivors": 99,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 29,
+          "equivalence": 2,
+          "transitive": 3,
+          "non_symmetric_preorder": 1,
+          "reflexive": 1
+        },
+        "elapsed_sec": 5.69
+      },
+      {
+        "schema_name": "MG.Type.0005",
+        "arity_sig": [
+          0,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 24,
+        "candidates_enumerated": 276,
+        "non_trivial_survivors": 55,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 15,
+          "equivalence": 1,
+          "transitive": 4,
+          "non_symmetric_preorder": 2,
+          "partial_order": 2,
+          "symmetric_non_transitive": 2,
+          "reflexive": 10
+        },
+        "elapsed_sec": 10.4
+      },
+      {
+        "schema_name": "MG.Type.0006",
+        "arity_sig": [
+          0,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 22,
+        "candidates_enumerated": 276,
+        "non_trivial_survivors": 48,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 21,
+          "equivalence": 1,
+          "reflexive": 14
+        },
+        "elapsed_sec": 13.23
+      },
+      {
+        "schema_name": "MG.Type.0007",
+        "arity_sig": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 27,
+        "candidates_enumerated": 348,
+        "non_trivial_survivors": 50,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 25,
+          "equivalence": 1,
+          "transitive": 3,
+          "reflexive": 4,
+          "non_symmetric_preorder": 2,
+          "symmetric_non_transitive": 1
+        },
+        "elapsed_sec": 10.74
+      },
+      {
+        "schema_name": "MG.Type.0008",
+        "arity_sig": [
+          0,
+          0,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 6,
+        "candidates_enumerated": 348,
+        "non_trivial_survivors": 68,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 25,
+          "equivalence": 2,
+          "transitive": 4,
+          "non_symmetric_preorder": 2,
+          "reflexive": 2,
+          "symmetric_non_transitive": 1
+        },
+        "elapsed_sec": 11.5
+      },
+      {
+        "schema_name": "MG.Type.0009",
+        "arity_sig": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 26,
+        "candidates_enumerated": 444,
+        "non_trivial_survivors": 106,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 32,
+          "equivalence": 2,
+          "transitive": 2
+        },
+        "elapsed_sec": 11.41
+      },
+      {
+        "schema_name": "MG.Type.0010",
+        "arity_sig": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 28,
+        "candidates_enumerated": 276,
+        "non_trivial_survivors": 42,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 24,
+          "equivalence": 1,
+          "reflexive": 10,
+          "symmetric_non_transitive": 1
+        },
+        "elapsed_sec": 14.27
+      },
+      {
+        "schema_name": "MG.Type.0011",
+        "arity_sig": [
+          0,
+          2,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 16,
+        "candidates_enumerated": 276,
+        "non_trivial_survivors": 49,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 24,
+          "equivalence": 2,
+          "reflexive": 8,
+          "symmetric_non_transitive": 2
+        },
+        "elapsed_sec": 15.98
+      },
+      {
+        "schema_name": "MG.Type.0012",
+        "arity_sig": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 22,
+        "candidates_enumerated": 348,
+        "non_trivial_survivors": 45,
+        "depth2_candidates_enumerated": 0,
+        "depth2_survivors": 0,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 0,
+        "classifications": {
+          "other": 26,
+          "equivalence": 1,
+          "reflexive": 8,
+          "symmetric_non_transitive": 1
+        },
+        "elapsed_sec": 18.52
+      }
+    ]
+  },
+  "depth2": {
+    "grammar_depth": 2,
+    "elapsed_sec": 132.57,
+    "total_candidates_enumerated": 4259,
+    "total_non_trivial_survivors": 796,
+    "total_lean_defined_relations": 432,
+    "depth2_candidates_enumerated": 422,
+    "depth2_survivors": 79,
+    "depth2_lean_defined": 79,
+    "classifications": {
+      "other": 281,
+      "symmetric_non_transitive": 5,
+      "transitive": 21,
+      "partial_order": 8,
+      "reflexive": 53,
+      "preorder_symm_undetermined": 39,
+      "equivalence": 15,
+      "non_symmetric_preorder": 10
+    },
+    "defined_by_head": {
+      "eq": 212,
+      "exists": 121,
+      "not": 16,
+      "and": 1,
+      "exists_and": 40,
+      "forall_imp": 39,
+      "forall": 3
+    },
+    "proved_property_theorems": {
+      "reflexivity": 128,
+      "symmetry": 20,
+      "transitivity": 93,
+      "antisymmetry": 8,
+      "explicit_not_symm_refutations": 298
+    },
+    "total_db_declarations": 1390,
+    "used_axioms": [],
+    "false_accepted": 0,
+    "lean_cli_verified": true,
+    "lean_cli_output": "OK (exit 0)",
+    "lean_file": "runs\\v42_prop_depth2\\v42_prop_depth2.lean",
+    "depth2_highlights": [
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0028",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0001 (fun w => And (x = (MG.Op.0010 w)) (y = (MG.Op.0010 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0029",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0001 (fun w => And (x = (MG.Op.0010 w)) (w = (MG.Op.0011 w y)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0030",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0001 (fun w => And (x = (MG.Op.0011 x w)) (y = (MG.Op.0010 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0031",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0001 (fun w => And (x = (MG.Op.0010 (MG.Op.0010 w))) (y = (MG.Op.0010 (MG.Op.0010 w))))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0032",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0001 (fun w => And (x = (MG.Op.0011 w w)) (y = (MG.Op.0011 w w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0033",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0001, (x = (MG.Op.0010 w)) -> (y = (MG.Op.0010 w))",
+        "refl_thm": "MG.RelThm.0015",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0016",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0034",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0001, (w = (MG.Op.0010 x)) -> (w = (MG.Op.0010 y))",
+        "refl_thm": "MG.RelThm.0017",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0018",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0035",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0001, (x = (MG.Op.0010 (MG.Op.0010 w))) -> (y = (MG.Op.0010 (MG.Op.0010 w)))",
+        "refl_thm": "MG.RelThm.0019",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0020",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1
+        ],
+        "name": "MG.PropRel.0036",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0001, (x = (MG.Op.0011 w w)) -> (y = (MG.Op.0011 w w))",
+        "refl_thm": "MG.RelThm.0021",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0022",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0068",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0002 (fun w => And (x = (MG.Op.0020 w)) (y = (MG.Op.0021 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0069",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0002 (fun w => And (x = (MG.Op.0021 w)) (y = (MG.Op.0020 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0070",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0002, (x = (MG.Op.0020 w)) -> (y = (MG.Op.0020 w))",
+        "refl_thm": "MG.RelThm.0046",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0047",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0071",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0002, (x = (MG.Op.0021 w)) -> (y = (MG.Op.0021 w))",
+        "refl_thm": "MG.RelThm.0048",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0049",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0072",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0002, (c0 = (MG.Op.0022 w x)) -> (c0 = (MG.Op.0022 w y))",
+        "refl_thm": "MG.RelThm.0050",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0051",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0102",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0003 (fun w => And (x = (MG.Op.0030 w)) (y = (MG.Op.0030 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0103",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0003 (fun w => And (x = (MG.Op.0030 w)) (y = (MG.Op.0031 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0104",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0003 (fun w => And (x = (MG.Op.0031 w)) (y = (MG.Op.0030 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0105",
+        "kind": "exists_and",
+        "classification": "other",
+        "formula": "fun x y => Exists MG.Type.0003 (fun w => And (x = (MG.Op.0031 w)) (y = (MG.Op.0031 w)))",
+        "refl_thm": null,
+        "symm_thm": null,
+        "trans_thm": null,
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0106",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0003, (x = (MG.Op.0030 w)) -> (y = (MG.Op.0030 w))",
+        "refl_thm": "MG.RelThm.0066",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0067",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      },
+      {
+        "schema": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "name": "MG.PropRel.0107",
+        "kind": "forall_imp",
+        "classification": "preorder_symm_undetermined",
+        "formula": "fun x y => forall w : MG.Type.0003, (x = (MG.Op.0031 w)) -> (y = (MG.Op.0031 w))",
+        "refl_thm": "MG.RelThm.0068",
+        "symm_thm": null,
+        "trans_thm": "MG.RelThm.0069",
+        "antisymm_thm": null,
+        "not_symm_thm": null
+      }
+    ],
+    "schema_reports": [
+      {
+        "schema_name": "MG.Type.0001",
+        "arity_sig": [
+          0,
+          1
+        ],
+        "num_ops": 2,
+        "num_eq_theorems": 12,
+        "candidates_enumerated": 221,
+        "non_trivial_survivors": 40,
+        "depth2_candidates_enumerated": 44,
+        "depth2_survivors": 9,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 9,
+        "classifications": {
+          "other": 23,
+          "symmetric_non_transitive": 3,
+          "transitive": 2,
+          "partial_order": 2,
+          "reflexive": 2,
+          "preorder_symm_undetermined": 4
+        },
+        "elapsed_sec": 3.19
+      },
+      {
+        "schema_name": "MG.Type.0002",
+        "arity_sig": [
+          0,
+          1,
+          1
+        ],
+        "num_ops": 5,
+        "num_eq_theorems": 42,
+        "candidates_enumerated": 394,
+        "non_trivial_survivors": 75,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 5,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 5,
+        "classifications": {
+          "other": 20,
+          "equivalence": 1,
+          "transitive": 4,
+          "reflexive": 2,
+          "non_symmetric_preorder": 4,
+          "partial_order": 2,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 5.66
+      },
+      {
+        "schema_name": "MG.Type.0003",
+        "arity_sig": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "num_ops": 5,
+        "num_eq_theorems": 43,
+        "candidates_enumerated": 394,
+        "non_trivial_survivors": 61,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 7,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 7,
+        "classifications": {
+          "other": 25,
+          "equivalence": 1,
+          "transitive": 1,
+          "reflexive": 4,
+          "partial_order": 2,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 6.66
+      },
+      {
+        "schema_name": "MG.Type.0004",
+        "arity_sig": [
+          0,
+          0,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 27,
+        "candidates_enumerated": 382,
+        "non_trivial_survivors": 102,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 3,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 3,
+        "classifications": {
+          "other": 30,
+          "equivalence": 2,
+          "transitive": 2,
+          "preorder_symm_undetermined": 2
+        },
+        "elapsed_sec": 5.95
+      },
+      {
+        "schema_name": "MG.Type.0005",
+        "arity_sig": [
+          0,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 24,
+        "candidates_enumerated": 314,
+        "non_trivial_survivors": 59,
+        "depth2_candidates_enumerated": 38,
+        "depth2_survivors": 4,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 4,
+        "classifications": {
+          "other": 16,
+          "equivalence": 1,
+          "transitive": 4,
+          "non_symmetric_preorder": 2,
+          "partial_order": 2,
+          "symmetric_non_transitive": 2,
+          "reflexive": 6,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 11.95
+      },
+      {
+        "schema_name": "MG.Type.0006",
+        "arity_sig": [
+          0,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 22,
+        "candidates_enumerated": 310,
+        "non_trivial_survivors": 55,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 7,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 7,
+        "classifications": {
+          "other": 22,
+          "equivalence": 1,
+          "reflexive": 9,
+          "preorder_symm_undetermined": 4
+        },
+        "elapsed_sec": 11.65
+      },
+      {
+        "schema_name": "MG.Type.0007",
+        "arity_sig": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 27,
+        "candidates_enumerated": 382,
+        "non_trivial_survivors": 57,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 7,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 7,
+        "classifications": {
+          "other": 25,
+          "equivalence": 1,
+          "transitive": 3,
+          "reflexive": 2,
+          "non_symmetric_preorder": 2,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 10.92
+      },
+      {
+        "schema_name": "MG.Type.0008",
+        "arity_sig": [
+          0,
+          0,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 6,
+        "candidates_enumerated": 382,
+        "non_trivial_survivors": 75,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 7,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 7,
+        "classifications": {
+          "other": 22,
+          "equivalence": 2,
+          "transitive": 4,
+          "non_symmetric_preorder": 2,
+          "reflexive": 2,
+          "preorder_symm_undetermined": 4
+        },
+        "elapsed_sec": 11.85
+      },
+      {
+        "schema_name": "MG.Type.0009",
+        "arity_sig": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 26,
+        "candidates_enumerated": 478,
+        "non_trivial_survivors": 115,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 9,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 9,
+        "classifications": {
+          "other": 30,
+          "equivalence": 2,
+          "transitive": 1,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 11.38
+      },
+      {
+        "schema_name": "MG.Type.0010",
+        "arity_sig": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 28,
+        "candidates_enumerated": 310,
+        "non_trivial_survivors": 50,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 8,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 8,
+        "classifications": {
+          "other": 21,
+          "equivalence": 1,
+          "reflexive": 10,
+          "preorder_symm_undetermined": 4
+        },
+        "elapsed_sec": 16.69
+      },
+      {
+        "schema_name": "MG.Type.0011",
+        "arity_sig": [
+          0,
+          2,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 16,
+        "candidates_enumerated": 310,
+        "non_trivial_survivors": 58,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 9,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 9,
+        "classifications": {
+          "other": 23,
+          "equivalence": 2,
+          "reflexive": 8,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 16.27
+      },
+      {
+        "schema_name": "MG.Type.0012",
+        "arity_sig": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "num_ops": 4,
+        "num_eq_theorems": 22,
+        "candidates_enumerated": 382,
+        "non_trivial_survivors": 49,
+        "depth2_candidates_enumerated": 34,
+        "depth2_survivors": 4,
+        "lean_defined_relations": 36,
+        "depth2_defined_relations": 4,
+        "classifications": {
+          "other": 24,
+          "equivalence": 1,
+          "reflexive": 8,
+          "preorder_symm_undetermined": 3
+        },
+        "elapsed_sec": 16.1
+      }
+    ]
+  },
+  "ablation_delta": {
+    "candidates_enumerated_delta": 422,
+    "non_trivial_survivors_delta": 79,
+    "lean_defined_delta": 5,
+    "new_depth2_only_survivors": 79,
+    "new_depth2_only_lean_defined": 79,
+    "wall_clock_overhead_sec": -9.01
+  },
+  "all_lean_cli_verified": true,
+  "used_axioms": [],
+  "false_accepted": 0
+}

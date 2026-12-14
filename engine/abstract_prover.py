@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
+import math
+import time
 from typing import Any
 
 from engine.ast_types import (
@@ -734,3 +736,564 @@ class AbstractTheoryProver:
             "transferred_theorems": transferred_theorems,
             "rejected_candidates": rejected_candidates,
         }
+
+
+# ---------------------------------------------------------------------------
+# MathGenesis v4.2: Exact Two-Sided McNemar + D1 / D2 / D3 / D4 Provers
+# ---------------------------------------------------------------------------
+
+_VNAMES_D = ("x", "y", "z", "w", "u", "v")
+
+
+def exact_two_sided_mcnemar_p(b: int, c: int) -> float:
+    """Exact two-sided McNemar p-value via binomial tail on discordant pairs (b, c).
+
+    Returns ``min(1.0, 2.0 * sum_{k=0}^{min(b,c)} C(b+c, k) * 0.5^(b+c))``.
+    Never one-sided.
+    """
+    if b < 0 or c < 0:
+        raise ValueError(f"Discordant counts must be non-negative, got b={b}, c={c}")
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(0, k + 1)) / (2 ** n)
+    return min(1.0, 2.0 * tail)
+
+
+@dataclass(frozen=True)
+class MatchedTheoryInstance:
+    """A concrete instantiation of a BundledTheory with proved concrete axioms and transferred theorems."""
+
+    theory: BundledTheory
+    op_names: tuple[str, ...]
+    axiom_proofs: tuple[str, ...]
+    transferred_theorems: tuple[tuple[str, int, Term, Term], ...] = ()  # (uxfer_name, num_vars, concrete_lhs, concrete_rhs)
+
+
+@dataclass(frozen=True)
+class AbstractRewriteRule:
+    """An abstract equational rewrite rule backed by a concrete Lean theorem name."""
+
+    rule_name: str
+    num_vars: int
+    lhs: Term  # vars are bvar(num_vars - 1 .. 0); ops are const("__ABS_OP_i__")
+    rhs: Term
+
+
+@dataclass(frozen=True)
+class AbstractRewriteStep:
+    """Exact rewrite step recorded during bidirectional abstract equational BFS."""
+
+    rule_name: str
+    direction: str  # "fwd" or "bwd"
+    path: tuple[tuple[Any, ...], ...]  # (("u1", fn_abs) | ("b2_l", fn_abs, arg2_abs) | ("b2_r", fn_abs, arg1_abs), ...)
+    subst: tuple[Term, ...]
+
+
+def _map_term_consts(t: Term, cmap: dict[str, str]) -> Term:
+    tag = t["tag"]
+    if tag == "const":
+        nm = t["name"]
+        if nm in cmap:
+            return const(cmap[nm], t.get("levels"))
+        return dict(t)
+    if tag == "app":
+        return app(_map_term_consts(t["fn"], cmap), _map_term_consts(t["arg"], cmap))
+    return dict(t)
+
+
+def _match_abs_pat(pat: Term, tgt: Term, num_vars: int, binds: list[Term | None]) -> bool:
+    ptag = pat["tag"]
+    if ptag == "bvar":
+        idx = pat["idx"]
+        if idx < num_vars:
+            slot = num_vars - 1 - idx
+            if binds[slot] is None:
+                binds[slot] = tgt
+                return True
+            return binds[slot] == tgt
+        return tgt.get("tag") == "bvar" and tgt["idx"] == idx
+    if ptag == "app":
+        if tgt.get("tag") != "app":
+            return False
+        return _match_abs_pat(pat["fn"], tgt["fn"], num_vars, binds) and _match_abs_pat(
+            pat["arg"], tgt["arg"], num_vars, binds
+        )
+    return pat == tgt
+
+
+def _subst_abs_pat(pat: Term, num_vars: int, var_map: list[Term]) -> Term:
+    tag = pat["tag"]
+    if tag == "bvar":
+        idx = pat["idx"]
+        if idx < num_vars:
+            return var_map[num_vars - 1 - idx]
+        return dict(pat)
+    if tag == "app":
+        return app(_subst_abs_pat(pat["fn"], num_vars, var_map), _subst_abs_pat(pat["arg"], num_vars, var_map))
+    return dict(pat)
+
+
+def _lift_law_to_abs_rule(
+    law_ast: Term,
+    k: int,
+    slot_to_abs: list[str],
+    rule_name: str,
+) -> AbstractRewriteRule | None:
+    """Convert an abstract theory law ``∀ x0..x_{n-1}: A, lhs = rhs`` into an AbstractRewriteRule."""
+    parsed = _parse_eq_law(law_ast, k)
+    if parsed is None:
+        return None
+    nv, lhs_raw, rhs_raw = parsed
+
+    def _conv(t: Term) -> Term:
+        tag = t["tag"]
+        if tag == "bvar":
+            idx = t["idx"]
+            if idx < nv:
+                return dict(t)
+            slot = (k - 1) - (idx - nv)
+            if 0 <= slot < len(slot_to_abs):
+                return const(slot_to_abs[slot])
+            return dict(t)
+        if tag == "app":
+            return app(_conv(t["fn"]), _conv(t["arg"]))
+        return dict(t)
+
+    return AbstractRewriteRule(rule_name=rule_name, num_vars=nv, lhs=_conv(lhs_raw), rhs=_conv(rhs_raw))
+
+
+def _compile_step_to_concrete_proof(
+    T: Term,
+    step: AbstractRewriteStep,
+    abs_to_concrete: dict[str, str],
+    concrete_old: Term,
+    concrete_new: Term,
+) -> Term:
+    """Compile a single AbstractRewriteStep into a zero-axiom F1 Lean 4 proof term."""
+    # Extract the exact concrete subterms at the rewrite site by walking `path`
+    sub_old = concrete_old
+    sub_new = concrete_new
+    for frame in step.path:
+        kind = frame[0]
+        if kind == "u1":
+            sub_old = sub_old["arg"]
+            sub_new = sub_new["arg"]
+        elif kind == "b2_l":
+            sub_old = sub_old["fn"]["arg"]
+            sub_new = sub_new["fn"]["arg"]
+        elif kind == "b2_r":
+            sub_old = sub_old["arg"]
+            sub_new = sub_new["arg"]
+
+    conc_subst = [_map_term_consts(s, abs_to_concrete) for s in step.subst]
+    pf = apps(const(step.rule_name), *conc_subst)
+    if step.direction == "bwd":
+        pf = _symm_a(T, sub_new, sub_old, pf)
+
+    # Walk back up the path wrapping with congrArg / congrArg2
+    cur_old, cur_new = sub_old, sub_new
+    for frame in reversed(step.path):
+        kind = frame[0]
+        if kind == "u1":
+            fn_c = _map_term_consts(frame[1], abs_to_concrete)
+            pf = _congr1_a(T, fn_c, cur_old, cur_new, pf)
+            cur_old = app(fn_c, cur_old)
+            cur_new = app(fn_c, cur_new)
+        elif kind == "b2_l":
+            fn_c = _map_term_consts(frame[1], abs_to_concrete)
+            arg2_c = _map_term_consts(frame[2], abs_to_concrete)
+            pf = _congr2_a(T, fn_c, cur_old, cur_new, arg2_c, arg2_c, pf, _refl_a(T, arg2_c))
+            cur_old = apps(fn_c, cur_old, arg2_c)
+            cur_new = apps(fn_c, cur_new, arg2_c)
+        elif kind == "b2_r":
+            fn_c = _map_term_consts(frame[1], abs_to_concrete)
+            arg1_c = _map_term_consts(frame[2], abs_to_concrete)
+            pf = _congr2_a(T, fn_c, arg1_c, arg1_c, cur_old, cur_new, _refl_a(T, arg1_c), pf)
+            cur_old = apps(fn_c, arg1_c, cur_old)
+            cur_new = apps(fn_c, arg1_c, cur_new)
+    return pf
+
+
+def prove_d1_direct_transfer(
+    *,
+    carrier_name: str,
+    num_vars: int,
+    lhs_ast: Term,
+    rhs_ast: Term,
+    target_prop: Term,
+    transferred: list[tuple[str, int, Term, Term, str]],
+    budget_sec: float | None = None,
+) -> tuple[Term | None, str]:
+    """D1: 1-step direct transfer (exact, exact_symm, or 1-step specialization)."""
+    deadline = (time.perf_counter() + budget_sec) if budget_sec is not None else None
+    T = const(carrier_name)
+    tgt_sig = alpha_canonical_json(target_prop)
+
+    for uxfer_name, _nv, _la, _ra, psig in transferred:
+        if psig == tgt_sig:
+            return const(uxfer_name), "exact"
+
+    for uxfer_name, nv, la, ra, _psig in transferred:
+        if nv == num_vars and la == rhs_ast and ra == lhs_ast:
+            vars_list = [bvar(num_vars - 1 - r) for r in range(num_vars)]
+            body = _symm_a(T, rhs_ast, lhs_ast, apps(const(uxfer_name), *vars_list))
+            for r in range(num_vars - 1, -1, -1):
+                body = lam(T, body, name=_VNAMES_D[r] if r < len(_VNAMES_D) else f"v{r}")
+            return body, "exact_symm"
+
+    for uxfer_name, nv, la, ra, _psig in transferred:
+        if deadline is not None and time.perf_counter() >= deadline:
+            break
+        for forward in (True, False):
+            pat_l = la if forward else ra
+            pat_r = ra if forward else la
+            binds: list[Term | None] = [None] * nv
+            if (
+                _match_abs_pat(pat_l, lhs_ast, nv, binds)
+                and _match_abs_pat(pat_r, rhs_ast, nv, binds)
+                and all(b is not None for b in binds)
+            ):
+                resolved = [b for b in binds if b is not None]
+                pf = apps(const(uxfer_name), *resolved)
+                if not forward:
+                    pf = _symm_a(T, rhs_ast, lhs_ast, pf)
+                for r in range(num_vars - 1, -1, -1):
+                    pf = lam(T, pf, name=_VNAMES_D[r] if r < len(_VNAMES_D) else f"v{r}")
+                return pf, ("inst" if forward else "inst_symm")
+
+    return None, "none"
+
+
+def prove_d2_abstract_rewrite(
+    *,
+    carrier_name: str,
+    num_vars: int,
+    lhs_ast: Term,
+    rhs_ast: Term,
+    u1_names: set[str],
+    b2_names: set[str],
+    matched_instances: list[MatchedTheoryInstance],
+    budget_sec: float = 0.35,
+    max_terms_per_side: int = 160,
+    max_depth_per_side: int = 3,
+    max_term_size: int = 21,
+    client: KernelClient | None = None,
+    target_prop: Term | None = None,
+    verify_decl_name: str | None = None,
+) -> tuple[Term | None, dict[str, Any]]:
+    """D2: Goal-Directed Abstract Rewriting via bounded bidirectional equational BFS.
+
+    Lifts the concrete goal to abstract op symbols, searches bidirectionally using matched
+    abstract theory axioms and proved abstract theorems, and compiles any discovered chain
+    into a genuine zero-axiom F1 Lean 4 proof term.
+    """
+    t0 = time.perf_counter()
+    deadline = t0 + max(0.001, budget_sec)
+    T = const(carrier_name)
+
+    def _wrap(pf: Term) -> Term:
+        out = pf
+        for r in range(num_vars - 1, -1, -1):
+            out = lam(T, out, name=_VNAMES_D[r] if r < len(_VNAMES_D) else f"v{r}")
+        return out
+
+    # Build unified concrete <-> abstract op symbol table across all matched instances
+    conc_to_abs: dict[str, str] = {}
+    abs_to_conc: dict[str, str] = {}
+    abs_u1: set[str] = set()
+    abs_b2: set[str] = set()
+    for op_nm in sorted(u1_names | b2_names):
+        abs_nm = f"__ABS_OP_{len(conc_to_abs)}__"
+        conc_to_abs[op_nm] = abs_nm
+        abs_to_conc[abs_nm] = op_nm
+        if op_nm in u1_names:
+            abs_u1.add(abs_nm)
+        if op_nm in b2_names:
+            abs_b2.add(abs_nm)
+
+    # Collect deduplicated abstract rewrite rules from theory axioms + transferred abstract theorems
+    rules: list[AbstractRewriteRule] = []
+    seen_rules: set[tuple[str, str]] = set()
+    for inst in matched_instances:
+        slot_abs = [conc_to_abs.get(op_nm, op_nm) for op_nm in inst.op_names]
+        k = len(inst.theory.field_kinds)
+        for law_ast, ax_pf_name in zip(inst.theory.law_asts, inst.axiom_proofs):
+            arule = _lift_law_to_abs_rule(law_ast, k, slot_abs, ax_pf_name)
+            if arule is not None:
+                rsig = (canonical_json(arule.lhs), canonical_json(arule.rhs))
+                if rsig not in seen_rules:
+                    seen_rules.add(rsig)
+                    rules.append(arule)
+        for uxfer_name, tr_nv, tr_lhs, tr_rhs in inst.transferred_theorems:
+            al = _map_term_consts(tr_lhs, conc_to_abs)
+            ar = _map_term_consts(tr_rhs, conc_to_abs)
+            rsig = (canonical_json(al), canonical_json(ar))
+            if rsig not in seen_rules:
+                seen_rules.add(rsig)
+                rules.append(AbstractRewriteRule(rule_name=uxfer_name, num_vars=tr_nv, lhs=al, rhs=ar))
+
+    abs_lhs = _map_term_consts(lhs_ast, conc_to_abs)
+    abs_rhs = _map_term_consts(rhs_ast, conc_to_abs)
+    s_key = canonical_json(abs_lhs)
+    t_key = canonical_json(abs_rhs)
+
+    if s_key == t_key:
+        pf = _wrap(_refl_a(T, lhs_ast))
+        meta = {"steps": 0, "chain": [], "nodes_explored": 1, "elapsed_sec": time.perf_counter() - t0, "verified": True}
+        return pf, meta
+
+    if not rules:
+        return None, {"steps": -1, "chain": [], "nodes_explored": 0, "elapsed_sec": time.perf_counter() - t0, "verified": False}
+
+    def _one_step_abs(t: Term, path_prefix: tuple[tuple[Any, ...], ...] = ()) -> list[tuple[Term, AbstractRewriteStep]]:
+        out: list[tuple[Term, AbstractRewriteStep]] = []
+        for r in rules:
+            for direction, pat, rep in (("fwd", r.lhs, r.rhs), ("bwd", r.rhs, r.lhs)):
+                binds: list[Term | None] = [None] * r.num_vars
+                if _match_abs_pat(pat, t, r.num_vars, binds) and all(b is not None for b in binds):
+                    resolved = [b for b in binds if b is not None]
+                    t_new = _subst_abs_pat(rep, r.num_vars, resolved)
+                    if _term_size(t_new) <= max_term_size:
+                        out.append((t_new, AbstractRewriteStep(r.rule_name, direction, path_prefix, tuple(resolved))))
+        if t["tag"] == "app":
+            fn, arg = t["fn"], t["arg"]
+            if fn.get("tag") == "const" and fn["name"] in abs_u1:
+                for arg2, st in _one_step_abs(arg, path_prefix + (("u1", fn),)):
+                    out.append((app(fn, arg2), st))
+            elif fn.get("tag") == "app" and fn["fn"].get("tag") == "const" and fn["fn"]["name"] in abs_b2:
+                f_op, a1, a2 = fn["fn"], fn["arg"], arg
+                for a1_new, st in _one_step_abs(a1, path_prefix + (("b2_l", f_op, a2),)):
+                    out.append((apps(f_op, a1_new, a2), st))
+                for a2_new, st in _one_step_abs(a2, path_prefix + (("b2_r", f_op, a1),)):
+                    out.append((apps(f_op, a1, a2_new), st))
+        return out
+
+    # Bidirectional BFS: fwd_vis maps key -> (term, dist, parent_key, step_from_parent)
+    fwd_vis: dict[str, tuple[Term, int, str | None, AbstractRewriteStep | None]] = {s_key: (abs_lhs, 0, None, None)}
+    bwd_vis: dict[str, tuple[Term, int, str | None, AbstractRewriteStep | None]] = {t_key: (abs_rhs, 0, None, None)}
+    fwd_q: deque[str] = deque([s_key])
+    bwd_q: deque[str] = deque([t_key])
+    meet_key: str | None = None
+
+    while (fwd_q or bwd_q) and time.perf_counter() < deadline:
+        expand_fwd = bool(fwd_q) and (not bwd_q or len(fwd_vis) <= len(bwd_vis))
+        if expand_fwd:
+            cur_k = fwd_q.popleft()
+            cur_t, dist, _, _ = fwd_vis[cur_k]
+            if dist >= max_depth_per_side or len(fwd_vis) >= max_terms_per_side:
+                continue
+            for nxt_t, st in _one_step_abs(cur_t):
+                if time.perf_counter() >= deadline:
+                    break
+                nxt_k = canonical_json(nxt_t)
+                if nxt_k not in fwd_vis:
+                    fwd_vis[nxt_k] = (nxt_t, dist + 1, cur_k, st)
+                    if nxt_k in bwd_vis:
+                        meet_key = nxt_k
+                        break
+                    if len(fwd_vis) < max_terms_per_side:
+                        fwd_q.append(nxt_k)
+        else:
+            cur_k = bwd_q.popleft()
+            cur_t, dist, _, _ = bwd_vis[cur_k]
+            if dist >= max_depth_per_side or len(bwd_vis) >= max_terms_per_side:
+                continue
+            for nxt_t, st in _one_step_abs(cur_t):
+                if time.perf_counter() >= deadline:
+                    break
+                nxt_k = canonical_json(nxt_t)
+                if nxt_k not in bwd_vis:
+                    bwd_vis[nxt_k] = (nxt_t, dist + 1, cur_k, st)
+                    if nxt_k in fwd_vis:
+                        meet_key = nxt_k
+                        break
+                    if len(bwd_vis) < max_terms_per_side:
+                        bwd_q.append(nxt_k)
+        if meet_key is not None:
+            break
+
+    nodes_explored = len(fwd_vis) + len(bwd_vis)
+    if meet_key is None:
+        return None, {
+            "steps": -1,
+            "chain": [],
+            "nodes_explored": nodes_explored,
+            "elapsed_sec": time.perf_counter() - t0,
+            "verified": False,
+        }
+
+    # Reconstruct forward chain: s_key -> ... -> meet_key
+    fwd_edges: list[tuple[Term, Term, AbstractRewriteStep]] = []
+    cur = meet_key
+    while cur != s_key:
+        t_cur, _, parent, st = fwd_vis[cur]
+        assert parent is not None and st is not None
+        t_par = fwd_vis[parent][0]
+        fwd_edges.append((t_par, t_cur, st))
+        cur = parent
+    fwd_edges.reverse()
+
+    # Reconstruct backward chain: meet_key -> ... -> t_key (inverting each backward step)
+    bwd_edges: list[tuple[Term, Term, AbstractRewriteStep]] = []
+    cur = meet_key
+    while cur != t_key:
+        t_cur, _, parent, st = bwd_vis[cur]
+        assert parent is not None and st is not None
+        t_par = bwd_vis[parent][0]
+        inv_dir = "bwd" if st.direction == "fwd" else "fwd"
+        inv_st = AbstractRewriteStep(st.rule_name, inv_dir, st.path, st.subst)
+        bwd_edges.append((t_cur, t_par, inv_st))
+        cur = parent
+
+    all_edges = fwd_edges + bwd_edges
+
+    # Compile abstract rewrite chain into genuine zero-axiom F1 Lean 4 proof term
+    acc_pf: Term | None = None
+    start_conc = lhs_ast
+    for abs_u, abs_v, st in all_edges:
+        c_u = _map_term_consts(abs_u, abs_to_conc)
+        c_v = _map_term_consts(abs_v, abs_to_conc)
+        step_pf = _compile_step_to_concrete_proof(T, st, abs_to_conc, c_u, c_v)
+        if acc_pf is None:
+            acc_pf = step_pf
+        else:
+            acc_pf = _trans_a(T, start_conc, c_u, c_v, acc_pf, step_pf)
+
+    final_pf = _wrap(acc_pf if acc_pf is not None else _refl_a(T, lhs_ast))
+    verified = True
+    if client is not None and target_prop is not None:
+        dname = verify_decl_name or "MG.D2.Check"
+        res = client.check_decl(prove_decl(dname, target_prop, final_pf), commit=False)
+        verified = bool(res.get("ok") and not res.get("used_axioms"))
+        if not verified:
+            final_pf = None  # type: ignore[assignment]
+
+    return final_pf, {
+        "steps": len(all_edges),
+        "chain": [(st.rule_name, st.direction) for _, _, st in all_edges],
+        "nodes_explored": nodes_explored,
+        "elapsed_sec": time.perf_counter() - t0,
+        "verified": verified,
+    }
+
+
+def prove_d3_hybrid_induction(
+    *,
+    schema: Any,
+    ops_dict: dict[str, Any],
+    num_vars: int,
+    lhs_sym: Any,
+    rhs_sym: Any,
+    concrete_lemmas: list[Any],
+    transferred_lemmas: list[Any],
+    budget_sec: float = 1.0,
+) -> tuple[Term | None, str]:
+    """D3: Hybrid Transferred Abstract Theorems + Concrete Lemmas + Induction.
+
+    Merges real Lean-verified transferred abstract theorems into the concrete lemma pool
+    and runs Condition B (structural induction + lemma rewriting) under the same budget.
+    """
+    from engine.infinite_inductive import prove_equation_by_induction
+
+    t0 = time.perf_counter()
+    if budget_sec <= 0.0:
+        return None, "timeout"
+    seen_names = {lem.name for lem in concrete_lemmas}
+    merged = list(concrete_lemmas)
+    for tlem in transferred_lemmas:
+        if tlem.name not in seen_names:
+            seen_names.add(tlem.name)
+            merged.append(tlem)
+    pf, method = prove_equation_by_induction(
+        schema,
+        ops_dict,
+        num_vars,
+        lhs_sym,
+        rhs_sym,
+        proved_lemmas=merged,
+        allow_induction=True,
+    )
+    if (time.perf_counter() - t0) > budget_sec:
+        return None, "budget_exceeded"
+    return pf, method
+
+
+def prove_d4_unified(
+    *,
+    carrier_name: str,
+    schema: Any,
+    ops_dict: dict[str, Any],
+    num_vars: int,
+    lhs_ast: Term,
+    rhs_ast: Term,
+    lhs_sym: Any,
+    rhs_sym: Any,
+    target_prop: Term,
+    u1_names: set[str],
+    b2_names: set[str],
+    transferred_d1: list[tuple[str, int, Term, Term, str]],
+    matched_instances: list[MatchedTheoryInstance],
+    concrete_lemmas: list[Any],
+    transferred_lemmas: list[Any],
+    budget_sec: float = 1.0,
+) -> tuple[Term | None, str, dict[str, Any]]:
+    """D4: Dynamic Unified Prover under a single matched total wall-clock budget.
+
+    Schedule:
+      1. Fast D1 (<= 5% budget)
+      2. D2 goal-directed bidirectional abstract rewrite (<= 35% budget)
+      3. D3 concrete + transferred induction/lemma rewriting (remaining budget)
+    """
+    t0 = time.perf_counter()
+    deadline = t0 + max(0.001, budget_sec)
+
+    # Phase 1: D1 (<= 5% budget)
+    d1_budget = max(0.002, 0.05 * budget_sec)
+    pf1, mkind = prove_d1_direct_transfer(
+        carrier_name=carrier_name,
+        num_vars=num_vars,
+        lhs_ast=lhs_ast,
+        rhs_ast=rhs_ast,
+        target_prop=target_prop,
+        transferred=transferred_d1,
+        budget_sec=min(d1_budget, max(0.0, deadline - time.perf_counter())),
+    )
+    if pf1 is not None and time.perf_counter() <= deadline:
+        return pf1, "D1", {"match_kind": mkind, "elapsed_sec": time.perf_counter() - t0}
+
+    # Phase 2: D2 (<= 35% budget)
+    rem_for_d2 = min(0.35 * budget_sec, max(0.0, deadline - time.perf_counter()))
+    if rem_for_d2 > 0.001 and matched_instances:
+        pf2, d2_meta = prove_d2_abstract_rewrite(
+            carrier_name=carrier_name,
+            num_vars=num_vars,
+            lhs_ast=lhs_ast,
+            rhs_ast=rhs_ast,
+            u1_names=u1_names,
+            b2_names=b2_names,
+            matched_instances=matched_instances,
+            budget_sec=rem_for_d2,
+        )
+        if pf2 is not None and time.perf_counter() <= deadline:
+            d2_meta["elapsed_sec"] = time.perf_counter() - t0
+            return pf2, "D2", d2_meta
+
+    # Phase 3: D3 (remaining budget)
+    rem_for_d3 = max(0.0, deadline - time.perf_counter())
+    if rem_for_d3 > 0.001:
+        pf3, method = prove_d3_hybrid_induction(
+            schema=schema,
+            ops_dict=ops_dict,
+            num_vars=num_vars,
+            lhs_sym=lhs_sym,
+            rhs_sym=rhs_sym,
+            concrete_lemmas=concrete_lemmas,
+            transferred_lemmas=transferred_lemmas,
+            budget_sec=rem_for_d3,
+        )
+        if pf3 is not None and time.perf_counter() <= deadline:
+            return pf3, "D3", {"method": method, "elapsed_sec": time.perf_counter() - t0}
+
+    return None, "none", {"elapsed_sec": time.perf_counter() - t0}

@@ -871,6 +871,9 @@ def discover_prop_relations(
 #   ("forall", "z", lhs_sym, rhs_sym)    -> forall z : T, Eq T lhs rhs
 #   ("not", sub_formula)                 -> MG.F1.Not sub
 #   ("and", left_formula, right_formula) -> MG.F1.And left right
+#   Depth-2 relational combinators (grammar_depth >= 2):
+#   ("exists_and", var, f1, f2)          -> MG.F1.Exists T (fun var => MG.F1.And f1 f2)
+#   ("forall_imp", var, f1, f2)          -> forall var : T, f1 -> f2
 PropFormula = tuple[Any, ...]
 
 
@@ -917,6 +920,8 @@ def prop_formula_free_vars(formula: PropFormula) -> set[str]:
         return prop_formula_free_vars(formula[1])
     if head == "and":
         return prop_formula_free_vars(formula[1]) | prop_formula_free_vars(formula[2])
+    if head in ("exists_and", "forall_imp"):
+        return (prop_formula_free_vars(formula[2]) | prop_formula_free_vars(formula[3])) - {formula[1]}
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
@@ -930,6 +935,8 @@ def prop_formula_ops(formula: PropFormula) -> set[str]:
         return prop_formula_ops(formula[1])
     if head == "and":
         return prop_formula_ops(formula[1]) | prop_formula_ops(formula[2])
+    if head in ("exists_and", "forall_imp"):
+        return prop_formula_ops(formula[2]) | prop_formula_ops(formula[3])
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
@@ -943,12 +950,13 @@ def prop_formula_size(formula: PropFormula) -> int:
         return 1 + prop_formula_size(formula[1])
     if head == "and":
         return 1 + prop_formula_size(formula[1]) + prop_formula_size(formula[2])
+    if head in ("exists_and", "forall_imp"):
+        return 2 + prop_formula_size(formula[2]) + prop_formula_size(formula[3])
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
-def prop_formula_subst_xy(formula: PropFormula, x_sym: SymTerm, y_sym: SymTerm) -> PropFormula:
-    """Substitute free variables ``x`` and ``y`` in ``formula``."""
-    env = {"x": x_sym, "y": y_sym}
+def _prop_formula_subst(formula: PropFormula, env: dict[str, SymTerm]) -> PropFormula:
+    """Substitute free variables according to ``env``, respecting bound quantifiers."""
     head = formula[0]
     if head == "eq":
         return ("eq", _sym_subst(formula[1], env), _sym_subst(formula[2], env))
@@ -957,10 +965,19 @@ def prop_formula_subst_xy(formula: PropFormula, x_sym: SymTerm, y_sym: SymTerm) 
         env_inner = {k: v for k, v in env.items() if k != var}
         return (head, var, _sym_subst(formula[2], env_inner), _sym_subst(formula[3], env_inner))
     if head == "not":
-        return ("not", prop_formula_subst_xy(formula[1], x_sym, y_sym))
+        return ("not", _prop_formula_subst(formula[1], env))
     if head == "and":
-        return ("and", prop_formula_subst_xy(formula[1], x_sym, y_sym), prop_formula_subst_xy(formula[2], x_sym, y_sym))
+        return ("and", _prop_formula_subst(formula[1], env), _prop_formula_subst(formula[2], env))
+    if head in ("exists_and", "forall_imp"):
+        var = formula[1]
+        env_inner = {k: v for k, v in env.items() if k != var}
+        return (head, var, _prop_formula_subst(formula[2], env_inner), _prop_formula_subst(formula[3], env_inner))
     raise ValueError(f"Unknown PropFormula head: {head}")
+
+
+def prop_formula_subst_xy(formula: PropFormula, x_sym: SymTerm, y_sym: SymTerm) -> PropFormula:
+    """Substitute free variables ``x`` and ``y`` in ``formula``."""
+    return _prop_formula_subst(formula, {"x": x_sym, "y": y_sym})
 
 
 def prop_formula_swap_xy(formula: PropFormula) -> PropFormula:
@@ -980,6 +997,16 @@ def _prop_body_to_str(formula: PropFormula, schema: InfiniteSchema) -> str:
         return f"Not ({_prop_body_to_str(formula[1], schema)})"
     if head == "and":
         return f"And ({_prop_body_to_str(formula[1], schema)}) ({_prop_body_to_str(formula[2], schema)})"
+    if head == "exists_and":
+        return (
+            f"Exists {schema.name} (fun {formula[1]} => "
+            f"And ({_prop_body_to_str(formula[2], schema)}) ({_prop_body_to_str(formula[3], schema)}))"
+        )
+    if head == "forall_imp":
+        return (
+            f"forall {formula[1]} : {schema.name}, "
+            f"({_prop_body_to_str(formula[2], schema)}) -> ({_prop_body_to_str(formula[3], schema)})"
+        )
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
@@ -1024,6 +1051,32 @@ def prop_formula_to_ast(
             prop_formula_to_ast(formula[1], schema, var_to_bvar),
             prop_formula_to_ast(formula[2], schema, var_to_bvar),
         )
+    if head == "exists_and":
+        var = formula[1]
+        inner_map = {k: v + 1 for k, v in var_to_bvar.items()}
+        inner_map[var] = 0
+        pred = lam(
+            T,
+            apps(
+                const(AND_NAME),
+                prop_formula_to_ast(formula[2], schema, inner_map),
+                prop_formula_to_ast(formula[3], schema, inner_map),
+            ),
+            name=var,
+        )
+        return apps(const(EXISTS_NAME, [1]), T, pred)
+    if head == "forall_imp":
+        var = formula[1]
+        inner_map = {k: v + 1 for k, v in var_to_bvar.items()}
+        inner_map[var] = 0
+        return forall_(
+            T,
+            arrow(
+                prop_formula_to_ast(formula[2], schema, inner_map),
+                prop_formula_to_ast(formula[3], schema, inner_map),
+            ),
+            name=var,
+        )
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
@@ -1034,34 +1087,56 @@ def eval_prop_formula(
     ops_map: dict[str, RecursiveOp],
     samples: list[SymTerm],
     witness_pool: list[SymTerm],
+    *,
+    env: dict[str, SymTerm] | None = None,
 ) -> bool:
     """Evaluate ``formula(x, y)`` empirically on finite samples / witness pool."""
+    cur_env = {"x": x, "y": y} if env is None else env
     head = formula[0]
     if head == "eq":
-        env = {"x": x, "y": y}
-        return _sym_reduce(_sym_subst(formula[1], env), ops_map) == _sym_reduce(_sym_subst(formula[2], env), ops_map)
+        return _sym_reduce(_sym_subst(formula[1], cur_env), ops_map) == _sym_reduce(
+            _sym_subst(formula[2], cur_env), ops_map
+        )
     if head == "exists":
         var = formula[1]
         lhs, rhs = formula[2], formula[3]
         for z in witness_pool:
-            env = {"x": x, "y": y, var: z}
-            if _sym_reduce(_sym_subst(lhs, env), ops_map) == _sym_reduce(_sym_subst(rhs, env), ops_map):
+            env_z = {**cur_env, var: z}
+            if _sym_reduce(_sym_subst(lhs, env_z), ops_map) == _sym_reduce(_sym_subst(rhs, env_z), ops_map):
                 return True
         return False
     if head == "forall":
         var = formula[1]
         lhs, rhs = formula[2], formula[3]
         for z in samples:
-            env = {"x": x, "y": y, var: z}
-            if _sym_reduce(_sym_subst(lhs, env), ops_map) != _sym_reduce(_sym_subst(rhs, env), ops_map):
+            env_z = {**cur_env, var: z}
+            if _sym_reduce(_sym_subst(lhs, env_z), ops_map) != _sym_reduce(_sym_subst(rhs, env_z), ops_map):
                 return False
         return True
     if head == "not":
-        return not eval_prop_formula(formula[1], x, y, ops_map, samples, witness_pool)
+        return not eval_prop_formula(formula[1], x, y, ops_map, samples, witness_pool, env=cur_env)
     if head == "and":
-        return eval_prop_formula(formula[1], x, y, ops_map, samples, witness_pool) and eval_prop_formula(
-            formula[2], x, y, ops_map, samples, witness_pool
+        return eval_prop_formula(formula[1], x, y, ops_map, samples, witness_pool, env=cur_env) and eval_prop_formula(
+            formula[2], x, y, ops_map, samples, witness_pool, env=cur_env
         )
+    if head == "exists_and":
+        var, f1, f2 = formula[1], formula[2], formula[3]
+        for w in witness_pool:
+            env_w = {**cur_env, var: w}
+            if eval_prop_formula(f1, x, y, ops_map, samples, witness_pool, env=env_w) and eval_prop_formula(
+                f2, x, y, ops_map, samples, witness_pool, env=env_w
+            ):
+                return True
+        return False
+    if head == "forall_imp":
+        var, f1, f2 = formula[1], formula[2], formula[3]
+        for w in samples:
+            env_w = {**cur_env, var: w}
+            if eval_prop_formula(f1, x, y, ops_map, samples, witness_pool, env=env_w) and not eval_prop_formula(
+                f2, x, y, ops_map, samples, witness_pool, env=env_w
+            ):
+                return False
+        return True
     raise ValueError(f"Unknown PropFormula head: {head}")
 
 
@@ -1117,6 +1192,8 @@ def enumerate_general_prop_relations(
     include_not: bool = True,
     include_and: bool = True,
     max_bool_base: int = 12,
+    grammar_depth: int = 1,
+    max_depth2_base: int = 6,
     samples: list[SymTerm] | None = None,
     witness_pool: list[SymTerm] | None = None,
 ) -> tuple[list[tuple[PropFormula, dict[str, Any]]], dict[str, Any]]:
@@ -1128,6 +1205,10 @@ def enumerate_general_prop_relations(
       - Existential ``Exists T (fun z => Eq T t1 t2)`` over ``{x, y, z}`` up to ``max_term_size``
       - Universal ``forall z : T, Eq T t1 t2`` over ``{x, y, z}`` up to ``max_term_size``
       - Depth-1 boolean ``Not P`` and ``And P Q`` over surviving base relations
+      - When ``grammar_depth >= 2``: depth-2 relational combinators:
+        * Relational composition ``Exists w, P(x, w) /\\ Q(w, y)`` (including transitive square ``P ∘ P``)
+        * Existential-conjunction joinability/meetability ``Exists w, P(x, w) /\\ P(y, w)`` and ``Exists w, P(w, x) /\\ P(w, y)``
+        * Universal-implication specialization ``forall w, P(x, w) -> P(y, w)`` and ``forall w, P(w, x) -> P(w, y)``
     Deduplicates observationally identical relations on ``S x S`` and discards trivial
     relations (always True, always False, or identical to ``Eq T x y``).
     """
@@ -1267,16 +1348,68 @@ def enumerate_general_prop_relations(
             for j in range(i + 1, len(bool_pool)):
                 _eval_and_register(("and", bool_pool[i], bool_pool[j]), is_base=False)
 
+    # 4. Controlled Depth-2 relational combinators (when grammar_depth >= 2)
+    d2_enumerated = 0
+    d2_survivors = 0
+    if grammar_depth >= 2:
+        d2_pool = base_survivors[:max_depth2_base]
+        d2_comp_pool = d2_pool[: min(len(d2_pool), 5)]
+        vw: SymTerm = ("var", "w")
+        vx: SymTerm = ("var", "x")
+        vy: SymTerm = ("var", "y")
+
+        def _push_d2(f: PropFormula) -> None:
+            nonlocal d2_enumerated, d2_survivors
+            if f in seen_formula_keys:
+                return
+            seen_formula_keys.add(f)
+            d2_enumerated += 1
+            if _eval_and_register(f, is_base=False):
+                d2_survivors += 1
+
+        # 4a. Transitive squares P ∘ P: Exists w, P(x, w) /\ P(w, y)
+        for p in d2_pool:
+            p_xw = prop_formula_subst_xy(p, vx, vw)
+            p_wy = prop_formula_subst_xy(p, vw, vy)
+            _push_d2(("exists_and", "w", p_xw, p_wy))
+
+        # 4b. Relational composition P ∘ Q (P != Q): Exists w, P(x, w) /\ Q(w, y)
+        for i, p in enumerate(d2_comp_pool):
+            p_xw = prop_formula_subst_xy(p, vx, vw)
+            for j, q in enumerate(d2_comp_pool):
+                if i == j:
+                    continue
+                q_wy = prop_formula_subst_xy(q, vw, vy)
+                _push_d2(("exists_and", "w", p_xw, q_wy))
+
+        # 4c. Existential-conjunction joinability / meetability:
+        #     Exists w, P(x, w) /\ P(y, w)  and  Exists w, P(w, x) /\ P(w, y)
+        for p in d2_pool:
+            _push_d2(("exists_and", "w", prop_formula_subst_xy(p, vx, vw), prop_formula_subst_xy(p, vy, vw)))
+            _push_d2(("exists_and", "w", prop_formula_subst_xy(p, vw, vx), prop_formula_subst_xy(p, vw, vy)))
+
+        # 4d. Universal-implication specialization preorders:
+        #     forall w, P(x, w) -> P(y, w)  and  forall w, P(w, x) -> P(w, y)
+        for p in d2_pool:
+            _push_d2(("forall_imp", "w", prop_formula_subst_xy(p, vx, vw), prop_formula_subst_xy(p, vy, vw)))
+            _push_d2(("forall_imp", "w", prop_formula_subst_xy(p, vw, vx), prop_formula_subst_xy(p, vw, vy)))
+
     head_counts: dict[str, int] = {"eq": 0, "exists": 0, "forall": 0, "not": 0, "and": 0}
+    if grammar_depth >= 2:
+        head_counts["exists_and"] = 0
+        head_counts["forall_imp"] = 0
     for f, _ in survivors:
         head_counts[f[0]] = head_counts.get(f[0], 0) + 1
 
     enum_stats = {
+        "grammar_depth": grammar_depth,
         "total_candidates_enumerated": total_enumerated,
         "trivial_discarded": trivial_discarded,
         "observational_duplicates_discarded": obs_dups_discarded,
         "non_trivial_survivors": len(survivors),
         "survivors_by_head": head_counts,
+        "depth2_candidates_enumerated": d2_enumerated,
+        "depth2_survivors": d2_survivors,
     }
     return survivors, enum_stats
 
@@ -1425,6 +1558,82 @@ def _prove_ground_formula(
         l_ty = prop_formula_to_ast(prop_formula_subst_xy(formula[1], a_sym, b_sym), schema, {})
         r_ty = prop_formula_to_ast(prop_formula_subst_xy(formula[2], a_sym, b_sym), schema, {})
         return apps(const(AND_INTRO_NAME), l_ty, r_ty, pf_l, pf_r)
+
+    if head == "exists_and":
+        var, f1, f2 = sub_f[1], sub_f[2], sub_f[3]
+        for w in witness_pool:
+            f1_w = _prop_formula_subst(f1, {var: w})
+            f2_w = _prop_formula_subst(f2, {var: w})
+            pf1 = _prove_ground_formula(schema, ops_map, proved_eqs, f1_w, a_sym, b_sym, samples, witness_pool)
+            if pf1 is None:
+                continue
+            pf2 = _prove_ground_formula(schema, ops_map, proved_eqs, f2_w, a_sym, b_sym, samples, witness_pool)
+            if pf2 is None:
+                continue
+            pred = lam(
+                T,
+                apps(
+                    const(AND_NAME),
+                    prop_formula_to_ast(f1, schema, {var: 0}),
+                    prop_formula_to_ast(f2, schema, {var: 0}),
+                ),
+                name=var,
+            )
+            f1_w_ty = prop_formula_to_ast(f1_w, schema, {})
+            f2_w_ty = prop_formula_to_ast(f2_w, schema, {})
+            and_pf = apps(const(AND_INTRO_NAME), f1_w_ty, f2_w_ty, pf1, pf2)
+            return apps(const(EXISTS_INTRO_NAME, [1]), T, pred, _sym_to_ast(w, schema, {}), and_pf)
+        return None
+
+    if head == "forall_imp":
+        var, f1, f2 = sub_f[1], sub_f[2], sub_f[3]
+        f1_ty = prop_formula_to_ast(f1, schema, {var: 0})
+        if f1 == f2:
+            return lam(T, lam(f1_ty, bvar(0), name="h"), name=var)
+        # Check if f2 holds universally for all var (e.g., eq provable by induction, or exists with witness var/c_k)
+        if f2[0] == "eq":
+            lhs_v0 = _sym_subst(f2[1], {var: ("var", "v0")})
+            rhs_v0 = _sym_subst(f2[2], {var: ("var", "v0")})
+            if all(
+                _sym_reduce(_sym_subst(lhs_v0, {"v0": s}), ops_map)
+                == _sym_reduce(_sym_subst(rhs_v0, {"v0": s}), ops_map)
+                for s in samples
+            ):
+                pf_f2, _ = prove_equation_by_induction(schema, ops_map, 1, lhs_v0, rhs_v0, proved_eqs, allow_induction=True)
+                if pf_f2 is not None:
+                    return lam(T, lam(f1_ty, app(pf_f2, bvar(1)), name="_"), name=var)
+        if f2[0] == "exists":
+            v2, l2, r2 = f2[1], f2[2], f2[3]
+            cand_w: list[SymTerm] = [("var", var)] + [
+                ("ctor", ci, ()) for ci, ar in enumerate(schema.arity_sig) if ar == 0
+            ]
+            for w in cand_w:
+                lw = _sym_subst(l2, {v2: w})
+                rw = _sym_subst(r2, {v2: w})
+                lw_v0 = _sym_subst(lw, {var: ("var", "v0")})
+                rw_v0 = _sym_subst(rw, {var: ("var", "v0")})
+                if not all(
+                    _sym_reduce(_sym_subst(lw_v0, {"v0": s}), ops_map)
+                    == _sym_reduce(_sym_subst(rw_v0, {"v0": s}), ops_map)
+                    for s in samples
+                ):
+                    continue
+                pf_eq, _ = prove_equation_by_induction(schema, ops_map, 1, lw_v0, rw_v0, proved_eqs, allow_induction=True)
+                if pf_eq is not None:
+                    # Inside lam(T, lam(f1_ty, ..., "_"), var): var is bvar(1)
+                    pred2 = lam(
+                        T,
+                        _eq(
+                            T,
+                            _sym_to_ast(l2, schema, {var: 2, v2: 0}),
+                            _sym_to_ast(r2, schema, {var: 2, v2: 0}),
+                        ),
+                        name=v2,
+                    )
+                    w_ast = _sym_to_ast(w, schema, {var: 1})
+                    ex_pf = apps(const(EXISTS_INTRO_NAME, [1]), T, pred2, w_ast, app(pf_eq, bvar(1)))
+                    return lam(T, lam(f1_ty, ex_pf, name="_"), name=var)
+        return None
 
     return None
 
@@ -1579,6 +1788,68 @@ def _prove_not_ground_formula(
         if not_r is not None:
             br = lam(l_ty, lam(r_ty, app(not_r, bvar(0)), name="hr"), name="hl")
             return lam(and_ty, apps(const(AND_REC_NAME), l_ty, r_ty, motive_and, br, bvar(0)), name="h")
+        return None
+
+    if head == "forall_imp":
+        var, f1, f2 = sub_f[1], sub_f[2], sub_f[3]
+        forall_ty = prop_formula_to_ast(sub_f, schema, {})
+        for w0 in samples:
+            f1_w = _prop_formula_subst(f1, {var: w0})
+            f2_w = _prop_formula_subst(f2, {var: w0})
+            pf_f1 = _prove_ground_formula(schema, ops_map, proved_eqs, f1_w, b_sym, a_sym, samples, witness_pool)
+            if pf_f1 is None:
+                continue
+            pf_not_f2 = _prove_not_ground_formula(schema, ops_map, proved_eqs, f2_w, b_sym, a_sym, samples, witness_pool)
+            if pf_not_f2 is None:
+                continue
+            w0_ast = _sym_to_ast(w0, schema, {})
+            return lam(forall_ty, app(pf_not_f2, apps(bvar(0), w0_ast, pf_f1)), name="h")
+        return None
+
+    if head == "exists_and":
+        var, f1, f2 = sub_f[1], sub_f[2], sub_f[3]
+        f1_ast = prop_formula_to_ast(f1, schema, {var: 0})
+        f2_ast = prop_formula_to_ast(f2, schema, {var: 0})
+        pred = lam(T, apps(const(AND_NAME), f1_ast, f2_ast), name=var)
+        ex_ty = apps(const(EXISTS_NAME, [1]), T, pred)
+        motive_ex = lam(ex_ty, const(FALSE_NAME), name="_")
+
+        # Try refuting Exists var, f1 (or Exists var, f2) when it is an atomic eq
+        for idx_side, sub_eq in ((0, f1), (1, f2)):
+            if sub_eq[0] != "eq":
+                continue
+            not_ex = _prove_not_ground_formula(
+                schema,
+                ops_map,
+                proved_eqs,
+                ("exists", var, sub_eq[1], sub_eq[2]),
+                b_sym,
+                a_sym,
+                samples,
+                witness_pool,
+            )
+            if not_ex is None:
+                continue
+            # Inside branch_ex (w=1, hw=0): eliminate And (f1_w, f2_w)
+            f1_w = prop_formula_to_ast(f1, schema, {var: 1})
+            f2_w = prop_formula_to_ast(f2, schema, {var: 1})
+            motive_and = lam(apps(const(AND_NAME), f1_w, f2_w), const(FALSE_NAME), name="_")
+            # Inside branch_and (h1=1, h2=0; w=3, hw=2):
+            sub_pred = lam(
+                T,
+                _eq(
+                    T,
+                    _sym_to_ast(sub_eq[1], schema, {var: 0}),
+                    _sym_to_ast(sub_eq[2], schema, {var: 0}),
+                ),
+                name=var,
+            )
+            picked = bvar(1) if idx_side == 0 else bvar(0)
+            ex_intro = apps(const(EXISTS_INTRO_NAME, [1]), T, sub_pred, bvar(3), picked)
+            br_and = lam(f1_w, lam(shift_bvars(f2_w, 1, 0), app(not_ex, ex_intro), name="h2"), name="h1")
+            elim_and = apps(const(AND_REC_NAME), f1_w, f2_w, motive_and, br_and, bvar(0))
+            br_ex = lam(T, lam(apps(const(AND_NAME), f1_ast, f2_ast), elim_and, name="hw"), name=var)
+            return lam(ex_ty, apps(const(EXISTS_REC_NAME, [1]), T, pred, motive_ex, br_ex, bvar(0)), name="h")
         return None
 
     return None
@@ -1744,6 +2015,39 @@ def _build_general_refl_proof(
         r_ty = prop_formula_to_ast(prop_formula_subst_xy(formula[2], ("var", "x"), ("var", "x")), schema, {"x": 0})
         val = lam(T, apps(const(AND_INTRO_NAME), l_ty, r_ty, app(pf_l, bvar(0)), app(pf_r, bvar(0))), name="x")
         return (val, deps_l + deps_r)
+
+    if head == "forall_imp":
+        var, f1, f2 = f_xx[1], f_xx[2], f_xx[3]
+        if f1 == f2:
+            f1_ast = prop_formula_to_ast(f1, schema, {"x": 1, var: 0})
+            return (lam(T, lam(T, lam(f1_ast, bvar(0), name="h"), name=var), name="x"), [])
+        return None
+
+    if head == "exists_and":
+        var, f1, f2 = f_xx[1], f_xx[2], f_xx[3]
+        # Try witness var := x
+        f1_x = _prop_formula_subst(f1, {var: ("var", "x")})
+        f2_x = _prop_formula_subst(f2, {var: ("var", "x")})
+        r1 = _build_general_refl_proof(client, db, schema, ops_map, proved_eqs, f1_x, samples)
+        r2 = _build_general_refl_proof(client, db, schema, ops_map, proved_eqs, f2_x, samples)
+        if r1 is not None and r2 is not None:
+            pf1, deps1 = r1
+            pf2, deps2 = r2
+            pred = lam(
+                T,
+                apps(
+                    const(AND_NAME),
+                    prop_formula_to_ast(f1, schema, {"x": 1, var: 0}),
+                    prop_formula_to_ast(f2, schema, {"x": 1, var: 0}),
+                ),
+                name=var,
+            )
+            f1_x_ty = prop_formula_to_ast(f1_x, schema, {"x": 0})
+            f2_x_ty = prop_formula_to_ast(f2_x, schema, {"x": 0})
+            and_pf = apps(const(AND_INTRO_NAME), f1_x_ty, f2_x_ty, app(pf1, bvar(0)), app(pf2, bvar(0)))
+            val = lam(T, apps(const(EXISTS_INTRO_NAME, [1]), T, pred, bvar(0), and_pf), name="x")
+            return (val, deps1 + deps2)
+        return None
 
     return None
 
@@ -1937,6 +2241,78 @@ def _build_general_symm_proof(
             )
             elim = apps(const(AND_REC_NAME), p_xy, q_xy, motive, br, bvar(0))
             return lam(T, lam(T, lam(f_xy_ast, elim, name="h"), name="y"), name="x")
+        return None
+
+    if head == "exists_and":
+        var, f1, f2 = formula[1], formula[2], formula[3]
+        f1_yx = prop_formula_swap_xy(f1)
+        f2_yx = prop_formula_swap_xy(f2)
+        # Inside x=2, y=1, h=0:
+        f1_xy = prop_formula_to_ast(f1, schema, {"x": 3, "y": 2, var: 0})
+        f2_xy = prop_formula_to_ast(f2, schema, {"x": 3, "y": 2, var: 0})
+        pred_xy = lam(T, apps(const(AND_NAME), f1_xy, f2_xy), name=var)
+        goal_yx = prop_formula_to_ast(prop_formula_swap_xy(formula), schema, {"x": 3, "y": 2})
+        motive_ex = lam(apps(const(EXISTS_NAME, [1]), T, pred_xy), goal_yx, name="_")
+        # Inside branch_ex (w=1, hw=0; x=4, y=3, h=2):
+        f1_b = prop_formula_to_ast(f1, schema, {"x": 4, "y": 3, var: 1})
+        f2_b = prop_formula_to_ast(f2, schema, {"x": 4, "y": 3, var: 1})
+        goal_yx_and = prop_formula_to_ast(prop_formula_swap_xy(formula), schema, {"x": 5, "y": 4})
+        motive_and = lam(apps(const(AND_NAME), f1_b, f2_b), goal_yx_and, name="_")
+
+        # Case A: f1(y, x) == f2(x, y) and f2(y, x) == f1(x, y) (e.g. Exists w, P(x, w) /\ P(y, w))
+        if f1_yx == f2 and f2_yx == f1:
+            # Inside branch_and (h1=1, h2=0; w=3, hw=2; x=6, y=5, h=4):
+            pred_yx_b = lam(
+                T,
+                apps(
+                    const(AND_NAME),
+                    prop_formula_to_ast(f1_yx, schema, {"x": 7, "y": 6, var: 0}),
+                    prop_formula_to_ast(f2_yx, schema, {"x": 7, "y": 6, var: 0}),
+                ),
+                name=var,
+            )
+            f1_yx_w = prop_formula_to_ast(f1_yx, schema, {"x": 6, "y": 5, var: 3})
+            f2_yx_w = prop_formula_to_ast(f2_yx, schema, {"x": 6, "y": 5, var: 3})
+            and_swapped = apps(const(AND_INTRO_NAME), f1_yx_w, f2_yx_w, bvar(0), bvar(1))
+            wit = apps(const(EXISTS_INTRO_NAME, [1]), T, pred_yx_b, bvar(3), and_swapped)
+            br_and = lam(f1_b, lam(shift_bvars(f2_b, 1, 0), wit, name="h2"), name="h1")
+            elim_and = apps(const(AND_REC_NAME), f1_b, f2_b, motive_and, br_and, bvar(0))
+            br_ex = lam(T, lam(apps(const(AND_NAME), f1_xy, f2_xy), elim_and, name="hw"), name=var)
+            elim_ex = apps(const(EXISTS_REC_NAME, [1]), T, pred_xy, motive_ex, br_ex, bvar(0))
+            return lam(T, lam(T, lam(f_xy_ast, elim_ex, name="h"), name="y"), name="x")
+
+        # Case B: Transitive square P ∘ P where P is symmetric
+        if "y" not in prop_formula_free_vars(f1) and "x" not in prop_formula_free_vars(f2):
+            p_f = _prop_formula_subst(f1, {var: ("var", "y")})
+            q_f = _prop_formula_subst(f2, {var: ("var", "x")})
+            if p_f == q_f:
+                symm_p = _build_general_symm_proof(schema, ops_map, proved_eqs, p_f)
+                if symm_p is not None:
+                    pred_yx_b = lam(
+                        T,
+                        apps(
+                            const(AND_NAME),
+                            prop_formula_to_ast(f1_yx, schema, {"x": 7, "y": 6, var: 0}),
+                            prop_formula_to_ast(f2_yx, schema, {"x": 7, "y": 6, var: 0}),
+                        ),
+                        name=var,
+                    )
+                    f1_yx_w = prop_formula_to_ast(f1_yx, schema, {"x": 6, "y": 5, var: 3})
+                    f2_yx_w = prop_formula_to_ast(f2_yx, schema, {"x": 6, "y": 5, var: 3})
+                    pf_yw = apps(symm_p, bvar(3), bvar(5), bvar(0))
+                    pf_wx = apps(symm_p, bvar(6), bvar(3), bvar(1))
+                    and_swapped = apps(const(AND_INTRO_NAME), f1_yx_w, f2_yx_w, pf_yw, pf_wx)
+                    wit = apps(const(EXISTS_INTRO_NAME, [1]), T, pred_yx_b, bvar(3), and_swapped)
+                    br_and = lam(f1_b, lam(shift_bvars(f2_b, 1, 0), wit, name="h2"), name="h1")
+                    elim_and = apps(const(AND_REC_NAME), f1_b, f2_b, motive_and, br_and, bvar(0))
+                    br_ex = lam(T, lam(apps(const(AND_NAME), f1_xy, f2_xy), elim_and, name="hw"), name=var)
+                    elim_ex = apps(const(EXISTS_REC_NAME, [1]), T, pred_xy, motive_ex, br_ex, bvar(0))
+                    return lam(T, lam(T, lam(f_xy_ast, elim_ex, name="h"), name="y"), name="x")
+        return None
+
+    if head == "forall_imp":
+        if prop_formula_swap_xy(formula) == formula:
+            return lam(T, lam(T, lam(f_xy_ast, bvar(0), name="h"), name="y"), name="x")
         return None
 
     return None
@@ -2192,23 +2568,269 @@ def _build_general_trans_proof(
         val = lam(T, lam(T, lam(T, lam(f_xy_ty, lam(f_yz_ty, elim1, name="h2"), name="h1"), name="z"), name="y"), name="x")
         return (val, deps_l + deps_r)
 
+    if head == "forall_imp":
+        var, f1, f2 = formula[1], formula[2], formula[3]
+        # Specialization preorder: ∀ w, P(x, w) -> P(y, w)  (or ∀ w, P(w, x) -> P(w, y))
+        if "y" not in prop_formula_free_vars(f1) and f2 == _prop_formula_subst(f1, {"x": ("var", "y")}):
+            # Inside x=4, y=3, z=2, h1=1, h2=0; under w=0 -> x=5; under hx=0 -> w=1, h2=2, h1=3
+            f1_x_ty = prop_formula_to_ast(f1, schema, {"x": 5, var: 0})
+            body = apps(bvar(2), bvar(1), apps(bvar(3), bvar(1), bvar(0)))
+            inner = lam(T, lam(f1_x_ty, body, name="hx"), name=var)
+            val = lam(T, lam(T, lam(T, lam(f_xy_ty, lam(f_yz_ty, inner, name="h2"), name="h1"), name="z"), name="y"), name="x")
+            return (val, [])
+        return None
+
     return None
 
 
-def _build_unary_ctor_projector(schema: InfiniteSchema, unary_ctor_idx: int, fallback_ctor_idx: int) -> Term:
-    """Build ``proj : T -> T`` via ``T.rec.{1}`` extracting the argument of unary ctor ``c_{unary_ctor_idx}``."""
+def _find_subterm_path(term: SymTerm, target: SymTerm) -> list[tuple[int, int, int]] | None:
+    """Find a constructor-only path ``[(ctor_idx, arity, child_idx), ...]`` from ``term`` to ``target``."""
+    if term == target:
+        return []
+    if term[0] == "ctor":
+        c_idx = term[1]
+        args = term[2]
+        ar = len(args)
+        for r, child in enumerate(args):
+            sub = _find_subterm_path(child, target)
+            if sub is not None:
+                return [(c_idx, ar, r)] + sub
+    return None
+
+
+def _build_path_projector(
+    schema: InfiniteSchema,
+    path: list[tuple[int, int, int]],
+    fallback_ctor_idx: int,
+) -> Term:
+    """Build ``proj : T -> T`` via ``T.rec.{1}`` extracting the subterm along ``path``.
+
+    Works generically for ANY constructor of ANY arity ``ar >= 1`` and ANY nesting depth.
+    """
     T = const(schema.name)
+    if not path:
+        return lam(T, bvar(0), name="u")
+
+    step_ctor, _step_ar, child_r = path[0]
+    rest_proj = _build_path_projector(schema, path[1:], fallback_ctor_idx)
     motive = lam(T, T, name="_")
     fallback = const(schema.ctor_names[fallback_ctor_idx])
     branches: list[Term] = []
     for c_idx, ar in enumerate(schema.arity_sig):
-        body: Term = bvar(1) if (c_idx == unary_ctor_idx and ar == 1) else fallback
+        if c_idx == step_ctor and 0 <= child_r < ar:
+            # Inside ar T-lams (x0..x_{ar-1}) followed by ar T-lams (ih0..ih_{ar-1}):
+            # x_{child_r} is at bvar(2*ar - 1 - child_r)
+            child_var = bvar(2 * ar - 1 - child_r)
+            body: Term = child_var if not path[1:] else app(rest_proj, child_var)
+        else:
+            body = fallback
         for _ in range(ar):
             body = lam(T, body, name="ih")
         for _ in range(ar):
             body = lam(T, body, name="x")
         branches.append(body)
     return lam(T, apps(const(schema.rec_name, [1]), motive, *branches, bvar(0)), name="u")
+
+
+def _find_or_prove_comm(
+    client: KernelClient,
+    db: KnowledgeDB,
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    ops_map: dict[str, RecursiveOp],
+    proved_eqs: list[ProvedEquation],
+) -> str | None:
+    """Find or prove commutativity ``∀ a b : T, f a b = f b a``."""
+    v0, v1 = ("var", "v0"), ("var", "v1")
+    lhs_sym: SymTerm = ("op", op.name, (v0, v1))
+    rhs_sym: SymTerm = ("op", op.name, (v1, v0))
+    for eq in proved_eqs:
+        if eq.num_vars == 2 and (
+            (eq.lhs_sym == lhs_sym and eq.rhs_sym == rhs_sym)
+            or (eq.lhs_sym == rhs_sym and eq.rhs_sym == lhs_sym)
+        ):
+            return eq.name
+
+    samples = enumerate_closed_samples(schema, max_depth=2, max_samples=4)
+    for a in samples:
+        for b in samples:
+            if _sym_reduce(("op", op.name, (a, b)), ops_map) != _sym_reduce(("op", op.name, (b, a)), ops_map):
+                return None
+
+    pf, method = prove_equation_by_induction(schema, ops_map, 2, lhs_sym, rhs_sym, proved_eqs, allow_induction=True)
+    if pf is None:
+        return None
+    goal_ast = _build_eq_goal_ast(schema, 2, lhs_sym, rhs_sym)
+    tid = _next_id(db, "MG.RelAux.")
+    thm_name = f"MG.RelAux.{tid:04d}"
+    res = client.check_decl(prove_decl(thm_name, goal_ast, pf), commit=True)
+    if res.get("ok") and not res.get("used_axioms"):
+        db.record_declaration("theorem", thm_name, goal_ast, value_ast=pf, used_axioms=[], origin="search")
+        proved_eqs.append(ProvedEquation(thm_name, schema.name, 2, lhs_sym, rhs_sym, goal_ast, method))
+        return thm_name
+    return None
+
+
+def _build_left_cancellation_proof(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    ops_map: dict[str, RecursiveOp],
+    fallback_ctor_idx: int,
+) -> Term | None:
+    """Generically prove left cancellation ``∀ x a b : T, f x a = f x b -> a = b``
+    by structural induction (``T.rec.{0}``) + constructor-path projection (``T.rec.{1}``).
+
+    Completely schema-agnostic: works for ANY inductive schema and ANY left-cancellative ``op``.
+    """
+    T = const(schema.name)
+    op_c = const(op.name)
+    cancel_motive = lam(
+        T,
+        forall_(
+            T,
+            forall_(
+                T,
+                arrow(
+                    _eq(T, apps(op_c, bvar(2), bvar(1)), apps(op_c, bvar(2), bvar(0))),
+                    _eq(T, bvar(1), bvar(0)),
+                ),
+                name="b",
+            ),
+            name="a",
+        ),
+        name="x",
+    )
+
+    branches: list[Term] = []
+    for c_idx, ar in enumerate(schema.arity_sig):
+        c_vars = tuple(("var", f"x{i}") for i in range(ar))
+        c_sym: SymTerm = ("ctor", c_idx, c_vars)
+        lhs_nf = _sym_reduce(("op", op.name, (c_sym, ("var", "a"))), ops_map)
+        rhs_nf = _sym_reduce(("op", op.name, (c_sym, ("var", "b"))), ops_map)
+
+        ctor_c = const(schema.ctor_names[c_idx])
+        c_app_h_ty = apps(ctor_c, *(bvar(2 * ar + 1 - i) for i in range(ar))) if ar > 0 else ctor_c
+        c_app_body = apps(ctor_c, *(bvar(2 * ar + 2 - i) for i in range(ar))) if ar > 0 else ctor_c
+        h_ty = _eq(T, apps(op_c, c_app_h_ty, bvar(1)), apps(op_c, c_app_h_ty, bvar(0)))
+        fa_ast = apps(op_c, c_app_body, bvar(2))
+        fb_ast = apps(op_c, c_app_body, bvar(1))
+
+        body: Term | None = None
+        # Case A: Base reduction directly exposes a and b along an identical constructor path
+        path_a = _find_subterm_path(lhs_nf, ("var", "a"))
+        path_b = _find_subterm_path(rhs_nf, ("var", "b"))
+        if path_a is not None and path_a == path_b:
+            if not path_a:
+                body = bvar(0)
+            else:
+                proj = _build_path_projector(schema, path_a, fallback_ctor_idx)
+                body = apps(const(CONGR_ARG_NAME, [1, 1]), T, T, proj, fa_ast, fb_ast, bvar(0))
+        else:
+            # Case B: Inductive step exposes (f x_i a) and (f x_i b) along an identical constructor path
+            for i in range(ar):
+                target_l: SymTerm = ("op", op.name, (("var", f"x{i}"), ("var", "a")))
+                target_r: SymTerm = ("op", op.name, (("var", f"x{i}"), ("var", "b")))
+                path_l = _find_subterm_path(lhs_nf, target_l)
+                path_r = _find_subterm_path(rhs_nf, target_r)
+                if path_l is not None and path_l == path_r:
+                    if not path_l:
+                        eq_sub: Term = bvar(0)
+                    else:
+                        proj = _build_path_projector(schema, path_l, fallback_ctor_idx)
+                        eq_sub = apps(const(CONGR_ARG_NAME, [1, 1]), T, T, proj, fa_ast, fb_ast, bvar(0))
+                    # ih_i is at bvar(ar + 2 - i), a is bvar(2), b is bvar(1)
+                    body = apps(bvar(ar + 2 - i), bvar(2), bvar(1), eq_sub)
+                    break
+
+        if body is None:
+            return None
+
+        br = lam(T, lam(T, lam(h_ty, body, name="h"), name="b"), name="a")
+        for i in range(ar - 1, -1, -1):
+            ih_ty = forall_(
+                T,
+                forall_(
+                    T,
+                    arrow(
+                        _eq(T, apps(op_c, bvar(ar + 1), bvar(1)), apps(op_c, bvar(ar + 1), bvar(0))),
+                        _eq(T, bvar(1), bvar(0)),
+                    ),
+                    name="b",
+                ),
+                name="a",
+            )
+            br = lam(ih_ty, br, name=f"ih{i}")
+        for i in range(ar - 1, -1, -1):
+            br = lam(T, br, name=f"x{i}")
+        branches.append(br)
+
+    return lam(T, apps(const(schema.rec_name, [0]), cancel_motive, *branches, bvar(0)), name="x")
+
+
+def _build_zero_sum_free_left_proof(
+    schema: InfiniteSchema,
+    op: RecursiveOp,
+    ops_map: dict[str, RecursiveOp],
+    e_idx: int,
+) -> Term | None:
+    """Generically prove the zero-sum-free property ``∀ a b : T, f a b = e -> a = e``
+    by structural case analysis (``T.rec.{0}``) + constructor disjointness (``T.rec.{1}``).
+
+    Completely schema-agnostic: works for ANY inductive schema and ANY nullary identity ``c_{e_idx}``.
+    """
+    T = const(schema.name)
+    op_c = const(op.name)
+    e_ast = const(schema.ctor_names[e_idx])
+    e_sym: SymTerm = ("ctor", e_idx, ())
+
+    zleft_motive = lam(
+        T,
+        forall_(
+            T,
+            arrow(_eq(T, apps(op_c, bvar(1), bvar(0)), e_ast), _eq(T, bvar(1), e_ast)),
+            name="b",
+        ),
+        name="a",
+    )
+
+    branches: list[Term] = []
+    for c_idx, ar in enumerate(schema.arity_sig):
+        if c_idx == e_idx:
+            # Nullary identity constructor: goal is Eq T e e
+            br = lam(T, lam(_eq(T, apps(op_c, e_ast, bvar(0)), e_ast), _refl(T, e_ast), name="h"), name="b")
+            branches.append(br)
+            continue
+
+        c_vars = tuple(("var", f"x{i}") for i in range(ar))
+        c_sym: SymTerm = ("ctor", c_idx, c_vars)
+        lhs_nf = _sym_reduce(("op", op.name, (c_sym, ("var", "b"))), ops_map)
+
+        ctor_c = const(schema.ctor_names[c_idx])
+        c_app_h_ty = apps(ctor_c, *(bvar(2 * ar - i) for i in range(ar))) if ar > 0 else ctor_c
+        lhs_h_ty = apps(op_c, c_app_h_ty, bvar(0))
+        neq_pf = _build_neq_proof(schema, lhs_nf, e_sym, lhs_h_ty, e_ast)
+        if neq_pf is None:
+            return None
+
+        c_app_motive = apps(ctor_c, *(bvar(2 * ar + 2 - i) for i in range(ar))) if ar > 0 else ctor_c
+        body = apps(
+            const(FALSE_REC_NAME, [0]),
+            lam(const(FALSE_NAME), _eq(T, c_app_motive, e_ast), name="_"),
+            app(shift_bvars(neq_pf, 1, 0), bvar(0)),
+        )
+        br = lam(T, lam(_eq(T, lhs_h_ty, e_ast), body, name="h"), name="b")
+        for i in range(ar - 1, -1, -1):
+            ih_ty = forall_(
+                T,
+                arrow(_eq(T, apps(op_c, bvar(ar), bvar(0)), e_ast), _eq(T, bvar(ar), e_ast)),
+                name="b",
+            )
+            br = lam(ih_ty, br, name=f"ih{i}")
+        for i in range(ar - 1, -1, -1):
+            br = lam(T, br, name=f"x{i}")
+        branches.append(br)
+
+    return lam(T, apps(const(schema.rec_name, [0]), zleft_motive, *branches, bvar(0)), name="a")
 
 
 def _build_general_antisymm_proof(
@@ -2219,15 +2841,21 @@ def _build_general_antisymm_proof(
     proved_eqs: list[ProvedEquation],
     formula: PropFormula,
 ) -> tuple[Term, list[tuple[str, str]]] | None:
-    """Build a closed F1 proof term for ``∀ x y : T, [[formula]](x, y) -> [[formula]](y, x) -> Eq T x y``."""
+    """Build a closed F1 proof term for ``∀ x y : T, [[formula]](x, y) -> [[formula]](y, x) -> Eq T x y``.
+
+    Uses a completely schema-agnostic algebraic proof for factor orders ``Exists z, f x z = y``
+    (or duals / commutative left-factor orders ``Exists z, f z x = y``) from 4 generic lemmas:
+      1. Associativity: ``f (f a b) c = f a (f b c)``
+      2. Right identity ``e``: ``f x e = x``
+      3. Left cancellation: ``∀ x a b, f x a = f x b -> a = b``
+      4. Zero-sum-free at ``e``: ``∀ a b, f a b = e -> a = e``
+    """
     T = const(schema.name)
     head = formula[0]
     f_xy_ty = prop_formula_to_ast(formula, schema, {"x": 1, "y": 0})
     f_yx_ty = prop_formula_to_ast(prop_formula_swap_xy(formula), schema, {"x": 2, "y": 1})
 
-    # Case 1: Factor order Exists z, f x z = y (or dual Exists z, f y z = x) on (0, 1)-like schema
-    # where f(c0, y) = y and f(c1 x, y) = c1 (f x y) (cancellative + zero-free).
-    if head == "exists" and schema.arity_sig == (0, 1):
+    if head == "exists":
         var, lhs, rhs = formula[1], formula[2], formula[3]
         vx, vy, vz = ("var", "x"), ("var", "y"), ("var", var)
         for lhs_cand, rhs_cand, eq_flipped in ((lhs, rhs, False), (rhs, lhs, True)):
@@ -2237,13 +2865,25 @@ def _build_general_antisymm_proof(
             op = ops_map.get(op_name)
             if op is None:
                 continue
-            # Check exact Nat-add recursion shape: c0 -> y, c1 -> c1 ih0
-            if op.branch_templates != (("var", "y"), ("ctor", 1, (("var", "ih0"),))):
-                continue
             a_arg, b_arg = lhs_cand[2]
-            if (a_arg, b_arg, rhs_cand) not in ((vx, vz, vy), (vy, vz, vx)):
+            mode: str | None = None
+            if (a_arg, b_arg, rhs_cand) == (vx, vz, vy):
+                mode = "fxz_y"
+            elif (a_arg, b_arg, rhs_cand) == (vy, vz, vx):
+                mode = "fyz_x"
+            elif (a_arg, b_arg, rhs_cand) == (vz, vx, vy):
+                mode = "fzx_y"
+            elif (a_arg, b_arg, rhs_cand) == (vz, vy, vx):
+                mode = "fzy_x"
+            if mode is None:
                 continue
-            is_dual = (a_arg, b_arg, rhs_cand) == (vy, vz, vx)
+
+            # For left-factor orders f z x = y / f z y = x, reduce to right-factor via commutativity if available
+            comm_thm: str | None = None
+            if mode in ("fzx_y", "fzy_x"):
+                comm_thm = _find_or_prove_comm(client, db, schema, op, ops_map, proved_eqs)
+                if comm_thm is None:
+                    continue
 
             id_info = _find_or_prove_identity(client, db, schema, op, ops_map, proved_eqs, "right")
             assoc_info = _find_or_prove_assoc(client, db, schema, op, ops_map, proved_eqs)
@@ -2251,146 +2891,150 @@ def _build_general_antisymm_proof(
                 continue
             id_thm, e_ctor_name, id_flipped = id_info
             assoc_thm, assoc_flipped = assoc_info
-            if e_ctor_name != schema.ctor_names[0]:
+            e_idx = schema.ctor_names.index(e_ctor_name)
+
+            cancel_pf = _build_left_cancellation_proof(schema, op, ops_map, e_idx)
+            if cancel_pf is None:
                 continue
+            zleft_pf = _build_zero_sum_free_left_proof(schema, op, ops_map, e_idx)
+            if zleft_pf is None:
+                continue
+
             op_c = const(op_name)
-            c0 = const(schema.ctor_names[0])
-            c1 = const(schema.ctor_names[1])
-            proj1 = _build_unary_ctor_projector(schema, 1, 0)
+            e_ast = const(e_ctor_name)
 
-            # Build inline left-cancellation lemma: ∀ x a b, f x a = f x b -> a = b
-            # Motive: fun x => ∀ a b, f x a = f x b -> a = b
-            cancel_motive = lam(
-                T,
-                forall_(T, forall_(T, arrow(_eq(T, apps(op_c, bvar(2), bvar(1)), apps(op_c, bvar(2), bvar(0))), _eq(T, bvar(1), bvar(0))), name="b"), name="a"),
-                name="x",
-            )
-            cancel_br0 = lam(T, lam(T, lam(_eq(T, bvar(1), bvar(0)), bvar(0), name="h"), name="b"), name="a")
-            # Branch 1 (x'=4, ih=3, a=2, b=1, h=0):
-            # h : c1 (f x' a) = c1 (f x' b) -> congr_arg proj1 h : f x' a = f x' b -> ih a b (...)
-            cancel_br1 = lam(
-                T,
-                lam(
-                    forall_(T, forall_(T, arrow(_eq(T, apps(op_c, bvar(2), bvar(1)), apps(op_c, bvar(2), bvar(0))), _eq(T, bvar(1), bvar(0))), name="b"), name="a"),
-                    lam(
-                        T,
-                        lam(
-                            T,
-                            lam(
-                                _eq(T, app(c1, apps(op_c, bvar(3), bvar(1))), app(c1, apps(op_c, bvar(3), bvar(0)))),
-                                apps(
-                                    bvar(3),
-                                    bvar(2),
-                                    bvar(1),
-                                    apps(
-                                        const(CONGR_ARG_NAME, [1, 1]),
-                                        T,
-                                        T,
-                                        proj1,
-                                        app(c1, apps(op_c, bvar(4), bvar(2))),
-                                        app(c1, apps(op_c, bvar(4), bvar(1))),
-                                        bvar(0),
-                                    ),
-                                ),
-                                name="h",
-                            ),
-                            name="b",
-                        ),
-                        name="a",
-                    ),
-                    name="ih",
-                ),
-                name="x'",
-            )
-            cancel_pf = lam(T, apps(const(schema.rec_name, [0]), cancel_motive, cancel_br0, cancel_br1, bvar(0)), name="x")
-
-            # Build inline zero-left lemma: ∀ a b, f a b = c0 -> a = c0
-            zleft_motive = lam(T, forall_(T, arrow(_eq(T, apps(op_c, bvar(1), bvar(0)), c0), _eq(T, bvar(1), c0)), name="b"), name="a")
-            zleft_br0 = lam(T, lam(_eq(T, bvar(0), c0), _refl(T, c0), name="h"), name="b")
-            # Branch 1 (a'=3, ih=2, b=1, h=0): h : c1 (f a' b) = c0 -> False -> False.rec
-            neq_c1_c0 = _build_neq_proof(
-                schema,
-                ("ctor", 1, (("var", "u"),)),
-                ("ctor", 0, ()),
-                app(c1, apps(op_c, bvar(2), bvar(0))),
-                c0,
-            )
-            if neq_c1_c0 is None:
-                continue
-            zleft_br1 = lam(
-                T,
-                lam(
-                    forall_(T, arrow(_eq(T, apps(op_c, bvar(1), bvar(0)), c0), _eq(T, bvar(1), c0)), name="b"),
-                    lam(
-                        T,
-                        lam(
-                            _eq(T, app(c1, apps(op_c, bvar(2), bvar(0))), c0),
-                            apps(
-                                const(FALSE_REC_NAME, [0]),
-                                lam(const(FALSE_NAME), _eq(T, app(c1, bvar(4)), c0), name="_"),
-                                app(shift_bvars(neq_c1_c0, 1, 0), bvar(0)),
-                            ),
-                            name="h",
-                        ),
-                        name="b",
-                    ),
-                    name="ih",
-                ),
-                name="a'",
-            )
-            zleft_pf = lam(T, apps(const(schema.rec_name, [0]), zleft_motive, zleft_br0, zleft_br1, bvar(0)), name="a")
-
-            # Now prove ∀ x y, R x y -> R y x -> Eq T x y
+            # Prove ∀ x y, R x y -> R y x -> Eq T x y
             # Outer 4 lams: x=3, y=2, h1=1, h2=0
-            pred1 = lam(T, _eq(T, _sym_to_ast(lhs, schema, {"x": 4, "y": 3, var: 0}), _sym_to_ast(rhs, schema, {"x": 4, "y": 3, var: 0})), name="k1")
+            pred1 = lam(
+                T,
+                _eq(
+                    T,
+                    _sym_to_ast(lhs, schema, {"x": 4, "y": 3, var: 0}),
+                    _sym_to_ast(rhs, schema, {"x": 4, "y": 3, var: 0}),
+                ),
+                name="k1",
+            )
             motive1 = lam(apps(const(EXISTS_NAME, [1]), T, pred1), _eq(T, bvar(4), bvar(3)), name="_")
             # Inside branch1 (k1=1, hk1=0; x=5, y=4, h1=3, h2=2):
-            pred2 = lam(T, _eq(T, _sym_to_ast(lhs, schema, {"x": 5, "y": 6, var: 0}), _sym_to_ast(rhs, schema, {"x": 5, "y": 6, var: 0})), name="k2")
+            pred2 = lam(
+                T,
+                _eq(
+                    T,
+                    _sym_to_ast(lhs, schema, {"x": 5, "y": 6, var: 0}),
+                    _sym_to_ast(rhs, schema, {"x": 5, "y": 6, var: 0}),
+                ),
+                name="k2",
+            )
             motive2 = lam(apps(const(EXISTS_NAME, [1]), T, pred2), _eq(T, bvar(6), bvar(5)), name="_")
             # Inside branch2 (k2=1, hk2=0; k1=3, hk1=2; x=7, y=6, h1=5, h2=4):
-            # If not is_dual: hk1 : f x k1 = y, hk2 : f y k2 = x
-            # If is_dual:     hk1 : f y k1 = x, hk2 : f x k2 = y (swap roles of (k1,hk1) and (k2,hk2)!)
+            is_dual = mode in ("fyz_x", "fzy_x")
             if not is_dual:
                 k_xy, hk_xy_raw = bvar(3), bvar(2)
                 k_yx, hk_yx_raw = bvar(1), bvar(0)
             else:
                 k_xy, hk_xy_raw = bvar(1), bvar(0)
                 k_yx, hk_yx_raw = bvar(3), bvar(2)
-            hk_xy = apps(const(EQ_SYMM_NAME, [1]), T, bvar(6), apps(op_c, bvar(7), k_xy), hk_xy_raw) if eq_flipped else hk_xy_raw
-            hk_yx = apps(const(EQ_SYMM_NAME, [1]), T, bvar(7), apps(op_c, bvar(6), k_yx), hk_yx_raw) if eq_flipped else hk_yx_raw
 
-            # Step 1: f x (f k_xy k_yx) = f (f x k_xy) k_yx = f y k_yx = x = f x c0
+            if comm_thm is None:
+                hk_xy = (
+                    apps(const(EQ_SYMM_NAME, [1]), T, bvar(6), apps(op_c, bvar(7), k_xy), hk_xy_raw)
+                    if eq_flipped
+                    else hk_xy_raw
+                )
+                hk_yx = (
+                    apps(const(EQ_SYMM_NAME, [1]), T, bvar(7), apps(op_c, bvar(6), k_yx), hk_yx_raw)
+                    if eq_flipped
+                    else hk_yx_raw
+                )
+            else:
+                hk_xy_l = (
+                    apps(const(EQ_SYMM_NAME, [1]), T, bvar(6), apps(op_c, k_xy, bvar(7)), hk_xy_raw)
+                    if eq_flipped
+                    else hk_xy_raw
+                )
+                hk_yx_l = (
+                    apps(const(EQ_SYMM_NAME, [1]), T, bvar(7), apps(op_c, k_yx, bvar(6)), hk_yx_raw)
+                    if eq_flipped
+                    else hk_yx_raw
+                )
+                hk_xy = apps(
+                    const(EQ_TRANS_NAME, [1]),
+                    T,
+                    apps(op_c, bvar(7), k_xy),
+                    apps(op_c, k_xy, bvar(7)),
+                    bvar(6),
+                    apps(const(comm_thm), bvar(7), k_xy),
+                    hk_xy_l,
+                )
+                hk_yx = apps(
+                    const(EQ_TRANS_NAME, [1]),
+                    T,
+                    apps(op_c, bvar(6), k_yx),
+                    apps(op_c, k_yx, bvar(6)),
+                    bvar(7),
+                    apps(const(comm_thm), bvar(6), k_yx),
+                    hk_yx_l,
+                )
+
+            # Step 1: f x (f k_xy k_yx) = f (f x k_xy) k_yx = f y k_yx = x = f x e
             t_a = apps(op_c, bvar(7), apps(op_c, k_xy, k_yx))
             t_b = apps(op_c, apps(op_c, bvar(7), k_xy), k_yx)
             t_c = apps(op_c, bvar(6), k_yx)
-            t_d = apps(op_c, bvar(7), c0)
+            t_d = apps(op_c, bvar(7), e_ast)
             assoc_a = apps(const(assoc_thm), bvar(7), k_xy, k_yx)
             s1 = assoc_a if assoc_flipped else apps(const(EQ_SYMM_NAME, [1]), T, t_b, t_a, assoc_a)
-            s2 = apps(const(CONGR_ARG_NAME, [1, 1]), T, T, lam(T, apps(op_c, bvar(0), shift_bvars(k_yx, 1, 0)), name="t"), apps(op_c, bvar(7), k_xy), bvar(6), hk_xy)
+            s2 = apps(
+                const(CONGR_ARG_NAME, [1, 1]),
+                T,
+                T,
+                lam(T, apps(op_c, bvar(0), shift_bvars(k_yx, 1, 0)), name="t"),
+                apps(op_c, bvar(7), k_xy),
+                bvar(6),
+                hk_xy,
+            )
             id_x = app(const(id_thm), bvar(7))
             s4 = id_x if id_flipped else apps(const(EQ_SYMM_NAME, [1]), T, t_d, bvar(7), id_x)
             eq_sum = apps(const(EQ_TRANS_NAME, [1]), T, t_a, t_b, t_c, s1, s2)
             eq_sum = apps(const(EQ_TRANS_NAME, [1]), T, t_a, t_c, bvar(7), eq_sum, hk_yx)
             eq_sum = apps(const(EQ_TRANS_NAME, [1]), T, t_a, bvar(7), t_d, eq_sum, s4)
 
-            # Step 2: cancel x -> f k_xy k_yx = c0
-            eq_k_sum = apps(cancel_pf, bvar(7), apps(op_c, k_xy, k_yx), c0, eq_sum)
-            # Step 3: zleft -> k_xy = c0
+            # Step 2: left cancellation -> f k_xy k_yx = e
+            eq_k_sum = apps(cancel_pf, bvar(7), apps(op_c, k_xy, k_yx), e_ast, eq_sum)
+            # Step 3: zero-sum-free -> k_xy = e
             eq_k0 = apps(zleft_pf, k_xy, k_yx, eq_k_sum)
-            # Step 4: x = f x c0 = f x k_xy = y
-            step_x1 = s4  # x = f x c0
-            step_x2 = apps(const(CONGR_ARG_NAME, [1, 1]), T, T, lam(T, apps(op_c, bvar(8), bvar(0)), name="t"), c0, k_xy, apps(const(EQ_SYMM_NAME, [1]), T, k_xy, c0, eq_k0))
+            # Step 4: x = f x e = f x k_xy = y
+            step_x1 = s4  # x = f x e
+            step_x2 = apps(
+                const(CONGR_ARG_NAME, [1, 1]),
+                T,
+                T,
+                lam(T, apps(op_c, bvar(8), bvar(0)), name="t"),
+                e_ast,
+                k_xy,
+                apps(const(EQ_SYMM_NAME, [1]), T, k_xy, e_ast, eq_k0),
+            )
             pf_xy = apps(const(EQ_TRANS_NAME, [1]), T, bvar(7), t_d, apps(op_c, bvar(7), k_xy), step_x1, step_x2)
             pf_xy = apps(const(EQ_TRANS_NAME, [1]), T, bvar(7), apps(op_c, bvar(7), k_xy), bvar(6), pf_xy, hk_xy)
 
-            hk2_ty = _eq(T, _sym_to_ast(lhs, schema, {"x": 5, "y": 6, var: 0}), _sym_to_ast(rhs, schema, {"x": 5, "y": 6, var: 0}))
+            hk2_ty = _eq(
+                T,
+                _sym_to_ast(lhs, schema, {"x": 5, "y": 6, var: 0}),
+                _sym_to_ast(rhs, schema, {"x": 5, "y": 6, var: 0}),
+            )
             br2 = lam(T, lam(hk2_ty, pf_xy, name="hk2"), name="k2")
             elim2 = apps(const(EXISTS_REC_NAME, [1]), T, pred2, motive2, br2, bvar(2))
-            hk1_ty = _eq(T, _sym_to_ast(lhs, schema, {"x": 4, "y": 3, var: 0}), _sym_to_ast(rhs, schema, {"x": 4, "y": 3, var: 0}))
+            hk1_ty = _eq(
+                T,
+                _sym_to_ast(lhs, schema, {"x": 4, "y": 3, var: 0}),
+                _sym_to_ast(rhs, schema, {"x": 4, "y": 3, var: 0}),
+            )
             br1 = lam(T, lam(hk1_ty, elim2, name="hk1"), name="k1")
             elim1 = apps(const(EXISTS_REC_NAME, [1]), T, pred1, motive1, br1, bvar(1))
             val = lam(T, lam(T, lam(f_xy_ty, lam(f_yx_ty, elim1, name="h2"), name="h1"), name="y"), name="x")
-            return (val, [(id_thm, "proof_uses"), (assoc_thm, "proof_uses")])
+            extra_deps = [(id_thm, "proof_uses"), (assoc_thm, "proof_uses")]
+            if comm_thm is not None:
+                extra_deps.append((comm_thm, "proof_uses"))
+            return (val, extra_deps)
 
     return None
 
@@ -2437,12 +3081,16 @@ def discover_general_prop_relations(
     include_base_ctors: bool = True,
     include_not: bool = True,
     include_and: bool = True,
+    grammar_depth: int = 1,
+    max_depth2_base: int = 6,
     max_relations: int = 24,
 ) -> tuple[list[DiscoveredRelation], dict[str, Any]]:
     """True template-free general ``Prop`` relation discovery, proof, and explicit refutation.
 
     1. Bottom-up enumerates general ``PropFormula`` relations from ``{x, y, z}`` + ``ops``
-       using ``Eq``, ``Exists``, ``forall``, ``Not``, ``And`` (ZERO hardcoded templates).
+       using ``Eq``, ``Exists``, ``forall``, ``Not``, ``And`` (and when ``grammar_depth >= 2``,
+       depth-2 relational composition ``Exists w, P(x, w) /\\ Q(w, y)``, joinability/meetability,
+       and universal-implication specialization ``forall w, P(x, w) -> P(y, w)``).
     2. Deduplicates observationally and discards trivial relations (always True, always False, ``Eq x y``).
     3. Proves reflexivity, symmetry, transitivity, antisymmetry via generic proof dispatch.
     4. When empirically non-symmetric, constructs and Lean-verifies an explicit F1 ``NotSymm``
@@ -2465,6 +3113,8 @@ def discover_general_prop_relations(
         include_base_ctors=include_base_ctors,
         include_not=include_not,
         include_and=include_and,
+        grammar_depth=grammar_depth,
+        max_depth2_base=max_depth2_base,
         samples=samples,
         witness_pool=witness_pool,
     )
@@ -2472,7 +3122,16 @@ def discover_general_prop_relations(
     T = const(schema.name)
     discovered: list[DiscoveredRelation] = []
 
-    for formula, stats in survivors[:max_relations]:
+    if grammar_depth >= 2 and len(survivors) > max_relations:
+        d1_items = [item for item in survivors if item[0][0] not in ("exists_and", "forall_imp")]
+        d2_items = [item for item in survivors if item[0][0] in ("exists_and", "forall_imp")]
+        d2_quota = min(len(d2_items), max(1, max_relations // 3))
+        d1_quota = max_relations - d2_quota
+        selected_survivors = d1_items[:d1_quota] + d2_items[:d2_quota]
+    else:
+        selected_survivors = survivors[:max_relations]
+
+    for formula, stats in selected_survivors:
         defined = _define_general_prop_relation(client, db, schema, formula)
         if defined is None:
             continue

@@ -1516,6 +1516,9 @@ def compute_transitive_dep_closure_mdl(
     proof_decls: Sequence[tuple[Term, Term] | Mapping[str, Any]],
     all_decls_by_name: Mapping[str, tuple[Term, Term | None] | Mapping[str, Any]],
     shared_base_names: AbstractSet[str],
+    *,
+    strict: bool = False,
+    assert_zero_unresolved: bool = False,
 ) -> dict[str, Any]:
     """Compute exact transitive dependency-closure AST MDL for a set of proof declarations.
 
@@ -1525,6 +1528,11 @@ def compute_transitive_dep_closure_mdl(
 
     Sums ``ast_size(type) + ast_size(value)`` for every proof declaration in ``proof_decls``
     plus every deduplicated declaration in ``Dep*(P) \\ shared_base_names``.
+
+    Tracks ``unresolved_refs`` for any referenced symbol not in ``shared_base_names``,
+    ``MG.F1.*``, ``self_names``, or ``all_decls_by_name``. If ``strict`` or
+    ``assert_zero_unresolved`` is True and ``unresolved_refs`` is non-empty, raises
+    ``ValueError``.
     """
     proofs_ast = 0
     worklist: list[str] = []
@@ -1545,6 +1553,7 @@ def compute_transitive_dep_closure_mdl(
 
     visited: set[str] = set()
     dep_closure_names: list[str] = []
+    unresolved_refs: set[str] = set()
     dep_closure_ast = 0
 
     while worklist:
@@ -1559,6 +1568,7 @@ def compute_transitive_dep_closure_mdl(
         visited.add(cname)
         entry = all_decls_by_name.get(cname)
         if entry is None:
+            unresolved_refs.add(cname)
             continue
         if isinstance(entry, Mapping):
             d_type = entry["type_ast"]
@@ -1572,12 +1582,19 @@ def compute_transitive_dep_closure_mdl(
                 worklist.append(ref)
 
     dep_closure_names.sort()
+    sorted_unresolved = sorted(unresolved_refs)
+    if (strict or assert_zero_unresolved) and sorted_unresolved:
+        raise ValueError(
+            f"Unresolved proof dependency references ({len(sorted_unresolved)}): {sorted_unresolved}"
+        )
     return {
         "proofs_ast": proofs_ast,
         "dep_closure_ast": dep_closure_ast,
         "total_mdl_ast": proofs_ast + dep_closure_ast,
         "dep_closure_names": dep_closure_names,
         "num_deps": len(dep_closure_names),
+        "unresolved_refs": sorted_unresolved,
+        "num_unresolved": len(sorted_unresolved),
     }
 
 
